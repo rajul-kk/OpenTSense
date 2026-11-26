@@ -83,6 +83,41 @@ def gather_sites(fields, dies, sites):
     return out
 
 
+def read_tmap_sites(path, shape_yx, cells_yx, n_maps):
+    """Read selected (y, x) cells of one 3D-ICE Tmap file without materializing the field.
+
+    Use the same lower-edge rows, whitespace-separated values and `%` comments as
+    `to_3dice.read_tmaps`. Require exactly the planned number of complete maps.
+    """
+    ny, nx = shape_yx
+    cells = np.asarray(cells_yx)
+    if (n_maps <= 0 or ny <= 0 or nx <= 0 or cells.ndim != 2 or cells.shape[1] != 2
+            or cells.dtype.kind not in "iu" or np.any(cells < 0) or np.any(cells >= (ny, nx))):
+        raise ValueError("Tmap sites or planned grid are invalid")
+    by_row = [[] for _ in range(ny)]
+    for site, (y, x) in enumerate(cells):
+        by_row[y].append((site, x))
+    result = np.empty((n_maps, len(cells)))
+    numeric_rows = 0
+    with open(path, encoding="ascii") as source:
+        for line in source:
+            line = line.strip()
+            if not line or line.startswith("%"):
+                continue
+            map_idx, y = divmod(numeric_rows, ny)
+            values = line.split()
+            if len(values) != nx or map_idx >= n_maps:
+                raise ValueError(f"{path}: row {numeric_rows + 1} outside planned {n_maps} x {ny} x {nx} Tmaps")
+            for site, x in by_row[y]:
+                result[map_idx, site] = float(values[x])
+            numeric_rows += 1
+    if numeric_rows != n_maps * ny:
+        raise ValueError(f"{path}: {numeric_rows} numeric rows, expected {n_maps * ny} for {n_maps} Tmaps")
+    if not np.isfinite(result).all():
+        raise ValueError(f"{path}: non-finite site temperatures")
+    return result
+
+
 def _trace(values, name):
     a = np.asarray(values, dtype=float)
     if a.ndim != 2 or not all(a.shape) or not np.all(np.isfinite(a)):
