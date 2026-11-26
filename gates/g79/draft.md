@@ -94,6 +94,32 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
     both values are recorded and disclosed.
   - Dense truth limit: only G81b's sparse OpenSTA windows carry direct power. Per-window power in between is G84's
     per-program mean scaled by the toggle ratios and region shares, a modelled truth; this is reported as a limit.
+- **Solve cost (21 Nov 2026, dry step 1c; `dry/cost.py`, record `dry/record/cost-v1.json`).**
+  - Unit: one cal program (`depthconv`, 405 slots, 202.5 ms) on the G84 `3d` stack (60 × 60 cells, two dies).
+    3D-ICE ran in the pinned G94 image, capped at 6 GiB, at transient steps of 0.125 ms (1,620 rows) and
+    0.0625 ms (3,240 rows).
+  - Cost:
+
+    | Step | Solve | Total | Per slot | Solver RSS | Scratch peak |
+    |---|---:|---:|---:|---:|---:|
+    | 0.125 ms | 157 s | 168 s | 0.41 s | 1.15 GB | 304 MB |
+    | 0.0625 ms | 297 s | 319 s | 0.79 s | 1.31 GB | 608 MB |
+
+    The whole run took 488 s. The container's cgroup peak was 1.57 GB, including the file cache. Retained site
+    files are 233 kB.
+  - A15: at both steps, the streamed site reader equals the full-field readback exactly, on all 16 sites and every
+    row.
+  - Step check (raw site temperatures at common row ends, 0.125 ms against 0.0625 ms):
+    - after 5 ms, RMS 0.004-0.015 K and max 0.072 K over sites, below the 0.1 K sensor noise;
+    - in the first 5 ms, one site reaches 0.25 K RMS and 0.56 K max (site index 4), and another 0.12 K RMS.
+  - Budget at 0.125 ms, scaling linearly per slot:
+    - train and cal, 16 traces and 6,860 slots: about 47 min;
+    - the four test programs: a similar order, until their slot counts are known.
+    At 0.0625 ms both figures double. One thermal truth serves every noise draw.
+  - Proposal for the floor step:
+    - solve truth at 0.125 ms, which is a light job (peak below 2 GB);
+    - score only after the first 5 ms, as G94 did;
+    - report the first-5 ms step difference as a limit.
 - **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
 
 ## Lints checked · A1–A25
