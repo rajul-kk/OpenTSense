@@ -79,6 +79,21 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
   (`tests/test_estimate_dynamic.py`), so an uncalibrated quasi-static arm would be a straw man. Estimators:
   `opentsense/estimate/dynamic.py` (ERA, augmented Kalman with Joseph update, quasi-static inverse).
 - **Time conventions:** 0.5 ms sample period, 0.125 ms substep with a 0.0625 ms check, first-order sensor lag of 1 ms, all frozen after the plumbing dry check.
+- **Workload timelines (21 Nov 2026, agent for the student; dry step 1b).**
+  - Clock: 900 ps, as in `gates/g81b/tb/ibex_tb_g81b.v`. A 1,000-cycle window is then 0.9 µs.
+  - Problem: one pass of a program lasts 0.33-4.48 ms, against G94's 43 ms slow mode on `3d`. A program repeated
+    without a break would be nearly flat per 0.5 ms slot. The comparison would then test only the warm-up from
+    ambient, and could fail or pass for a reason unrelated to tracking.
+  - So each program's timeline is **duty-cycled**: active phases (the program repeated in order) alternate with sleep
+    phases at the power of G81b's recorded idle sleep windows (a train program, so no held-out information).
+    Phase lengths come from a seeded child stream, spanning about 2-50 ms, so power changes on the stack's thermal
+    time scale. The total is at least 200 ms. The phase seeds are recorded, and a program's phases stay in its group.
+  - Top die: fixed at G84's W1 nominal (6.936 W active plus 0.4 W dark), so the comparison isolates the buried CPU.
+  - The final partial slot is dropped, and G81b's partial-window footer is not used.
+  - The power scale is normalised to the train-only median (7.3239558 mW). G84 used the suite-wide 7.2934106 mW;
+    both values are recorded and disclosed.
+  - Dense truth limit: only G81b's sparse OpenSTA windows carry direct power. Per-window power in between is G84's
+    per-program mean scaled by the toggle ratios and region shares, a modelled truth; this is reported as a limit.
 - **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
 
 ## Lints checked · A1–A25

@@ -1,0 +1,1002 @@
+{
+  "g84_case_set_sha256": "f5941ad74a0d62f256c052607607be24985eaaa3c43fffe3fa10514a677f6e7c",
+  "dies": [
+    "top",
+    "bot"
+  ],
+  "stack": "g71_3d",
+  "grid_cells_yx": [
+    60,
+    60
+  ],
+  "bins_yx": [
+    10,
+    10
+  ],
+  "bin_order": "row-major from lower edge",
+  "clock_ps": 900,
+  "window_cycles": 1000,
+  "slot_s": 0.0005,
+  "phase_root_seed": 79,
+  "top_policy": "fixed G84 W1 at nominal block power, plus dark power",
+  "cpu_policy": "G84 per-program sampled dynamic mean and full-timeline regional toggles; train-only median",
+  "time_policy": "alternate active and sleep, starting active, uniform 2?50 ms rounded to full windows; at least 200 ms before trimming; keep thermal state continuous",
+  "sleep_policy": "cycle the ten recorded OpenSTA sleep maps in order; scale their total and regions by the same train-median factor as active power; add the same per-die dark power",
+  "sleep_reference": {
+    "timeline": "gates/g81b/runs/main/idle/timeline.csv",
+    "phase_log": "gates/g81b/runs/main/idle/run.log",
+    "window_starts": "gates/g81b/runs/main/windows/idle.txt",
+    "placements": "gates/g72/runs/main/power/ibex_loc.csv",
+    "reports": [
+      "gates/g81b/runs/main/idle/power/w002.txt",
+      "gates/g81b/runs/main/idle/power/w006.txt",
+      "gates/g81b/runs/main/idle/power/w010.txt",
+      "gates/g81b/runs/main/idle/power/w014.txt",
+      "gates/g81b/runs/main/idle/power/w018.txt",
+      "gates/g81b/runs/main/idle/power/w022.txt",
+      "gates/g81b/runs/main/idle/power/w026.txt",
+      "gates/g81b/runs/main/idle/power/w030.txt",
+      "gates/g81b/runs/main/idle/power/w034.txt",
+      "gates/g81b/runs/main/idle/power/w038.txt"
+    ],
+    "start_cycles": [
+      28000,
+      65000,
+      102000,
+      139000,
+      176000,
+      213000,
+      250000,
+      287000,
+      324000,
+      360000
+    ],
+    "toggle_counts": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "mean_opensta_total_W": 0.0025647754310000005
+  },
+  "tail_policy": "drop source footer and final fractional filter slot",
+  "source_indices": "[source_first, source_stop) indexes virtual windows overlapping a retained slot. source_window_rows indexes the program's G81b timeline, or idle's when source_window_sleep is true. Arrays include the dropped tail for phase provenance.",
+  "train_median_W": 0.007323955808750001,
+  "g84_suite_median_W": 0.0072934105992500005,
+  "dark_W_per_die": 0.40000000000000013,
+  "programs": {
+    "aha-mont64": {
+      "split": "train",
+      "file": "aha-mont64.npz",
+      "sha256": "73a529d00b1ce728fa29d82141831b9a1c26bb6c270b8b898f4dec9aa9e0274e",
+      "source_windows": 980,
+      "native_duration_ps": 882000000,
+      "phase_seed": "16516041841362497263",
+      "phase_boundaries_cycles": [
+        0,
+        35522000,
+        77496000,
+        116989000,
+        127206000,
+        173786000,
+        219315000,
+        244356000
+      ],
+      "slots": 439,
+      "dropped_ps": 420400000,
+      "partial_source_cycles": 12,
+      "cpu_slot_W": {
+        "min": 0.775368517143221,
+        "mean": 1.2788228343872665,
+        "max": 1.6159220879613851
+      },
+      "stack_slot_W": {
+        "min": 8.111368517143221,
+        "mean": 8.614822834387267,
+        "max": 8.951922087961385
+      },
+      "cpu_slot_cv": 0.3205096490916442,
+      "g81b_sample_mean_dynamic_W": 0.0083044958415,
+      "g84_scaled_cpu_block_mean_W": 1.2154072641821565,
+      "retained_energy_J": [
+        1.6102520000000005,
+        0.2807016121480462
+      ]
+    },
+    "crc32": {
+      "split": "train",
+      "file": "crc32.npz",
+      "sha256": "12a6dd970e4cd73b682d160ae1607b1432472767c591d2fd4a1c97439ceddcad",
+      "source_windows": 983,
+      "native_duration_ps": 884700000,
+      "phase_seed": "10132565403759139041",
+      "phase_boundaries_cycles": [
+        0,
+        28772000,
+        61459000,
+        70325000,
+        118507000,
+        165923000,
+        219121000,
+        242868000
+      ],
+      "slots": 437,
+      "dropped_ps": 81200000,
+      "partial_source_cycles": 658,
+      "cpu_slot_W": {
+        "min": 0.7753685200328504,
+        "mean": 1.1209593391966857,
+        "max": 1.5472934679905703
+      },
+      "stack_slot_W": {
+        "min": 8.111368520032851,
+        "mean": 8.456959339196684,
+        "max": 8.88329346799057
+      },
+      "cpu_slot_cv": 0.3402659442144564,
+      "g81b_sample_mean_dynamic_W": 0.007838172803,
+      "g84_scaled_cpu_block_mean_W": 1.1471584000408719,
+      "retained_energy_J": [
+        1.602916,
+        0.24492961561447402
+      ]
+    },
+    "edn": {
+      "split": "train",
+      "file": "edn.npz",
+      "sha256": "0b2f075f36cf75645ebc75a0089aa844002ef3a3eff1ed7b9cfd2b94c56ec3f2",
+      "source_windows": 1040,
+      "native_duration_ps": 936000000,
+      "phase_seed": "6273562388488662696",
+      "phase_boundaries_cycles": [
+        0,
+        24645000,
+        30120000,
+        39182000,
+        68362000,
+        71615000,
+        78955000,
+        108787000,
+        155317000,
+        191884000,
+        244782000
+      ],
+      "slots": 440,
+      "dropped_ps": 303800000,
+      "partial_source_cycles": 804,
+      "cpu_slot_W": {
+        "min": 0.7753685185880409,
+        "mean": 1.0737929673641984,
+        "max": 1.4838474685888978
+      },
+      "stack_slot_W": {
+        "min": 8.11136851858804,
+        "mean": 8.409792967364197,
+        "max": 8.819847468588899
+      },
+      "cpu_slot_cv": 0.3224043021753194,
+      "g81b_sample_mean_dynamic_W": 0.0073876142620000005,
+      "g84_scaled_cpu_block_mean_W": 1.0812167541995752,
+      "retained_energy_J": [
+        1.6139200000000002,
+        0.23623445282012545
+      ]
+    },
+    "huffbench": {
+      "split": "train",
+      "file": "huffbench.npz",
+      "sha256": "2d11d4143f3773d8a373ce2522622f84bdbb3e3dd4643178e7f4a13e0e731774",
+      "source_windows": 828,
+      "native_duration_ps": 745200000,
+      "phase_seed": "7200163965352002377",
+      "phase_boundaries_cycles": [
+        0,
+        12083000,
+        39634000,
+        79709000,
+        86891000,
+        101719000,
+        123241000,
+        176608000,
+        190632000,
+        211064000,
+        231689000
+      ],
+      "slots": 417,
+      "dropped_ps": 20100000,
+      "partial_source_cycles": 850,
+      "cpu_slot_W": {
+        "min": 0.775368517143221,
+        "mean": 1.2144522464008651,
+        "max": 1.5154604567821635
+      },
+      "stack_slot_W": {
+        "min": 8.111368517143221,
+        "mean": 8.550452246400866,
+        "max": 8.851460456782164
+      },
+      "cpu_slot_cv": 0.2884828106875716,
+      "g81b_sample_mean_dynamic_W": 0.007501782255500002,
+      "g84_scaled_cpu_block_mean_W": 1.097925849042344,
+      "retained_energy_J": [
+        1.529556,
+        0.25321329337461046
+      ]
+    },
+    "idle": {
+      "split": "train",
+      "file": "idle.npz",
+      "sha256": "d9a59ff8888ba17bceb8fa415b212f1edcc554c6ba3006b7dc8d4e0116e35dc3",
+      "source_windows": 370,
+      "native_duration_ps": 333000000,
+      "phase_seed": "8277059520933854371",
+      "phase_boundaries_cycles": [
+        0,
+        27086000,
+        34754000,
+        43160000,
+        47947000,
+        65841000,
+        117081000,
+        126143000,
+        170559000,
+        181062000,
+        229386000
+      ],
+      "slots": 412,
+      "dropped_ps": 447400000,
+      "partial_source_cycles": 966,
+      "cpu_slot_W": {
+        "min": 0.7753685193104507,
+        "mean": 0.9090716060870896,
+        "max": 1.1997931761756617
+      },
+      "stack_slot_W": {
+        "min": 8.111368519310451,
+        "mean": 8.245071606087091,
+        "max": 8.535793176175662
+      },
+      "cpu_slot_cv": 0.21309195249110266,
+      "g81b_sample_mean_dynamic_W": 0.005518724867333334,
+      "g84_scaled_cpu_block_mean_W": 0.8076948222744968,
+      "retained_energy_J": [
+        1.5112160000000001,
+        0.18726875085395267
+      ],
+      "note": "Active replay uses the recorded OpenSTA regional power wherever there is a report. Unmeasured rows use the toggle model, which assigns zero core power to zero-toggle rows. Sleep phases reuse the same measured power for the selected source rows.",
+      "opensta_source_window_rows": [
+        10,
+        18,
+        28,
+        38,
+        47,
+        55,
+        65,
+        75,
+        83,
+        92,
+        102,
+        112,
+        120,
+        129,
+        139,
+        149,
+        157,
+        166,
+        176,
+        186,
+        194,
+        203,
+        213,
+        223,
+        231,
+        240,
+        250,
+        260,
+        268,
+        277,
+        287,
+        297,
+        305,
+        313,
+        324,
+        334,
+        342,
+        350,
+        360
+      ]
+    },
+    "nettle-aes": {
+      "split": "train",
+      "file": "nettle-aes.npz",
+      "sha256": "40c57e932cba061bd14cd148e7ff1a07ef2ea9a9c1978d695c6b3d3d59cc92de",
+      "source_windows": 969,
+      "native_duration_ps": 872100000,
+      "phase_seed": "12794765976555616850",
+      "phase_boundaries_cycles": [
+        0,
+        13009000,
+        45735000,
+        58407000,
+        108695000,
+        113271000,
+        132372000,
+        143208000,
+        160096000,
+        174119000,
+        217006000,
+        269501000
+      ],
+      "slots": 485,
+      "dropped_ps": 50900000,
+      "partial_source_cycles": 936,
+      "cpu_slot_W": {
+        "min": 0.7753685171432192,
+        "mean": 1.0704088958252989,
+        "max": 1.5183867309562236
+      },
+      "stack_slot_W": {
+        "min": 8.11136851714322,
+        "mean": 8.406408895825297,
+        "max": 8.854386730956223
+      },
+      "cpu_slot_cv": 0.3354140189259278,
+      "g81b_sample_mean_dynamic_W": 0.0076152872994999996,
+      "g84_scaled_cpu_block_mean_W": 1.1145379176894872,
+      "retained_energy_J": [
+        1.7789799999999998,
+        0.25957415723765054
+      ]
+    },
+    "nettle-sha256": {
+      "split": "train",
+      "file": "nettle-sha256.npz",
+      "sha256": "a58faed5739c37a0ea81d9ef6bf16757ac4568c95a985ee0c140e83b918a7fa2",
+      "source_windows": 986,
+      "native_duration_ps": 887400000,
+      "phase_seed": "10890894366800610377",
+      "phase_boundaries_cycles": [
+        0,
+        42249000,
+        76135000,
+        93651000,
+        106068000,
+        143033000,
+        157433000,
+        203751000,
+        217713000,
+        232765000
+      ],
+      "slots": 418,
+      "dropped_ps": 488500000,
+      "partial_source_cycles": 219,
+      "cpu_slot_W": {
+        "min": 0.775368517143221,
+        "mean": 1.3391568166908825,
+        "max": 1.6067304732485077
+      },
+      "stack_slot_W": {
+        "min": 8.111368517143221,
+        "mean": 8.675156816690883,
+        "max": 8.942730473248508
+      },
+      "cpu_slot_cv": 0.2879453487093475,
+      "g81b_sample_mean_dynamic_W": 0.008242525162,
+      "g84_scaled_cpu_block_mean_W": 1.2063375246738037,
+      "retained_energy_J": [
+        1.5332240000000006,
+        0.27988377468840686
+      ]
+    },
+    "picojpeg": {
+      "split": "train",
+      "file": "picojpeg.npz",
+      "sha256": "d43de2d831d9fb3da4bc779be2100167cff253d7bfc238286fb8bd127cbd3eb0",
+      "source_windows": 986,
+      "native_duration_ps": 887400000,
+      "phase_seed": "13738374763346455972",
+      "phase_boundaries_cycles": [
+        0,
+        12125000,
+        17116000,
+        25942000,
+        66398000,
+        79388000,
+        128549000,
+        140610000,
+        152787000,
+        170782000,
+        217074000,
+        232615000
+      ],
+      "slots": 418,
+      "dropped_ps": 353500000,
+      "partial_source_cycles": 202,
+      "cpu_slot_W": {
+        "min": 0.7753685178656309,
+        "mean": 1.0095283806016195,
+        "max": 1.4666430019451653
+      },
+      "stack_slot_W": {
+        "min": 8.111368517865632,
+        "mean": 8.345528380601621,
+        "max": 8.802643001945166
+      },
+      "cpu_slot_cv": 0.3198305241829854,
+      "g81b_sample_mean_dynamic_W": 0.007260297355500001,
+      "g84_scaled_cpu_block_mean_W": 1.0625832458004247,
+      "retained_energy_J": [
+        1.5332240000000006,
+        0.2109914315457364
+      ]
+    },
+    "sglib-combined": {
+      "split": "train",
+      "file": "sglib-combined.npz",
+      "sha256": "6fc7571aa7e5ecf098ab098ac34491c238ed5ad08baf5a721bd4a608eb467b76",
+      "source_windows": 1100,
+      "native_duration_ps": 990000000,
+      "phase_seed": "4565003912416013167",
+      "phase_boundaries_cycles": [
+        0,
+        37057000,
+        40998000,
+        44021000,
+        77665000,
+        121273000,
+        169427000,
+        217858000,
+        220812000,
+        227607000
+      ],
+      "slots": 409,
+      "dropped_ps": 346300000,
+      "partial_source_cycles": 144,
+      "cpu_slot_W": {
+        "min": 0.7753685178656311,
+        "mean": 1.18797287146004,
+        "max": 1.4665214942320168
+      },
+      "stack_slot_W": {
+        "min": 8.111368517865632,
+        "mean": 8.52397287146004,
+        "max": 8.802521494232018
+      },
+      "cpu_slot_cv": 0.27592025402437814,
+      "g81b_sample_mean_dynamic_W": 0.007188354584500001,
+      "g84_scaled_cpu_block_mean_W": 1.0520540375079923,
+      "retained_energy_J": [
+        1.5002120000000008,
+        0.2429404522135818
+      ]
+    },
+    "statemate": {
+      "split": "train",
+      "file": "statemate.npz",
+      "sha256": "21af8bdbff8827634591d01aade9e97c062d48cf506312fa0aea56626791a03f",
+      "source_windows": 1016,
+      "native_duration_ps": 914400000,
+      "phase_seed": "11546875108477057415",
+      "phase_boundaries_cycles": [
+        0,
+        2364000,
+        14689000,
+        51620000,
+        83303000,
+        127527000,
+        148059000,
+        152187000,
+        180294000,
+        208354000,
+        215923000,
+        257004000
+      ],
+      "slots": 462,
+      "dropped_ps": 303600000,
+      "partial_source_cycles": 308,
+      "cpu_slot_W": {
+        "min": 0.7753685185880409,
+        "mean": 1.1572973720056376,
+        "max": 1.4023882882930014
+      },
+      "stack_slot_W": {
+        "min": 8.11136851858804,
+        "mean": 8.493297372005639,
+        "max": 8.738388288293002
+      },
+      "cpu_slot_cv": 0.26216387036839395,
+      "g81b_sample_mean_dynamic_W": 0.006845989683999999,
+      "g84_scaled_cpu_block_mean_W": 1.0019471080795657,
+      "retained_energy_J": [
+        1.6946160000000008,
+        0.2673356929333127
+      ]
+    },
+    "tarfind": {
+      "split": "train",
+      "file": "tarfind.npz",
+      "sha256": "073aa57b8a1636b3cb641bd80d6530aaefed6c3bb68115e18c4a349a3ecda13f",
+      "source_windows": 1022,
+      "native_duration_ps": 919800000,
+      "phase_seed": "17576404630620383483",
+      "phase_boundaries_cycles": [
+        0,
+        43893000,
+        56679000,
+        75864000,
+        99864000,
+        137194000,
+        153518000,
+        157487000,
+        185148000,
+        193177000,
+        241849000
+      ],
+      "slots": 435,
+      "dropped_ps": 164100000,
+      "partial_source_cycles": 922,
+      "cpu_slot_W": {
+        "min": 0.775368518588041,
+        "mean": 1.0733627432298174,
+        "max": 1.4231963508697156
+      },
+      "stack_slot_W": {
+        "min": 8.11136851858804,
+        "mean": 8.409362743229817,
+        "max": 8.759196350869717
+      },
+      "cpu_slot_cv": 0.2958090602173148,
+      "g81b_sample_mean_dynamic_W": 0.0069416704225,
+      "g84_scaled_cpu_block_mean_W": 1.0159504945385092,
+      "retained_energy_J": [
+        1.5955800000000004,
+        0.2334563966525104
+      ]
+    },
+    "ud": {
+      "split": "train",
+      "file": "ud.npz",
+      "sha256": "caa46d2039d79473b364c9e4ee699a239307b2156cce5eaacaab87aafe218efb",
+      "source_windows": 984,
+      "native_duration_ps": 885600000,
+      "phase_seed": "8983917743201889615",
+      "phase_boundaries_cycles": [
+        0,
+        5368000,
+        44766000,
+        93899000,
+        116294000,
+        151540000,
+        194464000,
+        225581000
+      ],
+      "slots": 406,
+      "dropped_ps": 22900000,
+      "partial_source_cycles": 907,
+      "cpu_slot_W": {
+        "min": 0.775368517143221,
+        "mean": 1.1008532628782104,
+        "max": 1.3838915206103628
+      },
+      "stack_slot_W": {
+        "min": 8.111368517143221,
+        "mean": 8.436853262878211,
+        "max": 8.719891520610362
+      },
+      "cpu_slot_cv": 0.2739835593823548,
+      "g81b_sample_mean_dynamic_W": 0.0067158848965,
+      "g84_scaled_cpu_block_mean_W": 0.9829055784249717,
+      "retained_energy_J": [
+        1.4892080000000005,
+        0.22347321236427037
+      ]
+    },
+    "depthconv": {
+      "split": "cal",
+      "file": "depthconv.npz",
+      "sha256": "39407a6ba4ef4ebb31e4002930af32a03431cb23b6d4d159b3430f3112ce0f5c",
+      "source_windows": 991,
+      "native_duration_ps": 891900000,
+      "phase_seed": "2765012406408049631",
+      "phase_boundaries_cycles": [
+        0,
+        39947000,
+        88215000,
+        105137000,
+        135068000,
+        178264000,
+        225181000
+      ],
+      "slots": 405,
+      "dropped_ps": 162900000,
+      "partial_source_cycles": 308,
+      "cpu_slot_W": {
+        "min": 0.7753685185880409,
+        "mean": 1.085305727941965,
+        "max": 1.4725177027328442
+      },
+      "stack_slot_W": {
+        "min": 8.11136851858804,
+        "mean": 8.421305727941967,
+        "max": 8.808517702732845
+      },
+      "cpu_slot_cv": 0.31804912196318114,
+      "g81b_sample_mean_dynamic_W": 0.007326523843,
+      "g84_scaled_cpu_block_mean_W": 1.072275845510876,
+      "retained_energy_J": [
+        1.4855399999999999,
+        0.21977440990824582
+      ]
+    },
+    "slre": {
+      "split": "cal",
+      "file": "slre.npz",
+      "sha256": "2f1382d8f4ac028721b41de283fcfb39b6f2014d5eff83d6cf692dc16a95146b",
+      "source_windows": 1008,
+      "native_duration_ps": 907200000,
+      "phase_seed": "6089711615051825982",
+      "phase_boundaries_cycles": [
+        0,
+        50045000,
+        85453000,
+        130296000,
+        163648000,
+        180650000,
+        184210000,
+        193941000,
+        237938000
+      ],
+      "slots": 428,
+      "dropped_ps": 144200000,
+      "partial_source_cycles": 865,
+      "cpu_slot_W": {
+        "min": 0.7753685193104509,
+        "mean": 1.1234355933321365,
+        "max": 1.4562132168481434
+      },
+      "stack_slot_W": {
+        "min": 8.111368519310451,
+        "mean": 8.459435593332136,
+        "max": 8.792213216848143
+      },
+      "cpu_slot_cv": 0.30109251465241693,
+      "g81b_sample_mean_dynamic_W": 0.007214422269000001,
+      "g84_scaled_cpu_block_mean_W": 1.055869182184612,
+      "retained_energy_J": [
+        1.5699040000000002,
+        0.24041521697308804
+      ]
+    },
+    "wikisort": {
+      "split": "cal",
+      "file": "wikisort.npz",
+      "sha256": "43c7344067fdc83b58a1ae2e0ab14b0853699671855a5df869df9d2c65020c4e",
+      "source_windows": 1501,
+      "native_duration_ps": 1350900000,
+      "phase_seed": "13013094982827113725",
+      "phase_boundaries_cycles": [
+        0,
+        45761000,
+        89071000,
+        121154000,
+        168404000,
+        170706000,
+        184513000,
+        195405000,
+        243102000
+      ],
+      "slots": 437,
+      "dropped_ps": 291800000,
+      "partial_source_cycles": 85,
+      "cpu_slot_W": {
+        "min": 0.7753685193104509,
+        "mean": 1.0330596857573,
+        "max": 1.4707091128227034
+      },
+      "stack_slot_W": {
+        "min": 8.111368519310451,
+        "mean": 8.369059685757302,
+        "max": 8.806709112822704
+      },
+      "cpu_slot_cv": 0.32023871018174876,
+      "g81b_sample_mean_dynamic_W": 0.0072595818205,
+      "g84_scaled_cpu_block_mean_W": 1.0624785234363734,
+      "retained_energy_J": [
+        1.602916,
+        0.22572354133796432
+      ]
+    },
+    "xgboost": {
+      "split": "cal",
+      "file": "xgboost.npz",
+      "sha256": "f4d183276db4266f1cd2343f958151d3d18d88322b22c68ac53ded85e712d59d",
+      "source_windows": 4980,
+      "native_duration_ps": 4482000000,
+      "phase_seed": "8113000107877866397",
+      "phase_boundaries_cycles": [
+        0,
+        32472000,
+        79098000,
+        107137000,
+        132667000,
+        157143000,
+        173632000,
+        229003000
+      ],
+      "slots": 412,
+      "dropped_ps": 102700000,
+      "partial_source_cycles": 670,
+      "cpu_slot_W": {
+        "min": 0.7753685185880409,
+        "mean": 1.2115402279780407,
+        "max": 1.4912999428598142
+      },
+      "stack_slot_W": {
+        "min": 8.11136851858804,
+        "mean": 8.547540227978041,
+        "max": 8.827299942859815
+      },
+      "cpu_slot_cv": 0.28455960204462305,
+      "g81b_sample_mean_dynamic_W": 0.0074291199584999995,
+      "g84_scaled_cpu_block_mean_W": 1.087291334281721,
+      "retained_energy_J": [
+        1.5112160000000001,
+        0.24957728696347178
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+    "gates/g84/dry/cases.npz": "ef8d193c8107f5f77aa2e0f4650d80c70a0392522f57932ddd29362c15a3389e",
+    "gates/g84/record/result.json": "309213ad81929f19998283a89bcc6f2b6a75626fcbe2c62eb74c1082e6fbd8d9",
+    "gates/g81b/tb/ibex_tb_g81b.v": "6507d8e7fc25c6661b0319604c48a9cdc263beef5adcfa17426a760cb53184e4",
+    "gates/g81b/windows.py": "109112e784f20a72b745de9e3771565abd8220eda80be6aec7b6870473e9a69c",
+    "gates/g81b/record/result.json": "19c6a9e13fac915d29fb3c1035eca91a95bba1198d9c74b29cd409cba516751d",
+    "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+    "gates/g72/runs/main/maps.npz": "0af27c81c446377b5923205adf0a9f36210f54af6b9c987455ee105f765653cd",
+    "gates/g84/make_cases.py": "4f90c91bb738506ca3365b0b2841f397425ba2af86f3c02b69230dea12b6a683",
+    "gates/g79/dry/traces.py": "a559dfc6bc0fa7c5d915208c2bc1909d02772711b0352b297327a8caffdbb1c1",
+    "opentsense/estimate/workload.py": "c9b1c67a8b9d551f0b905947b356a650a2fae14ba5ce752d3eac2831df705e71",
+    "opentsense/estimate/trace.py": "8ed43d22dbc3546b28ca8a3c72b304c93c6549aa04405c773e19d3e0aabd40ac",
+    "opentsense/stack/to_3dice.py": "5e34a12af00bd5069c3c4d80c481eb063b47c1f9d50b6174c67e79443da11a03",
+    "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+    "gates/g81b/runs/main/aha-mont64/timeline.csv": "43dbde93369dabd1e5b6ed5ebe890b5c0854d0266eab6634f09dc0b98a3cf108",
+    "gates/g81b/runs/main/crc32/timeline.csv": "571e88a9020c9c2f11aaf8549cfbd5d4e7d0fbf0977a52ffd76a0fc0e4cb047a",
+    "gates/g81b/runs/main/edn/timeline.csv": "aeb368004c1e00fe5011108bc763565978bee27fec3eaf1b49bf420ad44481ee",
+    "gates/g81b/runs/main/huffbench/timeline.csv": "4751ecd8b85f52c2eca01331584bd25529cc4ee0973182effbf3f72e67c6ebd3",
+    "gates/g81b/runs/main/idle/timeline.csv": "4b8eb027078f4f4e74eeb26ad1c1a5753312066a3d56b8af043ff9fab4ab4b38",
+    "gates/g81b/runs/main/nettle-aes/timeline.csv": "3fbf1d13393b6a48858fd04c336a3f6168f43228e73584fe9b9aa2c7ad2a9029",
+    "gates/g81b/runs/main/nettle-sha256/timeline.csv": "c3d37b6a84712eda29373d1ef7e3067be17151d44c469f875a12605b3c121a24",
+    "gates/g81b/runs/main/picojpeg/timeline.csv": "9e8fdcec0af9dd2de1a3e78b6ce3d86d9f91e69c3c311e1ad75c8cddad09b116",
+    "gates/g81b/runs/main/sglib-combined/timeline.csv": "0327b358febd7605c9f0ce0aa11656fc7fdf20405c5ea6b5a52ebfa09ec3a0b1",
+    "gates/g81b/runs/main/statemate/timeline.csv": "5cd8c3291d3a8f34f2718e57c959cc6384dda2558825d5d04a3fd0c192bd8e09",
+    "gates/g81b/runs/main/tarfind/timeline.csv": "6a0c4a467f23ef33a4a0fdfe8a38dbfd8546c8cd6e1fc3f68d7b0df78cca708d",
+    "gates/g81b/runs/main/ud/timeline.csv": "6d347708a92b300cce9ee8ca0a725caf24879422b5f79aed32a25f87477e862b",
+    "gates/g81b/runs/main/depthconv/timeline.csv": "9c75c97c2a2f65845bae02b22f145809166bbdc1bde4324c76ef21e000fed369",
+    "gates/g81b/runs/main/slre/timeline.csv": "8c60cd16559fac709eb70d8113672f0ce82e04ffa46d9770923be26dbb965df3",
+    "gates/g81b/runs/main/wikisort/timeline.csv": "4d1519cd4232ea6e2971cbdfd8b6131cf6dc4d1df3ea9951e04e171664317e31",
+    "gates/g81b/runs/main/xgboost/timeline.csv": "34842a5e394af85ef09ec9b9765265c323e6949fe24952d466ec3adab92a4e67",
+    "gates/g81b/runs/main/idle/run.log": "22e4d60c19272a4f709e500a1abf10ea789b3ee4fce9a17624431c863794ee6b",
+    "gates/g81b/runs/main/windows/idle.txt": "4cbe8aacb640fd6a1aafc0acdbbe09c55b0516f1d7ad8389394181c4d7923ab2",
+    "gates/g72/runs/main/power/ibex_loc.csv": "f341eff24cfb8af866b158723d48bafc08fc58cc1babb706a9a528588dced29b",
+    "opentsense/power/maps.py": "eb279e9e478824262aceddbd6bb26b8868c7b2b4d104a550d55ce25049fb2ce1",
+    "gates/g81b/runs/main/idle/power/w000.txt": "a1d5e412539b67dab639cb7937dec3211a46e7c41dfaf065d603b0102fb6d9b5",
+    "gates/g81b/runs/main/idle/power/w001.txt": "c563870c9c5e6ba7f3ab2477c818aa59cead002666435c3f0eb462efc2d6fdbd",
+    "gates/g81b/runs/main/idle/power/w002.txt": "1d5fa6f27bfa3bb9ec06b07741bb83cfffa18c520b232f341976c6d3e3fff4dd",
+    "gates/g81b/runs/main/idle/power/w003.txt": "75cab2e04e6b9c0fb947e860a0f9fa603e0fc0bef49ad3af3c3fec47a689458d",
+    "gates/g81b/runs/main/idle/power/w004.txt": "83e725eb88d8ccef500553b52a046b72fbee230b14457afb5e2dcd395c1a2df7",
+    "gates/g81b/runs/main/idle/power/w005.txt": "fb7b08a29eaf1e77e60ff52774cc4e7bb1e27c516084b713ceb4c743d43510f0",
+    "gates/g81b/runs/main/idle/power/w006.txt": "69686b52a58323d77a789da6393d8a8cab898bc23c48a2434b3c1a207d3af663",
+    "gates/g81b/runs/main/idle/power/w007.txt": "08098d6a67c909e2319ab82469bdf6c7ea99c3be12a558f4f973c256c7a225db",
+    "gates/g81b/runs/main/idle/power/w008.txt": "cab851898250a3957d6116de1e03ce13cd8df4767ec118b03a4733ef8def4d46",
+    "gates/g81b/runs/main/idle/power/w009.txt": "a79a2fb62d19f65db065dc4fc5bbc8d8962631933f8517a154a0008d1de58922",
+    "gates/g81b/runs/main/idle/power/w010.txt": "a3608820d6c5acbca1af6b6f8448f00d5bc6aeb2bb4a4ce8dbfa8d0d50ad8f06",
+    "gates/g81b/runs/main/idle/power/w011.txt": "c2e26ec12ea249637e91734837955b838b01dd14ac11edb73cffd32a88b2f4cb",
+    "gates/g81b/runs/main/idle/power/w012.txt": "bda891c3f2f25ef0010442065e9e3fadbff9e181b179356205de6d0ca40f891f",
+    "gates/g81b/runs/main/idle/power/w013.txt": "1bddf916db04cf93ecb2dfb1203275b4d113c9ab3064587f368876f6b250172d",
+    "gates/g81b/runs/main/idle/power/w014.txt": "5bf7052ece6d85191c871e060d73640cce0a8acdc78cad00e2b66c51c722f0bf",
+    "gates/g81b/runs/main/idle/power/w015.txt": "3d71aaa41961b198d8ffa6137f88f780dbbe14650cf54e49671879107463cd63",
+    "gates/g81b/runs/main/idle/power/w016.txt": "35972a1cf73998855fe0db8d4aea111b19df47ba9d93d864aea4a4630eed48f5",
+    "gates/g81b/runs/main/idle/power/w017.txt": "e5e4ec7ebe053531ea098fa4fd5c13f43ab82a0992eb15f23ef4d8a1a35f1750",
+    "gates/g81b/runs/main/idle/power/w018.txt": "fe6f98203505149e2681ec796b22fb82f2c0b7997f5062cbc210b13bc4179905",
+    "gates/g81b/runs/main/idle/power/w019.txt": "1eeaf2b70b289a1a8d8d5a6e50cb1747a9fd0c74fb74981655b5e9cd950d8503",
+    "gates/g81b/runs/main/idle/power/w020.txt": "0221637cfe40e540b3cb7faefd68c4ecc17f6c56e9414c9d9380b5fbf7c0c089",
+    "gates/g81b/runs/main/idle/power/w021.txt": "e8673446f9ec952e953e65f5d96ee31b2265cfad62f7b0834a343f4ea6cebb52",
+    "gates/g81b/runs/main/idle/power/w022.txt": "b27e601bb54ee721a2007b2ce0e4fedabc541ca5b7e748d88635f69022b9baba",
+    "gates/g81b/runs/main/idle/power/w023.txt": "a3159311df8739c04ddf850e72582613cc0f7d2c1934390360b542024614435c",
+    "gates/g81b/runs/main/idle/power/w024.txt": "b39f5fd96e8933227a77a99a740070b3eb232e1713562f4271986aaeeb66121c",
+    "gates/g81b/runs/main/idle/power/w025.txt": "b3f1a8297fe6418d0e27b42cee3aa8c759c5724b117de2bedc6c5ff00b5dfbcf",
+    "gates/g81b/runs/main/idle/power/w026.txt": "b2a92b6e84c84dc37d4f66bd46ce84bdf6f430d8dbaf1dd56b6db113f6f32a6a",
+    "gates/g81b/runs/main/idle/power/w027.txt": "40fa34403731c84db99d96648191e8b9e22fb6352955359bd8a55ca6ecf8d4e7",
+    "gates/g81b/runs/main/idle/power/w028.txt": "2a2362845833846fd3b8a7549c98dcc3a00501c60353a073160f6d3867983a9b",
+    "gates/g81b/runs/main/idle/power/w029.txt": "585cb0b7ace6280b6809e3c7de990a882c6853e09d3a28c88d402dd689446d32",
+    "gates/g81b/runs/main/idle/power/w030.txt": "08646e7206c2d15bef662a35fd9d2d56f19a7980075957514d5d43738dd1cbae",
+    "gates/g81b/runs/main/idle/power/w031.txt": "e154513748e3b247340984d2e018f75ddc31347fa4e84535cd2f095dc58dc427",
+    "gates/g81b/runs/main/idle/power/w032.txt": "7b1e7d990e9230a2abfee197d0f19166cc3db9e1e013730795a37c89947bb4ae",
+    "gates/g81b/runs/main/idle/power/w033.txt": "92e319d4ab1eb9d7e5e58ec7a1289a70d832ae733e80c08a01f7c4fe4ff475e8",
+    "gates/g81b/runs/main/idle/power/w034.txt": "0eb1609e4eed89073b86b3776bb7680e8ec64d9378ecd48f62f3b6b66723e94b",
+    "gates/g81b/runs/main/idle/power/w035.txt": "94a2f39a8a27c75812acc8eedcc70059f2077d38ed0e0f457737fbb12854cf6f",
+    "gates/g81b/runs/main/idle/power/w036.txt": "1fd762ebe2cffbde1b03c188657e7012609c9ff7f14be3caf9648266a6b72ce5",
+    "gates/g81b/runs/main/idle/power/w037.txt": "b95181cf1603a320f765acbad9287eee0b1b38f21bcc8e53d6fd92786113c89e",
+    "gates/g81b/runs/main/idle/power/w038.txt": "086bb54129a844c4bb9717823212fe719a64f95f0bc3ea368f498cba78c39bf9"
+  },
+  "build_wall_s": 23.223495700000058,
+  "peak_working_set_bytes": 178302976,
+  "complete": true
+}
