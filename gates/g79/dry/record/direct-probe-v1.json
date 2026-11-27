@@ -1,0 +1,156 @@
+{
+  "preamble_dominant_tau_s": {
+    "median": 0.04288262651312316,
+    "range": [
+      0.04283861281267558,
+      0.04290758680556657
+    ],
+    "train_programs": [
+      "aha-mont64",
+      "crc32",
+      "edn",
+      "huffbench",
+      "idle",
+      "nettle-aes",
+      "nettle-sha256",
+      "picojpeg",
+      "sglib-combined",
+      "statemate",
+      "tarfind",
+      "ud"
+    ],
+    "ends_ms": [
+      150,
+      175
+    ],
+    "spacing_ms": 25
+  },
+  "exploratory": {
+    "poles_s": [
+      0.0005,
+      0.003,
+      0.012,
+      0.043
+    ],
+    "states": 20,
+    "spectral_radius": 0.9884394358621016,
+    "train_rmse_K": 0.03921729119718422,
+    "loo_rmse_K_by_program": {
+      "aha-mont64": 0.05092350754433124,
+      "crc32": 0.0392421626780435,
+      "edn": 0.043936512869631635,
+      "huffbench": 0.05243768514014115,
+      "idle": 0.0375172724112813,
+      "nettle-aes": 0.04466272134401154,
+      "nettle-sha256": 0.05351922222952296,
+      "picojpeg": 0.04166458750984492,
+      "sglib-combined": 0.04268052554153312,
+      "statemate": 0.059689775690165925,
+      "tarfind": 0.04080194125025242,
+      "ud": 0.034736325838846116
+    },
+    "cal_rmse_K_by_program": {
+      "depthconv": 0.03528224360760911,
+      "slre": 0.03734544489407074,
+      "wikisort": 0.03675017096906855,
+      "xgboost": 0.035460476145150965
+    },
+    "impulse_last_10_of_192_norm_fraction": 0.01688314351786348,
+    "reconstructed_gain_change_320_to_384": 0.008082411642190434,
+    "loo_scope": "readout refit per omitted train program; poles, basis and warm reference held fixed"
+  },
+  "rule": {
+    "poles_s": [
+      0.0005,
+      0.0026801641570701976,
+      0.01072065662828079,
+      0.04288262651312316
+    ],
+    "states": 20,
+    "spectral_radius": 0.9884079777010916,
+    "train_rmse_K": 0.03382990965260504,
+    "loo_rmse_K_by_program": {
+      "aha-mont64": 0.045657197541521796,
+      "crc32": 0.033688145953974034,
+      "edn": 0.03898623143938733,
+      "huffbench": 0.04792274081868078,
+      "idle": 0.0316659225787571,
+      "nettle-aes": 0.03738488262795152,
+      "nettle-sha256": 0.048659606523677984,
+      "picojpeg": 0.03549754149753396,
+      "sglib-combined": 0.038638154474794795,
+      "statemate": 0.057361678604307166,
+      "tarfind": 0.03527483147858446,
+      "ud": 0.03140577428154429
+    },
+    "cal_rmse_K_by_program": {
+      "depthconv": 0.030630234916670808,
+      "slre": 0.03320476399977587,
+      "wikisort": 0.032005898965132694,
+      "xgboost": 0.03114110834657356
+    },
+    "impulse_last_10_of_192_norm_fraction": 0.016544260386251633,
+    "reconstructed_gain_change_320_to_384": 0.007928176804440882,
+    "loo_scope": "readout refit per omitted train program; poles, basis and warm reference held fixed"
+  },
+  "limits": {
+    "prediction_rmse_K": 0.1,
+    "tail_fraction": 0.1,
+    "gain_relative": 0.1
+  },
+  "scope": "Exploratory, train/cal truth only. The impulse tail and gain describe the fitted decay and do not validate it; independent step evidence is required (adequacy-v2.md).",
+  "inputs_sha256": {
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\manifest.json": "d7dba4c4a75eb5549a6a23faf2e019407ebd31d4284e67e25f8b19987cfaff3a",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\dry\\cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\dry\\cases.npz": "ef8d193c8107f5f77aa2e0f4650d80c70a0392522f57932ddd29362c15a3389e",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\record\\result.json": "309213ad81929f19998283a89bcc6f2b6a75626fcbe2c62eb74c1082e6fbd8d9",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\configs\\stacks\\g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\aha-mont64.npz": "73a529d00b1ce728fa29d82141831b9a1c26bb6c270b8b898f4dec9aa9e0274e",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\crc32.npz": "12a6dd970e4cd73b682d160ae1607b1432472767c591d2fd4a1c97439ceddcad",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\edn.npz": "0b2f075f36cf75645ebc75a0089aa844002ef3a3eff1ed7b9cfd2b94c56ec3f2",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\huffbench.npz": "2d11d4143f3773d8a373ce2522622f84bdbb3e3dd4643178e7f4a13e0e731774",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\idle.npz": "d9a59ff8888ba17bceb8fa415b212f1edcc554c6ba3006b7dc8d4e0116e35dc3",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\nettle-aes.npz": "40c57e932cba061bd14cd148e7ff1a07ef2ea9a9c1978d695c6b3d3d59cc92de",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\nettle-sha256.npz": "a58faed5739c37a0ea81d9ef6bf16757ac4568c95a985ee0c140e83b918a7fa2",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\picojpeg.npz": "d43de2d831d9fb3da4bc779be2100167cff253d7bfc238286fb8bd127cbd3eb0",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\sglib-combined.npz": "6fc7571aa7e5ecf098ab098ac34491c238ed5ad08baf5a721bd4a608eb467b76",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\statemate.npz": "21af8bdbff8827634591d01aade9e97c062d48cf506312fa0aea56626791a03f",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\tarfind.npz": "073aa57b8a1636b3cb641bd80d6530aaefed6c3bb68115e18c4a349a3ecda13f",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\ud.npz": "caa46d2039d79473b364c9e4ee699a239307b2156cce5eaacaab87aafe218efb",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\depthconv.npz": "39407a6ba4ef4ebb31e4002930af32a03431cb23b6d4d159b3430f3112ce0f5c",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\slre.npz": "2f1382d8f4ac028721b41de283fcfb39b6f2014d5eff83d6cf692dc16a95146b",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\wikisort.npz": "43c7344067fdc83b58a1ae2e0ab14b0853699671855a5df869df9d2c65020c4e",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces\\xgboost.npz": "f4d183276db4266f1cd2343f958151d3d18d88322b22c68ac53ded85e712d59d",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\record\\cost-v1.json": "1036b0186b610934bbcf8f64606fc66f257164a320636c2a37dbf372a564ab03",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\truth.py": "48801df10a2335790f4eb1e22de094aff7feb3eea2a2b77989d6da89fa50e5df",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\cost.py": "9ab6fd594ad9cf508bc8b20a64366760e8458563063944ea781aad7583a1469a",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\estimate\\trace.py": "13d8e46dc81e5ebf9648f4ae1abc31af52326141c9eaafcfcaa57c82ce4e0557",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\estimate\\workload.py": "c9b1c67a8b9d551f0b905947b356a650a2fae14ba5ce752d3eac2831df705e71",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\stack\\to_3dice.py": "5e34a12af00bd5069c3c4d80c481eb063b47c1f9d50b6174c67e79443da11a03",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\stack\\model.py": "93b1e2dc87bae30a0bbfcfc80ee24384bd70e672fb3d999e96d7eedee81847e8",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\thermal\\run.py": "5f621123ec438dbc9ba03054954719f3d804de3a73b687946b5e8af4f9060015",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\preamble_pilot.py": "dee6409b30a6c230448d76236dfbb63546fa817e0f4405600f4b59bb32884c3e",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\record\\preamble-v1.json": "c48f1e3d81ba92cea2f70e219067575b26a5944fc95f6b3d83ef1b42e560cd0f",
+    "gates\\g79\\runs\\truth-v2\\record.json": "b974d7e68153f27b566be6ce40a6ccbd64073c95e587369a67870821f2085ca1",
+    "gates\\g79\\runs\\truth-v2\\aha-mont64.npz": "ff5a2990d7cee0fe3fc5c9dffa019ec7fcdc0eecabca2072625d255b1f2fecf5",
+    "gates\\g79\\runs\\truth-v2\\crc32.npz": "fb6db058186d57f352fe0f65f7b652d6d81f3e70ec1099eeaaec269fe7c20ef9",
+    "gates\\g79\\runs\\truth-v2\\edn.npz": "26bf788c5f39a46dac5038eeeb3c3ea5e46c1ac55b2622fb66497c985ae35f6c",
+    "gates\\g79\\runs\\truth-v2\\huffbench.npz": "1243407554f57169ba078d5cc7f1fa20e0d42df8df3acf0761cab0991913d591",
+    "gates\\g79\\runs\\truth-v2\\idle.npz": "690d177be254ddfee821202aad78ed83a1f09206afdda24e7ae03e6114b44d96",
+    "gates\\g79\\runs\\truth-v2\\nettle-aes.npz": "dc9d2a42f648fdd2061d90f08d20214e6f98c4a9e544428d4f4ba42fb4244a96",
+    "gates\\g79\\runs\\truth-v2\\nettle-sha256.npz": "372481ce0954851f08510911a6630bb818b06d5e142f909c39d2b453a77cd1c3",
+    "gates\\g79\\runs\\truth-v2\\picojpeg.npz": "f6b0bd8107bfe66d5a3fbd937d20a3134415f638c5c5ae1fd5c890adecae5dc2",
+    "gates\\g79\\runs\\truth-v2\\sglib-combined.npz": "a7ad6d1854ba78446f4dcfb4939947adc006f54666a8fc94a8762bc3e164499a",
+    "gates\\g79\\runs\\truth-v2\\statemate.npz": "3ca471428468bf54c5c1e1131193ca79bc5105c72c97e1dca3a5c13f91e5fb8e",
+    "gates\\g79\\runs\\truth-v2\\tarfind.npz": "bdf5a7e09de506c39b1e2f1585f133e01e9edc37a2d3c91befbf3117abd4caa4",
+    "gates\\g79\\runs\\truth-v2\\ud.npz": "01f4eba9ce3380698a91854bd0c649ffaa94cfdbf4cb6cc82d53a0a0cc72149a",
+    "gates\\g79\\runs\\truth-v2\\depthconv.npz": "400d2154ae95d726bd9ef0a1b7d26a0d37c137cb5d5a8c2adbdd57bc947a6471",
+    "gates\\g79\\runs\\truth-v2\\slre.npz": "5374221ce9e4446ab1d026311188388219aa911cbad75085241c0dbda5a0166c",
+    "gates\\g79\\runs\\truth-v2\\wikisort.npz": "1eaddde5d11a40de4e4303f549fee2f101904cbd4c5431112137557e1833c53b",
+    "gates\\g79\\runs\\truth-v2\\xgboost.npz": "c5b9e478eeb6efdef417a5444c41c3078b04fa75632e1e97cf078965dfc57e66",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\direct_probe.py": "16aa8b43aa4c83a5e222502ebaf44cef169626bd80586434914a4379bb46b896",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\floor.py": "2e26c0527e914a7e7f2fa4aa0be60cac46b2cc0e94de27d58e832006743f5575"
+  },
+  "openblas_num_threads": "2",
+  "complete": true
+}
