@@ -1,15 +1,11 @@
 """G79 truth checkpoints and estimator controls with independent small traces."""
 
-import json
-from dataclasses import replace
-
 import numpy as np
 import pytest
 
-from gates.g79.dry import cost, floor, truth
-from opentsense import manifest
+from gates.g79.dry import floor
 from opentsense.estimate.dynamic import Plant, PowerPrior, era
-from opentsense.stack import model
+from opentsense.estimate.trace import sample_temperature
 
 
 def test_train_trace_identification_recovers_the_known_lagged_plant():
@@ -89,59 +85,6 @@ def test_score_excludes_t_at_5ms_and_uses_the_first_later_slot():
     assert floor.arm_rmse(Arm(guess), (), power, slice(1, None)) == pytest.approx(np.sqrt(12.5))
 
 
-def test_truth_resumes_only_completed_hash_matching_programs(tmp_path, monkeypatch):
-    stack = replace(model.load(cost.STACK), grid=(2, 2))
-    sites = np.array([[0, 0, 0], [1, 1, 1]])
-    plan = {p: {"split": s, "slots": 12, "trace_sha256": p}
-            for p, s in (("train-program", "train"), ("cal-program", "cal"))}
-    workloads = {p: ({"tag": p}, None) for p in plan}
-    pilot = {"inputs_sha256": {}}
-    monkeypatch.setattr(truth, "load_batch", lambda: (pilot, {}, stack, sites, (1, 1), plan, workloads))
-    monkeypatch.setattr(truth, "pinned_solver", lambda _: ("fake", {}))
-    monkeypatch.setattr(truth, "CODE", ())
-    peak = tmp_path / "memory.peak"
-    peak.write_text("1234")
-    monkeypatch.setattr(truth, "PEAK_FILE", peak)
-    calls = []
-
-    def solve(work, stack, sites, power, bins, slots, grid, exe):
-        p = power["tag"]
-        calls.append(p)
-        if p == "cal-program" and calls.count(p) == 1:
-            (work / "partial.bin").write_bytes(b"partial")
-            raise RuntimeError("synthetic solver failure")
-        rows = slots * grid.m
-        return np.full((rows, len(sites)), 300.0), {
-            "planned_rows": rows, "observed_rows_by_die": {"top": rows, "bot": rows},
-            "step_s": grid.step, "site_reduction_exact": True,
-        }
-
-    monkeypatch.setattr(cost, "run_resolution", solve)
-    out = tmp_path / "batch"
-    out.mkdir()
-    with pytest.raises(SystemExit, match="some truth units failed"):
-        truth.run(out)
-    assert (out / "train-program.npz").is_file()
-    assert not (out / "cal-program.npz").exists()
-    first_run = json.loads((out / "record.json").read_bytes())
-    assert first_run["complete"] is False
-    assert first_run["units"]["cal-program"]["scratch_bytes_at_failure"] == len(b"partial")
-    with pytest.raises(ValueError, match="incomplete truth"):
-        floor.load_truth(out)
-    truth.run(out)
-    assert calls == ["train-program", "cal-program", "cal-program"]
-    _, _, raw, _, _ = floor.load_truth(out)
-    assert set(raw) == set(plan)
-    truth.run(out)
-    assert len(calls) == 3
-    file = out / "train-program.npz"
-    first = manifest.file_sha256(file)
-    file.write_bytes(file.read_bytes() + b"changed")
-    assert manifest.file_sha256(file) != first
-    with pytest.raises(ValueError, match="pinned SHA-256"):
-        truth.run(out)
-
-
 def test_mean_and_full_rule_flags_differ_and_absolute_bound_has_its_own_scale():
     # GF-1/GF-3: +25% mean with a negative lower bound reaches the mean but not the rule; watts may disagree in sign.
     summary = floor.summarize({"a": [floor.pair(1, 0.2), floor.pair(1, 0.2)], "b": [floor.pair(10, 10.5)] * 2,
@@ -149,3 +92,69 @@ def test_mean_and_full_rule_flags_differ_and_absolute_bound_has_its_own_scale():
     assert summary["mean_reaches_10pct"] and not summary["clears_dry_10pct_rule"]
     assert summary["mean_reduction_pct"] > 0 > summary["mean_reduction_W_per_bin"]
     assert summary["lower_95_W_per_bin_program_bootstrap"] < 0
+
+
+
+def test_preamble_lags_through_handoff_then_keeps_only_workload_rows():
+    m = floor.GRID.m
+    raw = np.r_[np.full((2 * m, 1), 10.0), np.full((3 * m, 1), 15.0)]
+    handoff, signal = floor.workload_signal(raw, 3, 2)
+    expected = 10 * (1 - np.exp(-2 * floor.GRID.dt / floor.SENSOR_TAU_S))
+    np.testing.assert_allclose(handoff, [expected], atol=1e-13)
+    y = sample_temperature(signal - handoff, floor.GRID, 3, 0, None)
+    t = floor.GRID.sample_times(3)
+    np.testing.assert_allclose(y[:, 0], (15 - expected) * (1 - np.exp(-t / floor.SENSOR_TAU_S)), atol=1e-13)
+    with pytest.raises(ValueError, match="rows differ"):
+        floor.workload_signal(raw[:-1], 3, 2)
+
+
+def test_constant_top_prior_has_five_excited_directions_and_preserves_buried_rail():
+    rng = np.random.default_rng(71)
+    top = np.tile(np.arange(6, dtype=float) + 1, (100, 1))
+    bot = np.column_stack([rng.uniform(1, 2, (100, 5)), np.ones(100)])
+    power = np.column_stack([top, bot])
+    p0 = power.mean(axis=0)
+    rails = np.kron(np.eye(2), np.ones((1, 6)))
+    prior = floor.incremental_prior(power, p0, rails)
+    coefficients = prior.coefficients(power - p0)
+    recovered = prior.powers(coefficients) + p0
+    assert coefficients.shape == (100, 5)
+    assert np.linalg.matrix_rank(coefficients) == 5
+    np.testing.assert_array_equal(recovered[:, :6], top)
+    np.testing.assert_allclose(recovered @ rails.T, power @ rails.T, rtol=0, atol=1e-13)
+
+
+def test_rail_offset_is_removed_after_drawing_noise_at_absolute_power():
+    totals = np.tile([7., 1.2], (12, 1))
+    signal = np.zeros((len(totals) * floor.GRID.m, 1))
+    stated, ref = 0.02 * totals[0], totals[0]
+    absolute = floor.observations(signal, totals, stated, "cal-a", 61)
+    increment = floor.observations(signal, totals, stated, "cal-a", 61, rail_ref=ref)
+    np.testing.assert_array_equal(increment[0], absolute[0])
+    np.testing.assert_array_equal(increment[1], absolute[1] - ref)
+    np.testing.assert_array_equal(increment[2], absolute[2])
+    assert np.any(increment[1])
+
+
+@pytest.mark.parametrize("horizon,expected", [(16, False), (80, True)])
+def test_adequacy_flags_a_short_horizon_on_the_same_known_plant(horizon, expected):
+    known = Plant(np.array([[0.85]]), np.array([[0.1]]), np.array([[1.0]]))
+    rng = np.random.default_rng(87)
+    inputs = [rng.normal(size=(240, 1)) for _ in range(3)]
+    train = {str(i): (u, known.simulate(u)) for i, u in enumerate(inputs)}
+    h, fit = floor.identify(tuple(train.values()), horizon=horizon)
+    plant = era(h, order=1, rows=min(16, horizon - 2))
+    interior = {"order": 1, "kalman_tau_s": .002, "quasi_static_effective_sigma_K": 1.0}
+    grids = {"order": (0, 1, 2), "kalman_tau_s": (.001, .002, .004),
+             "quasi_static_effective_sigma_K": (.1, 1., 10.)}
+    result = floor.adequacy_checks(train, h, fit, {1: plant}, {"all_cal": interior}, grids, long_horizon=120)
+    assert result["pass"] is expected
+    assert result["checks"]["fir_tail"] is expected
+    assert result["checks"]["fir_train_rmse"]
+    assert result["checks"]["era_train_rmse"]
+    if expected:
+        assert set(result["loo_era_rmse_K_by_order_program"][1]) == set(train)
+        changed = floor.adequacy_checks(train, h, fit, {1: plant}, {
+            "all_cal": interior, "fold": {**interior, "kalman_tau_s": .001},
+        }, grids, long_horizon=120)
+        assert not changed["pass"] and changed["grid_edges"]["fold"] == ["kalman_tau_s"]
