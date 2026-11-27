@@ -160,6 +160,66 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
   - Decided: **a 310 ms preamble** for truth-v2. It adds about 254 s per program, about 68 min for the 16 traces.
   - Identification then runs on increments about the warm state, in the rank-5 excited subspace (the top die is
     constant), with the L87 checks before any comparison.
+- **Noise floor, second attempt (22 Nov 2026; `dry/truth.py`, `dry/floor.py --preamble-ms 310`, records
+  `dry/record/truth-v2.json` and `dry/record/floor-v2.json`).**
+  - Train FIR RMSE fell from 0.42 K (`floor-v1.json`, `fit`) to 0.025 K (`floor-v2.json`, `adequacy`). v2 changed
+    both the start (warm preamble) and the inputs (increments in the rank-5 subspace), so the drop is not
+    attributed to the preamble alone.
+  - L87 still fails, so the comparison is not interpretable and its scores are not read: FIR tail 26% at 192 slots
+    (limit 10%); ERA order 24 train RMSE 0.187 K (limit 0.1 K); leave-one-train-program-out 0.11-0.39 K, with the
+    `crc32` and `ud` refits unstable (spectral radius 1.0114 and 1.0005); ERA gain change 105% from 192 to 384 slots;
+    quasi-static sigma on a grid edge in every fold and the all-cal fit, and tau on an edge for the `slre` and
+    `xgboost` folds and the all-cal fit (`floor-v2.json`, `adequacy.grid_edges`).
+  - Diagnosis (`dry/adequacy-v2.md`): the unrestricted FIR has a terminal lobe that can absorb the truncated tail and
+    poorly excited lags (normalised condition number about 34,000), and no stable ERA order at the probed Hankel
+    depths reaches 0.1 K. A stable modal fit on the same five inputs predicts within the noise scale.
+- **Amendment 1 to the dry identification plan (22 Nov 2026, agent for the student; before any bar).** Reason: no
+  FIR-to-ERA candidate passes L87 on the warm traces (above). What changes:
+  1. **Plant.** Each of the five warm input directions drives a bank of four first-order modes,
+     `z[k+1] = a z[k] + (1 - a) u[k]` with `a = exp(-dt / tau)`, giving a 20-state plant with the same `Plant`
+     interface. The time constants follow a rule fixed on train data only: one slot (0.5 ms), then `tau1 / 16`,
+     `tau1 / 4` and `tau1`, where `tau1` is the median three-point decay estimate of the train programs' preamble
+     slot-end rises (spacing 25 ms, ending at 150 and 175 ms). The readout is a ridge fit (1e-5, normalised columns)
+     to the train traces. The plant is stable by construction. The FIR/ERA fit stays in the record as a diagnostic.
+  2. **Checks kept, thresholds unchanged.** Train prediction RMSE at most 0.1 K; leave-one-train-program-out at most
+     0.1 K per program (readout refit, poles held fixed: a conditional check, stated as such); every selected setting
+     interior to its grid. On a fixed stable pole bank, the model-only tail and gain checks only describe the
+     fitted decay, so both also require independent validation against a step deck (item 3), with the same 10% limits.
+  3. **Independent step deck (train-side, new solves), fixed in `dry/step-deck.md` before any step result.** Six
+     solver units: a reference held at the train-mean map and one signed step per retained direction (top die fixed,
+     nonnegative bins), each 310 ms preamble plus a 260 ms level (six times `tau1`), with no state carried between
+     units (as fixed in `dry/step-deck.md`: a 620-slot preamble and a 520-slot level). The empirical impulse comes from the reference-subtracted lagged step. Checks, all at 10% or 0.1 K:
+     the last-ten impulse tail at 192 and 256 slots, on both the measured system and the model; gain convergence at
+     256/512 slots on both, plus the original 192/384 pair on the model (the measured system is not held to 192/384
+     because a pure 42.9 ms mode already moves 10.7% there, so that check would fail on physics alone); model against
+     measured gain at 256 and 512 slots and at the plateau; late and post-5 ms prediction residuals; a usable signal
+     and a flat plateau in every direction. Every model-to-system gain-agreement and residual limit holds both pooled and
+     in each direction separately, so one badly fitted direction cannot hide in the pool; gain convergence is pooled. The reference is also checked in absolute
+     kelvin against the pinned warm steady record (strictly below 0.05 K at handoff and after), because subtraction
+     would cancel a shared baseline error. Predeclared control that must fail: a three-mode bank without `tau1`
+     (predicted final-window discrepancy 0.95 K pooled, 0.63 K in direction 4). If it passes, adequacy stays open.
+     Cost: 6,840 slots, about 47 min at 0.41 s per slot (`dry/record/cost-v1.json`), starting with a 15.6 min pilot
+     of the reference and direction 4 (the weakest). The pilot vetoes the rest unless both units are valid, the
+     absolute check passes, the measured-system and model checks pass on that direction, the control fails there,
+     and measured cost fits the booking.
+  6. **Reported diagnostics (not pass/fail; `dry/step-deck.md`).** Residual autocorrelation and input
+     cross-correlation against Bonferroni 99% white-noise bands (Ljung); a five-mode parsimony check (adding
+     `tau1 / 2`; the four-mode bank is flagged if either pooled RMSE improves by more than 0.01 K); Kalman NIS on
+     the cal recipes and NEES on the five retained coefficients. Sensor quantisation is outside the 0.1 K Gaussian
+     noise model and outside this validation's scope.
+  4. **Retuning.** Kalman tau and quasi-static sigma are retuned on cal for the new plant over declared grids that
+     extend past the previous edges (tau 0.25 to 320 ms, sigma 0.05 to 1,000 K). The rail-only limit is not an
+     allowed quasi-static setting. If a fold still selects a grid edge, the interior check fails and the comparison
+     stays uninterpretable. Admitting a rail-only baseline would change the comparison, so it is left to the owner.
+  5. **Unchanged:** the 310 ms preamble, scoring after the first 5 ms, paired observation draws, the sealed test
+     split, the decision-rule form below and the open L76 near-miss check.
+  - Seen before this amendment (`dry/direct_probe.py`, record `dry/record/direct-probe-v1.json`): measured `tau1`
+    42.9 ms (range over train sites and ends in the record). Rule poles: train RMSE 0.034 K, leave-one-out
+    0.031-0.057 K, cal prediction 0.031-0.033 K. The exploratory poles of `adequacy-v2.md` (0.5, 3, 12, 43 ms) give
+    0.039 K, 0.035-0.060 K and 0.035-0.037 K. The impulse tail (1.7%) and the 320-to-384 gain change (0.8%) describe
+    the fitted decay and validate nothing. A tuning probe on the exploratory plant found interior tau but one
+    quasi-static fold (`xgboost`) at the rail-only limit (`adequacy-v2.md` section 2, not yet a scripted record);
+    floor-v3 records the retuning.
 - **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
 
 ## Lints checked · A1–A25
