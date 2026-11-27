@@ -120,6 +120,32 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
     - solve truth at 0.125 ms, which is a light job (peak below 2 GB);
     - score only after the first 5 ms, as G94 did;
     - report the first-5 ms step difference as a limit.
+- **Noise floor, first attempt (21 Nov 2026, dry step 2; `dry/truth.py`, `dry/floor.py`, records
+  `dry/record/truth-v1.json` and `dry/record/floor-v1.json`).**
+  - Truth: the 16 train and cal traces at 0.125 ms took 2,898 s, with a peak of 1.44 GB. depthconv reproduces the
+    cost probe exactly (maximum difference 0.0 K).
+  - Result on the four cal programs, ten paired noise repeats each, with leave-one-program-out recipes:
+    - the Kalman arm's buried-bin power RMSE is **33.7% worse** than the quasi-static arm's, with a program-bootstrap
+      lower bound of −35.9% and an absolute change of −0.0106 W per bin;
+    - program means range from −31.4 to −37.4%;
+    - noise-only sweep SD 0.10 pp, between-program SD 2.6 pp;
+    - step sensitivity on depthconv: 0.02 pp between 0.125 and 0.0625 ms truth.
+  - Near-miss controls (tau halved, tau doubled) score −47.6% and −45.9%. Zero-buried scores +17.3% against the
+    quasi-static arm, so the quasi-static arm is itself worse than predicting zero for the buried die.
+  - The identification is inadequate, so this is not yet evidence about tracking:
+    - train FIR RMSE 0.42 K, four times the 0.1 K sensor noise;
+    - 77% of the FIR norm lies in its last 10 of 192 slots, so the 96 ms response has not decayed;
+    - every selected setting sits on a grid edge: order 16, tau 2 ms, quasi-static sigma 3 K.
+  - Cause: every trace starts at ambient. The sites are still rising at the end (mean rise 25 K at 100 ms, up to
+    55 K at 202 ms), so a slow stack mode far longer than the FIR horizon dominates every trace. The draft named
+    this trap (the warm-up from ambient), and the duty cycle alone did not remove it.
+  - Next (dry, no bar yet):
+    - start each trace from a declared warm prehistory, the steady state at the train-mean power, so the traces
+      test tracking about an operating point;
+    - identify with that offset and prehistory stated, as the identification rule already requires;
+    - widen the grids that hit an edge;
+    - rerun the matched exact-operator control (PACT) to separate plant error from estimator error.
+  - The L76 check stays open, and no bar is proposed.
 - **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
 
 ## Lints checked · A1–A25
