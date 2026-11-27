@@ -51,9 +51,14 @@ QS_SIGMA_K = (0.1, 0.3, 1.0, 3.0)
 TUNE_SEEDS = (51, 52, 53)
 FLOOR_SEEDS = tuple(range(61, 71))
 BAR_PCT = 10.0
+WARM_ORDERS = (1, *ORDERS, 20, 24, 32)
+WARM_TAUS_S = (0.0005, 0.001, *TAUS_S, 0.08, 0.16)
+WARM_QS_SIGMA_K = (0.05, *QS_SIGMA_K, 6.0, 10.0)
+LONG_HORIZON = 2 * HORIZON
+GAIN_REL_LIMIT = 0.10
 
 
-def load_truth(out):
+def load_truth(out, preamble_ms=0):
     """Check the independent input plan, record end marker and every site file before scoring."""
     pilot, pins, stack, sites, bins, plan, workloads = truth.load_batch()
     record_path = out / "record.json"
@@ -62,12 +67,13 @@ def load_truth(out):
     key, units = record["key"], record["units"]
     dies = tuple(d.name for d in stack.dies)
     pins.update(truth.code_pins(pilot))
-    expected = truth.record_key(stack, sites, bins, plan, pins, truth.solver_hashes(pilot))
+    prefix, mean = truth.warm_start(plan, workloads, pins, preamble_ms)
+    expected = truth.batch_key(pilot, pins, stack, sites, bins, plan, prefix, mean, data)
     if (record["complete"] is not True or set(units) != set(plan)
             or key != {**expected, "runtime": key.get("runtime")} or not key.get("runtime")
             or dies != ("top", "bot")):
         raise ValueError("incomplete truth or different input plan, solver, stack, sites or time grid")
-    raw = {p: truth.read_unit(out, p, plan[p], units[p], sites, dies) for p in plan}
+    raw = {p: truth.read_unit(out, p, plan[p], units[p], sites, dies, prefix) for p in plan}
     pins[record_path] = sha256(data).hexdigest()
     pins.update({out / unit["site_file"]: unit["site_sha256"] for unit in units.values()})
     truth.check_inputs(pins)
@@ -77,6 +83,29 @@ def load_truth(out):
 def slot_truth(raw_rise, grid=GRID):
     """Apply the same right-end hold and zero sensor start to any raw operator or solver truth."""
     return sensor_lag(raw_rise, grid, SENSOR_TAU_S, initial_rise=0)
+
+
+def workload_signal(raw_rise, slots, prefix, grid=GRID):
+    """Carry the sensor through the prefix, then return its handoff and workload rows."""
+    if len(raw_rise) != (slots + prefix) * grid.m:
+        raise ValueError("truth rows differ from the preamble and workload plan")
+    lagged = slot_truth(raw_rise, grid)
+    cut = prefix * grid.m
+    handoff = lagged[cut - 1] if cut else np.zeros(lagged.shape[1])
+    return handoff, lagged[cut:]
+
+
+def incremental_prior(power, power_ref, rail_rows):
+    """Retain the buried rail and four train PCs. The top bins are fixed in power_ref."""
+    i = power.shape[1] // 2
+    delta = power - power_ref
+    if not np.allclose(delta[:, :i], 0, rtol=0, atol=1e-12):
+        raise ValueError("incremental plant requires a fixed top load")
+    rank = RANK - 1
+    bot = PowerPrior.fit(delta[:, i:], rank, GRID.dt, WARM_TAUS_S[0], keep=rail_rows[1:2, i:])
+    if np.linalg.matrix_rank(bot.coefficients(delta[:, i:])) != rank:
+        raise ValueError("train power does not excite all five warm input directions")
+    return replace(bot, D=np.pad(bot.D, ((i, 0), (0, 0))))
 
 
 def identify(train, horizon=HORIZON, ridge=RIDGE):
@@ -155,7 +184,7 @@ def score_rows(n_slots):
     return rows
 
 
-def observations(signal, totals, stated, program, seed, noisy=True, grid=GRID):
+def observations(signal, totals, stated, program, seed, noisy=True, grid=GRID, rail_ref=0):
     # Independent per-program channels. Stable program identity keeps existing draws when units are added.
     tag = int.from_bytes(sha256(program.encode("ascii")).digest()[:8], "little")
     temp, rail = np.random.SeedSequence([seed, tag]).spawn(2)
@@ -163,11 +192,11 @@ def observations(signal, totals, stated, program, seed, noisy=True, grid=GRID):
     sigma = SENSOR_STD_K if noisy else 0
     Y = sample_temperature(signal, grid, len(totals), sigma, temp_rng)
     rails, errors = rail_observation(totals, stated, rail_rng)
-    return Y, rails, errors
+    return Y, rails - rail_ref, errors
 
 
-def arm_rmse(estimator, observed, power, buried):
-    guess = estimator.prior.powers(estimator.run(*observed))
+def arm_rmse(estimator, observed, power, buried, power_ref=0):
+    guess = estimator.prior.powers(estimator.run(*observed)) + power_ref
     if guess.shape != power.shape or not np.isfinite(guess).all():
         raise ValueError("arm did not produce one finite estimate per bin and slot")
     return float(rms((guess - power)[score_rows(len(power)), buried]))
@@ -181,9 +210,10 @@ def pair(bench, kalman):
             "reduction_pct": 100 * (1 - kalman / bench) if bench > 0 else None}
 
 
-def paired_scores(baseline, kalman, observed, power, buried):
+def paired_scores(baseline, kalman, observed, power, buried, power_ref=0):
     """Use exactly the same readings, rail, fixed rail std, power bins and mask for both arms."""
-    return pair(arm_rmse(baseline, observed, power, buried), arm_rmse(kalman, observed, power, buried))
+    return pair(arm_rmse(baseline, observed, power, buried, power_ref),
+                arm_rmse(kalman, observed, power, buried, power_ref))
 
 
 def reaches_bar(percent):
@@ -236,27 +266,116 @@ def load_step_truth(pins):
     return out
 
 
-def run(plan, workloads, raw, ambient_K, step_raw=None):
+def adequacy_checks(train, h, fir, plants, selected, grids, *, long_horizon=LONG_HORIZON):
+    """L87 on the training traces and the all-cal/fold recipes, ahead of paired scoring."""
+    orders = sorted({c["order"] for c in selected.values()})
+
+    def realise(markov, order):
+        return era(markov, order=order, rows=min(16, len(markov) - 2))
+
+    def prediction(plant, traces):
+        return float(rms(np.concatenate([plant.simulate(u) - y for u, y in traces])))
+
+    def refit(traces, horizon):
+        try:
+            return identify(tuple(traces), horizon=horizon)[0], None
+        except ValueError as exc:
+            return None, str(exc)
+
+    train_era = {o: prediction(plants[o], train.values()) for o in orders}
+    loo, errors = {o: {} for o in orders}, {}
+    for name, trace in train.items():
+        markov, error = refit((t for p, t in train.items() if p != name), len(h))
+        if error:
+            errors[name] = error
+            continue
+        for order in orders:
+            try:
+                loo[order][name] = prediction(realise(markov, order), [trace])
+            except (ValueError, np.linalg.LinAlgError) as exc:
+                errors[f"{name}/order{order}"] = str(exc)
+
+    long_h, long_error = refit(train.values(), long_horizon)
+    fir_gain_delta = None
+    gain = {}
+    if long_h is not None:
+        base_gain = h.sum(axis=0)
+        fir_gain_delta = relative_gain_change(base_gain, long_h.sum(axis=0))
+        for order in orders:
+            try:
+                gain[order] = relative_gain_change(plants[order].steady_gain(), realise(long_h, order).steady_gain())
+            except (ValueError, np.linalg.LinAlgError) as exc:
+                errors[f"long/order{order}"] = str(exc)
+    edge = {name: [k for k, values in grids.items() if config[k] in (values[0], values[-1])]
+            for name, config in selected.items()}
+    tail = fir["fir_last_up_to_10_slots_norm_fraction"]
+    checks = {
+        "fir_tail": len(h) > 10 and tail < 0.10,
+        "fir_train_rmse": fir["train_fir_RMSE_K"] <= SENSOR_STD_K,
+        "era_train_rmse": all(v <= SENSOR_STD_K for v in train_era.values()),
+        "leave_one_train_program_out": all(set(values) == set(train)
+                                           and all(v <= SENSOR_STD_K for v in values.values())
+                                           for values in loo.values()),
+        "longer_horizon_gain": long_horizon > len(h) and fir_gain_delta is not None
+        and fir_gain_delta <= GAIN_REL_LIMIT and set(gain) == set(orders)
+        and all(v is not None and v <= GAIN_REL_LIMIT for v in gain.values()),
+        "settings_interior": not any(edge.values()),
+    }
+    # The refits hold the train-defined operating point and common power basis fixed.
+    return {"pass": all(checks.values()), "checks": checks, "fir_tail_fraction": tail, "fir_horizon_slots": len(h),
+            "fir_train_rmse_K": fir["train_fir_RMSE_K"], "era_train_rmse_K_by_order": train_era,
+            "loo_era_rmse_K_by_order_program": loo, "refit_errors": errors,
+            "longer_horizon_slots": long_horizon, "longer_fit_error": long_error,
+            "relative_fir_gain_change": fir_gain_delta, "relative_era_gain_change_by_order": gain,
+            "gain_relative_limit": GAIN_REL_LIMIT, "prediction_rmse_limit_K": SENSOR_STD_K, "grid_edges": edge,
+            "loo_scope": "refit FIR and ERA; common warm reference, basis and selected orders fixed"}
+
+
+def relative_gain_change(short, long):
+    norm = np.linalg.norm(short)
+    delta = np.linalg.norm(short - long)
+    if not np.isfinite(norm) or not np.isfinite(delta):
+        return None
+    if norm == 0:
+        return 0.0 if delta == 0 else None
+    return float(delta / norm)
+
+
+def run(plan, workloads, raw, ambient_K, step_raw=None, *, prefix=0):
+    if prefix and step_raw is not None:
+        raise ValueError("warm step sensitivity requires a separately matched warm cost record")
     splits = {p: u["split"] for p, u in plan.items()}
     train = [p for p in splits if splits[p] == "train"]
     cal = [p for p in splits if splits[p] == "cal"]
     if len(train) < 1 or len(cal) < 2 or set(splits.values()) != {"train", "cal"}:
         raise ValueError("need train traces and at least two disjoint calibration programs")
+    orders = WARM_ORDERS if prefix else ORDERS
+    taus = WARM_TAUS_S if prefix else TAUS_S
+    sigmas = WARM_QS_SIGMA_K if prefix else QS_SIGMA_K
     power = {p: np.column_stack([workloads[p][0][d] for d in ("top", "bot")]) for p in plan}
     n_bins = power[train[0]].shape[1] // 2
     buried = slice(n_bins, None)
     rail_rows = np.kron(np.eye(2), np.ones((1, n_bins)))
     P = np.vstack([power[p] for p in train])
-    stated = 0.02 * (P @ rail_rows.T).mean(axis=0)
-    prior = PowerPrior.fit(P, RANK, GRID.dt, TAUS_S[0], keep=rail_rows)
-    coeffs = {p: prior.coefficients(power[p]) for p in plan}
-    signals = {p: slot_truth(raw[p] - ambient_K) for p in plan}
+    reference = truth.train_mean(plan, workloads) if prefix else None
+    power_ref = np.concatenate([reference[d] for d in ("top", "bot")]) if prefix else 0
+    if prefix and any(not np.allclose(p[:, :n_bins], power_ref[:n_bins], rtol=0, atol=1e-12) for p in power.values()):
+        raise ValueError("warm workload requires the declared fixed top load on all programs")
+    rail_ref = power_ref @ rail_rows.T if prefix else 0
+    stated = 0.02 * (rail_ref if prefix else (P @ rail_rows.T).mean(axis=0))
+    prior = (incremental_prior(P, power_ref, rail_rows) if prefix
+             else PowerPrior.fit(P, RANK, GRID.dt, taus[0], keep=rail_rows))
+    coeffs = {p: prior.coefficients(power[p] - power_ref) for p in plan}
+    split_signal = {p: workload_signal(raw[p] - ambient_K, plan[p]["slots"], prefix) for p in plan}
+    sensor_ref = np.mean([split_signal[p][0] for p in train], axis=0) if prefix else 0
+    signals = {p: rows - sensor_ref for p, (_, rows) in split_signal.items()}
     clean = {p: sample_temperature(signals[p], GRID, plan[p]["slots"], 0, None) for p in plan}
-    projection = {p: float(rms((prior.powers(coeffs[p]) - power[p])[score_rows(len(power[p])), buried]))
-                  for p in plan}
-    h, fit = identify([(coeffs[p], clean[p]) for p in train])
+    projection = {p: float(rms((prior.powers(coeffs[p]) + power_ref - power[p])
+                              [score_rows(len(power[p])), buried])) for p in plan}
+    training = {p: (coeffs[p], clean[p]) for p in train}
+    h, fit = identify(tuple(training.values()))
     plants, predictions, rejected = {}, {}, {}
-    for order in ORDERS:
+    for order in orders:
         try:
             plant = era(h, order=order, rows=16)
         except ValueError as exc:
@@ -272,15 +391,17 @@ def run(plan, workloads, raw, ambient_K, step_raw=None):
     if not plants:
         raise ValueError(f"no stable train ERA candidate: {rejected}")
 
-    tune_obs = {p: [observations(signals[p], workloads[p][1], stated, p, seed) for seed in TUNE_SEEDS] for p in cal}
+    tune_obs = {p: [observations(signals[p], workloads[p][1], stated, p, seed, rail_ref=rail_ref)
+                    for seed in TUNE_SEEDS] for p in cal}
     tuning = {}
     for order, plant in plants.items():
         filters = {
             "kalman": [KalmanEstimator(plant, replace(prior, phi=float(np.exp(-GRID.dt / tau))),
-                                        SENSOR_STD_K, rail_rows) for tau in TAUS_S],
-            "quasi_static": [QuasiStaticEstimator(plant, prior, sigma, rail_rows) for sigma in QS_SIGMA_K],
+                                        SENSOR_STD_K, rail_rows) for tau in taus],
+            "quasi_static": [QuasiStaticEstimator(plant, prior, sigma, rail_rows) for sigma in sigmas],
         }
-        tuning[order] = {arm: {p: [float(np.mean([arm_rmse(est, obs, power[p], buried) for obs in tune_obs[p]]))
+        tuning[order] = {arm: {p: [float(np.mean([arm_rmse(est, obs, power[p], buried, power_ref)
+                                                  for obs in tune_obs[p]]))
                                    for est in estimators] for p in cal} for arm, estimators in filters.items()}
 
     def select(programs):
@@ -288,13 +409,19 @@ def run(plan, workloads, raw, ambient_K, step_raw=None):
         tune = tuning[order]
         i = int(np.argmin(np.mean([tune["kalman"][p] for p in programs], axis=0)))
         j = int(np.argmin(np.mean([tune["quasi_static"][p] for p in programs], axis=0)))
-        return {"order": order, "kalman_tau_s": TAUS_S[i], "quasi_static_effective_sigma_K": QS_SIGMA_K[j]}
+        return {"order": order, "kalman_tau_s": taus[i], "quasi_static_effective_sigma_K": sigmas[j]}
 
-    pairs, degraded, folds, perturbed, step_check = {}, {}, {}, {}, None
+    folds = {}
     for p in cal:
         others = [q for q in cal if q != p]
-        config = select(others)
-        folds[p] = {"tune_programs": others, **config}
+        folds[p] = {"tune_programs": others, **select(others)}
+    recipe = select(cal)
+    adequacy = None
+    if prefix:
+        grids = {"order": orders, "kalman_tau_s": taus, "quasi_static_effective_sigma_K": sigmas}
+        adequacy = adequacy_checks(training, h, fit, plants, {**folds, "all_cal": recipe}, grids)
+    pairs, degraded, perturbed, step_check = {}, {}, {}, None
+    for p, config in folds.items():
         plant = plants[config["order"]]
         phi = float(np.exp(-GRID.dt / config["kalman_tau_s"]))
         kal = KalmanEstimator(plant, replace(prior, phi=phi), SENSOR_STD_K, rail_rows)
@@ -306,15 +433,15 @@ def run(plan, workloads, raw, ambient_K, step_raw=None):
         for name in near:
             perturbed.setdefault(name, {})[p] = []
         for seed in FLOOR_SEEDS:
-            obs = observations(signals[p], workloads[p][1], stated, p, seed)
-            comparison = paired_scores(qs, kal, obs, power[p], buried)
+            obs = observations(signals[p], workloads[p][1], stated, p, seed, rail_ref=rail_ref)
+            comparison = paired_scores(qs, kal, obs, power[p], buried, power_ref)
             pairs[p].append({"seed": seed, **comparison})
             # Deliberate zero-buried ablation, scored against the same target and mask (gross wiring check).
             zero = float(rms(power[p][score_rows(len(power[p])), buried]))
             degraded[p].append(pair(comparison["quasi_static_RMSE_W_per_bin"], zero))
             for name, est in near.items():
                 perturbed[name][p].append(pair(comparison["quasi_static_RMSE_W_per_bin"],
-                                               arm_rmse(est, obs, power[p], buried)))
+                                               arm_rmse(est, obs, power[p], buried, power_ref)))
         if step_raw is not None and p == step_raw["program"]:
             step = {}
             for label, (raw_rise, grid) in step_raw["truth"].items():
@@ -332,18 +459,18 @@ def run(plan, workloads, raw, ambient_K, step_raw=None):
     reverse = {p: [pair(r["kalman_RMSE_W_per_bin"], r["quasi_static_RMSE_W_per_bin"]) for r in rows]
                for p, rows in pairs.items()}
     swapped = summarize(reverse)
-    return {"fit": {**fit, "train_programs": train, "fir_horizon_slots": HORIZON, "fir_ridge": RIDGE,
-                    "basis_rank": RANK, "basis_projection_RMSE_W_per_buried_bin": projection,
+    result = {"fit": {**fit, "train_programs": train, "fir_horizon_slots": HORIZON, "fir_ridge": RIDGE,
+                    "basis_rank": len(prior.mu), "basis_projection_RMSE_W_per_buried_bin": projection,
                     "era_candidates": predictions, "rejected_era_candidates": rejected},
             "settings": {"temperature_noise_K": SENSOR_STD_K, "sensor_tau_s": SENSOR_TAU_S,
                          "sensor_hold": "hold row-end rise over its row, zero initial sensor rise",
                          "stated_rail_std_W": stated.tolist(), "tune_seeds": TUNE_SEEDS, "floor_seeds": FLOOR_SEEDS,
-                         "kalman_tau_grid_s": TAUS_S, "quasi_static_effective_sigma_grid_K": QS_SIGMA_K,
+                         "kalman_tau_grid_s": taus, "quasi_static_effective_sigma_grid_K": sigmas,
                          "score_slot_end_strictly_after_s": cost.EARLY_S, "bar_pct": BAR_PCT,
                          "reduction_pct": "100 * (quasi_static_RMSE - kalman_RMSE) / quasi_static_RMSE per pair",
                          "group_bootstrap_draws": 10000, "group_bootstrap_seed": 79},
             "held_out_from_tuning": folds, "tuning_RMSE_W_per_bin": tuning,
-            "recipe_selected_on_all_cal": select(cal),
+            "recipe_selected_on_all_cal": recipe,
             "scored_slots_by_program": {p: int(score_rows(len(power[p])).sum()) for p in cal},
             "pairs_by_program": pairs, "noise_floor": summary,
             "L76": {"near_miss_kalman": near_miss, "zero_buried_wiring_check": control, "swapped_arms": swapped,
@@ -358,15 +485,33 @@ def run(plan, workloads, raw, ambient_K, step_raw=None):
                      "matched PACT control is pending."}
 
 
-def main(in_dir, out):
+    if prefix:
+        result["adequacy"] = adequacy
+        result["comparison_interpretable"] = adequacy["pass"]
+        if not adequacy["pass"]:
+            result["scope"] += " The comparison is not interpretable because the plant adequacy checks failed."
+        result["settings"].update(preamble_slots=prefix, preamble_rows=prefix * GRID.m, order_grid=orders,
+                                  power_reference_W_per_bin=power_ref.tolist(),
+                                  rail_reference_W=rail_ref.tolist(), sensor_reference_rise_K=sensor_ref.tolist(),
+                                  handoff_sensor_max_deviation_K_by_program={
+                                      p: float(np.max(np.abs(start - sensor_ref))) for p, (start, _) in split_signal.items()
+                                  },
+                                  sensor_hold="right-end row hold, carry sensor state from the warm preamble")
+        result["step_sensitivity"] = {"available": False, "reason": "no matched warm 0.0625 ms truth",
+                                      "preamble_slots": prefix}
+    return result
+
+
+def main(in_dir, out, preamble_ms=0):
     if out.exists():
         raise FileExistsError(out)
-    plan, workloads, raw, ambient_K, pins = load_truth(in_dir)
+    plan, workloads, raw, ambient_K, pins = load_truth(in_dir, preamble_ms)
     this = Path(__file__).resolve()
     dynamic = cost.ROOT / "opentsense/estimate/dynamic.py"
     pins.update({p: manifest.file_sha256(p) for p in (this, dynamic)})
     control = analytic_check()
-    result = run(plan, workloads, raw, ambient_K, load_step_truth(pins))
+    prefix = round(preamble_ms / (1000 * GRID.dt))
+    result = run(plan, workloads, raw, ambient_K, None if prefix else load_step_truth(pins), prefix=prefix)
     result["analytic_control"] = control
     truth.check_inputs(pins)
     result["inputs_sha256"] = {str(p): h for p, h in pins.items()}
@@ -379,12 +524,14 @@ def main(in_dir, out):
         staged = Path(scratch) / out.name
         staged.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         os.link(staged, out)
-    print(json.dumps({"noise_floor": result["noise_floor"], "L76": result["L76"]["near_miss_fails_rule"]}, indent=2))
+    print(json.dumps({"noise_floor": result["noise_floor"], "L76": result["L76"]["near_miss_fails_rule"],
+                      "adequacy_pass": result.get("adequacy", {}).get("pass")}, indent=2))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("truth", type=Path, help="completed truth directory")
     parser.add_argument("out", type=Path, help="new floor result JSON")
+    parser.add_argument("--preamble-ms", type=int, choices=(0, 310), default=0)
     args = parser.parse_args()
-    main(args.truth, args.out)
+    main(args.truth, args.out, args.preamble_ms)

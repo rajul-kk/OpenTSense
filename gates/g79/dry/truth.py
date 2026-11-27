@@ -25,6 +25,9 @@ from opentsense.stack import model
 
 GRID = SlotGrid(cost.SLOT_S, cost.STEPS_S[0])
 PILOT = Path(__file__).resolve().parent / "record/cost-v1.json"
+LEGACY_RECORD_SHA = "b4a968b0c2b93d7c9f2eb0e6c6a924160787f7d119bbb09a5b6ab16f987186bf"
+PREAMBLE_RECORD = Path(__file__).resolve().parent / "record/preamble-v1.json"
+PREAMBLE_SHA = "c48f1e3d81ba92cea2f70e219067575b26a5944fc95f6b3d83ef1b42e560cd0f"
 PILOT_SHA = "1036b0186b610934bbcf8f64606fc66f257164a320636c2a37dbf372a564ab03"
 COMMIT_FILE = Path("/opt/3d-ice/COMMIT")
 PEAK_FILE = Path("/sys/fs/cgroup/memory.peak")
@@ -118,26 +121,29 @@ def pinned_solver(pilot):
     return exe, pins
 
 
-def site_array(path, digest, sites, dies, slots):
+def site_array(path, digest, sites, dies, slots, prefix=0):
+    total = slots + prefix
     with np.load(BytesIO(read_pinned(path, digest)), allow_pickle=False) as data:
         temps = data["temperature_K"]
-        if (temps.shape != (slots * GRID.m, len(sites)) or not np.isfinite(temps).all()
+        if (temps.shape != (total * GRID.m, len(sites)) or not np.isfinite(temps).all()
                 or not np.array_equal(data["sites"], sites) or not np.array_equal(data["dies"], dies)
-                or not np.array_equal(data["time_s"], GRID.row_times(slots))
-                or not np.array_equal(data["slot_sample_rows"], GRID.sample_rows(slots))):
+                or not np.array_equal(data["time_s"], GRID.row_times(total))
+                or not np.array_equal(data["slot_sample_rows"], prefix * GRID.m + GRID.sample_rows(slots))
+                or (prefix and data["preamble_rows"].item() != prefix * GRID.m)):
             raise ValueError(f"{path}: site data, row count or timing differs from the plan")
     return temps
 
 
-def read_unit(out, program, planned, unit, sites, dies):
+def read_unit(out, program, planned, unit, sites, dies, prefix=0):
     name = f"{program}.npz"
-    n_rows = planned["slots"] * GRID.m
+    n_rows = (planned["slots"] + prefix) * GRID.m
     if (unit.get("state") != "done" or unit.get("site_file") != name
             or unit.get("trace_sha256") != planned["trace_sha256"] or unit.get("step_s") != GRID.step
             or unit.get("site_reduction_exact") is not True or unit.get("planned_rows") != n_rows
+            or unit.get("preamble_rows", 0) != prefix * GRID.m
             or unit.get("observed_rows_by_die") != dict.fromkeys(dies, n_rows)):
         raise ValueError(f"{program}: missing or invalid completed truth unit")
-    return site_array(out / name, unit["site_sha256"], sites, dies, planned["slots"])
+    return site_array(out / name, unit["site_sha256"], sites, dies, planned["slots"], prefix)
 
 
 def code_pins(pilot):
@@ -158,23 +164,68 @@ def record_key(stack, sites, bins, plan, pins, solver):
     }
 
 
-def run(out):
+def train_mean(plan, workloads):
+    from gates.g79.dry import preamble_pilot
+
+    return preamble_pilot.train_mean(plan, workloads)
+
+
+def warm_start(plan, workloads, pins, preamble_ms):
+    if preamble_ms == 0:
+        return 0, {}
+    # Local import because the pilot itself uses truth's immutable input loader.
+    from gates.g79.dry import preamble_pilot as preamble
+
+    if preamble_ms != 310:
+        raise ValueError("only the approved 310 ms warm preamble is supported")
+    # Reuse the exact power reference and duration checked by the pilot.
+    evidence = json.loads(read_pinned(PREAMBLE_RECORD, PREAMBLE_SHA))
+    mean = preamble.train_mean(plan, workloads)
+    prefix = preamble.PREAMBLE_SLOTS["310ms"]
+    if (evidence["complete"] is not True or evidence["comparison"]["pass"] is not True
+            or evidence["key"]["preamble_slots"]["310ms"] != prefix
+            or prefix * GRID.dt != preamble_ms / 1000
+            or evidence["key"]["train_mean_W_per_bin"] != {d: v.tolist() for d, v in mean.items()}):
+        raise ValueError("warm preamble differs from the accepted pilot")
+    script = Path(preamble.__file__).resolve()
+    pins[script] = evidence["key"]["inputs_sha256"][script.relative_to(cost.ROOT).as_posix()]
+    pins[PREAMBLE_RECORD] = PREAMBLE_SHA
+    return prefix, mean
+
+
+def batch_key(pilot, pins, stack, sites, bins, plan, prefix, mean, record_bytes=b""):
+    """Old code provenance is accepted only for the byte-pinned completed v1 record."""
+    key = record_key(stack, sites, bins, plan, pins, solver_hashes(pilot))
+    if prefix:
+        key.update(preamble_slots=prefix, preamble_rows=prefix * GRID.m,
+                   train_mean_W_per_bin={d: v.tolist() for d, v in mean.items()})
+    elif sha256(record_bytes).hexdigest() == LEGACY_RECORD_SHA:
+        code = Path(__file__).resolve().relative_to(cost.ROOT).as_posix()
+        key["inputs_sha256"][code] = json.loads(record_bytes)["key"]["inputs_sha256"][code]
+    return key
+
+
+def run(out, preamble_ms=0):
     pilot, pins, stack, sites, bins, plan, workloads = load_batch()
     exe, solver_pins = pinned_solver(pilot)
     pins.update(code_pins(pilot))
-    key = record_key(stack, sites, bins, plan, pins, solver_hashes(pilot))
+    prefix, mean = warm_start(plan, workloads, pins, preamble_ms)
+    if prefix and out.resolve().name == "truth-v1":
+        raise ValueError("warm truth requires a new output directory")
+    path = out / "record.json"
+    record_bytes = path.read_bytes() if path.exists() else b""
+    key = batch_key(pilot, pins, stack, sites, bins, plan, prefix, mean, record_bytes)
     key["runtime"] = {"python": platform.python_version(), "numpy": np.__version__, "platform": platform.machine()}
     pins.update(solver_pins)
     check_inputs(pins)
     dies = tuple(key["dies"])
-    path = out / "record.json"
-    record = json.loads(path.read_bytes()) if path.exists() else {"key": key, "units": {}, "complete": False}
+    record = json.loads(record_bytes) if path.exists() else {"key": key, "units": {}, "complete": False}
     units = record["units"]
     if record["key"] != key or not units.keys() <= plan.keys():
         raise ValueError("truth resume inputs or inventory changed")
     for program, unit in units.items():
         if unit["state"] == "done":
-            read_unit(out, program, plan[program], unit, sites, dies)
+            read_unit(out, program, plan[program], unit, sites, dies, prefix)
     if record["complete"] is True:
         if set(units) != set(plan) or any(u["state"] != "done" for u in units.values()):
             raise ValueError("truth completion marker disagrees with the units")
@@ -202,22 +253,32 @@ def run(out):
         units[program] = unit
         checkpoint()
         slots = planned["slots"]
-        print(f"{program} ({planned['split']}): {slots} slots, {slots * GRID.m} rows", flush=True)
+        total = slots + prefix
+        print(f"{program} ({planned['split']}): {slots} workload + {prefix} preamble slots, "
+              f"{total * GRID.m} rows", flush=True)
         unit_start = perf_counter()
         with TemporaryDirectory(prefix=f".scratch-{program}-", dir=out) as scratch:
             work = Path(scratch)
             try:
-                temps, stage = cost.run_resolution(work, stack, sites, workloads[program][0], bins, slots, GRID, exe)
+                power = workloads[program][0]
+                meta = {}
+                if prefix:
+                    from gates.g79.dry import preamble_pilot
+
+                    power = preamble_pilot.prepend(power, mean, prefix)
+                    meta["preamble_rows"] = prefix * GRID.m
+                temps, stage = cost.run_resolution(work, stack, sites, power, bins, total, GRID, exe)
                 check_inputs(pins)
                 name = f"{program}.npz"
                 staged = work / name
-                np.savez_compressed(staged, temperature_K=temps, time_s=GRID.row_times(slots), sites=sites,
-                                    dies=np.array(dies), slot_sample_rows=GRID.sample_rows(slots))
+                np.savez_compressed(staged, temperature_K=temps, time_s=GRID.row_times(total), sites=sites,
+                                    dies=np.array(dies), slot_sample_rows=prefix * GRID.m + GRID.sample_rows(slots),
+                                    **meta)
                 digest = manifest.file_sha256(staged)
-                site_array(staged, digest, sites, dies, slots)
+                site_array(staged, digest, sites, dies, slots, prefix)
                 size = staged.stat().st_size
                 staged.replace(out / name)
-                unit.update(stage, state="done", site_file=name, site_sha256=digest, retained_site_bytes=size)
+                unit.update(stage, state="done", site_file=name, site_sha256=digest, retained_site_bytes=size, **meta)
             except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
                 unit.update(state="failed", error=repr(exc), scratch_bytes_at_failure=cost.directory_bytes(work))
                 print(f"{program}: {exc}", file=sys.stderr, flush=True)
@@ -229,16 +290,18 @@ def run(out):
         raise SystemExit("some truth units failed; resume with the same inputs and output directory")
 
 
-def main(out):
+def main(out, preamble_ms=0):
     import fcntl  # The owner launches this entry point in the pinned Linux image.
 
     out.mkdir(parents=True, exist_ok=True)
     with (out / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run(out)
+        run(out, preamble_ms)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path, help="new or matching resumable truth directory")
-    main(parser.parse_args().out)
+    parser.add_argument("--preamble-ms", type=int, choices=(0, 310), default=0)
+    args = parser.parse_args()
+    main(args.out, args.preamble_ms)
