@@ -11,7 +11,7 @@ import json
 import os
 import platform
 import sys
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from math import isfinite
 from pathlib import Path
@@ -341,17 +341,33 @@ def relative_gain_change(short, long):
     return float(delta / norm)
 
 
-def run(plan, workloads, raw, ambient_K, step_raw=None, *, prefix=0):
-    if prefix and step_raw is not None:
-        raise ValueError("warm step sensitivity requires a separately matched warm cost record")
+@dataclass(frozen=True)
+class Prepared:
+    """Train/cal split, power coefficients and lagged sensor truth shared by the floor and its probes."""
+    train: list
+    cal: list
+    power: dict
+    buried: slice
+    rail_rows: np.ndarray
+    power_ref: object
+    rail_ref: object
+    stated: np.ndarray
+    prior: PowerPrior
+    coeffs: dict
+    split_signal: dict
+    sensor_ref: object
+    signals: dict
+    clean: dict
+    projection: dict
+    training: dict
+
+
+def prepare(plan, workloads, raw, ambient_K, prefix=0):
     splits = {p: u["split"] for p, u in plan.items()}
     train = [p for p in splits if splits[p] == "train"]
     cal = [p for p in splits if splits[p] == "cal"]
     if len(train) < 1 or len(cal) < 2 or set(splits.values()) != {"train", "cal"}:
         raise ValueError("need train traces and at least two disjoint calibration programs")
-    orders = WARM_ORDERS if prefix else ORDERS
-    taus = WARM_TAUS_S if prefix else TAUS_S
-    sigmas = WARM_QS_SIGMA_K if prefix else QS_SIGMA_K
     power = {p: np.column_stack([workloads[p][0][d] for d in ("top", "bot")]) for p in plan}
     n_bins = power[train[0]].shape[1] // 2
     buried = slice(n_bins, None)
@@ -364,7 +380,7 @@ def run(plan, workloads, raw, ambient_K, step_raw=None, *, prefix=0):
     rail_ref = power_ref @ rail_rows.T if prefix else 0
     stated = 0.02 * (rail_ref if prefix else (P @ rail_rows.T).mean(axis=0))
     prior = (incremental_prior(P, power_ref, rail_rows) if prefix
-             else PowerPrior.fit(P, RANK, GRID.dt, taus[0], keep=rail_rows))
+             else PowerPrior.fit(P, RANK, GRID.dt, TAUS_S[0], keep=rail_rows))
     coeffs = {p: prior.coefficients(power[p] - power_ref) for p in plan}
     split_signal = {p: workload_signal(raw[p] - ambient_K, plan[p]["slots"], prefix) for p in plan}
     sensor_ref = np.mean([split_signal[p][0] for p in train], axis=0) if prefix else 0
@@ -373,6 +389,21 @@ def run(plan, workloads, raw, ambient_K, step_raw=None, *, prefix=0):
     projection = {p: float(rms((prior.powers(coeffs[p]) + power_ref - power[p])
                               [score_rows(len(power[p])), buried])) for p in plan}
     training = {p: (coeffs[p], clean[p]) for p in train}
+    return Prepared(train, cal, power, buried, rail_rows, power_ref, rail_ref, stated, prior, coeffs, split_signal,
+                    sensor_ref, signals, clean, projection, training)
+
+
+def run(plan, workloads, raw, ambient_K, step_raw=None, *, prefix=0):
+    if prefix and step_raw is not None:
+        raise ValueError("warm step sensitivity requires a separately matched warm cost record")
+    d = prepare(plan, workloads, raw, ambient_K, prefix)
+    train, cal, power, buried, rail_rows = d.train, d.cal, d.power, d.buried, d.rail_rows
+    power_ref, rail_ref, stated, prior, coeffs = d.power_ref, d.rail_ref, d.stated, d.prior, d.coeffs
+    split_signal, sensor_ref, signals, clean = d.split_signal, d.sensor_ref, d.signals, d.clean
+    projection, training = d.projection, d.training
+    orders = WARM_ORDERS if prefix else ORDERS
+    taus = WARM_TAUS_S if prefix else TAUS_S
+    sigmas = WARM_QS_SIGMA_K if prefix else QS_SIGMA_K
     h, fit = identify(tuple(training.values()))
     plants, predictions, rejected = {}, {}, {}
     for order in orders:
