@@ -146,6 +146,20 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
     - widen the grids that hit an edge;
     - rerun the matched exact-operator control (PACT) to separate plant error from estimator error.
   - The L76 check stays open, and no bar is proposed.
+- **Warm prehistory pilot (21 Nov 2026; `dry/prehistory.md`, `dry/preamble_pilot.py`, record
+  `dry/record/preamble-v1.json`).**
+  - Setup: depthconv at 0.125 ms, preceded by a constant train-mean preamble of 310 ms or 400 ms, plus an
+    independent 3D-ICE steady solve at the same mean.
+  - Handoff: the 310 ms preamble ends within 0.017 K of steady on every site; the 400 ms one within 0.003 K.
+  - Insensitivity: the workload rows of the two runs differ by at most 0.015 K. Both pass the strict 0.05 K limit.
+  - Cost:
+    - 310 ms run: 399 s;
+    - 400 ms run: 471 s;
+    - steady solve: 18 s;
+    - container peak 1.6 GB, scratch 0.90 GB.
+  - Decided: **a 310 ms preamble** for truth-v2. It adds about 254 s per program, about 68 min for the 16 traces.
+  - Identification then runs on increments about the warm state, in the rank-5 excited subspace (the top die is
+    constant), with the L87 checks before any comparison.
 - **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
 
 ## Lints checked · A1–A25
