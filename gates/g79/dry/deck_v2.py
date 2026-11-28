@@ -1,12 +1,13 @@
-"""G79 Amendment 2 stage CLI: re-freeze plants with stimulus units into step-deck-v2 and re-score the pilot.
+"""G79 Amendment 2 stage CLI: re-freeze plants with stimulus units, adopt v1 pilot, and score the full deck.
 
-- `freeze <out> --stim-dir gates/g79/runs/stim-v1`: verifies that rebuilding the step-deck plan
-  reproduces v1's plan.json and loads.npz byte-for-byte, authenticates the completed stimulus batch
-  against `excite-probe-v3.json` (`designs[3]`), adds stimulus traces ONLY to the full and reduced
-  plant readout fits (leaving P0, D, tau1, poles, and sensor_ref on the 12 real train programs),
-  runs real-program and stimulus-unit leave-one-out gain checks, and writes a new versioned dir.
-- `pilot-receipt <out>`: re-scores v1's measured ref and d4 units (reused by SHA-256 from
-  `runs/step-deck-v1`, no new solves) against the v2 freeze using the same receipt rule and limits.
+- `freeze <out> --stim-dir gates/g79/runs/stim-v1`: verifies rebuilt plan.json/loads.npz match v1,
+  authenticates the stimulus batch against `excite-probe-v3.json`, refits only the full/reduced
+  readouts with stimulus traces added, computes LOO gain stability, and writes a new versioned dir.
+- `adopt-pilot <out>`: verifies and copies v1's `ref.npz`/`d4.npz` into `<out>`, writes a v2
+  `record.json` matching `deck_solve.solve`'s container key schema, and verifies `pilot_receipt.json`
+  through `deck_solve.verify_pilot_receipt` so `run_deck.sh <out> --units d0,d1,d2,d3` can resume.
+- `score <out>`: authenticates all six completed units, scores directions 0..4 via `deck_score`,
+  computes `step-deck.md` residual diagnostics and v2 vs v1 real-train RMSE, and writes `deck_receipt.json`.
 """
 
 import os
@@ -15,6 +16,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "2")
 
 import argparse
 import json
+import math
 import platform
 import shutil
 import sys
@@ -25,6 +27,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 
 import numpy as np
+from scipy import stats
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -47,8 +50,41 @@ from opentsense.estimate.trace import sample_temperature
 GRID = deck_solve.GRID
 PREAMBLE_SLOTS = deck_solve.PREAMBLE_SLOTS
 STIM_SLOTS = stim_solve.STIM_SLOTS
+DECK_RECEIPT_FILE = "deck_receipt.json"
 DEFAULT_STIM_DIR = cost.ROOT / "gates/g79/runs/stim-v1"
 DEFAULT_V1_DIR = stim_solve.STEP_DECK_V1_DIR
+DIAG_MAX_LAG = 50  # 25 ms on the 0.5 ms slot grid (step-deck.md)
+DIAG_ALPHA = 0.01  # nominal 99% simultaneous Bonferroni family
+
+
+def _load_train_context(*, truth_record_path=None, truth_record_sha=None, truth_dir=None, p0_sha=None, d_sha=None):
+    """Load verified train-only P0, D, prior, and (u, y) traces from pinned truth-v2."""
+    expected_p0 = deck_solve.P0_SHA256 if p0_sha is None else p0_sha
+    expected_d = deck_solve.D_SHA256 if d_sha is None else d_sha
+    rec, pins, stack, sites, _, train_plan, train_workloads, train_raw = deck.load_train_from_truth_v2(
+        truth_record_path=truth_record_path,
+        truth_record_sha=truth_record_sha,
+        truth_dir=truth_dir,
+    )
+    dies = tuple(d.name for d in stack.dies)
+    mean = preamble_pilot.train_mean(train_plan, train_workloads)
+    if rec["key"]["train_mean_W_per_bin"] != {d: v.tolist() for d, v in mean.items()}:
+        raise ValueError("recomputed train mean disagrees with truth-v2 record")
+
+    p0 = np.concatenate([mean[d] for d in dies])
+    p_train = np.vstack([np.column_stack([train_workloads[p][0][d] for d in dies]) for p in train_plan])
+    rail_rows = np.kron(np.eye(2), np.ones((1, p_train.shape[1] // 2)))
+    prior = floor.incremental_prior(p_train, p0, rail_rows)
+    basis_d = prior.D
+    if deck_solve.array_sha256(p0) != expected_p0:
+        raise ValueError(f"P0 SHA-256 mismatch: got {deck_solve.array_sha256(p0)}, expected {expected_p0}")
+    if deck_solve.array_sha256(basis_d) != expected_d:
+        raise ValueError(f"D SHA-256 mismatch: got {deck_solve.array_sha256(basis_d)}, expected {expected_d}")
+
+    traces, sensor_ref = deck_score.train_traces(
+        train_plan, train_workloads, train_raw, stack.ambient_K, p0, prior, prefix=PREAMBLE_SLOTS
+    )
+    return rec, pins, stack, sites, dies, train_plan, train_raw, p0, basis_d, prior, traces, sensor_ref
 
 
 def load_stimulus_traces(
@@ -74,10 +110,7 @@ def load_stimulus_traces(
     expected_p0 = deck_solve.P0_SHA256 if p0_sha is None else p0_sha
     expected_d = deck_solve.D_SHA256 if d_sha is None else d_sha
     _, design_row, probe_digest = stim_solve.load_probe_spec(
-        probe_path,
-        probe_sha=probe_sha,
-        stim_slots=stim_slots,
-        dwell_slots=dwell_slots,
+        probe_path, probe_sha=probe_sha, stim_slots=stim_slots, dwell_slots=dwell_slots
     )
 
     record_path = stim_dir / stim_solve.RECORD_FILE
@@ -86,7 +119,6 @@ def load_stimulus_traces(
     record_bytes = record_path.read_bytes()
     record_sha = sha256(record_bytes).hexdigest()
     record = json.loads(record_bytes)
-
     if record.get("complete") is not True:
         raise ValueError(f"{record_path}: stimulus batch is not complete (complete={record.get('complete')!r})")
 
@@ -111,10 +143,7 @@ def load_stimulus_traces(
         raise ValueError(f"{record_path}: stimulus record metadata disagrees with pinned probe, stack, or basis")
 
     n_bins = len(p0) // 2
-    p_top = p0[:n_bins]
-    p_bot = p0[n_bins:]
-    d_bot = basis_d[n_bins:]
-
+    p_top, p_bot, d_bot = p0[:n_bins], p0[n_bins:], basis_d[n_bins:]
     stim_traces = {}
     stim_pins = {record_path: record_sha, Path(probe_path): probe_digest}
     for idx, name in enumerate(stim_solve.UNIT_NAMES):
@@ -134,7 +163,6 @@ def load_stimulus_traces(
         if deck_solve.array_sha256(stim_u) != exp_stim_sha:
             raise ValueError(f"{name}: stimulus_u array SHA-256 differs from probe designs[3]")
 
-        # Cross-check coefficient reconstruction against the pinned prior basis.
         power_stim = np.hstack([np.repeat(p_top[None, :], stim_slots, axis=0), p_bot[None, :] + stim_u @ d_bot.T])
         if not np.allclose(prior.coefficients(power_stim - p0), stim_u, rtol=0, atol=1e-12):
             raise ValueError(f"{name}: stimulus_u disagrees with prior.coefficients reconstruction")
@@ -157,15 +185,13 @@ def loo_gain_analysis(real_traces, stim_traces, full_plant, poles):
 
     real_loo = {}
     for p in progs:
-        fit_list = [real_traces[q] for q in progs if q != p] + stim_list
-        g_p = excite_probe.dc_gain(direct_probe.fit_plant(fit_list, poles, GRID.dt).C, m)
+        g_p = excite_probe.dc_gain(direct_probe.fit_plant([real_traces[q] for q in progs if q != p] + stim_list, poles, GRID.dt).C, m)
         real_loo[p] = [float(np.linalg.norm(g_p[:, j] - g_full[:, j]) / g_norms[j]) for j in range(m)]
 
     real_list = [real_traces[p] for p in progs]
     stim_loo = {}
     for s in stim_names:
-        fit_list = real_list + [stim_traces[k] for k in stim_names if k != s]
-        g_s = excite_probe.dc_gain(direct_probe.fit_plant(fit_list, poles, GRID.dt).C, m)
+        g_s = excite_probe.dc_gain(direct_probe.fit_plant(real_list + [stim_traces[k] for k in stim_names if k != s], poles, GRID.dt).C, m)
         stim_loo[s] = [float(np.linalg.norm(g_s[:, j] - g_full[:, j]) / g_norms[j]) for j in range(m)]
 
     return {
@@ -177,17 +203,7 @@ def loo_gain_analysis(real_traces, stim_traces, full_plant, poles):
     }
 
 
-def _verify_and_stage_v1_plan(
-    out,
-    v1_dir,
-    *,
-    truth_record_path=None,
-    truth_record_sha=None,
-    truth_dir=None,
-    p0_sha=None,
-    d_sha=None,
-    rebuild_plan=True,
-):
+def _verify_and_stage_v1_plan(out, v1_dir, *, truth_record_path=None, truth_record_sha=None, truth_dir=None, p0_sha=None, d_sha=None, rebuild_plan=True):
     """Require rebuilt plan.json and loads.npz to hash-equal v1's, then copy verified files into `out`."""
     v1_dir = Path(v1_dir)
     v1_plan_doc, v1_plan_sha, _, _, _, _ = deck_solve.load_plan(v1_dir, p0_sha=p0_sha, d_sha=d_sha)
@@ -196,22 +212,11 @@ def _verify_and_stage_v1_plan(
     if rebuild_plan:
         with TemporaryDirectory(prefix=".replan-check-", dir=out.parent) as tmp:
             rebuilt = Path(tmp) / "rebuilt"
-            deck.plan(
-                rebuilt,
-                truth_record_path=truth_record_path,
-                truth_record_sha=truth_record_sha,
-                truth_dir=truth_dir,
-            )
-            rebuilt_plan_sha = manifest.file_sha256(rebuilt / deck_solve.PLAN_FILE)
-            rebuilt_loads_sha = manifest.file_sha256(rebuilt / deck_solve.LOADS_FILE)
-            if rebuilt_loads_sha != v1_loads_sha:
-                raise ValueError(
-                    f"rebuilt loads.npz SHA-256 {rebuilt_loads_sha} != v1 {v1_loads_sha}; stopping re-pilot"
-                )
-            if rebuilt_plan_sha != v1_plan_sha:
-                raise ValueError(
-                    f"rebuilt plan.json SHA-256 {rebuilt_plan_sha} != v1 {v1_plan_sha}; stopping re-pilot"
-                )
+            deck.plan(rebuilt, truth_record_path=truth_record_path, truth_record_sha=truth_record_sha, truth_dir=truth_dir)
+            if manifest.file_sha256(rebuilt / deck_solve.LOADS_FILE) != v1_loads_sha:
+                raise ValueError("rebuilt loads.npz SHA-256 differs from v1; stopping re-pilot")
+            if manifest.file_sha256(rebuilt / deck_solve.PLAN_FILE) != v1_plan_sha:
+                raise ValueError("rebuilt plan.json SHA-256 differs from v1; stopping re-pilot")
 
     out.mkdir(parents=True, exist_ok=False)
     for name, expected_sha in ((deck_solve.PLAN_FILE, v1_plan_sha), (deck_solve.LOADS_FILE, v1_loads_sha)):
@@ -237,38 +242,18 @@ def freeze(
 ):
     """Freeze step-deck-v2 plants with stimulus units in the readout fit only; refuse if `out` exists."""
     start = perf_counter()
-    out = Path(out)
-    stim_dir = Path(stim_dir)
-    v1_dir = Path(v1_dir)
+    out, stim_dir, v1_dir = Path(out), Path(stim_dir), Path(v1_dir)
     if out.exists():
         raise FileExistsError(f"output directory already exists (records are never overwritten): {out}")
 
     expected_p0 = deck_solve.P0_SHA256 if p0_sha is None else p0_sha
     expected_d = deck_solve.D_SHA256 if d_sha is None else d_sha
-
-    rec, pins, stack, sites, _, train_plan, train_workloads, train_raw = deck.load_train_from_truth_v2(
+    rec, pins, stack, sites, dies, train_plan, train_raw, p0, basis_d, prior, traces, sensor_ref = _load_train_context(
         truth_record_path=truth_record_path,
         truth_record_sha=truth_record_sha,
         truth_dir=truth_dir,
-    )
-    dies = tuple(d.name for d in stack.dies)
-    mean = preamble_pilot.train_mean(train_plan, train_workloads)
-    if rec["key"]["train_mean_W_per_bin"] != {d: v.tolist() for d, v in mean.items()}:
-        raise ValueError("recomputed train mean disagrees with truth-v2 record")
-
-    p0 = np.concatenate([mean[d] for d in dies])
-    p_train = np.vstack([np.column_stack([train_workloads[p][0][d] for d in dies]) for p in train_plan])
-    n_bins = p_train.shape[1] // 2
-    rail_rows = np.kron(np.eye(2), np.ones((1, n_bins)))
-    prior = floor.incremental_prior(p_train, p0, rail_rows)
-    basis_d = prior.D
-    if deck_solve.array_sha256(p0) != expected_p0:
-        raise ValueError(f"P0 SHA-256 mismatch: got {deck_solve.array_sha256(p0)}, expected {expected_p0}")
-    if deck_solve.array_sha256(basis_d) != expected_d:
-        raise ValueError(f"D SHA-256 mismatch: got {deck_solve.array_sha256(basis_d)}, expected {expected_d}")
-
-    traces, sensor_ref = deck_score.train_traces(
-        train_plan, train_workloads, train_raw, stack.ambient_K, p0, prior, prefix=PREAMBLE_SLOTS
+        p0_sha=expected_p0,
+        d_sha=expected_d,
     )
     stim_traces, stim_pins, stim_record_sha, probe_digest = load_stimulus_traces(
         stim_dir,
@@ -285,38 +270,34 @@ def freeze(
         d_sha=expected_d,
     )
 
-    stim_list = [stim_traces[name] for name in stim_solve.UNIT_NAMES]
     frozen = deck_score.freeze_plants(
         traces,
         train_raw,
         stack.ambient_K,
         prefix=PREAMBLE_SLOTS,
-        extra_readout_traces=stim_list,
+        extra_readout_traces=[stim_traces[name] for name in stim_solve.UNIT_NAMES],
     )
-    full = frozen["full"]
-    reduced = frozen["reduced"]
+    full, reduced = frozen["full"], frozen["reduced"]
     poles = tuple(frozen["poles_s"])
     poles_arr = np.ascontiguousarray(poles, dtype="<f8")
     sensor_ref_arr = np.ascontiguousarray(sensor_ref, dtype="<f8")
 
     # Verify v1 invariants (tau1, poles, A, B, sensor_ref must stay bit-identical to v1).
-    v1_freeze_path = v1_dir / deck_solve.FREEZE_FILE
-    if v1_freeze_path.is_file():
-        v1_freeze_doc, _, _, _, _ = deck_solve.load_freeze(v1_dir, p0_sha=expected_p0, d_sha=expected_d)
-        for key_name, arr in (
-            ("full_A", full.A),
-            ("full_B", full.B),
-            ("reduced_A", reduced.A),
-            ("reduced_B", reduced.B),
-            ("sensor_ref", sensor_ref_arr),
-        ):
-            if deck_solve.array_sha256(arr) != v1_freeze_doc[f"{key_name}_sha256"]:
-                raise ValueError(f"v2 {key_name} drifted from v1 freeze; stimulus traces must affect readout only")
-        if v1_freeze_doc["poles_s"] != list(poles) or v1_freeze_doc["tau1_s"] != float(frozen["tau1_s"]):
-            raise ValueError("v2 tau1 or poles drifted from v1 freeze")
+    # load_freeze raises if v1's freeze is missing, so the readout-only check cannot be skipped.
+    v1_freeze_doc, _, _, _, _ = deck_solve.load_freeze(v1_dir, p0_sha=expected_p0, d_sha=expected_d)
+    for key_name, arr in (
+        ("full_A", full.A),
+        ("full_B", full.B),
+        ("reduced_A", reduced.A),
+        ("reduced_B", reduced.B),
+        ("sensor_ref", sensor_ref_arr),
+    ):
+        if deck_solve.array_sha256(arr) != v1_freeze_doc[f"{key_name}_sha256"]:
+            raise ValueError(f"v2 {key_name} drifted from v1 freeze; stimulus traces must affect readout only")
+    if v1_freeze_doc["poles_s"] != list(poles) or v1_freeze_doc["tau1_s"] != float(frozen["tau1_s"]):
+        raise ValueError("v2 tau1 or poles drifted from v1 freeze")
 
     loo = loo_gain_analysis(traces, stim_traces, full, poles)
-
     code_paths = (
         Path(__file__).resolve(),
         Path(deck.__file__).resolve(),
@@ -332,7 +313,6 @@ def freeze(
     pins.update({p: manifest.file_sha256(p) for p in code_paths})
     truth.check_inputs(pins)
 
-    # Verify rebuilt plan.json and loads.npz hash-equal v1 before creating `out`.
     _, v1_plan_sha, v1_loads_sha = _verify_and_stage_v1_plan(
         out,
         v1_dir,
@@ -354,12 +334,11 @@ def freeze(
         "poles_s": poles_arr,
         "sensor_ref": sensor_ref_arr,
     }
-    plants_path = out / deck_solve.PLANTS_FILE
     with TemporaryDirectory(prefix=".freeze-", dir=out) as scratch:
         staged = Path(scratch) / deck_solve.PLANTS_FILE
         np.savez_compressed(staged, **arrays)
         plants_sha = manifest.file_sha256(staged)
-        staged.replace(plants_path)
+        staged.replace(out / deck_solve.PLANTS_FILE)
 
     solver_pins = {k: v for k, v in rec["key"]["inputs_sha256"].items() if k.startswith("/opt/3d-ice/")}
     inputs_map = {**solver_pins}
@@ -382,17 +361,9 @@ def freeze(
         "poles_s": [float(v) for v in poles],
         "plants_file": deck_solve.PLANTS_FILE,
         "plants_sha256": plants_sha,
-        "full_A_sha256": deck_solve.array_sha256(arrays["full_A"]),
-        "full_B_sha256": deck_solve.array_sha256(arrays["full_B"]),
-        "full_C_sha256": deck_solve.array_sha256(arrays["full_C"]),
-        "reduced_A_sha256": deck_solve.array_sha256(arrays["reduced_A"]),
-        "reduced_B_sha256": deck_solve.array_sha256(arrays["reduced_B"]),
-        "reduced_C_sha256": deck_solve.array_sha256(arrays["reduced_C"]),
-        "sensor_ref_sha256": deck_solve.array_sha256(arrays["sensor_ref"]),
+        **{f"{k}_sha256": deck_solve.array_sha256(arrays[k]) for k in ("full_A", "full_B", "full_C", "reduced_A", "reduced_B", "reduced_C", "sensor_ref")},
         "train_programs": sorted(train_plan),
-        "stimulus_dir": stim_dir.resolve().relative_to(cost.ROOT).as_posix()
-        if stim_dir.resolve().is_relative_to(cost.ROOT)
-        else stim_dir.as_posix(),
+        "stimulus_dir": stim_dir.resolve().relative_to(cost.ROOT).as_posix() if stim_dir.resolve().is_relative_to(cost.ROOT) else stim_dir.as_posix(),
         "stimulus_record_sha256": stim_record_sha,
         "probe_sha256": probe_digest,
         "stimulus_units": list(stim_solve.UNIT_NAMES),
@@ -410,58 +381,285 @@ def freeze(
     return doc
 
 
-def write_pilot_receipt(
+def adopt_pilot(out, *, v1_dir=DEFAULT_V1_DIR):
+    """Adopt verified v1 pilot units (ref, d4) into a frozen v2 directory so `deck_solve.solve` can resume d0-d3."""
+    out, v1_dir = Path(out), Path(v1_dir)
+    plan_doc, plan_sha, _, sites, dies, _ = deck_solve.load_plan(out)
+    v1_plan_doc, v1_plan_sha, _, _, _, _ = deck_solve.load_plan(v1_dir)
+    if plan_sha != v1_plan_sha or plan_doc["loads_sha256"] != v1_plan_doc["loads_sha256"]:
+        raise ValueError("v2 plan.json or loads.npz differs from v1; refusing to adopt pilot")
+
+    freeze_doc, freeze_sha, _, _, _ = deck_solve.load_freeze(out)
+    v1_record = json.loads((v1_dir / deck_solve.RECORD_FILE).read_bytes())
+    v1_key = v1_record.get("key", {})
+    if v1_key.get("plan_sha256") != v1_plan_sha or v1_key.get("loads_sha256") != v1_plan_doc["loads_sha256"]:
+        raise ValueError("v1 record.json key disagrees with pinned plan.json/loads.npz")
+
+    # Ensure current repo solve-code and stack hashes still match v1's container key before adopting.
+    v1_inputs = v1_key.get("inputs_sha256", {})
+    stack_rel = cost.STACK.relative_to(cost.ROOT).as_posix()
+    expected_repo_inputs = {
+        **{p.relative_to(cost.ROOT).as_posix(): h for p, h in deck_solve.solve_code_pins().items()},
+        stack_rel: plan_doc["inputs_sha256"][stack_rel],
+    }
+    for rel, digest in expected_repo_inputs.items():
+        if v1_inputs.get(rel) != digest:
+            raise ValueError(f"solve input {rel} hash differs from v1 record key; container resume would fail")
+
+    v1_units = v1_record.get("units", {})
+    pilot_units = {}
+    for name in deck_solve.PILOT_UNITS:
+        if name not in v1_units or v1_units[name].get("state") != "done":
+            raise ValueError(f"v1 pilot unit {name!r} is not completed")
+        deck_solve.verify_unit_output(v1_dir, name, plan_doc["units"][name], v1_units[name], sites, dies)
+        src = v1_dir / v1_units[name]["site_file"]
+        dst = out / v1_units[name]["site_file"]
+        expected_sha = v1_units[name]["site_sha256"]
+        if dst.exists():
+            if manifest.file_sha256(dst) != expected_sha:
+                raise FileExistsError(f"existing {dst} hash disagrees with v1 pilot unit {name}")
+        else:
+            with TemporaryDirectory(prefix=f".adopt-{name}-", dir=out) as scratch:
+                staged = Path(scratch) / dst.name
+                shutil.copyfile(src, staged)
+                if manifest.file_sha256(staged) != expected_sha:
+                    raise ValueError(f"copied {name} SHA-256 disagrees with v1")
+                staged.replace(dst)
+        pilot_units[name] = v1_units[name]
+
+    # Inherit v1's container key (including /opt/3d-ice/* pins and Linux runtime) and swap only the v2 freeze pins.
+    v2_record = {
+        "key": {**v1_key, "freeze_sha256": freeze_sha, "plants_sha256": freeze_doc["plants_sha256"]},
+        "units": pilot_units,
+        "complete": False,
+        "wall_s": v1_record["wall_s"],
+        "peak_ram_bytes": v1_record["peak_ram_bytes"],
+        "peak_ram_source": v1_record["peak_ram_source"],
+    }
+    record_path = out / deck_solve.RECORD_FILE
+    if record_path.exists():
+        if json.loads(record_path.read_bytes()) != v2_record:
+            raise FileExistsError(f"{record_path} already exists with different state; refusing to overwrite")
+    else:
+        deck_solve.write_json_atomic(v2_record, record_path)
+
+    if not (out / deck_solve.PILOT_RECEIPT_FILE).is_file():
+        deck_solve.write_pilot_receipt(out)
+    receipt = deck_solve.verify_pilot_receipt(out, plan_doc, plan_sha, freeze_doc, freeze_sha, pilot_units, sites, dies)
+    return v2_record, receipt
+
+
+def _pearson_centered(x, y):
+    if x.size < 2 or float(np.min(x)) == float(np.max(x)) or float(np.min(y)) == float(np.max(y)):
+        return None
+    xc = x - x.mean()
+    yc = y - y.mean()
+    nx = float(np.linalg.norm(xc))
+    ny = float(np.linalg.norm(yc))
+    if nx == 0.0 or ny == 0.0 or not (math.isfinite(nx) and math.isfinite(ny)):
+        return None
+    r = float(np.dot(xc, yc) / (nx * ny))
+    return r if math.isfinite(r) else None
+
+
+def residual_diagnostics(R, q, full_plant, *, max_lag=DIAG_MAX_LAG, alpha=DIAG_ALPHA):
+    """L87 deck residual autocorrelation (lags 1..max_lag) and driven-input correlation (lags 0..max_lag)."""
+    R = np.asarray(R, dtype=np.float64)
+    q = np.asarray(q, dtype=np.float64)
+    n_slots, n_sites, n_dirs = R.shape
+    predicted = full_plant.markov(n_slots).cumsum(axis=0)[:, :, :n_dirs] * q
+    resid = R - predicted  # observed minus predicted (step-deck.md)
+
+    ac_entries, ic_entries = [], []
+    ac_unavail = ic_unavail = zero_lag_unavail = 0
+    for j in range(n_dirs):
+        for s in range(n_sites):
+            e = resid[:, s, j]
+            for lag in range(1, max_lag + 1):
+                r = _pearson_centered(e[lag:], e[:-lag])
+                if r is None:
+                    ac_unavail += 1
+                else:
+                    ac_entries.append((j, s, lag, n_slots - lag, r))
+            for lag in range(max_lag + 1):
+                # Preamble increments are 0; hold increments are q[j]. lag=0 is constant and marked unavailable.
+                u_lag = np.empty(n_slots, dtype=np.float64)
+                u_lag[:lag] = 0.0
+                u_lag[lag:] = q[j]
+                r = _pearson_centered(e, u_lag)
+                if r is None:
+                    ic_unavail += 1
+                    if lag == 0:
+                        zero_lag_unavail += 1
+                else:
+                    ic_entries.append((j, s, lag, n_slots, r))
+
+    m_total = len(ac_entries) + len(ic_entries)
+    alpha_half = alpha / (2 * m_total) if m_total > 0 else None
+    z_crit = float(stats.norm.isf(alpha_half)) if alpha_half is not None else None
+    t_crit = float(stats.t.isf(alpha_half, df=n_slots - 2)) if alpha_half is not None else None
+    ic_band = float(t_crit / math.sqrt(t_crit**2 + n_slots - 2)) if t_crit is not None else None
+
+    def _summarize(entries, band_for_n):
+        by_dir = {}
+        overall_max = None
+        total_exc = 0
+        bands = []
+        for j in range(n_dirs):
+            sub = [row for row in entries if row[0] == j]
+            exc = 0
+            best = None
+            rs = []
+            for _, s, lag, n, r in sub:
+                b = band_for_n(n)
+                bands.append(b)
+                rs.append(r)
+                exceeded = abs(r) > b
+                if exceeded:
+                    exc += 1
+                if best is None or abs(r) > abs(best["r"]):
+                    best = {"r": r, "direction": j, "site": s, "lag": lag, "n": n, "band": b, "exceeded": exceeded}
+            total_exc += exc
+            if best is not None and (overall_max is None or abs(best["r"]) > abs(overall_max["r"])):
+                overall_max = best
+            by_dir[str(j)] = {
+                "computable": len(sub),
+                "exceedances": exc,
+                "min_r": min(rs) if rs else None,
+                "max_r": max(rs) if rs else None,
+                "max_abs": best,
+            }
+        return {
+            "computable": len(entries),
+            "exceedances": total_exc,
+            "band_range": [min(bands), max(bands)] if bands else None,
+            "max_abs": overall_max,
+            "by_direction": by_dir,
+        }
+
+    ac_summary = _summarize(ac_entries, lambda n: float(z_crit / math.sqrt(n)))
+    ic_summary = _summarize(ic_entries, lambda _n: ic_band)
+    return {
+        "max_lag": max_lag,
+        "family_alpha": alpha,
+        "computable_M": m_total,
+        "bonferroni_two_sided_alpha": (alpha / m_total) if m_total > 0 else None,
+        "unavailable": {
+            "total": ac_unavail + ic_unavail,
+            "autocorr": ac_unavail,
+            "input_corr": ic_unavail,
+            "zero_lag_input": zero_lag_unavail,
+        },
+        "autocorr": {**ac_summary, "unavailable": ac_unavail},
+        "input_corr": {**ic_summary, "unavailable": ic_unavail, "band": ic_band},
+        "total_exceedances": ac_summary["exceedances"] + ic_summary["exceedances"],
+        "vetoes_adequacy": False,
+    }
+
+
+def _full_cost_summary(record, units_rec):
+    unit_costs = {}
+    wall_ok = scratch_ok = True
+    ram_values = []
+    container_peak = record.get("peak_ram_bytes")
+    if isinstance(container_peak, (int, float)) and not isinstance(container_peak, bool) and np.isfinite(container_peak):
+        ram_values.append(int(container_peak))
+
+    total_wall = 0.0
+    for name in deck_solve.UNIT_NAMES:
+        u = units_rec[name]
+        wall_s = u.get("elapsed_s")
+        scratch = u.get("scratch_peak_bytes")
+        attempts = u.get("attempts") or []
+        attempt_ram = attempts[-1].get("peak_ram_bytes") if attempts else None
+        if isinstance(attempt_ram, (int, float)) and not isinstance(attempt_ram, bool) and np.isfinite(attempt_ram):
+            ram_values.append(int(attempt_ram))
+        valid_wall = isinstance(wall_s, (int, float)) and not isinstance(wall_s, bool) and np.isfinite(wall_s) and wall_s >= 0
+        valid_scratch = isinstance(scratch, (int, float)) and not isinstance(scratch, bool) and np.isfinite(scratch) and scratch >= 0
+        if valid_wall:
+            total_wall += float(wall_s)
+        u_wall_ok = bool(valid_wall and float(wall_s) <= deck_solve.MAX_UNIT_WALL_S)
+        u_scratch_ok = bool(valid_scratch and int(scratch) <= deck_solve.MAX_UNIT_SCRATCH_BYTES)
+        wall_ok = wall_ok and u_wall_ok
+        scratch_ok = scratch_ok and u_scratch_ok
+        unit_costs[name] = {
+            "wall_s": float(wall_s) if valid_wall else None,
+            "conversion_s": float(u["conversion_s"]) if "conversion_s" in u else None,
+            "solve_s": float(u["solve_s"]) if "solve_s" in u else None,
+            "parse_s": float(u["parse_s"]) if "parse_s" in u else None,
+            "scratch_peak_bytes": int(scratch) if valid_scratch else None,
+            "retained_site_bytes": int(u["retained_site_bytes"]) if "retained_site_bytes" in u else None,
+            "peak_ram_bytes": int(attempt_ram) if isinstance(attempt_ram, (int, float)) and not isinstance(attempt_ram, bool) else None,
+            "wall_ok": u_wall_ok,
+            "scratch_ok": u_scratch_ok,
+        }
+
+    peak_ram = max(ram_values) if ram_values else None
+    ram_ok = bool(peak_ram is not None and 0 <= peak_ram <= deck_solve.MAX_CONTAINER_PEAK_RAM_BYTES)
+    cost_ok = bool(wall_ok and scratch_ok and ram_ok)
+    return cost_ok, {
+        "units": unit_costs,
+        "sum_unit_wall_s": total_wall,
+        "record_wall_s": float(record["wall_s"]) if "wall_s" in record else None,
+        "peak_ram_bytes": peak_ram,
+        "ram_ok": ram_ok,
+        "limits": {
+            "max_unit_wall_s": float(deck_solve.MAX_UNIT_WALL_S),
+            "max_container_peak_ram_bytes": int(deck_solve.MAX_CONTAINER_PEAK_RAM_BYTES),
+            "max_unit_scratch_bytes": int(deck_solve.MAX_UNIT_SCRATCH_BYTES),
+        },
+        "pass": cost_ok,
+    }
+
+
+def score(
     out,
     *,
     v1_dir=DEFAULT_V1_DIR,
-    p0_sha=None,
-    d_sha=None,
-    preamble_slots=None,
-    step_slots=None,
+    truth_record_path=None,
+    truth_record_sha=None,
+    truth_dir=None,
     preamble_record_path=None,
     preamble_record_sha=None,
     steady_path=None,
-    max_unit_wall_s=deck_solve.MAX_UNIT_WALL_S,
-    max_peak_ram_bytes=deck_solve.MAX_CONTAINER_PEAK_RAM_BYTES,
-    max_unit_scratch_bytes=deck_solve.MAX_UNIT_SCRATCH_BYTES,
 ):
-    """Re-score v1's measured ref and d4 units (by SHA-256, no new solves) against the v2 freeze."""
+    """Score a completed 6-unit step-deck directory (directions 0..4) and write `deck_receipt.json`."""
     start = perf_counter()
-    out = Path(out)
-    v1_dir = Path(v1_dir)
-    plan_doc, plan_sha, _, sites, dies, _ = deck_solve.load_plan(
-        out, p0_sha=p0_sha, d_sha=d_sha, preamble_slots=preamble_slots, step_slots=step_slots
-    )
-    v1_plan_doc, v1_plan_sha, _, _, _, _ = deck_solve.load_plan(
-        v1_dir, p0_sha=p0_sha, d_sha=d_sha, preamble_slots=preamble_slots, step_slots=step_slots
-    )
-    if plan_sha != v1_plan_sha or plan_doc["loads_sha256"] != v1_plan_doc["loads_sha256"]:
-        raise ValueError("v2 plan.json or loads.npz differs from v1; refusing to reuse v1 pilot solves")
+    out, v1_dir = Path(out), Path(v1_dir)
+    plan_doc, plan_sha, _, sites, dies, _ = deck_solve.load_plan(out)
+    freeze_doc, freeze_sha, full_plant, reduced_plant, _ = deck_solve.load_freeze(out)
 
-    freeze_doc, freeze_sha, full_plant, reduced_plant, _ = deck_solve.load_freeze(out, p0_sha=p0_sha, d_sha=d_sha)
-    v1_record_path = v1_dir / deck_solve.RECORD_FILE
-    v1_record_bytes = v1_record_path.read_bytes()
-    v1_record_sha = sha256(v1_record_bytes).hexdigest()
-    v1_record = json.loads(v1_record_bytes)
-    rec_key = v1_record.get("key", {})
-    if rec_key.get("plan_sha256") != v1_plan_sha or rec_key.get("loads_sha256") != v1_plan_doc["loads_sha256"]:
-        raise ValueError("v1 record.json key does not match pinned plan.json and loads.npz")
+    record_bytes = (out / deck_solve.RECORD_FILE).read_bytes()
+    record_sha = sha256(record_bytes).hexdigest()
+    record = json.loads(record_bytes)
+    rec_key = record.get("key", {})
+    units_rec = record.get("units", {})
+    if (
+        record.get("complete") is not True
+        or rec_key.get("plan_sha256") != plan_sha
+        or rec_key.get("loads_sha256") != plan_doc["loads_sha256"]
+        or rec_key.get("freeze_sha256") != freeze_sha
+        or rec_key.get("plants_sha256") != freeze_doc["plants_sha256"]
+        or set(units_rec) != set(deck_solve.UNIT_NAMES)
+        or any(units_rec[n].get("state") != "done" for n in deck_solve.UNIT_NAMES)
+    ):
+        raise ValueError("record.json is incomplete or disagrees with current plan/freeze/units")
 
-    units_rec = v1_record.get("units", {})
-    for name in deck_solve.PILOT_UNITS:
-        if name not in units_rec or units_rec[name].get("state") != "done":
-            raise ValueError(f"v1 pilot unit {name!r} is not completed")
-
-    ref_temps = deck_solve.verify_unit_output(v1_dir, "ref", plan_doc["units"]["ref"], units_rec["ref"], sites, dies)
-    d4_temps = deck_solve.verify_unit_output(v1_dir, "d4", plan_doc["units"]["d4"], units_rec["d4"], sites, dies)
+    temps = {
+        name: deck_solve.verify_unit_output(out, name, plan_doc["units"][name], units_rec[name], sites, dies)
+        for name in deck_solve.UNIT_NAMES
+    }
     preamble_rows = plan_doc["preamble_slots"] * GRID.m
-    if preamble_rows <= 0 or ref_temps.size == 0 or d4_temps.size == 0:
-        raise ValueError("pilot preamble rows and site arrays must be non-empty")
+    ref_temps = temps["ref"]
+    preamble_exact_by_unit = {
+        f"d{j}": bool(np.array_equal(temps[f"d{j}"][:preamble_rows], ref_temps[:preamble_rows])) for j in range(5)
+    }
+    preamble_exact = all(preamble_exact_by_unit.values())
 
-    preamble_exact = bool(np.array_equal(d4_temps[:preamble_rows], ref_temps[:preamble_rows]))
-    response_r = deck_score.response(d4_temps, ref_temps, plan_doc["ambient_K"])
-    q4 = plan_doc["units"]["d4"]["q_W"]
-    scored = deck_score.score(response_r[:, :, None], [q4], (4,), full_plant, reduced_plant)
+    dirs = (0, 1, 2, 3, 4)
+    q = [plan_doc["units"][f"d{j}"]["q_W"] for j in dirs]
+    response_r = np.stack([deck_score.response(temps[f"d{j}"], ref_temps, plan_doc["ambient_K"]) for j in dirs], axis=2)
+    scored = deck_score.score(response_r, q, dirs, full_plant, reduced_plant)
 
     steady, handoff, preamble_sha, steady_sha = deck_solve._load_preamble_baseline(
         plan_doc,
@@ -471,59 +669,60 @@ def write_pilot_receipt(
         steady_path=steady_path,
     )
     absolute = deck_score.absolute_check(ref_temps, steady, handoff)
-    cost_ok, cost_summary = deck_solve._pilot_cost_summary(
-        v1_record,
-        units_rec,
-        max_unit_wall_s=max_unit_wall_s,
-        max_peak_ram_bytes=max_peak_ram_bytes,
-        max_unit_scratch_bytes=max_unit_scratch_bytes,
-    )
-    verdict = deck_score.pilot_verdict(scored, absolute, cost_ok)
-    measured_valid = bool(scored["measured_valid"])
-    control_fails = bool(scored["control_fails"])
-    deck_pass = bool(scored["deck_pass"])
-    absolute_pass = bool(absolute["pass"])
+    diag = residual_diagnostics(response_r, q, full_plant)
+    cost_ok, cost_summary = _full_cost_summary(record, units_rec)
 
+    # Full-workload train RMSE on the 12 real train programs (step-deck.md <= 0.1 K limit), v2 vs v1.
+    _, _, _, _, _, _, _, _, _, _, traces, _ = _load_train_context(
+        truth_record_path=truth_record_path, truth_record_sha=truth_record_sha, truth_dir=truth_dir
+    )
+    train_progs = sorted(traces)
+    trace_list = [traces[p] for p in train_progs]
+    _, v1_freeze_sha, v1_full_plant, _, _ = deck_solve.load_freeze(v1_dir)
+    v2_train_rmse = direct_probe.prediction_rmse(full_plant, trace_list)
+    v1_train_rmse = direct_probe.prediction_rmse(v1_full_plant, trace_list)
+    train_rmse_pass = bool(math.isfinite(v2_train_rmse) and v2_train_rmse <= deck_score.LIMIT_K)
+    train_rmse = {
+        "v2_K": v2_train_rmse,
+        "v1_K": v1_train_rmse,
+        "limit_K": deck_score.LIMIT_K,
+        "pass": train_rmse_pass,
+        "v1_freeze_sha256": v1_freeze_sha,
+        "train_programs": train_progs,
+        "v2_by_program_K": {p: direct_probe.prediction_rmse(full_plant, [traces[p]]) for p in train_progs},
+        "v1_by_program_K": {p: direct_probe.prediction_rmse(v1_full_plant, [traces[p]]) for p in train_progs},
+    }
+
+    measured_valid = bool(scored["measured_valid"])
+    deck_pass = bool(scored["deck_pass"])
+    control_fails = bool(scored["control_fails"])
+    absolute_pass = bool(absolute["pass"])
     receipt = {
         "plan_sha256": plan_sha,
         "freeze_sha256": freeze_sha,
         "plants_sha256": freeze_doc["plants_sha256"],
-        "reused_pilot_dir": v1_dir.resolve().relative_to(cost.ROOT).as_posix()
-        if v1_dir.resolve().is_relative_to(cost.ROOT)
-        else v1_dir.as_posix(),
-        "reused_record_sha256": v1_record_sha,
-        "ref_site_sha256": units_rec["ref"]["site_sha256"],
-        "d4_site_sha256": units_rec["d4"]["site_sha256"],
+        "record_sha256": record_sha,
+        "unit_site_sha256": {name: units_rec[name]["site_sha256"] for name in deck_solve.UNIT_NAMES},
         "preamble_record_sha256": preamble_sha,
         "steady_sha256": steady_sha,
         "preamble_rows": preamble_rows,
         "preamble_exact": preamble_exact,
-        "verdict": verdict,
-        "proceed": bool(verdict["proceed"]),
-        "reasons": list(verdict["reasons"]),
-        "d4_gain_rel": float(scored["model"]["settled_gain"]["by_direction"]["4"]),
-        "d4_agreement_256": float(scored["model"]["agreement"]["256"]["by_direction"]["4"]),
-        "d4_agreement_512": float(scored["model"]["agreement"]["512"]["by_direction"]["4"]),
+        "preamble_exact_by_unit": preamble_exact_by_unit,
         "measured_valid": measured_valid,
-        "control_fails": control_fails,
         "deck_pass": deck_pass,
+        "control_fails": control_fails,
         "absolute_pass": absolute_pass,
+        "train_rmse_pass": train_rmse_pass,
         "cost_ok": cost_ok,
-        "cost_summary": cost_summary,
-        "pass": bool(
-            preamble_exact
-            and verdict["proceed"]
-            and measured_valid
-            and control_fails
-            and deck_pass
-            and absolute_pass
-            and cost_ok
-        ),
+        "pass": bool(preamble_exact and measured_valid and deck_pass and control_fails and absolute_pass and train_rmse_pass),
+        "train_rmse": deck_solve._json_safe(train_rmse),
         "scored": deck_solve._json_safe(scored),
         "absolute": deck_solve._json_safe(absolute),
+        "residual_diagnostics": deck_solve._json_safe(diag),
+        "cost_summary": deck_solve._json_safe(cost_summary),
         "wall_s": perf_counter() - start,
     }
-    deck_solve.write_json_atomic(receipt, out / deck_solve.PILOT_RECEIPT_FILE)
+    deck_solve.write_json_atomic(receipt, out / DECK_RECEIPT_FILE)
     return receipt
 
 
@@ -536,48 +735,48 @@ def main(argv=None):
     p_freeze.add_argument("--stim-dir", type=Path, default=DEFAULT_STIM_DIR)
     p_freeze.add_argument("--v1-dir", type=Path, default=DEFAULT_V1_DIR)
 
-    p_pilot = sub.add_parser("pilot-receipt", help="re-score v1 measured ref/d4 against the v2 freeze")
-    p_pilot.add_argument("out", type=Path, help="step-deck-v2 directory")
-    p_pilot.add_argument("--v1-dir", type=Path, default=DEFAULT_V1_DIR)
+    p_adopt = sub.add_parser("adopt-pilot", help="adopt verified v1 ref/d4 into a frozen v2 dir for d0-d3 resume")
+    p_adopt.add_argument("out", type=Path, help="frozen step-deck-v2 directory")
+    p_adopt.add_argument("--v1-dir", type=Path, default=DEFAULT_V1_DIR)
+
+    p_score = sub.add_parser("score", help="score all 5 directions of a completed step-deck dir and write deck_receipt.json")
+    p_score.add_argument("out", type=Path, help="completed step-deck-v2 directory")
+    p_score.add_argument("--v1-dir", type=Path, default=DEFAULT_V1_DIR)
 
     args = parser.parse_args(argv)
     if args.stage == "freeze":
         doc = freeze(args.out, stim_dir=args.stim_dir, v1_dir=args.v1_dir)
-        print(
-            json.dumps(
-                {
-                    "out": str(args.out),
-                    "plan_sha256": doc["plan_sha256"],
-                    "loads_sha256": doc["loads_sha256"],
-                    "plants_sha256": doc["plants_sha256"],
-                    "full_C_sha256": doc["full_C_sha256"],
-                    "reduced_C_sha256": doc["reduced_C_sha256"],
-                    "real_max_gain_change": doc["loo"]["real_max_gain_change"],
-                    "stimulus_max_gain_change": doc["loo"]["stimulus_max_gain_change"],
-                    "wall_s": round(doc["wall_s"], 3),
-                },
-                indent=2,
-            )
-        )
+        out_summary = {
+            "out": str(args.out),
+            "plan_sha256": doc["plan_sha256"],
+            "plants_sha256": doc["plants_sha256"],
+            "real_max_gain_change": doc["loo"]["real_max_gain_change"],
+            "wall_s": round(doc["wall_s"], 3),
+        }
+    elif args.stage == "adopt-pilot":
+        record, receipt = adopt_pilot(args.out, v1_dir=args.v1_dir)
+        out_summary = {
+            "out": str(args.out),
+            "adopted_units": sorted(record["units"]),
+            "complete": record["complete"],
+            "pilot_pass": receipt["pass"],
+            "freeze_sha256": record["key"]["freeze_sha256"],
+        }
     else:
-        receipt = write_pilot_receipt(args.out, v1_dir=args.v1_dir)
-        print(
-            json.dumps(
-                {
-                    "out": str(args.out),
-                    "pass": receipt["pass"],
-                    "verdict": receipt["verdict"],
-                    "d4_gain_rel": receipt["d4_gain_rel"],
-                    "d4_agreement_256": receipt["d4_agreement_256"],
-                    "d4_agreement_512": receipt["d4_agreement_512"],
-                    "control_fails": receipt["control_fails"],
-                    "control_settled_gain": receipt["scored"]["control"]["settled_gain"]["by_direction"]["4"],
-                    "control_rmse_final_K": receipt["scored"]["control"]["rmse_final_K"]["by_direction"]["4"],
-                    "wall_s": round(receipt["wall_s"], 3),
-                },
-                indent=2,
-            )
-        )
+        receipt = score(args.out, v1_dir=args.v1_dir)
+        out_summary = {
+            "out": str(args.out),
+            "pass": receipt["pass"],
+            "deck_pass": receipt["deck_pass"],
+            "control_fails": receipt["control_fails"],
+            "absolute_pass": receipt["absolute_pass"],
+            "train_rmse_v2_K": receipt["train_rmse"]["v2_K"],
+            "train_rmse_v1_K": receipt["train_rmse"]["v1_K"],
+            "settled_gain_pooled": receipt["scored"]["model"]["settled_gain"]["pooled"],
+            "residual_exceedances": receipt["residual_diagnostics"]["total_exceedances"],
+            "wall_s": round(receipt["wall_s"], 3),
+        }
+    print(json.dumps(out_summary, indent=2))
 
 
 if __name__ == "__main__":
