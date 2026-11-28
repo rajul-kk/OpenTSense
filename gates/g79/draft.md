@@ -259,6 +259,24 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
   6. **Cost (prior, measure on the first unit).** 6 × 1,660 slots at 0.41 s per slot comes to about 68 min. The peak
      is about 1.6 GB (the v1 pilot units: 441–444 s, 1.55 GB, `dry/deck-pilot-v1.md`). It runs under the heavy slot in
      the pinned G94 image.
+- **Amendment 3: reported activity-channel arms (22 Nov 2026, agent; owner "go ahead and run it" on the proposal to
+  compare activity channels; before any bar, before any arm runs).** Reason: the gated comparison fixes one channel
+  (rail at 2%), so the gate says nothing about how much a better activity channel would help. These arms are
+  **reported only**; the gated arms, channel, bar and decision rule are unchanged.
+  1. **Rail-noise sweep.** The quasi-static and Kalman arms rerun with the rail error at 0, 1, 5 and 10% of the slot
+     total (2% is the gated arm), same draws and child streams, the estimators told the matching error.
+  2. **Oracle regional channel.** Each slot observes the true power of each of the 16 G81b placement regions of the
+     buried die (the same 4 × 4 grid as G84's region shares), with Gaussian error at 0 and 2% of each region's value.
+     This is an upper bound on any on-chip meter at that resolution, not a meter.
+  3. **Imported-meter regional channel (only if G79p reaches a cal error model).** The regional channel with the
+     error model G79p measures on held-out cal OpenSTA windows (per-region bias, spread, cross-region covariance),
+     drawn from its own child stream. The meter itself is not run over the dense timelines: between OpenSTA windows
+     the truth is G84's toggle-scaled model, so a toggle meter scored against it would be circular
+     (`../g79p/draft.md`, "Coverage limit").
+  4. **Cost.** These arms reuse the truth temperature traces; no new thermal solves. Filter and estimator time only,
+     to be measured on the first arm.
+  5. **Reading.** Ranked by held-out buried-bin power RMSE with paired differences against the gated rail-2% arm.
+     None of these can change the verdict.
 - **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
 
 ## Lints checked · A1–A25
