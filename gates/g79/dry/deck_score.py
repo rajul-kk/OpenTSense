@@ -41,13 +41,16 @@ def train_traces(plan, workloads, raw, ambient_K, power_ref, prior, prefix=PREAM
     return traces, sensor_ref
 
 
-def freeze_plants(traces, raw, ambient_K, prefix=PREAMBLE_SLOTS):
+def freeze_plants(traces, raw, ambient_K, prefix=PREAMBLE_SLOTS, *, extra_readout_traces=None):
     """Full four-mode plant at the recorded rule poles, and the control without tau1."""
     train = sorted(traces)
     tau1, tau_range = direct_probe.preamble_tau_s(raw, train, ambient_K, prefix, GRID)
     poles = direct_probe.rule_poles(tau1, GRID.dt)
-    full = direct_probe.fit_plant([traces[p] for p in train], poles, GRID.dt)
-    reduced = direct_probe.fit_plant([traces[p] for p in train], poles[:3], GRID.dt)
+    fit_traces = [traces[p] for p in train]
+    if extra_readout_traces is not None:
+        fit_traces.extend(extra_readout_traces)
+    full = direct_probe.fit_plant(fit_traces, poles, GRID.dt)
+    reduced = direct_probe.fit_plant(fit_traces, poles[:3], GRID.dt)
     return {"tau1_s": tau1, "tau1_range_s": tau_range, "poles_s": list(poles), "full": full, "reduced": reduced}
 
 
