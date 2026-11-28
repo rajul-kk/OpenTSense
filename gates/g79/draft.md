@@ -220,6 +220,45 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
     the fitted decay and validate nothing. A tuning probe on the exploratory plant found interior tau but one
     quasi-static fold (`xgboost`) at the rail-only limit (`adequacy-v2.md` section 2, not yet a scripted record);
     floor-v3 records the retuning.
+- **Amendment 2: exciting train stimuli (22 Nov 2026, agent; owner delegated the choice: "do your recoms"; before any
+  bar).** Reason: the step-deck pilot vetoed the frozen plant on direction 4's gain (`dry/deck-pilot-v1.md`). A
+  solver-free probe on the pinned train traces ([dry/record/excite-probe-v3.json](dry/record/excite-probe-v3.json);
+  v1 and v2 are kept, see the script's docstring) shows that the real train inputs leave **every** direction's DC
+  gain poorly determined, not only direction 4. Dropping one train program changes a direction's gain vector by
+  40–217% of its norm (`loo_max_gain_change`). The slowest mode's regressor is nearly collinear with the faster
+  ones (uncentred variance inflation 36–68,704, `slow_mode_vif`). A planted plant with the frozen structure,
+  refitted from the real train inputs alone, misses the DC gains by 8–46% (`designs[0]`). Option 2 is chosen over scoring a subspace (option 1), which would leave the same weakness in the
+  four other directions, and over regularising (option 3), which would hide it. What changes:
+  1. **Stimulus units (new train-side solves).** Six units, seeds 100–105, each with the 620-slot train preamble and
+     then 1,040 slots of stimulus. In each direction the level is one of {−a, 0, +a}, with
+     a = 0.5 × |deck q| (0.015, 0.04, 0.045, 0.0325, 0.0325 W). Each level is held for a uniform random dwell of
+     160–520 slots (80–260 ms, about 2–6 tau1), drawn independently per direction. A level change is accepted only
+     if every buried bin stays nonnegative; the top die stays fixed (`excite_probe.dwell_stimulus`). At 0.75 |q| that
+     check pinned directions 2 and 4 at zero for whole units (record v2), hence 0.5. These are not the deck's inputs:
+     the deck holds one direction at |q| for 520 slots, while the stimuli move all directions together on random
+     dwells at 0.5 |q|. The sequences are hashed in the probe record (`designs[3].stimulus_sha256`); the solver units
+     must reproduce those hashes.
+  2. **Consumers.** Stimulus traces enter only the readout fits of the full and reduced plants. P0 and D (pins
+     `8c825afb…`, `e32301c7…`), the tau1 rule, `sensor_ref`, the coefficient process prior and all cal tuning stay
+     on the 12 real train programs. In the leave-one-out check, each real program is left out once with the
+     stimulus units always in training. Leaving out each stimulus unit once is reported only.
+  3. **Excitation criterion, checked on the generated sequences before solving.** In every unit, every direction is
+     nonzero for at least 10% of the stimulus slots. Planted recovery must miss every direction's DC gain by at most
+     5%. Here planted recovery means truth A, the v1 frozen readout, refitted from the real train inputs plus all six
+     units at 0.1 K noise, taking the median over noise seeds 1000–1004. The six-unit row gives a minimum nonzero
+     share of 0.14–0.38 per direction (`unit_nonzero_share`) and misses of 0.3–3.0% (`designs[3]`), with the lowest
+     bin at 0.44 mW. As a stress row, not a criterion: with 20% of each gain moved into an unmodelled 3·tau1 mode,
+     the misses are 5.6–11.2%. With four units, direction 3 misses by 27% in that stress row, so six are used. The
+     deck is what tests structure.
+  4. **Re-freeze and re-pilot.** Freeze into a new `runs/step-deck-v2` and keep v1. The deck plan depends only on P0,
+     D and q, so v2's `plan.json` and loads must hash equal to v1's. The measured `ref` and `d4` units are then
+     reused by sha256 and re-scored against the v2 freeze, with no new deck solves, the same receipt rule and the
+     same limits. A plan hash mismatch stops the re-pilot until it is explained.
+  5. **Stop rule.** If pilot v2 vetoes, no third stimulus design is tried. The choice goes back to the owner between
+     option 1 and option 3.
+  6. **Cost (prior, measure on the first unit).** 6 × 1,660 slots at 0.41 s per slot comes to about 68 min. The peak
+     is about 1.6 GB (the v1 pilot units: 441–444 s, 1.55 GB, `dry/deck-pilot-v1.md`). It runs under the heavy slot in
+     the pinned G94 image.
 - **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
 
 ## Lints checked · A1–A25
