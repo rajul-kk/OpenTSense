@@ -273,6 +273,8 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
      drawn from its own child stream. The meter itself is not run over the dense timelines: between OpenSTA windows
      the truth is G84's toggle-scaled model, so a toggle meter scored against it would be circular
      (`../g79p/draft.md`, "Coverage limit").
+     *23 Nov 2026 (owner "drop it"): arm 3 dropped with G79p; its dry meter matched but did not beat the regional
+     toggle counters (`../g79p/dry/record/README.md`). Arms 1, 2 and 4-5 stand.*
   4. **Cost.** These arms reuse the truth temperature traces; no new thermal solves. Filter and estimator time only,
      to be measured on the first arm.
   5. **Reading.** Ranked by held-out buried-bin power RMSE with paired differences against the gated rail-2% arm.
