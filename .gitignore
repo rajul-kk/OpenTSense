@@ -39,3 +39,6 @@ gates/g106/dry/profiles/*.log
 gates/g106/dry/profiles/scores_v*.json
 !gates/g93/dry/floor_image*/
 gates/g93/dry/floor_image*.log
+# G79p raw extraction (toggles, labels, per-window cache) and job logs stay local; the record keeps the manifest
+gates/g79p/dry/extract-*/
+gates/g79p/dry/*.log
