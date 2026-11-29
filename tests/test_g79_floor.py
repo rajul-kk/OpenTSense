@@ -2,9 +2,16 @@
 
 import numpy as np
 import pytest
+from scipy import stats
 
-from gates.g79.dry import floor
-from opentsense.estimate.dynamic import Plant, PowerPrior, era
+from gates.g79.dry import floor, floor_v3
+from opentsense.estimate.dynamic import (
+    KalmanEstimator,
+    Plant,
+    PowerPrior,
+    QuasiStaticEstimator,
+    era,
+)
 from opentsense.estimate.trace import sample_temperature
 
 
@@ -158,3 +165,166 @@ def test_adequacy_flags_a_short_horizon_on_the_same_known_plant(horizon, expecte
             "all_cal": interior, "fold": {**interior, "kalman_tau_s": .001},
         }, grids, long_horizon=120)
         assert not changed["pass"] and changed["grid_edges"]["fold"] == ["kalman_tau_s"]
+
+
+def test_cal_residual_diagnostics_counts_bands_and_unavailable():
+    plant = Plant(np.array([[0.8]]), np.array([[0.2]]), np.array([[1.0], [2.0]]))
+    rng = np.random.default_rng(101)
+    u = rng.normal(size=(80, 1))
+    clean = plant.simulate(u)
+
+    # Exact zero residual -> all correlations unavailable.
+    zero = floor_v3.cal_residual_diagnostics(plant, {"p1": u}, {"p1": clean}, ["p1"], max_lag=10)
+    assert zero["computable_M"] == 0 and zero["total_exceedances"] == 0 and zero["vetoes_adequacy"] is False
+
+    # Structured residual -> exact M = 2*(10 autocorr + 11 input corr) = 42, bands match Bonferroni 99%.
+    t = np.arange(80, dtype=float)[:, None]
+    pert = 0.05 * np.sin(2 * np.pi * t / 12.0) + 0.02 * u
+    diag = floor_v3.cal_residual_diagnostics(plant, {"p1": u}, {"p1": clean + pert}, ["p1"], max_lag=10)
+    assert diag["computable_M"] == 42
+    assert diag["unavailable"]["total"] == 0
+    alpha_half = 0.01 / (2 * 42)
+    z_crit = float(stats.norm.isf(alpha_half))
+    assert diag["autocorr"]["band_range"][0] == pytest.approx(z_crit / np.sqrt(79), rel=1e-12)
+    assert diag["autocorr"]["band_range"][1] == pytest.approx(z_crit / np.sqrt(70), rel=1e-12)
+    assert diag["autocorr"]["exceedances"] > 0
+
+
+def test_filter_consistency_nis_nees_and_modal_parsimony():
+    # Known 1-input, 2-site plant with exact Gaussian observations -> NIS (d=3) and NEES (d=1) are finite and in range.
+    plant = Plant(np.array([[0.85]]), np.array([[0.15]]), np.array([[1.0], [0.5]]))
+    prior = PowerPrior(np.array([[0.0], [1.0]]), np.array([0.0]), np.array([[0.25]]), float(np.exp(-floor.GRID.dt / 0.02)))
+    rail_rows = np.array([[1.0, 0.0], [0.0, 1.0]])
+    kal = KalmanEstimator(plant, prior, 0.1, rail_rows)
+    qs = QuasiStaticEstimator(plant, prior, 1.0, rail_rows)
+    rng = np.random.default_rng(7)
+    n_slots = 40
+    c_true = rng.normal(0.0, 0.5, size=(n_slots, 1))
+    y = plant.simulate(c_true) + rng.normal(0.0, 0.1, size=(n_slots, 2))
+    rail = np.column_stack([rng.normal(0.0, 0.05, n_slots), c_true[:, 0] + rng.normal(0.0, 0.05, n_slots)])
+    rail_std = np.full((n_slots, 2), 0.05)
+    mask = np.arange(n_slots) >= 10
+    k_nis, k_nees, k_par = floor_v3._run_arm_consistency(kal, (y, rail, rail_std), c_true, mask)
+    q_nis, q_nees, q_par = floor_v3._run_arm_consistency(qs, (y, rail, rail_std), c_true, mask)
+    assert k_par["max_abs_coeff_diff"] == 0.0 and q_par["max_abs_coeff_diff"] == 0.0
+    assert k_par["obs_dim"] == 4 and q_par["obs_dim"] == 4
+    assert len(k_nis) == len(k_nees) == len(q_nis) == len(q_nees) == 30
+    assert all(v is not None and v >= 0 for v in k_nis + k_nees + q_nis + q_nees)
+    summ = floor_v3._summarize_chi2({"cal-a": [k_nis, k_nis]}, dim_d=4, n_seeds=2)
+    assert summ["band_95_individual"] == pytest.approx([stats.chi2.ppf(0.025, 4), stats.chi2.ppf(0.975, 4)])
+    assert summ["band_95_slot_mean"] == pytest.approx([stats.chi2.ppf(0.025, 8) / 2, stats.chi2.ppf(0.975, 8) / 2])
+    # Singular covariance returns None (unavailable) rather than raising.
+    assert floor_v3._quad_form(np.ones(2), np.zeros((2, 2))) is None
+
+    # Modal parsimony: 4-mode truth should be flagged parsimonious (not_parsimonious=False).
+    poles_4 = (0.0005, 0.0025, 0.01, 0.04)
+    a4 = np.exp(-floor.GRID.dt / np.asarray(poles_4))
+    p4 = Plant(np.diag(a4), (1 - a4)[:, None], np.array([[0.2, 0.3, 0.4, 0.5]]))
+    train_t = {f"tr{i}": (u := rng.normal(size=(120, 1)), p4.simulate(u)) for i in range(4)}
+    cal_t = {"c0": (u := rng.normal(size=(120, 1)), p4.simulate(u))}
+    pars = floor_v3.modal_parsimony(train_t, cal_t, p4, poles_4, 0.04)
+    assert pars["not_parsimonious"] is False
+    assert abs(pars["cal_improvement_K"]) < 1e-3
+
+
+def test_frozen_plant_floor_v3_flags_grid_edge_and_computes_diagnostics():
+    rng = np.random.default_rng(79)
+    slots = 30
+    prefix = 4
+    plan, workloads, raw = {}, {}, {}
+    plant = Plant(np.diag(np.repeat([0.5, 0.8], 5)), np.vstack([0.5 * np.eye(5), 0.2 * np.eye(5)]),
+                  np.hstack([np.eye(5), 0.5 * np.eye(5)]))
+    # Generate 2 train + 2 cal synthetic warm traces with fixed top die and rank-5 buried variation.
+    for p, split in (("tr0", "train"), ("tr1", "train"), ("c0", "cal"), ("c1", "cal")):
+        bot = rng.uniform(0.5, 1.5, size=(slots, 6))
+        top_p = np.full((slots, 6), 1.0)
+        plan[p] = {"split": split, "slots": slots}
+        workloads[p] = ({"top": top_p, "bot": bot}, np.column_stack([top_p.sum(1), bot.sum(1)]))
+    p_train = np.vstack([np.column_stack([workloads[p][0]["top"], workloads[p][0]["bot"]]) for p in ("tr0", "tr1")])
+    p0 = p_train.mean(axis=0)
+    rails = np.kron(np.eye(2), np.ones((1, 6)))
+    prior = floor.incremental_prior(p_train, p0, rails)
+    for p in plan:
+        u = prior.coefficients(np.column_stack([workloads[p][0]["top"], workloads[p][0]["bot"]]) - p0)
+        y_rows = np.repeat(plant.simulate(u), floor.GRID.m, axis=0)
+        raw[p] = np.vstack([np.full((prefix * floor.GRID.m, 5), 300.0), 300.0 + y_rows])
+    res = floor_v3.run(plan, workloads, raw, 300.0, plant, prefix=prefix,
+                       frozen_meta={"poles_s": [0.0005, 0.0025, 0.01, 0.04], "tau1_s": 0.04})
+    assert set(res["held_out_from_tuning"]) == {"c0", "c1"}
+    assert set(res["diagnostics"]) == {"cal_residual", "modal_parsimony", "filter_consistency"}
+    assert res["diagnostics"]["filter_consistency"]["kalman"]["nis"]["dimension_d"] == 7
+    assert res["diagnostics"]["filter_consistency"]["kalman"]["nees"]["dimension_d"] == 5
+    assert res["diagnostics"]["filter_consistency"]["parity_check"]["passed"] is True
+    assert set(res["grid_comparison"]) == {"v3", "v3b"}
+    assert "arm_rmse_summary" in res
+
+
+def test_consistency_parity_fails_loudly_on_filter_divergence():
+    plant = Plant(np.array([[0.85]]), np.array([[0.15]]), np.array([[1.0], [0.5]]))
+    prior = PowerPrior(np.array([[0.0], [1.0]]), np.array([0.0]), np.array([[0.25]]), float(np.exp(-floor.GRID.dt / 0.02)))
+    rail_rows = np.array([[1.0, 0.0], [0.0, 1.0]])
+    rng = np.random.default_rng(19)
+    n_slots = 20
+    c_true = rng.normal(0.0, 0.5, size=(n_slots, 1))
+    y = plant.simulate(c_true) + rng.normal(0.0, 0.1, size=(n_slots, 2))
+    rail = np.column_stack([rng.normal(0.0, 0.05, n_slots), c_true[:, 0] + rng.normal(0.0, 0.05, n_slots)])
+    rail_std = np.full((n_slots, 2), 0.05)
+    mask = np.arange(n_slots) >= 5
+
+    class DriftedKalman(KalmanEstimator):
+        def run(self, *args, **kwargs):
+            return super().run(*args, **kwargs) * (1.0 + 1e-6)
+
+    exact = KalmanEstimator(plant, prior, 0.1, rail_rows)
+    _, _, par = floor_v3._run_arm_consistency(exact, (y, rail, rail_std), c_true, mask)
+    assert par["max_abs_coeff_diff"] == 0.0 and par["max_rel_coeff_diff"] == 0.0
+
+    drifted = DriftedKalman(plant, prior, 0.1, rail_rows)
+    with pytest.raises(RuntimeError, match="consistency parity mismatch"):
+        floor_v3._run_arm_consistency(drifted, (y, rail, rail_std), c_true, mask)
+
+
+def test_rail_only_endpoint_matches_infinite_sigma_and_interior_rules():
+    plant = Plant(np.array([[0.85]]), np.array([[0.15]]), np.array([[1.0], [0.5]]))
+    prior = PowerPrior(np.array([[0.0], [1.0]]), np.array([0.0]), np.array([[0.25]]), float(np.exp(-floor.GRID.dt / 0.02)))
+    rail_rows = np.array([[1.0, 0.0], [0.0, 1.0]])
+    rng = np.random.default_rng(23)
+    n_slots = 25
+    c_true = rng.normal(0.0, 0.5, size=(n_slots, 1))
+    y = plant.simulate(c_true) + rng.normal(0.0, 0.1, size=(n_slots, 2))
+    rail = np.column_stack([rng.normal(0.0, 0.05, n_slots), c_true[:, 0] + rng.normal(0.0, 0.05, n_slots)])
+    rail_std = np.full((n_slots, 2), 0.05)
+
+    ro = floor_v3.make_qs_estimator(plant, prior, floor_v3.RAIL_ONLY_SIGMA, rail_rows)
+    assert isinstance(ro, floor_v3.RailOnlyEstimator)
+    c_ro = ro.run(y, rail, rail_std)
+    # Temperature readings carry strictly zero weight.
+    np.testing.assert_array_equal(c_ro, ro.run(y + 1000.0, rail, rail_std))
+    # Finite QS converges to exact rail-only as sigma_T -> inf.
+    c_big = QuasiStaticEstimator(plant, prior, 1e7, rail_rows).run(y, rail, rail_std)
+    np.testing.assert_allclose(c_ro, c_big, rtol=1e-9, atol=1e-12)
+    # Consistency uses rail-only obs_dim = 2 and matches ro.run bit-for-bit.
+    ro_nis, ro_nees, ro_par = floor_v3._run_arm_consistency(ro, (y, rail, rail_std), c_true, np.arange(n_slots) >= 5)
+    assert ro_par["obs_dim"] == 2 and ro_par["max_abs_coeff_diff"] == 0.0 and len(ro_nis) == len(ro_nees) == 20
+
+    # Interior rules (Amendment 4): "inf" is interior for QS under v3b only; lower QS edge and both tau edges still fail.
+    sel = {
+        "fold_inf": {"kalman_tau_s": 0.01, "quasi_static_effective_sigma_K": floor_v3.RAIL_ONLY_SIGMA},
+        "fold_low_qs": {"kalman_tau_s": 0.01, "quasi_static_effective_sigma_K": floor_v3.V3B_QS_SIGMA_K[0]},
+        "fold_hi_tau": {"kalman_tau_s": floor_v3.V3_TAUS_S[-1], "quasi_static_effective_sigma_K": 3.0},
+        "fold_lo_tau": {"kalman_tau_s": floor_v3.V3_TAUS_S[0], "quasi_static_effective_sigma_K": 3.0},
+    }
+    edges_v3b = floor_v3._grid_edges(sel, floor_v3.V3_TAUS_S, floor_v3.V3B_QS_SIGMA_K, allow_rail_only_endpoint=True)
+    assert edges_v3b == {
+        "fold_inf": [],
+        "fold_low_qs": ["quasi_static_effective_sigma_K"],
+        "fold_hi_tau": ["kalman_tau_s"],
+        "fold_lo_tau": ["kalman_tau_s"],
+    }
+    edges_v3 = floor_v3._grid_edges(
+        {"fold_1000": {"kalman_tau_s": 0.01, "quasi_static_effective_sigma_K": 1000.0}},
+        floor_v3.V3_TAUS_S,
+        floor_v3.V3_QS_SIGMA_K,
+        allow_rail_only_endpoint=False,
+    )
+    assert edges_v3 == {"fold_1000": ["quasi_static_effective_sigma_K"]}
