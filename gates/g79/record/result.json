@@ -1,0 +1,2032 @@
+{
+  "gate": "G79",
+  "protocol": "gates/g79/registration.md",
+  "verdict": "PASS",
+  "validity": {
+    "pass": true,
+    "issues": [],
+    "handoff_limit_K_strict": 0.05,
+    "handoff_max_abs_error_vs_steady_K_by_program": {
+      "matmult-int": 0.016999999999995907,
+      "md5sum": 0.016999999999995907,
+      "nsichneu": 0.016999999999995907,
+      "qrduino": 0.016999999999995907
+    },
+    "handoff_sensor_max_deviation_K_by_program": {
+      "matmult-int": 7.105427357601002e-15,
+      "md5sum": 7.105427357601002e-15,
+      "nsichneu": 7.105427357601002e-15,
+      "qrduino": 7.105427357601002e-15
+    }
+  },
+  "recipe": {
+    "kalman_tau_s": 0.04,
+    "quasi_static_effective_sigma_K": 6.0
+  },
+  "seeds": [
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+  ],
+  "programs": [
+    "matmult-int",
+    "md5sum",
+    "nsichneu",
+    "qrduino"
+  ],
+  "scored_slots_by_program": {
+    "matmult-int": 415,
+    "md5sum": 405,
+    "nsichneu": 451,
+    "qrduino": 397
+  },
+  "basis_projection_RMSE_W_per_buried_bin": {
+    "matmult-int": 0.0009339771118323357,
+    "md5sum": 0.0005098669505590409,
+    "nsichneu": 0.000524570897897288,
+    "qrduino": 0.0009238388313328822
+  },
+  "plant_prediction_RMSE_K_by_program": {
+    "matmult-int": 0.03696887475413857,
+    "md5sum": 0.03756289274550209,
+    "nsichneu": 0.03004951871369105,
+    "qrduino": 0.031426077353489575
+  },
+  "gated_comparison": {
+    "arm_rmse_summary": {
+      "by_program": {
+        "matmult-int": {
+          "quasi_static_mean_W_per_bin": 0.004267993203242476,
+          "quasi_static_sd_W_per_bin": 1.8428275766977887e-05,
+          "kalman_mean_W_per_bin": 0.002765597501873786,
+          "kalman_sd_W_per_bin": 5.940131834877251e-05
+        },
+        "md5sum": {
+          "quasi_static_mean_W_per_bin": 0.001598160179112966,
+          "quasi_static_sd_W_per_bin": 3.3302855003531605e-05,
+          "kalman_mean_W_per_bin": 0.0016217171790659714,
+          "kalman_sd_W_per_bin": 5.550352827363639e-05
+        },
+        "nsichneu": {
+          "quasi_static_mean_W_per_bin": 0.00575301576628365,
+          "quasi_static_sd_W_per_bin": 3.6863352517940856e-06,
+          "kalman_mean_W_per_bin": 0.0034826637090422433,
+          "kalman_sd_W_per_bin": 6.776093249496712e-05
+        },
+        "qrduino": {
+          "quasi_static_mean_W_per_bin": 0.004250371336129301,
+          "quasi_static_sd_W_per_bin": 5.664489915011713e-06,
+          "kalman_mean_W_per_bin": 0.00234831040670843,
+          "kalman_sd_W_per_bin": 3.4134358845765015e-05
+        }
+      },
+      "pooled_equal_program_weight_W_per_bin": {
+        "quasi_static": 0.003967385121192098,
+        "kalman": 0.002554572199172608
+      }
+    },
+    "summary": {
+      "programs": 4,
+      "noise_repeats": 10,
+      "mean_reduction_pct": 29.482837106847036,
+      "lower_95_pct_program_bootstrap": 16.8585574779387,
+      "bound_scale": "relative (per-pair percent, program means)",
+      "between_program_sd_pct": 21.012363328156862,
+      "paired_sweep_sd_pct": 0.9328098724311752,
+      "three_times_paired_sweep_sd_pct": 2.7984296172935257,
+      "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+      "paired_sweep_range_pct": [
+        27.48110759445902,
+        30.778325622123724
+      ],
+      "mean_reduction_W_per_bin": 0.0014128129220194908,
+      "lower_95_W_per_bin_program_bootstrap": 0.0007394193507078424,
+      "program_means_pct": {
+        "matmult-int": 35.203700526104356,
+        "md5sum": -1.486585570226956,
+        "nsichneu": 39.46326099152375,
+        "qrduino": 44.75097247998699
+      },
+      "within_program_sd_pct": {
+        "matmult-int": 1.239969930843592,
+        "md5sum": 3.2220597926658283,
+        "nsichneu": 1.200833775206924,
+        "qrduino": 0.7593165639036249
+      },
+      "mean_reaches_10pct": true,
+      "clears_dry_10pct_rule": true
+    },
+    "pairs_by_program": {
+      "matmult-int": [
+        {
+          "seed": 71,
+          "quasi_static_RMSE_W_per_bin": 0.004251522234730336,
+          "kalman_RMSE_W_per_bin": 0.002787568106374113,
+          "reduction_W_per_bin": 0.0014639541283562227,
+          "reduction_pct": 34.433646292551444
+        },
+        {
+          "seed": 72,
+          "quasi_static_RMSE_W_per_bin": 0.004281676140745941,
+          "kalman_RMSE_W_per_bin": 0.0027950992244349733,
+          "reduction_W_per_bin": 0.0014865769163109675,
+          "reduction_pct": 34.71950860935458
+        },
+        {
+          "seed": 73,
+          "quasi_static_RMSE_W_per_bin": 0.004278919232382487,
+          "kalman_RMSE_W_per_bin": 0.0027536140928308963,
+          "reduction_W_per_bin": 0.001525305139551591,
+          "reduction_pct": 35.64697197386234
+        },
+        {
+          "seed": 74,
+          "quasi_static_RMSE_W_per_bin": 0.004285277142700289,
+          "kalman_RMSE_W_per_bin": 0.0027547844978777275,
+          "reduction_W_per_bin": 0.0015304926448225613,
+          "reduction_pct": 35.71513799124202
+        },
+        {
+          "seed": 75,
+          "quasi_static_RMSE_W_per_bin": 0.004256490963492,
+          "kalman_RMSE_W_per_bin": 0.002783926832431984,
+          "reduction_W_per_bin": 0.0014725641310600157,
+          "reduction_pct": 34.59573023155047
+        },
+        {
+          "seed": 76,
+          "quasi_static_RMSE_W_per_bin": 0.004231317391704853,
+          "kalman_RMSE_W_per_bin": 0.0026848364537677577,
+          "reduction_W_per_bin": 0.001546480937937095,
+          "reduction_pct": 36.548450394405364
+        },
+        {
+          "seed": 77,
+          "quasi_static_RMSE_W_per_bin": 0.0042600965214694315,
+          "kalman_RMSE_W_per_bin": 0.002659176788824452,
+          "reduction_W_per_bin": 0.0016009197326449795,
+          "reduction_pct": 37.57942395382102
+        },
+        {
+          "seed": 78,
+          "quasi_static_RMSE_W_per_bin": 0.004283263639424945,
+          "kalman_RMSE_W_per_bin": 0.0028243897000570528,
+          "reduction_W_per_bin": 0.0014588739393678924,
+          "reduction_pct": 34.059867946016865
+        },
+        {
+          "seed": 79,
+          "quasi_static_RMSE_W_per_bin": 0.004263673660444598,
+          "kalman_RMSE_W_per_bin": 0.0027553428175597743,
+          "reduction_W_per_bin": 0.001508330842884824,
+          "reduction_pct": 35.376320117509685
+        },
+        {
+          "seed": 80,
+          "quasi_static_RMSE_W_per_bin": 0.004287695105329881,
+          "kalman_RMSE_W_per_bin": 0.0028572365045791285,
+          "reduction_W_per_bin": 0.0014304586007507529,
+          "reduction_pct": 33.36194775072977
+        }
+      ],
+      "md5sum": [
+        {
+          "seed": 71,
+          "quasi_static_RMSE_W_per_bin": 0.001642095646023677,
+          "kalman_RMSE_W_per_bin": 0.0016409463738733402,
+          "reduction_W_per_bin": 1.1492721503367567e-06,
+          "reduction_pct": 0.06998813699553574
+        },
+        {
+          "seed": 72,
+          "quasi_static_RMSE_W_per_bin": 0.0016441098858165258,
+          "kalman_RMSE_W_per_bin": 0.0015697021173880553,
+          "reduction_W_per_bin": 7.440776842847045e-05,
+          "reduction_pct": 4.525717476086877
+        },
+        {
+          "seed": 73,
+          "quasi_static_RMSE_W_per_bin": 0.0015672309003245503,
+          "kalman_RMSE_W_per_bin": 0.0015533843644516287,
+          "reduction_W_per_bin": 1.3846535872921641e-05,
+          "reduction_pct": 0.8835032457600311
+        },
+        {
+          "seed": 74,
+          "quasi_static_RMSE_W_per_bin": 0.0015839130434795272,
+          "kalman_RMSE_W_per_bin": 0.0016234184290498542,
+          "reduction_W_per_bin": -3.950538557032698e-05,
+          "reduction_pct": -2.494163788407344
+        },
+        {
+          "seed": 75,
+          "quasi_static_RMSE_W_per_bin": 0.0016234225915579454,
+          "kalman_RMSE_W_per_bin": 0.0016685670366149508,
+          "reduction_W_per_bin": -4.5144445057005355e-05,
+          "reduction_pct": -2.780819072727181
+        },
+        {
+          "seed": 76,
+          "quasi_static_RMSE_W_per_bin": 0.0015597404015119996,
+          "kalman_RMSE_W_per_bin": 0.0015433350939863776,
+          "reduction_W_per_bin": 1.640530752562209e-05,
+          "reduction_pct": 1.0517973061234365
+        },
+        {
+          "seed": 77,
+          "quasi_static_RMSE_W_per_bin": 0.0015503006754258332,
+          "kalman_RMSE_W_per_bin": 0.001596636780275269,
+          "reduction_W_per_bin": -4.633610484943568e-05,
+          "reduction_pct": -2.9888463305163704
+        },
+        {
+          "seed": 78,
+          "quasi_static_RMSE_W_per_bin": 0.0016003921057751017,
+          "kalman_RMSE_W_per_bin": 0.0017168513726204663,
+          "reduction_W_per_bin": -0.00011645926684536456,
+          "reduction_pct": -7.27692085115359
+        },
+        {
+          "seed": 79,
+          "quasi_static_RMSE_W_per_bin": 0.0015935456409356663,
+          "kalman_RMSE_W_per_bin": 0.0016448910567779652,
+          "reduction_W_per_bin": -5.134541584229891e-05,
+          "reduction_pct": -3.22208630385703
+        },
+        {
+          "seed": 80,
+          "quasi_static_RMSE_W_per_bin": 0.0016168509002788339,
+          "kalman_RMSE_W_per_bin": 0.0016594391656218075,
+          "reduction_W_per_bin": -4.258826534297359e-05,
+          "reduction_pct": -2.634025520573924
+        }
+      ],
+      "nsichneu": [
+        {
+          "seed": 71,
+          "quasi_static_RMSE_W_per_bin": 0.005756266295814008,
+          "kalman_RMSE_W_per_bin": 0.0034300690068631732,
+          "reduction_W_per_bin": 0.002326197288950835,
+          "reduction_pct": 40.411564882647276
+        },
+        {
+          "seed": 72,
+          "quasi_static_RMSE_W_per_bin": 0.005755459565618637,
+          "kalman_RMSE_W_per_bin": 0.003525542412733982,
+          "reduction_W_per_bin": 0.002229917152884655,
+          "reduction_pct": 38.74438048710308
+        },
+        {
+          "seed": 73,
+          "quasi_static_RMSE_W_per_bin": 0.0057528921324969265,
+          "kalman_RMSE_W_per_bin": 0.0034663436020002936,
+          "reduction_W_per_bin": 0.002286548530496633,
+          "reduction_pct": 39.74606993898567
+        },
+        {
+          "seed": 74,
+          "quasi_static_RMSE_W_per_bin": 0.005755643790477342,
+          "kalman_RMSE_W_per_bin": 0.003524661019374798,
+          "reduction_W_per_bin": 0.002230982771102544,
+          "reduction_pct": 38.76165468741627
+        },
+        {
+          "seed": 75,
+          "quasi_static_RMSE_W_per_bin": 0.0057588947237699455,
+          "kalman_RMSE_W_per_bin": 0.003343338042362843,
+          "reduction_W_per_bin": 0.0024155566814071027,
+          "reduction_pct": 41.9447966540671
+        },
+        {
+          "seed": 76,
+          "quasi_static_RMSE_W_per_bin": 0.005753871290309477,
+          "kalman_RMSE_W_per_bin": 0.003482096050984319,
+          "reduction_W_per_bin": 0.002271775239325158,
+          "reduction_pct": 39.48255226270396
+        },
+        {
+          "seed": 77,
+          "quasi_static_RMSE_W_per_bin": 0.0057481518121907564,
+          "kalman_RMSE_W_per_bin": 0.0035645229997143453,
+          "reduction_W_per_bin": 0.002183628812476411,
+          "reduction_pct": 37.98836363099078
+        },
+        {
+          "seed": 78,
+          "quasi_static_RMSE_W_per_bin": 0.0057476612685766326,
+          "kalman_RMSE_W_per_bin": 0.0035124660097828604,
+          "reduction_W_per_bin": 0.002235195258793772,
+          "reduction_pct": 38.88877848480627
+        },
+        {
+          "seed": 79,
+          "quasi_static_RMSE_W_per_bin": 0.005750887004798576,
+          "kalman_RMSE_W_per_bin": 0.0035504942838680913,
+          "reduction_W_per_bin": 0.002200392720930485,
+          "reduction_pct": 38.261797164410694
+        },
+        {
+          "seed": 80,
+          "quasi_static_RMSE_W_per_bin": 0.0057504297787842,
+          "kalman_RMSE_W_per_bin": 0.0034271036627377283,
+          "reduction_W_per_bin": 0.0023233261160464716,
+          "reduction_pct": 40.40265172210636
+        }
+      ],
+      "qrduino": [
+        {
+          "seed": 71,
+          "quasi_static_RMSE_W_per_bin": 0.004242573546923798,
+          "kalman_RMSE_W_per_bin": 0.002320566962901127,
+          "reduction_W_per_bin": 0.0019220065840226713,
+          "reduction_pct": 45.30284655680933
+        },
+        {
+          "seed": 72,
+          "quasi_static_RMSE_W_per_bin": 0.0042522911266174995,
+          "kalman_RMSE_W_per_bin": 0.002333500209181679,
+          "reduction_W_per_bin": 0.0019187909174358205,
+          "reduction_pct": 45.12369591595037
+        },
+        {
+          "seed": 73,
+          "quasi_static_RMSE_W_per_bin": 0.004254174717257539,
+          "kalman_RMSE_W_per_bin": 0.0023444902852377183,
+          "reduction_W_per_bin": 0.001909684432019821,
+          "reduction_pct": 44.88965684161891
+        },
+        {
+          "seed": 74,
+          "quasi_static_RMSE_W_per_bin": 0.004255994268680027,
+          "kalman_RMSE_W_per_bin": 0.002399267214366943,
+          "reduction_W_per_bin": 0.0018567270543130838,
+          "reduction_pct": 43.626164348405894
+        },
+        {
+          "seed": 75,
+          "quasi_static_RMSE_W_per_bin": 0.0042427133127135,
+          "kalman_RMSE_W_per_bin": 0.0023296472069717807,
+          "reduction_W_per_bin": 0.001913066105741719,
+          "reduction_pct": 45.090628678801416
+        },
+        {
+          "seed": 76,
+          "quasi_static_RMSE_W_per_bin": 0.004253342811361218,
+          "kalman_RMSE_W_per_bin": 0.0024111069746951194,
+          "reduction_W_per_bin": 0.0018422358366660986,
+          "reduction_pct": 43.31265826364273
+        },
+        {
+          "seed": 77,
+          "quasi_static_RMSE_W_per_bin": 0.004243545353815865,
+          "kalman_RMSE_W_per_bin": 0.0023288616014446708,
+          "reduction_W_per_bin": 0.0019146837523711943,
+          "reduction_pct": 45.11990783012322
+        },
+        {
+          "seed": 78,
+          "quasi_static_RMSE_W_per_bin": 0.0042578998784026665,
+          "kalman_RMSE_W_per_bin": 0.0023736640146116423,
+          "reduction_W_per_bin": 0.0018842358637910241,
+          "reduction_pct": 44.25270479816654
+        },
+        {
+          "seed": 79,
+          "quasi_static_RMSE_W_per_bin": 0.004252507628766585,
+          "kalman_RMSE_W_per_bin": 0.002314610908299878,
+          "reduction_W_per_bin": 0.0019378967204667068,
+          "reduction_pct": 45.57068181036473
+        },
+        {
+          "seed": 80,
+          "quasi_static_RMSE_W_per_bin": 0.004248670716754315,
+          "kalman_RMSE_W_per_bin": 0.0023273886893737414,
+          "reduction_W_per_bin": 0.0019212820273805738,
+          "reduction_pct": 45.22077975598678
+        }
+      ]
+    }
+  },
+  "diagnostics": {
+    "filter_consistency": {
+      "kalman": {
+        "nis": {
+          "dimension_d": 18,
+          "seeds": 10,
+          "band_95_individual": [
+            8.230746194756668,
+            31.526378440386626
+          ],
+          "band_95_slot_mean": [
+            14.474125626221195,
+            21.904431678751287
+          ],
+          "pooled": {
+            "individual": {
+              "count": 16680,
+              "unavailable": 0,
+              "mean": 19.781799608617327,
+              "median": 17.593920780425545,
+              "in_band_fraction": 0.9168465227817746,
+              "below_band_fraction": 0.02655875299760192,
+              "above_band_fraction": 0.056594724220623505
+            },
+            "slot_mean_over_seeds": {
+              "count": 1668,
+              "unavailable": 0,
+              "mean": 19.781799608617327,
+              "median": 18.038314005283283,
+              "in_band_fraction": 0.8669064748201439,
+              "below_band_fraction": 0.04316546762589928,
+              "above_band_fraction": 0.08992805755395683
+            }
+          },
+          "by_program": {
+            "matmult-int": {
+              "individual": {
+                "count": 4150,
+                "unavailable": 0,
+                "mean": 19.858034150042027,
+                "median": 18.0352107178898,
+                "in_band_fraction": 0.9253012048192771,
+                "below_band_fraction": 0.02289156626506024,
+                "above_band_fraction": 0.051807228915662654
+              },
+              "slot_mean_over_seeds": {
+                "count": 415,
+                "unavailable": 0,
+                "mean": 19.858034150042027,
+                "median": 18.299120723256753,
+                "in_band_fraction": 0.8650602409638555,
+                "below_band_fraction": 0.03855421686746988,
+                "above_band_fraction": 0.0963855421686747
+              }
+            },
+            "md5sum": {
+              "individual": {
+                "count": 4050,
+                "unavailable": 0,
+                "mean": 20.384036000139705,
+                "median": 17.618411443082763,
+                "in_band_fraction": 0.9155555555555556,
+                "below_band_fraction": 0.02493827160493827,
+                "above_band_fraction": 0.059506172839506176
+              },
+              "slot_mean_over_seeds": {
+                "count": 405,
+                "unavailable": 0,
+                "mean": 20.384036000139705,
+                "median": 18.169002394418214,
+                "in_band_fraction": 0.8814814814814815,
+                "below_band_fraction": 0.02962962962962963,
+                "above_band_fraction": 0.08888888888888889
+              }
+            },
+            "nsichneu": {
+              "individual": {
+                "count": 4510,
+                "unavailable": 0,
+                "mean": 19.641066370956082,
+                "median": 17.50750032763809,
+                "in_band_fraction": 0.9070953436807095,
+                "below_band_fraction": 0.03082039911308204,
+                "above_band_fraction": 0.06208425720620843
+              },
+              "slot_mean_over_seeds": {
+                "count": 451,
+                "unavailable": 0,
+                "mean": 19.64106637095608,
+                "median": 18.003420186350134,
+                "in_band_fraction": 0.8314855875831486,
+                "below_band_fraction": 0.057649667405764965,
+                "above_band_fraction": 0.11086474501108648
+              }
+            },
+            "qrduino": {
+              "individual": {
+                "count": 3970,
+                "unavailable": 0,
+                "mean": 19.247612245714087,
+                "median": 17.15992278251415,
+                "in_band_fraction": 0.9204030226700252,
+                "below_band_fraction": 0.027204030226700253,
+                "above_band_fraction": 0.05239294710327456
+              },
+              "slot_mean_over_seeds": {
+                "count": 397,
+                "unavailable": 0,
+                "mean": 19.247612245714087,
+                "median": 17.671615201352562,
+                "in_band_fraction": 0.8942065491183879,
+                "below_band_fraction": 0.04534005037783375,
+                "above_band_fraction": 0.060453400503778336
+              }
+            }
+          }
+        },
+        "nees": {
+          "dimension_d": 5,
+          "seeds": 10,
+          "band_95_individual": [
+            0.8312116134866625,
+            12.832501994030027
+          ],
+          "band_95_slot_mean": [
+            3.2357363695658647,
+            7.142019518750642
+          ],
+          "pooled": {
+            "individual": {
+              "count": 16680,
+              "unavailable": 0,
+              "mean": 10.611536020289742,
+              "median": 6.736954190229285,
+              "in_band_fraction": 0.6705035971223021,
+              "below_band_fraction": 0.03980815347721822,
+              "above_band_fraction": 0.2896882494004796
+            },
+            "slot_mean_over_seeds": {
+              "count": 1668,
+              "unavailable": 0,
+              "mean": 10.611536020289742,
+              "median": 6.5619160064990965,
+              "in_band_fraction": 0.27577937649880097,
+              "below_band_fraction": 0.24280575539568344,
+              "above_band_fraction": 0.4814148681055156
+            }
+          },
+          "by_program": {
+            "matmult-int": {
+              "individual": {
+                "count": 4150,
+                "unavailable": 0,
+                "mean": 15.944942008101595,
+                "median": 13.018596886138058,
+                "in_band_fraction": 0.4855421686746988,
+                "below_band_fraction": 0.0074698795180722895,
+                "above_band_fraction": 0.5069879518072289
+              },
+              "slot_mean_over_seeds": {
+                "count": 415,
+                "unavailable": 0,
+                "mean": 15.944942008101597,
+                "median": 12.997492698379599,
+                "in_band_fraction": 0.1108433734939759,
+                "below_band_fraction": 0.05301204819277108,
+                "above_band_fraction": 0.8361445783132531
+              }
+            },
+            "md5sum": {
+              "individual": {
+                "count": 4050,
+                "unavailable": 0,
+                "mean": 7.804701754079933,
+                "median": 5.460231523925022,
+                "in_band_fraction": 0.7980246913580247,
+                "below_band_fraction": 0.028641975308641977,
+                "above_band_fraction": 0.17333333333333334
+              },
+              "slot_mean_over_seeds": {
+                "count": 405,
+                "unavailable": 0,
+                "mean": 7.804701754079934,
+                "median": 5.556721589483667,
+                "in_band_fraction": 0.4049382716049383,
+                "below_band_fraction": 0.23950617283950618,
+                "above_band_fraction": 0.35555555555555557
+              }
+            },
+            "nsichneu": {
+              "individual": {
+                "count": 4510,
+                "unavailable": 0,
+                "mean": 11.653821216210588,
+                "median": 5.339940485729341,
+                "in_band_fraction": 0.5911308203991131,
+                "below_band_fraction": 0.07804878048780488,
+                "above_band_fraction": 0.33082039911308203
+              },
+              "slot_mean_over_seeds": {
+                "count": 451,
+                "unavailable": 0,
+                "mean": 11.653821216210586,
+                "median": 4.705423016552133,
+                "in_band_fraction": 0.15521064301552107,
+                "below_band_fraction": 0.3924611973392461,
+                "above_band_fraction": 0.4523281596452328
+              }
+            },
+            "qrduino": {
+              "individual": {
+                "count": 3970,
+                "unavailable": 0,
+                "mean": 6.715651308734961,
+                "median": 4.304569715217015,
+                "in_band_fraction": 0.8239294710327456,
+                "below_band_fraction": 0.041561712846347604,
+                "above_band_fraction": 0.1345088161209068
+              },
+              "slot_mean_over_seeds": {
+                "count": 397,
+                "unavailable": 0,
+                "mean": 6.715651308734962,
+                "median": 4.513744497236834,
+                "in_band_fraction": 0.4534005037783375,
+                "below_band_fraction": 0.27455919395465994,
+                "above_band_fraction": 0.27204030226700254
+              }
+            }
+          }
+        }
+      },
+      "quasi_static": {
+        "nis": {
+          "dimension_d": 18,
+          "seeds": 10,
+          "band_95_individual": [
+            8.230746194756668,
+            31.526378440386626
+          ],
+          "band_95_slot_mean": [
+            14.474125626221195,
+            21.904431678751287
+          ],
+          "pooled": {
+            "individual": {
+              "count": 16680,
+              "unavailable": 0,
+              "mean": 2.432957874300301,
+              "median": 1.9624244467472036,
+              "in_band_fraction": 0.010671462829736212,
+              "below_band_fraction": 0.9893285371702638,
+              "above_band_fraction": 0.0
+            },
+            "slot_mean_over_seeds": {
+              "count": 1668,
+              "unavailable": 0,
+              "mean": 2.432957874300301,
+              "median": 2.303480488290628,
+              "in_band_fraction": 0.0,
+              "below_band_fraction": 1.0,
+              "above_band_fraction": 0.0
+            }
+          },
+          "by_program": {
+            "matmult-int": {
+              "individual": {
+                "count": 4150,
+                "unavailable": 0,
+                "mean": 2.2990608257087883,
+                "median": 1.8313204757069432,
+                "in_band_fraction": 0.01108433734939759,
+                "below_band_fraction": 0.9889156626506024,
+                "above_band_fraction": 0.0
+              },
+              "slot_mean_over_seeds": {
+                "count": 415,
+                "unavailable": 0,
+                "mean": 2.299060825708788,
+                "median": 2.158037957670885,
+                "in_band_fraction": 0.0,
+                "below_band_fraction": 1.0,
+                "above_band_fraction": 0.0
+              }
+            },
+            "md5sum": {
+              "individual": {
+                "count": 4050,
+                "unavailable": 0,
+                "mean": 2.738216826970103,
+                "median": 2.2407729459474433,
+                "in_band_fraction": 0.011604938271604939,
+                "below_band_fraction": 0.9883950617283951,
+                "above_band_fraction": 0.0
+              },
+              "slot_mean_over_seeds": {
+                "count": 405,
+                "unavailable": 0,
+                "mean": 2.7382168269701035,
+                "median": 2.565359472234767,
+                "in_band_fraction": 0.0,
+                "below_band_fraction": 1.0,
+                "above_band_fraction": 0.0
+              }
+            },
+            "nsichneu": {
+              "individual": {
+                "count": 4510,
+                "unavailable": 0,
+                "mean": 2.2481387517594817,
+                "median": 1.7589471565909125,
+                "in_band_fraction": 0.010199556541019957,
+                "below_band_fraction": 0.98980044345898,
+                "above_band_fraction": 0.0
+              },
+              "slot_mean_over_seeds": {
+                "count": 451,
+                "unavailable": 0,
+                "mean": 2.2481387517594817,
+                "median": 2.1395844767855468,
+                "in_band_fraction": 0.0,
+                "below_band_fraction": 1.0,
+                "above_band_fraction": 0.0
+              }
+            },
+            "qrduino": {
+              "individual": {
+                "count": 3970,
+                "unavailable": 0,
+                "mean": 2.471473802764073,
+                "median": 1.9913770699486666,
+                "in_band_fraction": 0.00982367758186398,
+                "below_band_fraction": 0.990176322418136,
+                "above_band_fraction": 0.0
+              },
+              "slot_mean_over_seeds": {
+                "count": 397,
+                "unavailable": 0,
+                "mean": 2.471473802764073,
+                "median": 2.329074877648818,
+                "in_band_fraction": 0.0,
+                "below_band_fraction": 1.0,
+                "above_band_fraction": 0.0
+              }
+            }
+          }
+        },
+        "nees": {
+          "dimension_d": 5,
+          "seeds": 10,
+          "band_95_individual": [
+            0.8312116134866625,
+            12.832501994030027
+          ],
+          "band_95_slot_mean": [
+            3.2357363695658647,
+            7.142019518750642
+          ],
+          "pooled": {
+            "individual": {
+              "count": 16680,
+              "unavailable": 0,
+              "mean": 8.205716403684256,
+              "median": 4.521173082154821,
+              "in_band_fraction": 0.3469424460431655,
+              "below_band_fraction": 0.3823141486810552,
+              "above_band_fraction": 0.2707434052757794
+            },
+            "slot_mean_over_seeds": {
+              "count": 1668,
+              "unavailable": 0,
+              "mean": 8.205716403684258,
+              "median": 5.39022808256251,
+              "in_band_fraction": 0.15227817745803357,
+              "below_band_fraction": 0.48381294964028776,
+              "above_band_fraction": 0.36390887290167867
+            }
+          },
+          "by_program": {
+            "matmult-int": {
+              "individual": {
+                "count": 4150,
+                "unavailable": 0,
+                "mean": 17.65084578729756,
+                "median": 22.63712633163483,
+                "in_band_fraction": 0.07397590361445783,
+                "below_band_fraction": 0.21518072289156626,
+                "above_band_fraction": 0.7108433734939759
+              },
+              "slot_mean_over_seeds": {
+                "count": 415,
+                "unavailable": 0,
+                "mean": 17.650845787297563,
+                "median": 23.253481857381498,
+                "in_band_fraction": 0.004819277108433735,
+                "below_band_fraction": 0.28433734939759037,
+                "above_band_fraction": 0.7108433734939759
+              }
+            },
+            "md5sum": {
+              "individual": {
+                "count": 4050,
+                "unavailable": 0,
+                "mean": 3.527191292660296,
+                "median": 4.417032979012934,
+                "in_band_fraction": 0.5898765432098766,
+                "below_band_fraction": 0.3906172839506173,
+                "above_band_fraction": 0.01950617283950617
+              },
+              "slot_mean_over_seeds": {
+                "count": 405,
+                "unavailable": 0,
+                "mean": 3.5271912926602957,
+                "median": 5.080658323313571,
+                "in_band_fraction": 0.4419753086419753,
+                "below_band_fraction": 0.48148148148148145,
+                "above_band_fraction": 0.07654320987654321
+              }
+            },
+            "nsichneu": {
+              "individual": {
+                "count": 4510,
+                "unavailable": 0,
+                "mean": 7.149660568709408,
+                "median": 0.6488179124610273,
+                "in_band_fraction": 0.1483370288248337,
+                "below_band_fraction": 0.5434589800443459,
+                "above_band_fraction": 0.3082039911308204
+              },
+              "slot_mean_over_seeds": {
+                "count": 451,
+                "unavailable": 0,
+                "mean": 7.149660568709408,
+                "median": 0.6069864903824757,
+                "in_band_fraction": 0.0022172949002217295,
+                "below_band_fraction": 0.6829268292682927,
+                "above_band_fraction": 0.3148558758314856
+              }
+            },
+            "qrduino": {
+              "individual": {
+                "count": 3970,
+                "unavailable": 0,
+                "mean": 4.304847782371512,
+                "median": 5.326333350446773,
+                "in_band_fraction": 0.6100755667506297,
+                "below_band_fraction": 0.3654911838790932,
+                "above_band_fraction": 0.024433249370277077
+              },
+              "slot_mean_over_seeds": {
+                "count": 397,
+                "unavailable": 0,
+                "mean": 4.304847782371512,
+                "median": 6.167823100015856,
+                "in_band_fraction": 0.181360201511335,
+                "below_band_fraction": 0.46851385390428213,
+                "above_band_fraction": 0.3501259445843829
+              }
+            }
+          }
+        }
+      },
+      "parity_check": {
+        "rtol": 1e-09,
+        "atol": 1e-15,
+        "passed": true,
+        "by_arm": {
+          "kalman": {
+            "checked_runs": 40,
+            "max_abs_coeff_diff": 0.0,
+            "max_rel_coeff_diff": 0.0
+          },
+          "quasi_static": {
+            "checked_runs": 40,
+            "max_abs_coeff_diff": 0.0,
+            "max_rel_coeff_diff": 0.0
+          }
+        }
+      }
+    },
+    "test_residual": {
+      "max_lag": 50,
+      "family_alpha": 0.01,
+      "computable_M": 19520,
+      "bonferroni_two_sided_alpha": 5.122950819672132e-07,
+      "unavailable": {
+        "total": 0,
+        "autocorr": 0,
+        "input_corr": 0
+      },
+      "autocorr": {
+        "computable": 3200,
+        "exceedances": 854,
+        "band_range": [
+          0.2341356322913935,
+          0.26577389445640764
+        ],
+        "max_abs": {
+          "r": 0.9918431217130099,
+          "program": "matmult-int",
+          "site": 6,
+          "lag": 1,
+          "n": 424,
+          "band": 0.2438728760528851,
+          "exceeded": true
+        },
+        "by_program": {
+          "matmult-int": {
+            "computable": 800,
+            "exceedances": 319,
+            "min_r": -0.10207041299152034,
+            "max_r": 0.9918431217130099,
+            "max_abs": {
+              "r": 0.9918431217130099,
+              "program": "matmult-int",
+              "site": 6,
+              "lag": 1,
+              "n": 424,
+              "band": 0.2438728760528851,
+              "exceeded": true
+            }
+          },
+          "md5sum": {
+            "computable": 800,
+            "exceedances": 156,
+            "min_r": -0.3145105452111531,
+            "max_r": 0.9910052333057066,
+            "max_abs": {
+              "r": 0.9910052333057066,
+              "program": "md5sum",
+              "site": 6,
+              "lag": 1,
+              "n": 414,
+              "band": 0.24680062648149062,
+              "exceeded": true
+            }
+          },
+          "nsichneu": {
+            "computable": 800,
+            "exceedances": 212,
+            "min_r": -0.12678907765923922,
+            "max_r": 0.982018643413004,
+            "max_abs": {
+              "r": 0.982018643413004,
+              "program": "nsichneu",
+              "site": 14,
+              "lag": 1,
+              "n": 460,
+              "band": 0.2341356322913935,
+              "exceeded": true
+            }
+          },
+          "qrduino": {
+            "computable": 800,
+            "exceedances": 167,
+            "min_r": -0.1037734793789958,
+            "max_r": 0.989448515976796,
+            "max_abs": {
+              "r": 0.989448515976796,
+              "program": "qrduino",
+              "site": 6,
+              "lag": 1,
+              "n": 406,
+              "band": 0.2492202983271825,
+              "exceeded": true
+            }
+          }
+        },
+        "unavailable": 0
+      },
+      "input_corr": {
+        "computable": 16320,
+        "exceedances": 9025,
+        "band_range": [
+          0.23132976773288286,
+          0.26203473447839504
+        ],
+        "max_abs": {
+          "r": 0.67124558172493,
+          "program": "qrduino",
+          "site": 6,
+          "lag": 18,
+          "n": 389,
+          "band": 0.25131864897685147,
+          "exceeded": true,
+          "input": 2
+        },
+        "by_program": {
+          "matmult-int": {
+            "computable": 4080,
+            "exceedances": 2141,
+            "min_r": -0.6499700885306238,
+            "max_r": 0.651066055286501,
+            "max_abs": {
+              "r": 0.651066055286501,
+              "program": "matmult-int",
+              "site": 14,
+              "lag": 45,
+              "n": 380,
+              "band": 0.2541990256179899,
+              "exceeded": true,
+              "input": 1
+            }
+          },
+          "md5sum": {
+            "computable": 4080,
+            "exceedances": 2333,
+            "min_r": -0.48674633362530845,
+            "max_r": 0.6390735416892007,
+            "max_abs": {
+              "r": 0.6390735416892007,
+              "program": "md5sum",
+              "site": 2,
+              "lag": 48,
+              "n": 367,
+              "band": 0.25853999176598436,
+              "exceeded": true,
+              "input": 1
+            }
+          },
+          "nsichneu": {
+            "computable": 4080,
+            "exceedances": 1873,
+            "min_r": -0.42086867970162917,
+            "max_r": 0.42095803581901503,
+            "max_abs": {
+              "r": 0.42095803581901503,
+              "program": "nsichneu",
+              "site": 14,
+              "lag": 4,
+              "n": 457,
+              "band": 0.23231762406715958,
+              "exceeded": true,
+              "input": 3
+            }
+          },
+          "qrduino": {
+            "computable": 4080,
+            "exceedances": 2678,
+            "min_r": -0.67103463301018,
+            "max_r": 0.67124558172493,
+            "max_abs": {
+              "r": 0.67124558172493,
+              "program": "qrduino",
+              "site": 6,
+              "lag": 18,
+              "n": 389,
+              "band": 0.25131864897685147,
+              "exceeded": true,
+              "input": 2
+            }
+          }
+        },
+        "unavailable": 0
+      },
+      "total_exceedances": 9879,
+      "vetoes_adequacy": false
+    }
+  },
+  "reported_only": {
+    "temperature_only": {
+      "arm_rmse_summary": {
+        "by_program": {
+          "matmult-int": {
+            "quasi_static_mean_W_per_bin": 0.010870236901295854,
+            "quasi_static_sd_W_per_bin": 4.826302918413217e-06,
+            "kalman_mean_W_per_bin": 0.003682354978760353,
+            "kalman_sd_W_per_bin": 5.554450577927571e-05
+          },
+          "md5sum": {
+            "quasi_static_mean_W_per_bin": 0.01073677794088072,
+            "quasi_static_sd_W_per_bin": 4.511767196568964e-06,
+            "kalman_mean_W_per_bin": 0.003190597080538169,
+            "kalman_sd_W_per_bin": 3.239108133467312e-05
+          },
+          "nsichneu": {
+            "quasi_static_mean_W_per_bin": 0.010688098939550972,
+            "quasi_static_sd_W_per_bin": 4.3840662082468655e-06,
+            "kalman_mean_W_per_bin": 0.004469658108460621,
+            "kalman_sd_W_per_bin": 6.142399444221305e-05
+          },
+          "qrduino": {
+            "quasi_static_mean_W_per_bin": 0.010264632892558082,
+            "quasi_static_sd_W_per_bin": 5.006407550485715e-06,
+            "kalman_mean_W_per_bin": 0.0033806671861856667,
+            "kalman_sd_W_per_bin": 3.396778989533491e-05
+          }
+        },
+        "pooled_equal_program_weight_W_per_bin": {
+          "quasi_static": 0.010639936668571406,
+          "kalman": 0.0036808193384862023
+        }
+      },
+      "kalman_vs_qs_within_arm": {
+        "programs": 4,
+        "noise_repeats": 10,
+        "mean_reduction_pct": 65.41341778446211,
+        "lower_95_pct_program_bootstrap": 61.20656890459365,
+        "bound_scale": "relative (per-pair percent, program means)",
+        "between_program_sd_pct": 5.139986341452103,
+        "paired_sweep_sd_pct": 0.20608229307835424,
+        "three_times_paired_sweep_sd_pct": 0.6182468792350627,
+        "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+        "paired_sweep_range_pct": [
+          65.16882336097198,
+          65.76493350551117
+        ],
+        "mean_reduction_W_per_bin": 0.006959117330085205,
+        "lower_95_W_per_bin_program_bootstrap": 0.006550375838403401,
+        "program_means_pct": {
+          "matmult-int": 66.12442835793561,
+          "md5sum": 70.28342490109785,
+          "nsichneu": 58.18095023909225,
+          "qrduino": 67.06486763972273
+        },
+        "within_program_sd_pct": {
+          "matmult-int": 0.5106879856518651,
+          "md5sum": 0.30702765418168476,
+          "nsichneu": 0.576852729314256,
+          "qrduino": 0.33395241284001415
+        },
+        "mean_reaches_10pct": true,
+        "clears_dry_10pct_rule": true
+      },
+      "paired_reduction_vs_gated_rail_2pct": {
+        "kalman": {
+          "programs": 4,
+          "noise_repeats": 10,
+          "mean_reduction_pct": -50.61739832289912,
+          "lower_95_pct_program_bootstrap": -70.47107880020332,
+          "bound_scale": "relative (per-pair percent, program means)",
+          "between_program_sd_pct": 31.571544482512817,
+          "paired_sweep_sd_pct": 2.0478860159546977,
+          "three_times_paired_sweep_sd_pct": 6.143658047864093,
+          "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+          "paired_sweep_range_pct": [
+            -53.99780601947161,
+            -47.049361920618566
+          ],
+          "mean_reduction_W_per_bin": -0.0011262471393135947,
+          "lower_95_W_per_bin_program_bootstrap": -0.001300618340474717,
+          "program_means_pct": {
+            "matmult-int": -33.17039942192825,
+            "md5sum": -96.94775265318731,
+            "nsichneu": -28.357036269261595,
+            "qrduino": -43.99440494721934
+          },
+          "within_program_sd_pct": {
+            "matmult-int": 1.5034681067981088,
+            "md5sum": 7.011953693490831,
+            "nsichneu": 1.2771997834816782,
+            "qrduino": 2.8506371886475503
+          },
+          "mean_reaches_10pct": false,
+          "clears_dry_10pct_rule": false
+        },
+        "quasi_static": {
+          "programs": 4,
+          "noise_repeats": 10,
+          "mean_reduction_pct": -238.5148462949955,
+          "lower_95_pct_program_bootstrap": -363.38838528440397,
+          "bound_scale": "relative (per-pair percent, program means)",
+          "between_program_sd_pct": 224.37354733813493,
+          "paired_sweep_sd_pct": 3.512358045608324,
+          "three_times_paired_sweep_sd_pct": 10.537074136824973,
+          "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+          "paired_sweep_range_pct": [
+            -243.85205148495567,
+            -233.63222036113552
+          ],
+          "mean_reduction_W_per_bin": -0.006672551547379308,
+          "lower_95_W_per_bin_program_bootstrap": -0.007870430729910565,
+          "program_means_pct": {
+            "matmult-int": -154.69644871911729,
+            "md5sum": -572.0803218496906,
+            "nsichneu": -85.78260577807183,
+            "qrduino": -141.50000883310233
+          },
+          "within_program_sd_pct": {
+            "matmult-int": 1.151701988524315,
+            "md5sum": 13.824396236904738,
+            "nsichneu": 0.13383578658518586,
+            "qrduino": 0.3005263476669394
+          },
+          "mean_reaches_10pct": false,
+          "clears_dry_10pct_rule": false
+        }
+      }
+    },
+    "amendment3_arm1_rail_noise_sweep": {
+      "0pct": {
+        "arm_rmse_summary": {
+          "by_program": {
+            "matmult-int": {
+              "quasi_static_mean_W_per_bin": 0.0041519946296272705,
+              "quasi_static_sd_W_per_bin": 2.4005382436431445e-08,
+              "kalman_mean_W_per_bin": 0.0027150656761009686,
+              "kalman_sd_W_per_bin": 5.2648120470763094e-05
+            },
+            "md5sum": {
+              "quasi_static_mean_W_per_bin": 0.0013226580223637415,
+              "quasi_static_sd_W_per_bin": 7.611915950563887e-08,
+              "kalman_mean_W_per_bin": 0.0013773290920056625,
+              "kalman_sd_W_per_bin": 5.5725750955495405e-05
+            },
+            "nsichneu": {
+              "quasi_static_mean_W_per_bin": 0.005702319666498348,
+              "quasi_static_sd_W_per_bin": 8.054586560367212e-08,
+              "kalman_mean_W_per_bin": 0.003261593053806492,
+              "kalman_sd_W_per_bin": 7.368575963618833e-05
+            },
+            "qrduino": {
+              "quasi_static_mean_W_per_bin": 0.004168168639035049,
+              "quasi_static_sd_W_per_bin": 1.4460078152167874e-07,
+              "kalman_mean_W_per_bin": 0.002125559416861607,
+              "kalman_sd_W_per_bin": 4.793447119987292e-05
+            }
+          },
+          "pooled_equal_program_weight_W_per_bin": {
+            "quasi_static": 0.0038362852393811022,
+            "kalman": 0.0023698868096936826
+          }
+        },
+        "kalman_vs_qs_within_arm": {
+          "programs": 4,
+          "noise_repeats": 10,
+          "mean_reduction_pct": 30.570525756884827,
+          "lower_95_pct_program_bootstrap": 15.2373811575253,
+          "bound_scale": "relative (per-pair percent, program means)",
+          "between_program_sd_pct": 23.875450788137552,
+          "paired_sweep_sd_pct": 1.268672245659002,
+          "three_times_paired_sweep_sd_pct": 3.806016736977006,
+          "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+          "paired_sweep_range_pct": [
+            28.46038794937604,
+            32.47272445232022
+          ],
+          "mean_reduction_W_per_bin": 0.0014663984296874196,
+          "lower_95_W_per_bin_program_bootstrap": 0.0006911289419421903,
+          "program_means_pct": {
+            "matmult-int": 34.60815688819396,
+            "md5sum": -4.133394573143355,
+            "nsichneu": 42.80235990942206,
+            "qrduino": 49.004980803066644
+          },
+          "within_program_sd_pct": {
+            "matmult-int": 1.2682069841648675,
+            "md5sum": 4.212474278987145,
+            "nsichneu": 1.2915408045168648,
+            "qrduino": 1.1487646288562734
+          },
+          "mean_reaches_10pct": true,
+          "clears_dry_10pct_rule": true
+        },
+        "paired_reduction_vs_gated_rail_2pct": {
+          "kalman": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": 8.178923125963948,
+            "lower_95_pct_program_bootstrap": 4.085658872756382,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 5.559714760026011,
+            "paired_sweep_sd_pct": 0.7669129426241212,
+            "three_times_paired_sweep_sd_pct": 2.3007388278723635,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              7.266246138422163,
+              9.861582862042763
+            ],
+            "mean_reduction_W_per_bin": 0.00018468538947892516,
+            "lower_95_W_per_bin_program_bootstrap": 9.899589109469002e-05,
+            "program_means_pct": {
+              "matmult-int": 1.822475858728474,
+              "md5sum": 15.053198071549087,
+              "nsichneu": 6.348841886784291,
+              "qrduino": 9.491176686793942
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.4240601420446045,
+              "md5sum": 2.553388860994684,
+              "nsichneu": 0.9541395952219016,
+              "qrduino": 1.121889255464177
+            },
+            "mean_reaches_10pct": false,
+            "clears_dry_10pct_rule": false
+          },
+          "quasi_static": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": 5.684405699298301,
+            "lower_95_pct_program_bootstrap": 1.4075144056939697,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 7.718012322756535,
+            "paired_sweep_sd_pct": 0.4695902073211206,
+            "three_times_paired_sweep_sd_pct": 1.4087706219633618,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              4.948371361956389,
+              6.369085862088708
+            ],
+            "mean_reduction_W_per_bin": 0.00013109988181099632,
+            "lower_95_W_per_bin_program_bootstrap": 6.702171824277834e-05,
+            "program_means_pct": {
+              "matmult-int": 2.716234065066894,
+              "md5sum": 17.20635992073837,
+              "nsichneu": 0.8811721041298959,
+              "qrduino": 1.9338567072580435
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.42138703740565503,
+              "md5sum": 1.725071382560437,
+              "nsichneu": 0.06420384539436814,
+              "qrduino": 0.1296181081056635
+            },
+            "mean_reaches_10pct": false,
+            "clears_dry_10pct_rule": false
+          }
+        }
+      },
+      "1pct": {
+        "arm_rmse_summary": {
+          "by_program": {
+            "matmult-int": {
+              "quasi_static_mean_W_per_bin": 0.004179112777950823,
+              "quasi_static_sd_W_per_bin": 1.0105207839013678e-05,
+              "kalman_mean_W_per_bin": 0.0026746835589700345,
+              "kalman_sd_W_per_bin": 6.299858165429772e-05
+            },
+            "md5sum": {
+              "quasi_static_mean_W_per_bin": 0.001397636787324134,
+              "quasi_static_sd_W_per_bin": 1.005995819012947e-05,
+              "kalman_mean_W_per_bin": 0.001420977864798405,
+              "kalman_sd_W_per_bin": 5.9645158884983054e-05
+            },
+            "nsichneu": {
+              "quasi_static_mean_W_per_bin": 0.005715258014442372,
+              "quasi_static_sd_W_per_bin": 1.8017630875069015e-06,
+              "kalman_mean_W_per_bin": 0.003336897862853784,
+              "kalman_sd_W_per_bin": 7.102005430442262e-05
+            },
+            "qrduino": {
+              "quasi_static_mean_W_per_bin": 0.00418840204694473,
+              "quasi_static_sd_W_per_bin": 2.2850536397177524e-06,
+              "kalman_mean_W_per_bin": 0.002196242631452707,
+              "kalman_sd_W_per_bin": 4.243286813305497e-05
+            }
+          },
+          "pooled_equal_program_weight_W_per_bin": {
+            "quasi_static": 0.003870102406665515,
+            "kalman": 0.002407200479518733
+          }
+        },
+        "kalman_vs_qs_within_arm": {
+          "programs": 4,
+          "noise_repeats": 10,
+          "mean_reduction_pct": 30.878332488980142,
+          "lower_95_pct_program_bootstrap": 17.167736914983486,
+          "bound_scale": "relative (per-pair percent, program means)",
+          "between_program_sd_pct": 22.203422368201704,
+          "paired_sweep_sd_pct": 1.1984033368173346,
+          "three_times_paired_sweep_sd_pct": 3.5952100104520035,
+          "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+          "paired_sweep_range_pct": [
+            28.309160408638775,
+            32.38040801291058
+          ],
+          "mean_reduction_W_per_bin": 0.001462901927146782,
+          "lower_95_W_per_bin_program_bootstrap": 0.0007405440707532587,
+          "program_means_pct": {
+            "matmult-int": 36.00060800393925,
+            "md5sum": -1.665134173972276,
+            "nsichneu": 41.61402439218,
+            "qrduino": 47.563831733773604
+          },
+          "within_program_sd_pct": {
+            "matmult-int": 1.4107652539162383,
+            "md5sum": 4.077299095127791,
+            "nsichneu": 1.2525705053696072,
+            "qrduino": 1.0056040960229689
+          },
+          "mean_reaches_10pct": true,
+          "clears_dry_10pct_rule": true
+        },
+        "paired_reduction_vs_gated_rail_2pct": {
+          "kalman": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": 6.588007663282713,
+            "lower_95_pct_program_bootstrap": 3.9635661500861037,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 4.09659596055126,
+            "paired_sweep_sd_pct": 0.32494225871176147,
+            "three_times_paired_sweep_sd_pct": 0.9748267761352845,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              6.143044441211765,
+              7.085142826881898
+            ],
+            "mean_reduction_W_per_bin": 0.00014737171965387494,
+            "lower_95_W_per_bin_program_bootstrap": 0.00011833989454610518,
+            "program_means_pct": {
+              "matmult-int": 3.2905145119885106,
+              "md5sum": 12.393247359885626,
+              "nsichneu": 4.187916696118635,
+              "qrduino": 6.480352085138085
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.4260072409912175,
+              "md5sum": 1.233007731280071,
+              "nsichneu": 0.40076136420274605,
+              "qrduino": 0.6371570408065319
+            },
+            "mean_reaches_10pct": false,
+            "clears_dry_10pct_rule": false
+          },
+          "quasi_static": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": 4.180145496784522,
+            "lower_95_pct_program_bootstrap": 1.0570848290224062,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 5.593528500359691,
+            "paired_sweep_sd_pct": 0.3151720611985525,
+            "three_times_paired_sweep_sd_pct": 0.9455161835956576,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              3.6506164511974526,
+              4.617395682976736
+            ],
+            "mean_reduction_W_per_bin": 9.728271452658381e-05,
+            "lower_95_W_per_bin_program_bootstrap": 5.053842020387211e-05,
+            "program_means_pct": {
+              "matmult-int": 2.0817416125051205,
+              "md5sum": 12.524670716588158,
+              "nsichneu": 0.6562935002332848,
+              "qrduino": 1.4578761578115276
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.19846722982384699,
+              "md5sum": 1.2009418028729788,
+              "nsichneu": 0.03294996261554459,
+              "qrduino": 0.08344506957724915
+            },
+            "mean_reaches_10pct": false,
+            "clears_dry_10pct_rule": false
+          }
+        }
+      },
+      "5pct": {
+        "arm_rmse_summary": {
+          "by_program": {
+            "matmult-int": {
+              "quasi_static_mean_W_per_bin": 0.004828664390493751,
+              "quasi_static_sd_W_per_bin": 4.441536766677513e-05,
+              "kalman_mean_W_per_bin": 0.003176317273993731,
+              "kalman_sd_W_per_bin": 5.7089676632485144e-05
+            },
+            "md5sum": {
+              "quasi_static_mean_W_per_bin": 0.0025707182554815665,
+              "quasi_static_sd_W_per_bin": 0.00012092464838620143,
+              "kalman_mean_W_per_bin": 0.002331696194767844,
+              "kalman_sd_W_per_bin": 4.970739227611092e-05
+            },
+            "nsichneu": {
+              "quasi_static_mean_W_per_bin": 0.006000241924638228,
+              "quasi_static_sd_W_per_bin": 1.185896470261073e-05,
+              "kalman_mean_W_per_bin": 0.003913756459585865,
+              "kalman_sd_W_per_bin": 5.318162799275343e-05
+            },
+            "qrduino": {
+              "quasi_static_mean_W_per_bin": 0.004649287219440235,
+              "quasi_static_sd_W_per_bin": 2.2637236396487174e-05,
+              "kalman_mean_W_per_bin": 0.0028092270861262533,
+              "kalman_sd_W_per_bin": 1.750786136152494e-05
+            }
+          },
+          "pooled_equal_program_weight_W_per_bin": {
+            "quasi_static": 0.004512227947513445,
+            "kalman": 0.0030577492536184234
+          }
+        },
+        "kalman_vs_qs_within_arm": {
+          "programs": 4,
+          "noise_repeats": 10,
+          "mean_reduction_pct": 29.42878760844946,
+          "lower_95_pct_program_bootstrap": 21.683510062811823,
+          "bound_scale": "relative (per-pair percent, program means)",
+          "between_program_sd_pct": 13.733353229362852,
+          "paired_sweep_sd_pct": 0.8715501261628483,
+          "three_times_paired_sweep_sd_pct": 2.614650378488545,
+          "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+          "paired_sweep_range_pct": [
+            28.45225955464575,
+            31.258327316840635
+          ],
+          "mean_reduction_W_per_bin": 0.0014544786938950217,
+          "lower_95_W_per_bin_program_bootstrap": 0.000945684588606871,
+          "program_means_pct": {
+            "matmult-int": 34.21986115013977,
+            "md5sum": 9.14715897548388,
+            "nsichneu": 34.77224516062153,
+            "qrduino": 39.57588514755266
+          },
+          "within_program_sd_pct": {
+            "matmult-int": 1.000553542613008,
+            "md5sum": 3.931795153856408,
+            "nsichneu": 0.9633325751866295,
+            "qrduino": 0.48843122433309516
+          },
+          "mean_reaches_10pct": true,
+          "clears_dry_10pct_rule": true
+        },
+        "paired_reduction_vs_gated_rail_2pct": {
+          "kalman": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": -22.6872737085863,
+            "lower_95_pct_program_bootstrap": -31.748631126070922,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 14.42560643559451,
+            "paired_sweep_sd_pct": 0.8703180772090815,
+            "three_times_paired_sweep_sd_pct": 2.6109542316272445,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              -24.093078821271668,
+              -21.223787960655756
+            ],
+            "mean_reduction_W_per_bin": -0.000503177054445816,
+            "lower_95_W_per_bin_program_bootstrap": -0.0005854478475598477,
+            "program_means_pct": {
+              "matmult-int": -14.86060992966387,
+              "md5sum": -43.848478921646105,
+              "nsichneu": -12.3912226525395,
+              "qrduino": -19.648783330495736
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.8021426079794259,
+              "md5sum": 2.7084781990419557,
+              "nsichneu": 0.875838945335654,
+              "qrduino": 1.7789335188167426
+            },
+            "mean_reaches_10pct": false,
+            "clears_dry_10pct_rule": false
+          },
+          "quasi_static": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": -21.8983694404765,
+            "lower_95_pct_program_bootstrap": -36.955564697025935,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 26.17025685781669,
+            "paired_sweep_sd_pct": 1.091951715867253,
+            "three_times_paired_sweep_sd_pct": 3.2758551476017588,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              -23.394293517960435,
+              -20.006761231013826
+            ],
+            "mean_reduction_W_per_bin": -0.000544842826321347,
+            "lower_95_W_per_bin_program_bootstrap": -0.0007666146318099378,
+            "program_means_pct": {
+              "matmult-int": -13.135117071080995,
+              "md5sum": -60.77601232297087,
+              "nsichneu": -4.29725340724062,
+              "qrduino": -9.38509496061352
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.6783738071283126,
+              "md5sum": 4.222527364639329,
+              "nsichneu": 0.1411963498920571,
+              "qrduino": 0.42373660768678306
+            },
+            "mean_reaches_10pct": false,
+            "clears_dry_10pct_rule": false
+          }
+        }
+      },
+      "10pct": {
+        "arm_rmse_summary": {
+          "by_program": {
+            "matmult-int": {
+              "quasi_static_mean_W_per_bin": 0.006173162233056517,
+              "quasi_static_sd_W_per_bin": 9.2866556248936e-05,
+              "kalman_mean_W_per_bin": 0.0034881148863395626,
+              "kalman_sd_W_per_bin": 5.630622699991333e-05
+            },
+            "md5sum": {
+              "quasi_static_mean_W_per_bin": 0.00438270305576094,
+              "quasi_static_sd_W_per_bin": 0.00023464198541656774,
+              "kalman_mean_W_per_bin": 0.002855414468103007,
+              "kalman_sd_W_per_bin": 4.15763115343619e-05
+            },
+            "nsichneu": {
+              "quasi_static_mean_W_per_bin": 0.006704429651791796,
+              "quasi_static_sd_W_per_bin": 3.565266910727027e-05,
+              "kalman_mean_W_per_bin": 0.0042534343135827045,
+              "kalman_sd_W_per_bin": 5.03033684308314e-05
+            },
+            "qrduino": {
+              "quasi_static_mean_W_per_bin": 0.005691615626334171,
+              "quasi_static_sd_W_per_bin": 6.21633980166003e-05,
+              "kalman_mean_W_per_bin": 0.0031598818690879264,
+              "kalman_sd_W_per_bin": 2.8117320576364783e-05
+            }
+          },
+          "pooled_equal_program_weight_W_per_bin": {
+            "quasi_static": 0.0057379776417358554,
+            "kalman": 0.0034392113842783003
+          }
+        },
+        "kalman_vs_qs_within_arm": {
+          "programs": 4,
+          "noise_repeats": 10,
+          "mean_reduction_pct": 39.80000433006795,
+          "lower_95_pct_program_bootstrap": 36.08637858663936,
+          "bound_scale": "relative (per-pair percent, program means)",
+          "between_program_sd_pct": 4.90513402824542,
+          "paired_sweep_sd_pct": 0.7787420968193064,
+          "three_times_paired_sweep_sd_pct": 2.336226290457919,
+          "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+          "paired_sweep_range_pct": [
+            38.628920610833944,
+            41.07715185079
+          ],
+          "mean_reduction_W_per_bin": 0.002298766257457556,
+          "lower_95_W_per_bin_program_bootstrap": 0.001989141962933512,
+          "program_means_pct": {
+            "matmult-int": 43.49023253028455,
+            "md5sum": 34.68224511386976,
+            "nsichneu": 36.55442307756256,
+            "qrduino": 44.47311659855494
+          },
+          "within_program_sd_pct": {
+            "matmult-int": 0.8866508970855657,
+            "md5sum": 3.5385601998222764,
+            "nsichneu": 0.9631621561841378,
+            "qrduino": 0.9744805572812003
+          },
+          "mean_reaches_10pct": true,
+          "clears_dry_10pct_rule": true
+        },
+        "paired_reduction_vs_gated_rail_2pct": {
+          "kalman": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": -39.773791960999276,
+            "lower_95_pct_program_bootstrap": -55.4013294402061,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 24.83768205671615,
+            "paired_sweep_sd_pct": 1.4349845006332322,
+            "three_times_paired_sweep_sd_pct": 4.304953501899696,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              -41.92090752826164,
+              -37.16007345302908
+            ],
+            "mean_reduction_W_per_bin": -0.0008846391851056925,
+            "lower_95_W_per_bin_program_bootstrap": -0.0010226343757082658,
+            "program_means_pct": {
+              "matmult-int": -26.141432318761492,
+              "md5sum": -76.20866192172855,
+              "nsichneu": -22.15107664482345,
+              "qrduino": -34.59399695868363
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 1.1674194524583543,
+              "md5sum": 4.852417158016694,
+              "nsichneu": 1.294928237125309,
+              "qrduino": 2.7894518118522464
+            },
+            "mean_reaches_10pct": false,
+            "clears_dry_10pct_rule": false
+          },
+          "quasi_static": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": -67.28897481913816,
+            "lower_95_pct_program_bootstrap": -109.3551461200523,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 72.12591710988043,
+            "paired_sweep_sd_pct": 2.4840897101313737,
+            "three_times_paired_sweep_sd_pct": 7.4522691303941215,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              -70.59590673426773,
+              -63.41608073878345
+            ],
+            "mean_reduction_W_per_bin": -0.0017705925205437575,
+            "lower_95_W_per_bin_program_bootstrap": -0.002344855953231008,
+            "program_means_pct": {
+              "matmult-int": -44.63529400040811,
+              "md5sum": -174.07499823969647,
+              "nsichneu": -16.537351072455873,
+              "qrduino": -33.90825596399219
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 1.8195486040306161,
+              "md5sum": 9.234694404116288,
+              "nsichneu": 0.5476504017346584,
+              "qrduino": 1.4089475352709642
+            },
+            "mean_reaches_10pct": false,
+            "clears_dry_10pct_rule": false
+          }
+        }
+      }
+    },
+    "amendment3_arm2_oracle_regional": {
+      "0pct": {
+        "arm_rmse_summary": {
+          "by_program": {
+            "matmult-int": {
+              "quasi_static_mean_W_per_bin": 0.0009473664711313393,
+              "quasi_static_sd_W_per_bin": 9.706710325089978e-16,
+              "kalman_mean_W_per_bin": 0.0009473539355063315,
+              "kalman_sd_W_per_bin": 2.5625542214733822e-14
+            },
+            "md5sum": {
+              "quasi_static_mean_W_per_bin": 0.0005628269534027892,
+              "quasi_static_sd_W_per_bin": 1.015006932705166e-14,
+              "kalman_mean_W_per_bin": 0.0005628281787478567,
+              "kalman_sd_W_per_bin": 1.877696028689071e-13
+            },
+            "nsichneu": {
+              "quasi_static_mean_W_per_bin": 0.0006506108250381846,
+              "quasi_static_sd_W_per_bin": 5.221769992367102e-15,
+              "kalman_mean_W_per_bin": 0.0006506045360887731,
+              "kalman_sd_W_per_bin": 5.485539037867798e-13
+            },
+            "qrduino": {
+              "quasi_static_mean_W_per_bin": 0.0009625515391595825,
+              "quasi_static_sd_W_per_bin": 2.236374856962853e-15,
+              "kalman_mean_W_per_bin": 0.0009625513623666981,
+              "kalman_sd_W_per_bin": 8.124042808022496e-14
+            }
+          },
+          "pooled_equal_program_weight_W_per_bin": {
+            "quasi_static": 0.0007808389471829738,
+            "kalman": 0.0007808345031774149
+          }
+        },
+        "kalman_vs_qs_within_arm": {
+          "programs": 4,
+          "noise_repeats": 10,
+          "mean_reduction_pct": 0.0005226211075329279,
+          "lower_95_pct_program_bootstrap": -4.065281310944302e-05,
+          "bound_scale": "relative (per-pair percent, program means)",
+          "between_program_sd_pct": 0.0007394686923252867,
+          "paired_sweep_sd_pct": 2.3276044584707006e-08,
+          "three_times_paired_sweep_sd_pct": 6.982813375412102e-08,
+          "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+          "paired_sweep_range_pct": [
+            0.0005225880003401073,
+            0.0005226547811792992
+          ],
+          "mean_reduction_W_per_bin": 4.444005559026262e-09,
+          "lower_95_W_per_bin_program_bootstrap": -1.7374160359376073e-10,
+          "program_means_pct": {
+            "matmult-int": 0.001323207585421926,
+            "md5sum": -0.00021771257756375562,
+            "nsichneu": 0.0009666223138982133,
+            "qrduino": 1.8367108375327845e-05
+          },
+          "within_program_sd_pct": {
+            "matmult-int": 2.6984559545511214e-09,
+            "md5sum": 3.3338960494827594e-08,
+            "nsichneu": 8.475878368490247e-08,
+            "qrduino": 8.439187757925245e-09
+          },
+          "mean_reaches_10pct": false,
+          "clears_dry_10pct_rule": false
+        },
+        "paired_reduction_vs_gated_rail_2pct": {
+          "kalman": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": 67.82597805775185,
+            "lower_95_pct_program_bootstrap": 62.13045251330199,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 9.49927629300697,
+            "paired_sweep_sd_pct": 0.401983642285706,
+            "three_times_paired_sweep_sd_pct": 1.205950926857118,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              67.38462968992529,
+              68.65037582530924
+            ],
+            "mean_reduction_W_per_bin": 0.001773737695995193,
+            "lower_95_W_per_bin_program_bootstrap": 0.0012487276418304497,
+            "program_means_pct": {
+              "matmult-int": 65.73069933645527,
+              "md5sum": 65.25770715182942,
+              "nsichneu": 81.31230786794818,
+              "qrduino": 59.00319787477456
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.7427799828100508,
+              "md5sum": 1.1888427298194202,
+              "nsichneu": 0.3689147025031424,
+              "qrduino": 0.5885760017958075
+            },
+            "mean_reaches_10pct": true,
+            "clears_dry_10pct_rule": true
+          },
+          "quasi_static": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": 77.15407633041538,
+            "lower_95_pct_program_bootstrap": 71.06136146651076,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 9.780062764280464,
+            "paired_sweep_sd_pct": 0.18996206036487592,
+            "three_times_paired_sweep_sd_pct": 0.5698861810946277,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              76.86403770417843,
+              77.42517503481533
+            ],
+            "mean_reduction_W_per_bin": 0.0031865461740091246,
+            "lower_95_W_per_bin_program_bootstrap": 0.002161576511339948,
+            "program_means_pct": {
+              "matmult-int": 77.80262606057268,
+              "md5sum": 64.7690519794703,
+              "nsichneu": 88.69095632806732,
+              "qrduino": 77.35367095355123
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.09610853488077817,
+              "md5sum": 0.7342025655949187,
+              "nsichneu": 0.007246704657408703,
+              "qrduino": 0.030194282169722916
+            },
+            "mean_reaches_10pct": true,
+            "clears_dry_10pct_rule": true
+          }
+        }
+      },
+      "2pct": {
+        "arm_rmse_summary": {
+          "by_program": {
+            "matmult-int": {
+              "quasi_static_mean_W_per_bin": 0.0011178583528648532,
+              "quasi_static_sd_W_per_bin": 4.96119688856927e-06,
+              "kalman_mean_W_per_bin": 0.0011180926700766881,
+              "kalman_sd_W_per_bin": 4.8695923265495315e-06
+            },
+            "md5sum": {
+              "quasi_static_mean_W_per_bin": 0.0009596490022569619,
+              "quasi_static_sd_W_per_bin": 5.648433705345983e-06,
+              "kalman_mean_W_per_bin": 0.0009490548517426959,
+              "kalman_sd_W_per_bin": 5.271424919724847e-06
+            },
+            "nsichneu": {
+              "quasi_static_mean_W_per_bin": 0.0007038792626176309,
+              "quasi_static_sd_W_per_bin": 4.356530773001843e-06,
+              "kalman_mean_W_per_bin": 0.0006951704428414137,
+              "kalman_sd_W_per_bin": 3.8156780035390675e-06
+            },
+            "qrduino": {
+              "quasi_static_mean_W_per_bin": 0.0012457433689183194,
+              "quasi_static_sd_W_per_bin": 7.6744137640452e-06,
+              "kalman_mean_W_per_bin": 0.001242802390582682,
+              "kalman_sd_W_per_bin": 7.481974795462713e-06
+            }
+          },
+          "pooled_equal_program_weight_W_per_bin": {
+            "quasi_static": 0.0010067824966644412,
+            "kalman": 0.00100128008881087
+          }
+        },
+        "kalman_vs_qs_within_arm": {
+          "programs": 4,
+          "noise_repeats": 10,
+          "mean_reduction_pct": 0.6388798652055694,
+          "lower_95_pct_program_bootstrap": 0.17174093769945026,
+          "bound_scale": "relative (per-pair percent, program means)",
+          "between_program_sd_pct": 0.6248821041251744,
+          "paired_sweep_sd_pct": 0.052458094855289815,
+          "three_times_paired_sweep_sd_pct": 0.15737428456586944,
+          "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+          "paired_sweep_range_pct": [
+            0.5797129198008122,
+            0.7451791550284054
+          ],
+          "mean_reduction_W_per_bin": 5.502407853571428e-06,
+          "lower_95_W_per_bin_program_bootstrap": 2.0014670351782193e-06,
+          "program_means_pct": {
+            "matmult-int": -0.021042693592532302,
+            "md5sum": 1.1037500082427132,
+            "nsichneu": 1.2368099980419855,
+            "qrduino": 0.2360021481301111
+          },
+          "within_program_sd_pct": {
+            "matmult-int": 0.10418690357345496,
+            "md5sum": 0.09590622198867473,
+            "nsichneu": 0.1369709685592496,
+            "qrduino": 0.030751836286965165
+          },
+          "mean_reaches_10pct": false,
+          "clears_dry_10pct_rule": false
+        },
+        "paired_reduction_vs_gated_rail_2pct": {
+          "kalman": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": 57.01734475757017,
+            "lower_95_pct_program_bootstrap": 45.65414040182307,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 17.11310960020336,
+            "paired_sweep_sd_pct": 0.6681526031611525,
+            "three_times_paired_sweep_sd_pct": 2.0044578094834575,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              55.99495526885556,
+              58.24302404955393
+            ],
+            "mean_reduction_W_per_bin": 0.001553292110361738,
+            "lower_95_W_per_bin_program_bootstrap": 0.0009163729534417312,
+            "program_means_pct": {
+              "matmult-int": 59.55588599996853,
+              "md5sum": 41.41409212196468,
+              "nsichneu": 80.03191107990492,
+              "qrduino": 47.06748982844253
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.8194028133251257,
+              "md5sum": 2.1190488052459813,
+              "nsichneu": 0.426505818471343,
+              "qrduino": 0.773338115882847
+            },
+            "mean_reaches_10pct": true,
+            "clears_dry_10pct_rule": true
+          },
+          "quasi_static": {
+            "programs": 4,
+            "noise_repeats": 10,
+            "mean_reduction_pct": 68.04720595024047,
+            "lower_95_pct_program_bootstrap": 55.30789142782966,
+            "bound_scale": "relative (per-pair percent, program means)",
+            "between_program_sd_pct": 20.16457388884868,
+            "paired_sweep_sd_pct": 0.4082927192932547,
+            "three_times_paired_sweep_sd_pct": 1.2248781578797643,
+            "paired_sweep_sd_scope": "noise only, for these programs and fixed fold recipes; excludes solver step and recipe selection",
+            "paired_sweep_range_pct": [
+              67.33090779826429,
+              68.64466794396421
+            ],
+            "mean_reduction_W_per_bin": 0.002960602624527657,
+            "lower_95_W_per_bin_program_bootstrap": 0.001821569572033493,
+            "program_means_pct": {
+              "matmult-int": 73.80799028144254,
+              "md5sum": 39.92494933124645,
+              "nsichneu": 87.76505066385998,
+              "qrduino": 70.69083352441287
+            },
+            "within_program_sd_pct": {
+              "matmult-int": 0.14449431957318512,
+              "md5sum": 1.5127768763233367,
+              "nsichneu": 0.07308494838175195,
+              "qrduino": 0.19690123913016355
+            },
+            "mean_reaches_10pct": true,
+            "clears_dry_10pct_rule": true
+          }
+        }
+      }
+    }
+  },
+  "analytic_control": {
+    "row_end_max_abs_K": 4.440892098500626e-16,
+    "prediction_max_abs_K": 8.104628079763643e-15,
+    "steady_gain_max_abs_K_per_W": 3.4416913763379853e-15
+  },
+  "wall_s": 16.954499899991788,
+  "inputs_sha256": {
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\runs\\step-deck-v2\\freeze.json": "4bbd0ae4310c2eaa38dfea2702b26eae111ec8c1cd239a42642faab0aa4921be",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\runs\\step-deck-v2\\plants.npz": "32d273d5a0cc6ed5f72159fa8d17a810748343b07fc48211d9338ab10c5e0f99",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\record\\floor-v3b.json": "3379914889d20cd28df44080c28ffd25cc0480562d34429e3a091ced68e3fcd7",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\runs\\preamble-v1\\steady.npy": "7185a2e5470ad061678b54fc8d2d4e565a55fe97e937a24c1d8fe08459e6bf3c",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\dry\\cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\dry\\cases.npz": "ef8d193c8107f5f77aa2e0f4650d80c70a0392522f57932ddd29362c15a3389e",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\record\\result.json": "309213ad81929f19998283a89bcc6f2b6a75626fcbe2c62eb74c1082e6fbd8d9",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\configs\\stacks\\g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\manifest.json": "def8fff3ad3eec0537682c52c564994a85bef1ebca3134435b4328de64b5e4c8",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\matmult-int.npz": "aa06b04eb8f69e799525f26c2da005553090261a7acdde2eecdaf56f33dba157",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\md5sum.npz": "07d54637d03d5fb93ddf4d806ee2346e827bccdf545c2fda8d33933a98968edd",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\nsichneu.npz": "e2edaaa2617f428d36e1d7d57eb1ea96d2f876849ccc4b64f9dd8594ec3c0357",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\qrduino.npz": "c3afc0bf4ffcbbf41f4e743ae6ca9520ff44dc0c591f667a2953e30d9e6ace39",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\record\\cost-v1.json": "1036b0186b610934bbcf8f64606fc66f257164a320636c2a37dbf372a564ab03",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\truth.py": "83d2bf4c8445d8782469ea142e9704a5a052f1bca52f95d48a2a0804e06fd955",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\cost.py": "9ab6fd594ad9cf508bc8b20a64366760e8458563063944ea781aad7583a1469a",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\estimate\\trace.py": "13d8e46dc81e5ebf9648f4ae1abc31af52326141c9eaafcfcaa57c82ce4e0557",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\estimate\\workload.py": "c9b1c67a8b9d551f0b905947b356a650a2fae14ba5ce752d3eac2831df705e71",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\stack\\to_3dice.py": "5e34a12af00bd5069c3c4d80c481eb063b47c1f9d50b6174c67e79443da11a03",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\stack\\model.py": "93b1e2dc87bae30a0bbfcfc80ee24384bd70e672fb3d999e96d7eedee81847e8",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\thermal\\run.py": "5f621123ec438dbc9ba03054954719f3d804de3a73b687946b5e8af4f9060015",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\preamble_pilot.py": "dee6409b30a6c230448d76236dfbb63546fa817e0f4405600f4b59bb32884c3e",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\record\\preamble-v1.json": "c48f1e3d81ba92cea2f70e219067575b26a5944fc95f6b3d83ef1b42e560cd0f",
+    "gates\\g79\\runs\\truth-test\\record.json": "af242d5d69131fa1bdddf5b1d64ec718a77efe16dcb69bda17aad857c7e9ba76",
+    "gates\\g79\\runs\\truth-test\\matmult-int.npz": "f93d5500ea05984f93e13ada400668489e5baff99e1d86bc5de0ada5014e927c",
+    "gates\\g79\\runs\\truth-test\\md5sum.npz": "49689348c2edb524d7b9c5bfdd7098b8d2eee1196ffe180c0c2b9684f9a57656",
+    "gates\\g79\\runs\\truth-test\\nsichneu.npz": "12dad7c737b40e6094369ee3d9b7c44f14ed35156bfdf4737678ab337e8c22af",
+    "gates\\g79\\runs\\truth-test\\qrduino.npz": "c6d435d9779a388d202143c7707f3ffcb0c0022572a0e2c810dfced1139c7234",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\score_test.py": "a9824ae85e454c0ceccaaa97b65058687b33aabf5cc5943b5c4a81cccb7cbe46",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\floor.py": "2e26c0527e914a7e7f2fa4aa0be60cac46b2cc0e94de27d58e832006743f5575",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\floor_v3.py": "e6a80d894c595e5a9c3eb2cd06fc78d2834dfcf6de8dc5ddc807ecb574bfba2f",
+    "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\estimate\\dynamic.py": "ac0183cf642db8d4cb826b88862ecb7de0bc4efa6420c29d3c6596fcc5a6b2cd"
+  },
+  "runtime": {
+    "python": "3.10.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "openblas_num_threads": "2"
+  },
+  "complete": true
+}
