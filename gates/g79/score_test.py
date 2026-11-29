@@ -461,7 +461,7 @@ def score_test(
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
         validity_issues.append(f"truth-test load: {exc}")
 
-    if None in (full_plant, prior, recipe, plan, workloads, raw, sensor_ref, ambient_K):
+    if any(x is None for x in (full_plant, prior, recipe, plan, workloads, raw, sensor_ref, ambient_K)):
         result = {
             "gate": "G79",
             "protocol": "gates/g79/registration.md",
