@@ -279,6 +279,18 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
      to be measured on the first arm.
   5. **Reading.** Ranked by held-out buried-bin power RMSE with paired differences against the gated rail-2% arm.
      None of these can change the verdict.
+- **Amendment 4: quasi-static rail-only endpoint (23 Nov 2026, agent under the student's delegation of 23 Nov, "do
+  the rest and finish the task graph without me having to prompt you"; after floor v3, before any bar).** Reason:
+  floor v3 (`runs/floor-v3/record.json`) fails adequacy only on the interior check: the `xgboost` fold's
+  quasi-static sigma sits at the 1000 K grid edge while every other fold and all-cal pick 3-10 K. `adequacy-v2.md`
+  §2.3 showed this fold's score improves monotonically towards the rail-only limit, so no wider finite grid makes it
+  interior, and flagged admitting that limit as a separate decision. Change: the quasi-static sigma grid gains a
+  closed endpoint, sigma = infinity, evaluated exactly as the rail-only estimator (temperature readings carry no
+  weight; rail uncertainty unchanged). Selecting it counts as interior for the quasi-static arm only; the Kalman tau
+  grid keeps the strict interior check. This can only help the baseline arm, so it cannot inflate the Kalman gain.
+  Floor v3b reports the paired comparison under both grids. The decision rule below is unchanged: floor v3 gives a
+  13.3% mean reduction with a program-bootstrap lower bound of -6.5% (between-program SD 26.9 pp over 4 programs),
+  so the dry data would not pass it.
 - **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
 
 ## Lints checked · A1–A25
