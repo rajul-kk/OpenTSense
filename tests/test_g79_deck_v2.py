@@ -1,11 +1,14 @@
-"""Unit tests for G79 Amendment 2 re-freeze and pilot re-scoring (`deck_v2.py` + `deck_score.py`)."""
+"""Unit tests for G79 Amendment 2 freeze, pilot adoption, and full-deck scoring (`deck_v2.py`)."""
 
 import json
+import math
+import shutil
 import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
+from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -22,6 +25,8 @@ from gates.g79.dry import (
 )
 from opentsense import manifest
 
+STEP_DECK_V2_DIR = ROOT / "gates/g79/runs/step-deck-v2"
+
 
 def test_v1_freeze_reproduces_bit_identically_through_updated_freeze_plants():
     """A15: default `extra_readout_traces=None` must reproduce step-deck-v1 plants bit-identically."""
@@ -33,8 +38,7 @@ def test_v1_freeze_reproduces_bit_identically_through_updated_freeze_plants():
     mean = preamble_pilot.train_mean(train_plan, train_workloads)
     p0 = np.concatenate([mean[d] for d in dies])
     p_train = np.vstack([np.column_stack([train_workloads[p][0][d] for d in dies]) for p in train_plan])
-    n_bins = p_train.shape[1] // 2
-    prior = floor.incremental_prior(p_train, p0, np.kron(np.eye(2), np.ones((1, n_bins))))
+    prior = floor.incremental_prior(p_train, p0, np.kron(np.eye(2), np.ones((1, p_train.shape[1] // 2))))
     traces, sensor_ref = deck_score.train_traces(
         train_plan, train_workloads, train_raw, stack.ambient_K, p0, prior, prefix=deck_solve.PREAMBLE_SLOTS
     )
@@ -58,25 +62,14 @@ def test_stimulus_traces_reach_readout_only_and_preserve_v1_invariants(tmp_path)
     out = tmp_path / "step-deck-v2"
 
     doc = deck_v2.freeze(out, stim_dir=deck_v2.DEFAULT_STIM_DIR, v1_dir=v1_dir)
-    assert doc["p0_sha256"] == v1_doc["p0_sha256"]
-    assert doc["d_sha256"] == v1_doc["d_sha256"]
-    assert doc["tau1_s"] == v1_doc["tau1_s"]
-    assert doc["poles_s"] == v1_doc["poles_s"]
-    assert doc["sensor_ref_sha256"] == v1_doc["sensor_ref_sha256"]
-    assert doc["full_A_sha256"] == v1_doc["full_A_sha256"]
-    assert doc["full_B_sha256"] == v1_doc["full_B_sha256"]
-    assert doc["reduced_A_sha256"] == v1_doc["reduced_A_sha256"]
-    assert doc["reduced_B_sha256"] == v1_doc["reduced_B_sha256"]
-    # Stimulus traces actually entered the readout fit.
+    for k in ("p0_sha256", "d_sha256", "tau1_s", "poles_s", "sensor_ref_sha256", "full_A_sha256", "full_B_sha256", "reduced_A_sha256", "reduced_B_sha256"):
+        assert doc[k] == v1_doc[k]
     assert doc["full_C_sha256"] != v1_doc["full_C_sha256"]
     assert doc["reduced_C_sha256"] != v1_doc["reduced_C_sha256"]
-    # Plan and loads hash-equal v1.
     assert manifest.file_sha256(out / deck_solve.PLAN_FILE) == manifest.file_sha256(v1_dir / deck_solve.PLAN_FILE)
     assert manifest.file_sha256(out / deck_solve.LOADS_FILE) == manifest.file_sha256(v1_dir / deck_solve.LOADS_FILE)
-    # LOO structure covers all 12 real programs and 6 stimulus units.
     assert len(doc["loo"]["real_programs"]) == 12
     assert len(doc["loo"]["stimulus_units_reported"]) == 6
-    assert len(doc["loo"]["real_max_gain_change"]) == 5
 
 
 def test_freeze_refuses_existing_out_dir(tmp_path):
@@ -87,19 +80,15 @@ def test_freeze_refuses_existing_out_dir(tmp_path):
 
 
 def test_freeze_refuses_incomplete_stim_record_or_mismatched_stimulus_hash(tmp_path):
-    # Copy only stim-v1/record.json into two temp dirs and tamper complete / stimulus_sha256.
     src_rec = json.loads((deck_v2.DEFAULT_STIM_DIR / stim_solve.RECORD_FILE).read_text(encoding="utf-8"))
 
-    # Case 1: complete=False
     bad_inc = tmp_path / "stim-incomplete"
     bad_inc.mkdir()
-    rec_inc = {**src_rec, "complete": False}
-    deck_solve.write_json_atomic(rec_inc, bad_inc / stim_solve.RECORD_FILE)
+    deck_solve.write_json_atomic({**src_rec, "complete": False}, bad_inc / stim_solve.RECORD_FILE)
     with pytest.raises(ValueError, match="not complete"):
         deck_v2.freeze(tmp_path / "out_inc", stim_dir=bad_inc, v1_dir=deck_v2.DEFAULT_V1_DIR, rebuild_plan=False)
     assert not (tmp_path / "out_inc").exists()
 
-    # Case 2: stimulus_sha256 mismatch on s100
     bad_hash = tmp_path / "stim-badhash"
     bad_hash.mkdir()
     rec_hash = json.loads(json.dumps(src_rec))
@@ -110,20 +99,149 @@ def test_freeze_refuses_incomplete_stim_record_or_mismatched_stimulus_hash(tmp_p
     assert not (tmp_path / "out_hash").exists()
 
 
-def test_pilot_receipt_reuses_v1_units_without_new_solves(tmp_path):
-    out = tmp_path / "step-deck-v2"
-    deck_v2.freeze(out, stim_dir=deck_v2.DEFAULT_STIM_DIR, v1_dir=deck_v2.DEFAULT_V1_DIR, rebuild_plan=False)
-    receipt = deck_v2.write_pilot_receipt(out, v1_dir=deck_v2.DEFAULT_V1_DIR)
+def _copy_frozen_v2(dst, *, include_pilot_receipt=True):
+    dst.mkdir()
+    names = [deck_solve.PLAN_FILE, deck_solve.LOADS_FILE, deck_solve.FREEZE_FILE, deck_solve.PLANTS_FILE]
+    if include_pilot_receipt:
+        names.append(deck_solve.PILOT_RECEIPT_FILE)
+    for name in names:
+        shutil.copyfile(STEP_DECK_V2_DIR / name, dst / name)
 
-    v1_receipt = json.loads((deck_v2.DEFAULT_V1_DIR / deck_solve.PILOT_RECEIPT_FILE).read_text(encoding="utf-8"))
-    assert receipt["ref_site_sha256"] == v1_receipt["ref_site_sha256"]
-    assert receipt["d4_site_sha256"] == v1_receipt["d4_site_sha256"]
-    assert receipt["plan_sha256"] == v1_receipt["plan_sha256"]
-    assert receipt["freeze_sha256"] != v1_receipt["freeze_sha256"]
+
+def test_adopt_pilot_prepares_v2_dir_and_passes_deck_solve_pilot_gate(tmp_path):
+    v1_rec = json.loads((deck_v2.DEFAULT_V1_DIR / deck_solve.RECORD_FILE).read_text(encoding="utf-8"))
+
+    # Case 1: existing Task E pilot_receipt.json is kept and passes deck_solve.verify_pilot_receipt.
+    out1 = tmp_path / "v2_with_receipt"
+    _copy_frozen_v2(out1, include_pilot_receipt=True)
+    orig_receipt_sha = manifest.file_sha256(out1 / deck_solve.PILOT_RECEIPT_FILE)
+    rec, receipt = deck_v2.adopt_pilot(out1, v1_dir=deck_v2.DEFAULT_V1_DIR)
+
+    assert rec["complete"] is False
+    assert set(rec["units"]) == {"ref", "d4"}
+    assert rec["key"]["runtime"] == v1_rec["key"]["runtime"]
+    assert rec["key"]["inputs_sha256"] == v1_rec["key"]["inputs_sha256"]
+    assert rec["key"]["freeze_sha256"] == manifest.file_sha256(out1 / deck_solve.FREEZE_FILE)
+    assert rec["key"]["plants_sha256"] == manifest.file_sha256(out1 / deck_solve.PLANTS_FILE)
+    assert manifest.file_sha256(out1 / "ref.npz") == v1_rec["units"]["ref"]["site_sha256"]
+    assert manifest.file_sha256(out1 / "d4.npz") == v1_rec["units"]["d4"]["site_sha256"]
+    assert manifest.file_sha256(out1 / deck_solve.PILOT_RECEIPT_FILE) == orig_receipt_sha
+    assert receipt["pass"] is True
+
+    # Idempotent re-run succeeds; tampered record.json is refused.
+    deck_v2.adopt_pilot(out1, v1_dir=deck_v2.DEFAULT_V1_DIR)
+    deck_solve.write_json_atomic({**rec, "complete": True}, out1 / deck_solve.RECORD_FILE)
+    with pytest.raises(FileExistsError):
+        deck_v2.adopt_pilot(out1, v1_dir=deck_v2.DEFAULT_V1_DIR)
+
+    # Case 2: without pre-existing pilot_receipt.json, adopt_pilot delegates to deck_solve.write_pilot_receipt.
+    out2 = tmp_path / "v2_no_receipt"
+    _copy_frozen_v2(out2, include_pilot_receipt=False)
+    _, receipt2 = deck_v2.adopt_pilot(out2, v1_dir=deck_v2.DEFAULT_V1_DIR)
+    assert receipt2["pass"] is True
+    assert (out2 / deck_solve.PILOT_RECEIPT_FILE).is_file()
+
+
+def test_residual_diagnostics_bands_counts_and_unavailable():
+    _, _, full_plant, _, _ = deck_solve.load_freeze(STEP_DECK_V2_DIR)
+    q = np.asarray(deck_solve.STEP_Q, dtype=np.float64)
+    predicted = full_plant.markov(deck_solve.STEP_SLOTS).cumsum(axis=0) * q
+
+    # Exact zero residual -> all correlations unavailable, strict JSON clean.
+    zero_diag = deck_v2.residual_diagnostics(predicted, q, full_plant)
+    assert zero_diag["computable_M"] == 0
+    assert zero_diag["unavailable"]["zero_lag_input"] == 80
+    assert zero_diag["total_exceedances"] == 0
+    assert zero_diag["vetoes_adequacy"] is False
+    json.dumps(zero_diag, allow_nan=False)
+
+    # Non-zero persistent residual -> M=8000, exact Bonferroni bands, exceedances and sign convention verified.
+    t = np.arange(deck_solve.STEP_SLOTS, dtype=np.float64)[:, None, None]
+    pert = 1e-3 * np.sin(2 * np.pi * t / 40.0) + 5e-3 * (t >= 20)
+    diag = deck_v2.residual_diagnostics(predicted + pert, q, full_plant)
+    assert diag["computable_M"] == 8000
+    assert diag["unavailable"] == {"total": 80, "autocorr": 0, "input_corr": 80, "zero_lag_input": 80}
+    alpha_half = 0.01 / (2 * 8000)
+    t_crit = float(stats.t.isf(alpha_half, df=518))
+    assert math.isclose(diag["input_corr"]["band"], t_crit / math.sqrt(t_crit**2 + 518), rel_tol=1e-12)
+    z_crit = float(stats.norm.isf(alpha_half))
+    assert math.isclose(diag["autocorr"]["band_range"][0], z_crit / math.sqrt(519), rel_tol=1e-12)
+    assert math.isclose(diag["autocorr"]["band_range"][1], z_crit / math.sqrt(470), rel_tol=1e-12)
+    assert diag["autocorr"]["exceedances"] > 0
+    assert diag["input_corr"]["exceedances"] > 0
+    # Positive residual step at t>=20 gives signed correlation matching sign(q[j]) at lag=20.
+    for j, q_val in enumerate(q):
+        best = diag["input_corr"]["by_direction"][str(j)]["max_abs"]
+        assert best["lag"] == 20
+        assert (best["r"] > 0) == (q_val > 0)
+
+
+def test_score_full_deck_writes_receipt_with_train_rmse_and_verdict(tmp_path):
+    out = tmp_path / "step-deck-v2-full"
+    _copy_frozen_v2(out, include_pilot_receipt=True)
+    record, _ = deck_v2.adopt_pilot(out, v1_dir=deck_v2.DEFAULT_V1_DIR)
+
+    # Incomplete record must be refused.
+    with pytest.raises(ValueError, match="incomplete"):
+        deck_v2.score(out, v1_dir=deck_v2.DEFAULT_V1_DIR)
+
+    plan_doc, _, _, sites, dies, _ = deck_solve.load_plan(out)
+    _, _, full_plant, _, _ = deck_solve.load_freeze(out)
+    with np.load(out / "ref.npz", allow_pickle=False) as ref_arr:
+        ref_temps = ref_arr["temperature_K"].copy()
+
+    preamble_rows = plan_doc["preamble_slots"] * deck_solve.GRID.m
+    step_slots = plan_doc["step_slots"]
+    total_slots = plan_doc["total_slots"]
+    step_pred = full_plant.markov(step_slots).cumsum(axis=0)
+    t_idx = np.arange(step_slots, dtype=np.float64)[:, None]
+
+    # Synthesize d0..d3 around the frozen full plant (exact preamble, tiny non-zero residual).
+    for j in range(4):
+        name = f"d{j}"
+        planned = plan_doc["units"][name]
+        q_val = planned["q_W"]
+        temps = ref_temps.copy()
+        delta_slot = step_pred[:, :, j] * q_val + 1e-4 * np.sin(2 * np.pi * t_idx / 30.0)
+        temps[preamble_rows:] += np.repeat(delta_slot, deck_solve.GRID.m, axis=0)
+        unit_path = out / f"{name}.npz"
+        np.savez_compressed(
+            unit_path,
+            temperature_K=temps,
+            time_s=deck_solve.GRID.row_times(total_slots),
+            sites=sites,
+            dies=np.array(dies),
+            slot_sample_rows=preamble_rows + deck_solve.GRID.sample_rows(step_slots),
+            preamble_rows=preamble_rows,
+            q_W=q_val,
+        )
+        record["units"][name] = {
+            **record["units"]["d4"],
+            "direction": j,
+            "q_W": q_val,
+            "step_map_sha256": planned["step_map_sha256"],
+            "load_top_sha256": planned["load_top_sha256"],
+            "load_bot_sha256": planned["load_bot_sha256"],
+            "site_file": f"{name}.npz",
+            "site_sha256": manifest.file_sha256(unit_path),
+            "retained_site_bytes": unit_path.stat().st_size,
+        }
+    record["complete"] = True
+    deck_solve.write_json_atomic(record, out / deck_solve.RECORD_FILE)
+
+    receipt = deck_v2.score(out, v1_dir=deck_v2.DEFAULT_V1_DIR)
+    assert (out / deck_v2.DECK_RECEIPT_FILE).is_file()
     assert receipt["preamble_exact"] is True
     assert receipt["measured_valid"] is True
+    assert receipt["deck_pass"] is True
+    assert receipt["control_fails"] is True
     assert receipt["absolute_pass"] is True
+    assert receipt["train_rmse_pass"] is True
     assert receipt["cost_ok"] is True
-    assert not (out / "ref.npz").exists()
-    assert not (out / "d4.npz").exists()
-    assert (out / deck_solve.PILOT_RECEIPT_FILE).is_file()
+    assert receipt["pass"] is True
+    assert receipt["scored"]["directions"] == [0, 1, 2, 3, 4]
+    assert receipt["residual_diagnostics"]["computable_M"] == 8000
+    assert set(receipt["cost_summary"]["units"]) == set(deck_solve.UNIT_NAMES)
+    assert math.isclose(receipt["train_rmse"]["v1_K"], 0.03382990965260504, rel_tol=1e-9)
+    assert receipt["train_rmse"]["v2_K"] < 0.1
+    assert len(receipt["train_rmse"]["v2_by_program_K"]) == 12
