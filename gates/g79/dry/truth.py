@@ -25,7 +25,10 @@ from opentsense.stack import model
 
 GRID = SlotGrid(cost.SLOT_S, cost.STEPS_S[0])
 PILOT = Path(__file__).resolve().parent / "record/cost-v1.json"
+TRACES_TEST = Path(__file__).resolve().parent / "traces_test"
 LEGACY_RECORD_SHA = "b4a968b0c2b93d7c9f2eb0e6c6a924160787f7d119bbb09a5b6ab16f987186bf"
+LEGACY_RECORD_V2_SHA = "b974d7e68153f27b566be6ce40a6ccbd64073c95e587369a67870821f2085ca1"
+LEGACY_RECORD_SHAS = (LEGACY_RECORD_SHA, LEGACY_RECORD_V2_SHA)
 PREAMBLE_RECORD = Path(__file__).resolve().parent / "record/preamble-v1.json"
 PREAMBLE_SHA = "c48f1e3d81ba92cea2f70e219067575b26a5944fc95f6b3d83ef1b42e560cd0f"
 PILOT_SHA = "1036b0186b610934bbcf8f64606fc66f257164a320636c2a37dbf372a564ab03"
@@ -89,6 +92,70 @@ def load_batch():
         if (unit["split"] != split or unit["file"] != path.name
                 or type(slots) is not int or slots <= round(cost.EARLY_S / GRID.dt)):
             raise ValueError(f"{program}: trace split, filename or slot count disagrees with the plan")
+        pins[path] = unit["sha256"]
+        with np.load(BytesIO(read_pinned(path, pins[path])), allow_pickle=False) as data:
+            power = {d: data[f"{d}_W"] for d in dies}
+            totals = data["rail_W"]
+            times = data["slot_end_s"]
+        if (not np.array_equal(times, GRID.sample_times(slots))
+                or any(a.shape != (slots, by * bx) or not np.all(np.isfinite(a) & (a >= 0)) for a in power.values())
+                or totals.shape != (slots, len(dies))
+                or not np.allclose(totals, np.column_stack([a.sum(axis=1) for a in power.values()]),
+                                   rtol=2e-15, atol=0)):
+            raise ValueError(f"{program}: slot ends, bin powers or rail totals disagree")
+        workloads[program] = power, totals
+        plan[program] = {"split": split, "slots": slots, "trace_sha256": pins[path]}
+    pins[PILOT] = PILOT_SHA
+    return pilot, pins, stack, sites, bins, plan, workloads
+
+
+def load_test_batch(traces_dir=TRACES_TEST):
+    """Preflight the 4 G84 test traces using the same pinned stack, sites, bins and grid as load_batch."""
+    traces_dir = Path(traces_dir)
+    pilot = json.loads(read_pinned(PILOT, PILOT_SHA))
+    source = pilot["inputs_sha256"]
+    fixed_paths = (cost.G84 / "dry/cases.json", cost.G84 / "dry/cases.npz",
+                   cost.G84 / "record/result.json", cost.STACK)
+    pins = {p: source[p.relative_to(cost.ROOT).as_posix()] for p in fixed_paths}
+    cases_b, case_archive, record_b = (read_pinned(p, pins[p]) for p in fixed_paths[:-1])
+    cases, record = map(json.loads, (cases_b, record_b))
+    with np.load(BytesIO(case_archive), allow_pickle=False) as data:
+        dry_programs(cases, record, data["group"], data["split"])
+        sites = data["sensors"]
+        site_dies = tuple(data["dies"])
+        site_stack = data["stack_id"].item()
+    test_splits = {name: "test" for name in cases["programs_by_split"]["test"]}
+    check_inputs({cost.STACK: pins[cost.STACK]})
+    stack = model.load(cost.STACK)
+    dies = tuple(d.name for d in stack.dies)
+    nx, ny = stack.grid
+
+    man_path = traces_dir / "manifest.json"
+    man_bytes = man_path.read_bytes()
+    pins[man_path] = sha256(man_bytes).hexdigest()
+    batch = json.loads(man_bytes)
+    by, bx = bins = tuple(batch["bins_yx"])
+    units = batch["programs"]
+    if (batch.get("complete") is not True or batch.get("split") != "test"
+            or batch["g84_case_set_sha256"] != cases["sha256"]
+            or set(units) != set(test_splits) or len(test_splits) != 4
+            or batch["stack"] != stack.name or site_stack != stack.name or tuple(batch["dies"]) != dies
+            or site_dies != dies or batch["grid_cells_yx"] != [ny, nx] or batch["slot_s"] != GRID.dt
+            or batch["bin_order"] != "row-major from lower edge" or not (
+                by > 0 and bx > 0 and ny % by == nx % bx == 0)):
+        raise ValueError("test trace manifest differs from the G84 stack, grid or test inventory")
+    gather_sites({d: np.zeros((1, ny, nx)) for d in dies}, dies, sites)
+    if len(sites) != 16 or len(np.unique(sites, axis=0)) != len(sites):
+        raise ValueError("expected 16 distinct registered G84 sites")
+
+    plan, workloads = {}, {}
+    for program, split in test_splits.items():
+        unit = units[program]
+        path = traces_dir / f"{program}.npz"
+        slots = unit["slots"]
+        if (unit["split"] != split or unit["file"] != path.name
+                or type(slots) is not int or slots <= round(cost.EARLY_S / GRID.dt)):
+            raise ValueError(f"{program}: test trace split, filename or slot count disagrees with the plan")
         pins[path] = unit["sha256"]
         with np.load(BytesIO(read_pinned(path, pins[path])), allow_pickle=False) as data:
             power = {d: data[f"{d}_W"] for d in dies}
@@ -193,25 +260,39 @@ def warm_start(plan, workloads, pins, preamble_ms):
     return prefix, mean
 
 
+def warm_start_from_preamble(pins, preamble_ms=310):
+    """Load the exact approved 310 ms warm preamble duration and train-mean map from preamble-v1.json."""
+    from gates.g79.dry import preamble_pilot as preamble
+
+    if preamble_ms != 310:
+        raise ValueError("only the approved 310 ms warm preamble is supported for test truth")
+    evidence = json.loads(read_pinned(PREAMBLE_RECORD, PREAMBLE_SHA))
+    prefix = preamble.PREAMBLE_SLOTS["310ms"]
+    if (evidence["complete"] is not True or evidence["comparison"]["pass"] is not True
+            or evidence["key"]["preamble_slots"]["310ms"] != prefix
+            or prefix * GRID.dt != preamble_ms / 1000):
+        raise ValueError("warm preamble differs from the accepted pilot")
+    mean = {d: np.asarray(v, dtype=np.float64) for d, v in evidence["key"]["train_mean_W_per_bin"].items()}
+    script = Path(preamble.__file__).resolve()
+    pins[script] = evidence["key"]["inputs_sha256"][script.relative_to(cost.ROOT).as_posix()]
+    pins[PREAMBLE_RECORD] = PREAMBLE_SHA
+    return prefix, mean
+
+
 def batch_key(pilot, pins, stack, sites, bins, plan, prefix, mean, record_bytes=b""):
-    """Old code provenance is accepted only for the byte-pinned completed v1 record."""
+    """Old code provenance is accepted only for the byte-pinned completed v1 and v2 records."""
     key = record_key(stack, sites, bins, plan, pins, solver_hashes(pilot))
     if prefix:
         key.update(preamble_slots=prefix, preamble_rows=prefix * GRID.m,
                    train_mean_W_per_bin={d: v.tolist() for d, v in mean.items()})
-    elif sha256(record_bytes).hexdigest() == LEGACY_RECORD_SHA:
+    if sha256(record_bytes).hexdigest() in LEGACY_RECORD_SHAS:
         code = Path(__file__).resolve().relative_to(cost.ROOT).as_posix()
         key["inputs_sha256"][code] = json.loads(record_bytes)["key"]["inputs_sha256"][code]
     return key
 
 
-def run(out, preamble_ms=0):
-    pilot, pins, stack, sites, bins, plan, workloads = load_batch()
+def _execute_batch(out, pilot, pins, stack, sites, bins, plan, workloads, prefix, mean):
     exe, solver_pins = pinned_solver(pilot)
-    pins.update(code_pins(pilot))
-    prefix, mean = warm_start(plan, workloads, pins, preamble_ms)
-    if prefix and out.resolve().name == "truth-v1":
-        raise ValueError("warm truth requires a new output directory")
     path = out / "record.json"
     record_bytes = path.read_bytes() if path.exists() else b""
     key = batch_key(pilot, pins, stack, sites, bins, plan, prefix, mean, record_bytes)
@@ -290,18 +371,42 @@ def run(out, preamble_ms=0):
         raise SystemExit("some truth units failed; resume with the same inputs and output directory")
 
 
-def main(out, preamble_ms=0):
+def run(out, preamble_ms=0):
+    pilot, pins, stack, sites, bins, plan, workloads = load_batch()
+    pins.update(code_pins(pilot))
+    prefix, mean = warm_start(plan, workloads, pins, preamble_ms)
+    if prefix and out.resolve().name == "truth-v1":
+        raise ValueError("warm truth requires a new output directory")
+    _execute_batch(out, pilot, pins, stack, sites, bins, plan, workloads, prefix, mean)
+
+
+def run_test(out, preamble_ms=310, traces_dir=TRACES_TEST):
+    """Solve the 4 sealed G84 test traces with the same image, converter, step, preamble and key as truth-v2."""
+    if out.resolve().name in ("truth-v1", "truth-v2"):
+        raise ValueError("test truth requires a new output directory (e.g. gates/g79/runs/truth-test)")
+    pilot, pins, stack, sites, bins, plan, workloads = load_test_batch(traces_dir)
+    pins.update(code_pins(pilot))
+    prefix, mean = warm_start_from_preamble(pins, preamble_ms)
+    _execute_batch(out, pilot, pins, stack, sites, bins, plan, workloads, prefix, mean)
+
+
+def main(out, preamble_ms=0, *, split="dry", traces_dir=None):
     import fcntl  # The owner launches this entry point in the pinned Linux image.
 
     out.mkdir(parents=True, exist_ok=True)
     with (out / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run(out, preamble_ms)
+        if split == "test":
+            run_test(out, preamble_ms, TRACES_TEST if traces_dir is None else traces_dir)
+        else:
+            run(out, preamble_ms)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path, help="new or matching resumable truth directory")
     parser.add_argument("--preamble-ms", type=int, choices=(0, 310), default=0)
+    parser.add_argument("--split", choices=("dry", "test"), default="dry")
+    parser.add_argument("--traces-dir", type=Path, default=None, help="override test traces directory")
     args = parser.parse_args()
-    main(args.out, args.preamble_ms)
+    main(args.out, args.preamble_ms, split=args.split, traces_dir=args.traces_dir)

@@ -1,5 +1,6 @@
 """Build a duty-cycled G79 trace batch from G84 train/cal programs."""
 
+import argparse
 import json
 import re
 import sys
@@ -33,10 +34,12 @@ from opentsense.estimate.workload import (
 from opentsense.power import maps
 
 OUT = Path(__file__).resolve().parent / "traces"
+OUT_TEST = Path(__file__).resolve().parent / "traces_test"
 G81 = ROOT / "gates/g81b"
 TIMELINES = G81 / "runs/main"
 G84 = ROOT / "gates/g84"
 PHASE_ROOT_SEED = 79
+TEST_PHASE_ROOT_SEED = (PHASE_ROOT_SEED, 1)
 # Exact bytes of G84 dry/cases.{json,npz}, corresponding to record/result.json::case_set.sha256.
 # CaseSet.sha256 covers all arrays, including held-out fields. Authenticate the archive bytes
 # before opening only its group and split members.
@@ -236,5 +239,133 @@ def main(out=OUT):
     print(f"{len(units)} traces in {report['build_wall_s']:.3f} s, peak {report['peak_working_set_bytes']:,} B")
 
 
+def _test_timeline_counts(program, test_inventory, run, window_cycles, expected_end_cycle):
+    """Open an authorised G84 test timeline with the exact validation of workload.timeline_counts."""
+    if test_inventory.get(program) != "test":
+        raise ValueError(f"{program!r} is outside G84 test")
+    n_windows = expected_end_cycle // window_cycles
+    rows = np.loadtxt(run / program / "timeline.csv", delimiter=",", dtype=np.int64, ndmin=2)
+    if (n_windows < 1 or rows.shape != (n_windows + 1, 17)
+            or not np.array_equal(rows[:-1, 0], window_cycles * np.arange(1, n_windows + 1))
+            or rows[-1, 0] != -expected_end_cycle or np.any(rows[:, 1:] < 0)):
+        raise ValueError(f"{program}: timeline does not match the recorded full windows and partial footer")
+    return rows[:-1, 1:]
+
+
+def build_test_traces(out=OUT_TEST):
+    """Build the 4 G84 test-program duty-cycled traces into a separate directory using train-only median and sleep."""
+    start = perf_counter()
+    out = Path(out)
+    if out.exists():
+        raise SystemExit(f"will not overwrite {out}")
+    if out.resolve() == OUT.resolve():
+        raise ValueError("test traces must be written to a separate directory, never gates/g79/dry/traces")
+    cases_file = G84 / "dry/cases.json"
+    case_set = G84 / "dry/cases.npz"
+    registered = G84 / "record/result.json"
+    tb = G81 / "tb/ibex_tb_g81b.v"
+    g81_record = G81 / "record/result.json"
+    geometry = ROOT / "gates/g71/inputs/maps.npz"
+    tpu_maps = ROOT / "gates/g72/runs/main/maps.npz"
+    fixed = [cases_file, case_set, registered, tb, G81 / "windows.py", g81_record, geometry, tpu_maps,
+             Path(g84.__file__), Path(__file__), ROOT / "opentsense/estimate/workload.py",
+             ROOT / "opentsense/estimate/trace.py", ROOT / "opentsense/stack/to_3dice.py",
+             ROOT / "configs/stacks/g71_3d.yaml"]
+    inputs = {p.relative_to(ROOT).as_posix(): manifest.file_sha256(p) for p in fixed}
+    record = json.loads(registered.read_bytes())
+    data, dry_inventory = g84_split(cases_file.read_bytes(), case_set.read_bytes(), record)
+    if record["case_set"]["dies"] != ["top", "bot"]:
+        raise ValueError("expected G84 die order: TPU top, CPU bot")
+    test_names = data["programs_by_split"]["test"]
+    test_inventory = {name: "test" for name in test_names}
+    if not test_inventory or set(test_inventory) & set(dry_inventory):
+        raise ValueError("G84 test split is empty or overlaps train/cal")
+
+    clock = clock_ps(tb)
+    programs = json.loads(g81_record.read_bytes())["programs"]
+    # Reuse the exact train-only median and idle sleep maps from G84 train (no test information in scaling).
+    train_mean_W = {p: programs[p]["dyn_W"]["mean"] for p, split in dry_inventory.items() if split == "train"}
+    median_W = float(np.median(list(train_mean_W.values())))
+    test_mean_W = {p: programs[p]["dyn_W"]["mean"] for p in test_inventory}
+    with np.load(geometry, allow_pickle=False) as g71, np.load(tpu_maps, allow_pickle=False) as tpu:
+        active = g71["act3"].astype(bool)
+        dark_W = float(g71["cpu_s0"][~active].sum())
+        n_bins = isqrt(data["bins_per_die"])
+        if n_bins**2 != data["bins_per_die"] or active.shape != (60, 60):
+            raise ValueError("G84 needs its registered square 60-cell grid and square bin layout")
+        layout = g84_layout(active, tpu["tpu_W1"], dark_W, g84.TPU_BLOCK_W, n_bins, g84.resample)
+
+    grid = SlotGrid(0.5e-3, 0.125e-3)
+    timeline_paths = [TIMELINES / name / "timeline.csv" for name in test_inventory] + [TIMELINES / "idle/timeline.csv"]
+    inputs.update({p.relative_to(ROOT).as_posix(): manifest.file_sha256(p) for p in timeline_paths})
+    idle_W, idle_rows, sleep_indices, sleep_info = idle_power(programs, dry_inventory, inputs)
+    idle_W *= g84.CPU_BLOCK_W / median_W
+    sleep_W, sleep_rows = idle_W[sleep_indices], idle_rows[sleep_indices]
+    suite_median_W = float(np.median([p["dyn_W"]["mean"] for name, p in programs.items()
+                                    if name != "idle_pass1" and "dyn_W" in p]))
+    phase_children = np.random.SeedSequence(list(TEST_PHASE_ROOT_SEED)).spawn(len(test_inventory))
+    with TemporaryDirectory(prefix=".traces-test-", dir=out.parent) as tmp:
+        batch = Path(tmp) / "batch"
+        batch.mkdir()
+        units = {}
+        for (program, split), child in zip(test_inventory.items(), phase_children, strict=True):
+            expected_end = programs[program]["run"]["cycles"] + 1
+            toggles = _test_timeline_counts(program, test_inventory, TIMELINES, LEN, expected_end)
+            duration_ps = len(toggles) * LEN * clock
+            seed = int(child.generate_state(1, dtype=np.uint64)[0])
+            phases = duty_cycle(LEN * clock, np.random.default_rng(seed))
+            block_mean_W = g84.CPU_BLOCK_W * test_mean_W[program] / median_W
+            active_W = toggle_power(toggles, block_mean_W)
+            trace = program_trace(active_W, sleep_W, sleep_rows, layout, grid, clock, LEN, phases)
+            dropped_ps = trace.pop("dropped_ps")
+            file = batch / f"{program}.npz"
+            np.savez_compressed(file, **trace)
+            units[program] = {
+                "split": split, "file": file.name, "sha256": manifest.file_sha256(file),
+                "source_windows": len(toggles), "native_duration_ps": duration_ps, "phase_seed": str(seed),
+                "phase_boundaries_cycles": trace["phase_boundaries_cycles"].tolist(),
+                "slots": len(trace["rail_W"]), "dropped_ps": dropped_ps, "partial_source_cycles": expected_end % LEN,
+                "cpu_slot_W": power_stats(trace["rail_W"][:, 1]), "stack_slot_W": power_stats(trace["rail_W"].sum(axis=1)),
+                "cpu_slot_cv": float(trace["rail_W"][:, 1].std() / trace["rail_W"][:, 1].mean()),
+                "g81b_sample_mean_dynamic_W": test_mean_W[program], "g84_scaled_cpu_block_mean_W": block_mean_W,
+                "retained_energy_J": trace["source_energy_J"].sum(axis=1).tolist(),
+            }
+        if set(units) != set(test_inventory):
+            raise ValueError("produced program inventory differs from G84 test")
+        if any(manifest.file_sha256(ROOT / p) != sha for p, sha in inputs.items()):
+            raise ValueError("an input changed while building the test trace batch")
+        report = {
+            "g84_case_set_sha256": data["sha256"], "dies": ["top", "bot"], "stack": record["case_set"]["stack_id"],
+            "grid_cells_yx": list(active.shape), "bins_yx": [n_bins, n_bins], "bin_order": "row-major from lower edge",
+            "clock_ps": clock, "window_cycles": LEN, "slot_s": grid.dt, "phase_root_seed": list(TEST_PHASE_ROOT_SEED),
+            "split": "test",
+            "top_policy": "fixed G84 W1 at nominal block power, plus dark power",
+            "cpu_policy": "G84 per-program sampled dynamic mean and full-timeline regional toggles; train-only median",
+            "time_policy": "alternate active and sleep, starting active, uniform 2-50 ms rounded to full windows; "
+                           "at least 200 ms before trimming; keep thermal state continuous",
+            "sleep_policy": "cycle the ten recorded OpenSTA sleep maps in order; scale their total and regions "
+                            "by the same train-median factor as active power; add the same per-die dark power",
+            "sleep_reference": sleep_info,
+            "tail_policy": "drop source footer and final fractional filter slot",
+            "source_indices": "[source_first, source_stop) indexes virtual windows overlapping a retained slot. "
+                              "source_window_rows indexes the program's G81b timeline, or idle's when "
+                              "source_window_sleep is true. Arrays include the dropped tail for phase provenance.",
+            "train_median_W": median_W, "g84_suite_median_W": suite_median_W,
+            "dark_W_per_die": dark_W, "programs": units, "inputs_sha256": inputs,
+            "build_wall_s": perf_counter() - start, "peak_working_set_bytes": psutil.Process().memory_info().peak_wset,
+            "complete": True,
+        }
+        (batch / "manifest.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+        batch.rename(out)
+    print(f"{len(units)} test traces built in {report['build_wall_s']:.3f} s, peak {report['peak_working_set_bytes']:,} B")
+
+
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--test", action="store_true", help="build the 4 G84 test traces into gates/g79/dry/traces_test")
+    ap.add_argument("--out", type=Path, default=None, help="override output directory")
+    cli = ap.parse_args()
+    if cli.test:
+        build_test_traces(OUT_TEST if cli.out is None else cli.out)
+    else:
+        main(OUT if cli.out is None else cli.out)
