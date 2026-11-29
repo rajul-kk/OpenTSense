@@ -17,7 +17,7 @@ from opentsense import manifest  # noqa: E402
 from opentsense.power import maps  # noqa: E402
 
 RUN = sys.argv[1]
-G72 = os.path.join(ROOT, "gates", "g72", "runs", "main")
+G72 = os.path.join(ROOT, os.environ.get("G81B_SRC", "gates/g72/runs/main"))  # G109: TT layout's run
 box, pos = maps.read_locations(os.path.join(G72, "power", "ibex_loc.csv"))
 NUM = r"[-+0-9.eE]+"
 G30_SPREAD = 1.11
