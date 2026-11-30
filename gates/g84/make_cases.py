@@ -254,6 +254,9 @@ def main(out, spec=None):
         sites = [divmod(int(s), dx) for s in uniform_grid((dy, dx), M_PER_DIE, offset=0.5)]
         sens = np.array([(i, i0 + r, j0 + c) for i in range(len(dies)) for r, c in sites])
     readings = T[:, sens[:, 0], sens[:, 1], sens[:, 2]] + rng.normal(0, NOISE, (len(T), len(sens)))
+    if not is_g71:   # S stacks: keep powered silicon only, so field metrics are not diluted by air/mould cells
+        T, R = T[..., i0:i1, j0:j1], R[..., i0:i1, j0:j1]
+        sens = sens - np.array([0, i0, j0])
     group = np.array([m[0] for m in meta])
     if spec.stack == "s4":
         split, tag = np.full(len(meta), "test"), np.full(len(meta), "unseen-stack")
