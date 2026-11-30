@@ -1,0 +1,121 @@
+{
+ "sha256": "f5941ad74a0d62f256c052607607be24985eaaa3c43fffe3fa10514a677f6e7c",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "depthconv",
+  "edn",
+  "huffbench",
+  "idle",
+  "matmult-int",
+  "md5sum",
+  "nettle-aes",
+  "nettle-sha256",
+  "nsichneu",
+  "picojpeg",
+  "qrduino",
+  "sglib-combined",
+  "slre",
+  "statemate",
+  "tarfind",
+  "ud",
+  "wikisort",
+  "xgboost"
+ ],
+ "normalisation_median_W": 0.0072934105992500005,
+ "spec": {
+  "name": "v1",
+  "cpu_run_dir": "gates/g81b/runs/main",
+  "tpu_maps_path": "gates/g72/runs/main/maps.npz",
+  "tpu_keys": [
+   "tpu_W1",
+   "tpu_W2",
+   "tpu_W3"
+  ],
+  "split_pin_path": null,
+  "cpu_result_path": "gates/g81b/record/result.json",
+  "stack": "g71",
+  "op_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g72/runs/main/maps.npz": "0af27c81c446377b5923205adf0a9f36210f54af6b9c987455ee105f765653cd",
+  "gates/g81b/record/result.json": "19c6a9e13fac915d29fb3c1035eca91a95bba1198d9c74b29cd409cba516751d",
+  "gates/g81b/runs/main/aha-mont64/timeline.csv": "43dbde93369dabd1e5b6ed5ebe890b5c0854d0266eab6634f09dc0b98a3cf108",
+  "gates/g81b/runs/main/crc32/timeline.csv": "571e88a9020c9c2f11aaf8549cfbd5d4e7d0fbf0977a52ffd76a0fc0e4cb047a",
+  "gates/g81b/runs/main/depthconv/timeline.csv": "9c75c97c2a2f65845bae02b22f145809166bbdc1bde4324c76ef21e000fed369",
+  "gates/g81b/runs/main/edn/timeline.csv": "aeb368004c1e00fe5011108bc763565978bee27fec3eaf1b49bf420ad44481ee",
+  "gates/g81b/runs/main/huffbench/timeline.csv": "4751ecd8b85f52c2eca01331584bd25529cc4ee0973182effbf3f72e67c6ebd3",
+  "gates/g81b/runs/main/idle/timeline.csv": "4b8eb027078f4f4e74eeb26ad1c1a5753312066a3d56b8af043ff9fab4ab4b38",
+  "gates/g81b/runs/main/matmult-int/timeline.csv": "4c993c4e778bedc53f9bccecdde0aa9fce159679ca418f6905f591ca196af38a",
+  "gates/g81b/runs/main/md5sum/timeline.csv": "cc4e0b16055e7404cd8ae6fba5fa607d78a73b6c8b6da2d4d5758fbbfc82c03d",
+  "gates/g81b/runs/main/nettle-aes/timeline.csv": "3fbf1d13393b6a48858fd04c336a3f6168f43228e73584fe9b9aa2c7ad2a9029",
+  "gates/g81b/runs/main/nettle-sha256/timeline.csv": "c3d37b6a84712eda29373d1ef7e3067be17151d44c469f875a12605b3c121a24",
+  "gates/g81b/runs/main/nsichneu/timeline.csv": "0d7959fd256a6c7f94fd755fca4e592f5730edee32e832f4ded723d29f128259",
+  "gates/g81b/runs/main/picojpeg/timeline.csv": "9e8fdcec0af9dd2de1a3e78b6ce3d86d9f91e69c3c311e1ad75c8cddad09b116",
+  "gates/g81b/runs/main/qrduino/timeline.csv": "9fe92720152cac825a13a23e3d16307125b1ec7ac6ec46ae7ab00d4e6dcd7ccc",
+  "gates/g81b/runs/main/sglib-combined/timeline.csv": "0327b358febd7605c9f0ce0aa11656fc7fdf20405c5ea6b5a52ebfa09ec3a0b1",
+  "gates/g81b/runs/main/slre/timeline.csv": "8c60cd16559fac709eb70d8113672f0ce82e04ffa46d9770923be26dbb965df3",
+  "gates/g81b/runs/main/statemate/timeline.csv": "5cd8c3291d3a8f34f2718e57c959cc6384dda2558825d5d04a3fd0c192bd8e09",
+  "gates/g81b/runs/main/tarfind/timeline.csv": "6a0c4a467f23ef33a4a0fdfe8a38dbfd8546c8cd6e1fc3f68d7b0df78cca708d",
+  "gates/g81b/runs/main/ud/timeline.csv": "6d347708a92b300cce9ee8ca0a725caf24879422b5f79aed32a25f87477e862b",
+  "gates/g81b/runs/main/wikisort/timeline.csv": "4d1519cd4232ea6e2971cbdfd8b6131cf6dc4d1df3ea9951e04e171664317e31",
+  "gates/g81b/runs/main/xgboost/timeline.csv": "34842a5e394af85ef09ec9b9765265c323e6949fe24952d466ec3adab92a4e67",
+  "gates/g84/make_cases.py": "94df82b08cb6f60831420c17e32ae1d7cb66f8eb11920d0793e2f77ea67a8e6d"
+ },
+ "plumbing_max_dT_K": {
+  "top": 0.004996597333082775,
+  "bot": 0.004998536709450718
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   39.64314464222393,
+   67.43685495544203
+  ],
+  "bot": [
+   26.3732328725569,
+   58.82140163691069
+  ]
+ }
+}
