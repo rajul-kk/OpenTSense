@@ -101,3 +101,16 @@ def test_s_stack_builder_with_synthetic_operator(tmp_path, monkeypatch, stack_na
     else:
         assert set(cs.tag.tolist()) == {"seen-group", "unseen-workload"} and str(cs.dies[-1]) == "base"
         assert np.allclose(cs.P[:, :-1].sum(2), 1.5, rtol=0.16)
+
+
+def test_check_flags_changed_input_and_leaked_normalisation():
+    from gates.g109 import check
+
+    with open(mc.G84_SPLIT, encoding="utf-8") as fh:
+        pin = {s: sorted(v) for s, v in json.load(fh)["programs_by_split"].items()}
+    good = {"inputs_sha256": {"gates/g109/check.py": manifest.file_sha256(check.__file__)}, "programs_by_split": pin,
+            "normalisation_programs": pin["train"], "plumbing_max_dT_K": {"top": 0.0}, "spec": {"stack": "s4"}}
+    assert all(check.check(good).values())
+    bad = good | {"inputs_sha256": {"gates/g109/check.py": "0" * 64}, "normalisation_programs": pin["train"] + pin["test"]}
+    r = check.check(bad)
+    assert not r["1_inputs_unchanged"] and not r["2_split_pinned_train_norm"] and r["4_plumbing"]
