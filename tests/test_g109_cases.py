@@ -93,8 +93,9 @@ def test_s_stack_builder_with_synthetic_operator(tmp_path, monkeypatch, stack_na
     info = mc.main(str(out), spec)
     cs = CaseSet.load(str(out))
     assert cs.N == 40 and max(info["plumbing_max_dT_K"].values()) < 1e-12
-    assert ((cs.sensors[:, 1] >= i0) & (cs.sensors[:, 1] < i1)).all()
-    assert ((cs.sensors[:, 2] >= j0) & (cs.sensors[:, 2] < j1)).all()
+    assert cs.T.shape[2:] == (i1 - i0, j1 - j0)   # cropped to powered silicon; sensors are die-local
+    assert ((cs.sensors[:, 1] >= 0) & (cs.sensors[:, 1] < i1 - i0)).all()
+    assert ((cs.sensors[:, 2] >= 0) & (cs.sensors[:, 2] < j1 - j0)).all()
     if stack_name == "s4":
         assert (cs.tag == "unseen-stack").all() and (cs.split == "test").all()
         assert info["normalisation_programs"] == sorted(PIN["train"])
@@ -103,14 +104,24 @@ def test_s_stack_builder_with_synthetic_operator(tmp_path, monkeypatch, stack_na
         assert np.allclose(cs.P[:, :-1].sum(2), 1.5, rtol=0.16)
 
 
-def test_check_flags_changed_input_and_leaked_normalisation():
+def test_check_flags_wrong_inputs_leaks_and_s4_in_train():
+    from types import SimpleNamespace
+
     from gates.g109 import check
 
     with open(mc.G84_SPLIT, encoding="utf-8") as fh:
         pin = {s: sorted(v) for s, v in json.load(fh)["programs_by_split"].items()}
-    good = {"inputs_sha256": {"gates/g109/check.py": manifest.file_sha256(check.__file__)}, "programs_by_split": pin,
-            "normalisation_programs": pin["train"], "plumbing_max_dT_K": {"top": 0.0}, "spec": {"stack": "s4"}}
-    assert all(check.check(good).values())
-    bad = good | {"inputs_sha256": {"gates/g109/check.py": "0" * 64}, "normalisation_programs": pin["train"] + pin["test"]}
-    r = check.check(bad)
-    assert not r["1_inputs_unchanged"] and not r["2_split_pinned_train_norm"] and r["4_plumbing"]
+    inv = ["gates/g84/dry/cases.json", "gates/g109/record/ibex-tt/result.json", "gates/g100/record/tpu-800/maps.npz"]
+    good = {"inputs_sha256": {p: manifest.file_sha256(mc.os.path.join(mc.ROOT, p)) for p in inv}, "sha256": "x",
+            "programs_by_split": pin, "normalisation_programs": pin["train"], "plumbing_max_dT_K": {"top": 0.0},
+            "spec": {"stack": "s4"}}
+
+    def cs(split):
+        return SimpleNamespace(split=np.array([split] * 2), tag=np.array(["unseen-stack"] * 2),
+                               group=np.array(["crc32"] * 2), sha256=lambda: "x")
+
+    assert all(check.check(good, cs("test")).values())
+    old_cpu = good["inputs_sha256"] | {"gates/g81b/record/result.json": manifest.file_sha256(
+        mc.os.path.join(mc.ROOT, "gates/g81b/record/result.json"))}
+    r = check.check(good | {"inputs_sha256": old_cpu, "normalisation_programs": pin["train"] + pin["test"]}, cs("train"))
+    assert not r["1_inputs_are_the_inventory"] and not r["2_split_pinned_train_norm"] and r["4_plumbing"]
