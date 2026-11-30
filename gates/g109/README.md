@@ -37,6 +37,9 @@ Registered 23 Nov 2026 ([registration.md](registration.md)) and built the same d
   spatial shares and the power relative to other programs, not the stack totals (draft, "Builder v2, step 1").
 - **Later amendments:** G106 sensor profiles, 4/16-sensor and keep-out layouts, and transient cases are dated
   amendments before the 15 Jan freeze. S3 was dropped (D4).
+- **Planned but not built here:**
+  - cva6 `unseen-design` cases (D3, G75's FF maps) are a dated amendment before the freeze, checked by the same bars.
+  - The swapped-stack set (D7) is built and reported in G110.
 - **For G110, not this case set:**
   - S4 has no training cases on its stack, so `bench/score.py` cannot score it yet. G110 defines unseen-stack scoring.
   - S2's seven DRAM dies count as buried but carry only scaled nominal power, so G110 reports per named die.
