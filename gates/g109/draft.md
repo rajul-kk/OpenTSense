@@ -134,12 +134,24 @@ The probe ran crc32 alone on G99's ibex-1400 layout (`G81B_SRC=gates/g100/runs/i
   | Stack | Split (train/cal/test) | Case set sha | Build time |
   |---|---|---|---|
   | g71 | 240/80/80 | `ad8dcd19…` | 51 s |
-  | S2 | 240/80/80 | `8e1afa8b…` | 22 s |
-  | S4 | 0/0/400 (unseen-stack) | `4f2fe238…` | 51 s |
+  | S2 | 240/80/80 | `f5e8caf0…` (cropped, 22×22) | 22 s |
+  | S4 | 0/0/400 (unseen-stack) | `78c630bb…` (cropped, 15×21) | 51 s |
 
 - **Bars 1-4 all pass.** Bar 4's limit is 0.01 K on every stack. The first dry check used 1e-6 K on S2/S4 and failed
   at 0.0050 K, because each reference field is PACT's printed output, rounded to 0.01 K, as on G71. That limit was a
   mistake in the check, fixed before registration. No case changed.
+- **Review Q, all fixed before registration:**
+  - S2/S4 fields and operators are cropped to powered silicon. They had been 46% (S2) and 91% (S4) air, which
+    diluted the RMSE.
+  - Bar 1 now requires the inventory's inputs: the pinned split, the TT activity record by sha, and G100's TPU maps
+    with totals within 1e-3 of G100's record. Before, it only checked that recorded hashes were self-consistent.
+  - Bar 2 now opens each `.npz` (sha), checks that S4 is all test / unseen-stack, and checks that no G84 test program
+    lands in train or cal.
+- **Open for G110 (the scorer, not this case set):**
+  - S4 has no training cases on its own stack, so `bench/score.py` refuses it (`score.py:50-52`). G110 must define
+    unseen-stack scoring: an R-only or zero-shot estimator, or a prior carried over from another stack.
+  - On S2 the seven DRAM dies count as buried but carry only scaled nominal power. G110 reports per named die
+    (`base` on S2, `mid` on S4) instead of pooling every buried die.
 
 ## Next
 
