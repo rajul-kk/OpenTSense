@@ -122,6 +122,25 @@ The probe ran crc32 alone on G99's ibex-1400 layout (`G81B_SRC=gates/g100/runs/i
   - each operator captured once from PACT in Docker, sha-pinned.
 - **Host reference (G71 operator, SuperLU):** factor 64.6 s; solves take 62.8 ms per right-hand side; peak 1.39 GB.
 
+## Dry build on TT activity (23 Nov, `check.py`, `dry/tt_*.json`)
+
+- **D1 rerun:** the 20 programs on G99's TT layout ran in 9,633 s (`record/ibex-tt/`). G81b's own bars pass: every
+  checksum is correct, annotation is 100%, and the lowest test Pearson is 0.981 (crc32). Mean dynamic power is 5.66 to
+  7.06 mW, a 1.25× spread across programs.
+- **Operators:** S2 and S4 were captured once in Docker (`capture_op.py`; S2 30×30 grid with 9 dies, S4 61×59 with
+  3 dies).
+- **Case sets** (400 cases each; train-only median 6.20 mW):
+
+  | Stack | Split (train/cal/test) | Case set sha | Build time |
+  |---|---|---|---|
+  | g71 | 240/80/80 | `ad8dcd19…` | 51 s |
+  | S2 | 240/80/80 | `8e1afa8b…` | 22 s |
+  | S4 | 0/0/400 (unseen-stack) | `4f2fe238…` | 51 s |
+
+- **Bars 1-4 all pass.** Bar 4's limit is 0.01 K on every stack. The first dry check used 1e-6 K on S2/S4 and failed
+  at 0.0050 K, because each reference field is PACT's printed output, rounded to 0.01 K, as on G71. That limit was a
+  mistake in the check, fixed before registration. No case changed.
+
 ## Next
 
 1. Full D1 run: all 20 programs, G81b's evaluator, record under `record/ibex-tt/`.
