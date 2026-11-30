@@ -1,0 +1,2 @@
+crc32 exit=0 wall_s=290 RESULT result=00000000 done=1 done_cycle=983651 start=76 stop=983624 cycles=983657 WINDOWS written=20 requested=20 truncated=0
+crc32 power: 20 windows;      20 Annotated 68306 pin activities. 
