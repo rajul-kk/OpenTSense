@@ -93,6 +93,35 @@ The probe ran crc32 alone on G99's ibex-1400 layout (`G81B_SRC=gates/g100/runs/i
 - **Not measured:** peak RAM. The full run claims 4 GB, records its peak, and runs after open3d G2 has had the
   heavy slot.
 
+## Builder v2, step 1 (23 Nov; `dry/v1_check.json`, `dry/v2_dry.json`)
+
+- **Bar 3 holds.** `make_cases.py` with the v1 spec rebuilds G84's `cases.npz` byte for byte (sha `ef8d193c…`; case
+  set sha `f5941ad7…`). It takes 64 s with a 1.49 GB peak.
+- **v2 dry build** (still on the old CPU activity): the split equals the pin; normalisation uses the 12 train
+  programs (idle included, as in v1); the case set sha is `8826d4f4…`.
+- **Scale stays G71's.** Block powers keep G71's absolute values (CPU 1.07 W, TPU 6.94 W). The TT maps change each
+  case's spatial shares and the power relative to other programs, not the stack's total power. The 60-66% Ibex and
+  22-26% TPU power drop at TT is therefore not in the case set. That is a deliberate choice (it keeps G84's thermal
+  range), recorded here and open until the freeze.
+
+## D4 settled provisionally (23 Nov, from `dry/stacks-note.md`)
+
+| Stack | Map on which die | Operator build | Tag |
+|---|---|---|---|
+| S2 (HBM-like, 20 W) | Ibex on `base` (8 W); `dram.die_map` on d0-d7 (1.5 W each) | about 1 min, under 1 GB host RAM after one PACT matrix capture | seen-stack |
+| S4 (3-tier, 45 W) | TPU W1-W3 on `top` (20 W) and `bot` (10 W); Ibex on `mid` (15 W, buried) | about 105 s, about 1.4 GB | **unseen-stack** (held out) |
+| S3 (2.5D, 780 W) | **dropped from v2** | 8.29 GB RSS on Kaggle (G93 probe) and no local slot for it | none |
+
+- **Why S3 is dropped:** it is the only stack that needs Kaggle, and S2 plus S4 already cover a seen and an unseen
+  stack. It can return as a dated amendment if G110 needs a 2.5D tag.
+- **Fixed before any case file (A22), per the note:**
+  - bins and sensors on powered silicon only;
+  - area-weighted rectangular resampling with `np.array_split` bin edges, because 22, 21 and 15 cells do not divide
+    by 10;
+  - linearisation at 358.15 K;
+  - each operator captured once from PACT in Docker, sha-pinned.
+- **Host reference (G71 operator, SuperLU):** factor 64.6 s; solves take 62.8 ms per right-hand side; peak 1.39 GB.
+
 ## Next
 
 1. Full D1 run: all 20 programs, G81b's evaluator, record under `record/ibex-tt/`.
