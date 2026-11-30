@@ -4,9 +4,12 @@ import json
 
 import numpy as np
 import pytest
+import scipy.sparse as sp
 
 from gates.g84 import make_cases as mc
+from gates.g93 import stacks
 from opentsense import manifest
+from opentsense.bench.cases import CaseSet
 
 PROGS = [f"p{i:02d}" for i in range(19)] + ["idle"]
 PIN = {"train": PROGS[:11] + ["idle"], "cal": PROGS[11:15], "test": PROGS[15:19]}
@@ -42,3 +45,59 @@ def test_v1_split_is_seeded_over_all_programs():
     split_of, norm = mc.resolve_split_and_norm(PROGS, mc.spec_v1(), np.random.default_rng(84))
     assert norm == PROGS and split_of["idle"] == "train"
     assert [sum(v == s for v in split_of.values()) for s in mc.SPLITS] == [12, 4, 4]
+
+
+@pytest.mark.parametrize("src_shape,dst_shape", [((4, 4), (22, 22)), ((4, 4), (15, 21)), ((32, 32), (15, 21))])
+def test_resample_rectangular_conserves_total(src_shape, dst_shape):
+    M = np.arange(1, np.prod(src_shape) + 1, dtype=float).reshape(src_shape)
+    out = mc.resample(M, *dst_shape)
+    assert out.shape == dst_shape and np.isclose(out.sum(), M.sum(), rtol=1e-12) and (out > 0).all()
+    slices = mc.bin_slices(22, 37, 20, 41)
+    mask = np.zeros((59, 61), int)
+    for r, c in slices:
+        mask[r, c] += 1
+    assert len(slices) == 100 and (mask[22:37, 20:41] == 1).all() and mask.sum() == 15 * 21
+
+
+@pytest.mark.parametrize("stack_name", ["s2", "s4"])
+def test_s_stack_builder_with_synthetic_operator(tmp_path, monkeypatch, stack_name):
+    st, P_nom = stacks.build(stack_name, 500.0)
+    nx, ny = st.grid
+    j0, j1, i0, i1 = st.cells(stacks.powered(st, st.dies[0], P_nom)[0])
+    op_dir = tmp_path / f"op-{stack_name}"
+    op_dir.mkdir()
+    src = {d.name: i for i, d in enumerate(st.dies)}
+    sp.save_npz(op_dir / "pact.A.npz", sp.eye(len(st.dies) * nx * ny, format="csc"))
+    (op_dir / "meta.json").write_text(json.dumps({"src": src}), encoding="utf-8")
+    np.savez_compressed(op_dir / "ref.npz", **{d.name: P_nom[d.name] for d in st.dies})
+
+    cpu_dir = tmp_path / "cpu"
+    cpu_dir.mkdir()
+    (cpu_dir / "result.json").write_text(
+        json.dumps({"programs": {p: {"dyn_W": {"mean": 0.01 + 0.001 * i}} for i, p in enumerate(PROGS)}}),
+        encoding="utf-8",
+    )
+    rows = np.column_stack([np.arange(4), np.full((4, 16), 2.0)])
+    for p in PROGS:
+        (cpu_dir / p).mkdir()
+        np.savetxt(cpu_dir / p / "timeline.csv", rows, delimiter=",")
+    tpu_path = tmp_path / "tpu.npz"
+    np.savez(tpu_path, W1=np.ones((32, 32)), W2=np.full((32, 32), 0.9), W3=np.full((32, 32), 0.6))
+    pin_path = tmp_path / "pin.json"
+    pin_path.write_text(json.dumps({"programs_by_split": PIN}), encoding="utf-8")
+    monkeypatch.setattr(mc, "G84_SPLIT_SHA", manifest.file_sha256(pin_path))
+    monkeypatch.setattr(mc, "SEGS", 2)
+
+    spec = mc.CaseSpec("v2", str(cpu_dir), str(tpu_path), mc.TPU_WORKLOADS, str(pin_path), stack=stack_name, op_dir=str(op_dir))
+    out = tmp_path / f"{stack_name}.npz"
+    info = mc.main(str(out), spec)
+    cs = CaseSet.load(str(out))
+    assert cs.N == 40 and max(info["plumbing_max_dT_K"].values()) < 1e-12
+    assert ((cs.sensors[:, 1] >= i0) & (cs.sensors[:, 1] < i1)).all()
+    assert ((cs.sensors[:, 2] >= j0) & (cs.sensors[:, 2] < j1)).all()
+    if stack_name == "s4":
+        assert (cs.tag == "unseen-stack").all() and (cs.split == "test").all()
+        assert info["normalisation_programs"] == sorted(PIN["train"])
+    else:
+        assert set(cs.tag.tolist()) == {"seen-group", "unseen-workload"} and str(cs.dies[-1]) == "base"
+        assert np.allclose(cs.P[:, :-1].sum(2), 1.5, rtol=0.16)
