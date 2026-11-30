@@ -1,0 +1,12 @@
+{
+ "3_v1_rebuilds_g84": true,
+ "g71:1_inputs_are_the_inventory": true,
+ "g71:2_split_pinned_train_norm": true,
+ "g71:4_plumbing": true,
+ "s2:1_inputs_are_the_inventory": true,
+ "s2:2_split_pinned_train_norm": true,
+ "s2:4_plumbing": true,
+ "s4:1_inputs_are_the_inventory": true,
+ "s4:2_split_pinned_train_norm": true,
+ "s4:4_plumbing": true
+}
