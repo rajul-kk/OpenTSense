@@ -14,12 +14,17 @@ Sensors: 8 per die on a uniform grid of each die's source layer; readings = true
 Splits by program (the protocol's grouping unit): seeded, 12 train, 4 cal, 4 test; idle is always in train.
 Estimator knowledge: R, the response of each of 10 x 10 power bins per die (uniform power over a bin).
 
-Usage: python gates/g84/make_cases.py <out.npz>
+Usage:
+  python gates/g84/make_cases.py <out.npz>
+  python gates/g84/make_cases.py --v2 <out.npz> [--cpu-run <dir>]
 """
+import argparse
+import hashlib
 import json
 import os
 import sys
 import tempfile
+from dataclasses import asdict, dataclass
 
 import numpy as np
 import scipy.sparse as sp
@@ -36,6 +41,130 @@ from opentsense.thermal import response  # noqa: E402
 SEED, SEGS, NOISE, M_PER_DIE, NBIN = 84, 20, 0.1, 8, 10
 G71 = os.path.join(ROOT, "gates", "g71")
 CPU_BLOCK_W, TPU_BLOCK_W = 1.0719, 6.9360          # G71 seed-0 block powers (cpu_s0 - 0.4 W dark, tpu_s0 - 0.4 W dark)
+G84_CASES_JSON_SHA = "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add"
+TPU_WORKLOADS = ("W1", "W2", "W3")
+SPLITS = ("train", "cal", "test")
+
+
+@dataclass(frozen=True)
+class CaseSpec:
+    name: str
+    cpu_run_dir: str
+    tpu_maps_path: str
+    tpu_keys: tuple[str, str, str]
+    split_mode: str                   # "seeded" (v1) or "pinned" (v2)
+    split_pin_path: str | None
+    normalisation: str                # "all" (v1) or "train" (v2)
+    cpu_result_path: str | None = None
+    split_pin_sha256: str | None = None
+
+
+def spec_v1():
+    return CaseSpec(
+        name="v1",
+        cpu_run_dir=os.path.join(ROOT, "gates/g81b/runs/main"),
+        tpu_maps_path=os.path.join(ROOT, "gates/g72/runs/main/maps.npz"),
+        tpu_keys=("tpu_W1", "tpu_W2", "tpu_W3"),
+        split_mode="seeded",
+        split_pin_path=None,
+        normalisation="all",
+        cpu_result_path=os.path.join(ROOT, "gates/g81b/record/result.json"),
+    )
+
+
+def spec_v2(cpu_run_dir=None):
+    # shortcut: default v2 cpu_run_dir reads G81b FF/900 ps runs/main until D1 TT/1400 ps rerun lands; pass --cpu-run <tt_dir> then.
+    return CaseSpec(
+        name="v2",
+        cpu_run_dir=os.path.join(ROOT, "gates/g81b/runs/main") if cpu_run_dir is None else os.fspath(cpu_run_dir),
+        tpu_maps_path=os.path.join(ROOT, "gates/g100/record/tpu-800/maps.npz"),
+        tpu_keys=("W1", "W2", "W3"),
+        split_mode="pinned",
+        split_pin_path=os.path.join(ROOT, "gates/g84/dry/cases.json"),
+        normalisation="train",
+        cpu_result_path=None,
+        split_pin_sha256=G84_CASES_JSON_SHA,
+    )
+
+
+def _file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _rel_label(path):
+    ap = os.path.abspath(path)
+    root_abs = os.path.abspath(ROOT)
+    try:
+        if os.path.commonpath([ap, root_abs]) == root_abs:
+            return os.path.relpath(ap, root_abs).replace(os.sep, "/")
+    except ValueError:
+        pass
+    return ap.replace(os.sep, "/")
+
+
+def resolve_split_and_norm(progs, spec, rng):
+    """Resolve program->split mapping and normalisation population, enforcing L23 / G109 bar 2 for v2."""
+    if spec.split_mode not in ("seeded", "pinned"):
+        raise ValueError(f"unknown split_mode {spec.split_mode!r}")
+    if spec.normalisation not in ("all", "train"):
+        raise ValueError(f"unknown normalisation {spec.normalisation!r}")
+    if spec.name == "v2":
+        if spec.split_mode != "pinned" or not spec.split_pin_path:
+            raise ValueError("v2 spec requires split_mode='pinned' with a split_pin_path (bar 2 / A4)")
+        if spec.normalisation != "train":
+            raise ValueError("v2 spec requires train-only normalisation (bar 2 / L23)")
+
+    if spec.split_mode == "seeded":
+        others = [p for p in progs if p != "idle"]
+        order = rng.permutation(others)
+        split_of = (
+            {p: "train" for p in order[:11]}
+            | {p: "cal" for p in order[11:15]}
+            | {p: "test" for p in order[15:19]}
+            | {"idle": "train"}
+        )
+    else:
+        if not spec.split_pin_path or not os.path.isfile(spec.split_pin_path):
+            raise ValueError(f"missing pinned split file {spec.split_pin_path!r}")
+        if spec.split_pin_sha256 is not None and _file_sha256(spec.split_pin_path) != spec.split_pin_sha256:
+            raise ValueError(f"{spec.split_pin_path} differs from pinned split sha256")
+        with open(spec.split_pin_path, encoding="utf-8") as fh:
+            pinned = json.load(fh)["programs_by_split"]
+        if set(pinned) != set(SPLITS) or any(not pinned[s] for s in SPLITS):
+            raise ValueError("pinned programs_by_split must have nonempty train/cal/test splits")
+        split_of = {}
+        for s in SPLITS:
+            for p in pinned[s]:
+                if p in split_of:
+                    raise ValueError(f"program {p!r} appears in multiple splits ({split_of[p]!r} and {s!r})")
+                split_of[p] = s
+        if set(split_of) != set(progs):
+            raise ValueError(
+                f"pinned split programs {sorted(split_of)} do not match CPU programs {sorted(progs)}"
+            )
+        rebuilt = {s: sorted(p for p, v in split_of.items() if v == s) for s in SPLITS}
+        expected = {s: sorted(pinned[s]) for s in SPLITS}
+        if rebuilt != expected:
+            raise ValueError("resolved split differs from pinned programs_by_split")
+
+    norm_progs = list(progs) if spec.normalisation == "all" else sorted(p for p in progs if split_of[p] == "train")
+
+    # Bar 2 / L23 explicit checks (always run, including under python -O).
+    if len(split_of) != len(progs) or set(split_of) != set(progs):
+        raise ValueError("split mapping does not cover program inventory 1-to-1")
+    if spec.normalisation == "train" or spec.name == "v2":
+        non_train = {p for p, s in split_of.items() if s in ("cal", "test")}
+        leaked = sorted(set(norm_progs) & non_train)
+        if leaked:
+            raise ValueError(f"L23 leak: cal/test programs entered normalisation: {leaked}")
+        expected_train = sorted(p for p, s in split_of.items() if s == "train")
+        if sorted(norm_progs) != expected_train or not norm_progs:
+            raise ValueError("v2 normalisation must use the exact nonempty train split")
+    return split_of, norm_progs
 
 
 def factor():
@@ -67,35 +196,65 @@ def resample(M, n):
     return e.reshape(n, k, n, k).sum((1, 3))
 
 
-def main(out):
+def main(out, spec=None, *, solver_fn=None, g71_dir=G71, check_plumbing=True):
+    spec = spec_v1() if spec is None else spec
+    if len(spec.tpu_keys) != len(TPU_WORKLOADS):
+        raise ValueError(f"tpu_keys must give {len(TPU_WORKLOADS)} keys for {TPU_WORKLOADS}")
     rng = np.random.default_rng(SEED)
-    stack, dies, solve = factor()
+    inputs_sha = {}
+    if solver_fn is None:
+        stack, dies, solve = factor()
+        inputs_sha[_rel_label(os.path.join(ROOT, "configs/stacks/g71_3d.yaml"))] = _file_sha256(
+            os.path.join(ROOT, "configs/stacks/g71_3d.yaml")
+        )
+        inputs_sha[_rel_label(os.path.join(g71_dir, "runs/main/3d/operator/pact.A.npz"))] = _file_sha256(
+            os.path.join(g71_dir, "runs/main/3d/operator/pact.A.npz")
+        )
+    else:
+        stack, dies, solve = solver_fn()
     nx, ny = stack.grid
-    Z = np.load(os.path.join(G71, "inputs", "maps.npz"))
+    g71_maps_path = os.path.join(g71_dir, "inputs", "maps.npz")
+    inputs_sha[_rel_label(g71_maps_path)] = _file_sha256(g71_maps_path)
+    Z = np.load(g71_maps_path)
     act = Z["act3"]
     (r0, c0), (r1, c1) = np.argwhere(act).min(0), np.argwhere(act).max(0) + 1
     bs = r1 - r0
     dark = np.where(act, 0.0, 0.4 / (~act).sum())
 
     # plumbing: G71 seed 0 through this factorisation against G71's stored PACT fields
-    key = {"top": "tpu", "bot": "cpu"}
-    T0 = solve([{d: Z[f"{key[d]}_s0"] for d in dies}])[0]
-    F = np.load(os.path.join(G71, "runs/main/3d_fields.npz"))
-    plumb = {d: float(np.abs(T0[i] - F[f"s0_{d}_pact"]).max()) for i, d in enumerate(dies)}
-    print("plumbing vs G71 PACT (max |dT| K):", plumb, flush=True)
+    plumb = None
+    if check_plumbing:
+        key = {"top": "tpu", "bot": "cpu"}
+        T0 = solve([{d: Z[f"{key[d]}_s0"] for d in dies}])[0]
+        fields_path = os.path.join(g71_dir, "runs/main/3d_fields.npz")
+        inputs_sha[_rel_label(fields_path)] = _file_sha256(fields_path)
+        F = np.load(fields_path)
+        plumb = {d: float(np.abs(T0[i] - F[f"s0_{d}_pact"]).max()) for i, d in enumerate(dies)}
+        print("plumbing vs G71 PACT (max |dT| K):", plumb, flush=True)
 
-    # CPU segments from G81b
-    g81b = json.load(open(os.path.join(ROOT, "gates/g81b/record/result.json")))["programs"]
+    # CPU segments from spec.cpu_run_dir (G81b format: result.json + <prog>/timeline.csv)
+    cpu_res_path = spec.cpu_result_path or os.path.join(spec.cpu_run_dir, "result.json")
+    inputs_sha[_rel_label(cpu_res_path)] = _file_sha256(cpu_res_path)
+    with open(cpu_res_path, encoding="utf-8") as fh:
+        g81b = json.load(fh)["programs"]
     progs = sorted(p for p in g81b if p != "idle_pass1" and "dyn_W" in g81b[p])
-    med = np.median([g81b[p]["dyn_W"]["mean"] for p in progs])
-    tl = {p: np.loadtxt(os.path.join(ROOT, f"gates/g81b/runs/main/{p}/timeline.csv"), delimiter=",")[:, 1:] for p in progs}
-    tz = np.load(os.path.join(ROOT, "gates/g72/runs/main/maps.npz"))
-    tpu = {w: resample(tz[f"tpu_{w}"], bs) for w in ("W1", "W2", "W3")}   # 32 x 32 -> 20 x 20 cells, by area
+
+    tl = {}
+    for p in progs:
+        tl_path = os.path.join(spec.cpu_run_dir, p, "timeline.csv")
+        inputs_sha[_rel_label(tl_path)] = _file_sha256(tl_path)
+        tl[p] = np.loadtxt(tl_path, delimiter=",")[:, 1:]
+
+    inputs_sha[_rel_label(spec.tpu_maps_path)] = _file_sha256(spec.tpu_maps_path)
+    tz = np.load(spec.tpu_maps_path)
+    tpu = {w: resample(tz[k], bs) for w, k in zip(TPU_WORKLOADS, spec.tpu_keys, strict=True)}
     tpu_rel = {w: tpu[w].sum() / tpu["W1"].sum() for w in tpu}
 
-    others = [p for p in progs if p != "idle"]
-    order = rng.permutation(others)
-    split_of = {p: "train" for p in order[:11]} | {p: "cal" for p in order[11:15]} | {p: "test" for p in order[15:19]} | {"idle": "train"}
+    if spec.split_pin_path is not None:
+        inputs_sha[_rel_label(spec.split_pin_path)] = _file_sha256(spec.split_pin_path)
+    split_of, norm_progs = resolve_split_and_norm(progs, spec, rng)
+    med = np.median([g81b[p]["dyn_W"]["mean"] for p in norm_progs])
+    inputs_sha[_rel_label(__file__)] = _file_sha256(__file__)
 
     powers, P_bins, meta = [], [], []
     for p in progs:
@@ -107,7 +266,7 @@ def main(out):
             share = share / share.sum() if share.sum() > 0 else np.full((4, 4), 1 / 16)   # idle asleep: no toggles, 0 W
             cpu_block = CPU_BLOCK_W * g81b[p]["dyn_W"]["mean"] / med * X[s].sum(1).mean() / mean_tog
             cpu = dark.copy(); cpu[r0:r1, c0:c1] += np.kron(share, np.ones((bs // 4, bs // 4))) / (bs // 4) ** 2 * cpu_block
-            w = ("W1", "W2", "W3")[rng.integers(3)]
+            w = TPU_WORKLOADS[rng.integers(3)]
             t = dark.copy(); t[r0:r1, c0:c1] += tpu[w] / tpu[w].sum() * TPU_BLOCK_W * tpu_rel[w] * rng.uniform(0.9, 1.1)
             powers.append({"top": t, "bot": cpu})
             P_bins.append([M.reshape(NBIN, ny // NBIN, NBIN, nx // NBIN).sum((1, 3)).ravel() for M in (t, cpu)])
@@ -133,13 +292,48 @@ def main(out):
                       cell_um=float(stack.size_um[0] / nx), stack_id="g71_3d"))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     cs.save(out)
-    info = {"sha256": cs.sha256(), "cases": cs.N, "split": {s: int((split == s).sum()) for s in ("train", "cal", "test")},
-            "programs_by_split": {s: sorted(p for p, v in split_of.items() if v == s) for s in ("train", "cal", "test")},
-            "plumbing_max_dT_K": plumb, "seed": SEED, "noise_K": NOISE, "sensors_per_die": M_PER_DIE, "bins_per_die": NBIN * NBIN,
-            "peak_rise_K": {d: [float(T[:, i].max((1, 2)).min()), float(T[:, i].max((1, 2)).max())] for i, d in enumerate(dies)}}
-    json.dump(info, open(os.path.splitext(out)[0] + ".json", "w"), indent=1)
+    spec_record = asdict(spec)
+    spec_record["cpu_run_dir"] = _rel_label(spec.cpu_run_dir)
+    spec_record["tpu_maps_path"] = _rel_label(spec.tpu_maps_path)
+    spec_record["tpu_keys"] = list(spec.tpu_keys)
+    if spec.split_pin_path is not None:
+        spec_record["split_pin_path"] = _rel_label(spec.split_pin_path)
+    if spec.cpu_result_path is not None:
+        spec_record["cpu_result_path"] = _rel_label(spec.cpu_result_path)
+    info = {
+        "sha256": cs.sha256(),
+        "cases": cs.N,
+        "split": {s: int((split == s).sum()) for s in SPLITS},
+        "programs_by_split": {s: sorted(p for p, v in split_of.items() if v == s) for s in SPLITS},
+        "normalisation_programs": list(norm_progs),
+        "normalisation_median_W": float(med),
+        "spec": spec_record,
+        "inputs_sha256": dict(sorted(inputs_sha.items())),
+        "plumbing_max_dT_K": plumb,
+        "seed": SEED,
+        "noise_K": NOISE,
+        "sensors_per_die": M_PER_DIE,
+        "bins_per_die": NBIN * NBIN,
+        "peak_rise_K": {d: [float(T[:, i].max((1, 2)).min()), float(T[:, i].max((1, 2)).max())] for i, d in enumerate(dies)},
+    }
+    with open(os.path.splitext(out)[0] + ".json", "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(info, fh, indent=1, allow_nan=False)
+        fh.write("\n")
     print(json.dumps(info, indent=1))
+    return info
+
+
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description="Build G84 (v1) or G109 3D (v2) benchmark case set.")
+    ap.add_argument("out", help="output .npz path")
+    ap.add_argument("--v2", action="store_true", help="build G109 v2 (G100 TT TPU, pinned G84 split, train-only norm)")
+    ap.add_argument("--cpu-run", default=None, help="CPU activity run dir (G81b format; v2 only)")
+    args = ap.parse_args(argv)
+    if args.cpu_run is not None and not args.v2:
+        ap.error("--cpu-run requires --v2")
+    return args
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    cli = parse_args()
+    main(cli.out, spec_v2(cli.cpu_run) if cli.v2 else spec_v1())
