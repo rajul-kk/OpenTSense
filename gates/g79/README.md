@@ -11,7 +11,7 @@ The truth run is [record/truth-test.json](record/truth-test.json), with 4 of 4 u
 | Mean paired reduction, `100 × (RMSE_QS − RMSE_Kalman) / RMSE_QS`, programs weighted equally | ≥ 10% | 29.5% | PASS |
 | One-sided 95% program-bootstrap lower bound | > 0 | 16.9% | PASS |
 | Validity: preamble handoff error against the warm steady record | < 0.05 K | 0.017 K in every program | PASS |
-| Analytic control (row end, prediction, steady gain) | exact | ≤ 8.1e-15 | PASS |
+| Analytic control (row end; prediction and steady gain) | ≤ 1e-12 K; ≤ 1e-9 (`floor.analytic_check`) | 4.4e-16 K; 8.1e-15 K, 3.4e-15 K/W | PASS |
 
 The noise floor is small. The paired sweep SD is 0.93 pp (3 × = 2.8 pp), and the per-draw range is 27.5-30.8%
 (`gated_comparison.summary`).
@@ -47,8 +47,13 @@ The plant's prediction RMSE is 0.030-0.038 K per program, and the basis projecti
 Rows come from `reported_only.amendment3_arm1_rail_noise_sweep`, `amendment3_arm2_oracle_regional` and
 `temperature_only`.
 
-- **What the Kalman arm adds:** it recovers regional power from the temperature history. When an oracle supplies the
-  regional channel, the two arms tie. As rail noise grows, QS degrades faster than the Kalman arm.
+- **Oracle regional channel:**
+  - At 0% noise, the two arms tie. Their RMSEs (0.00056-0.00096 W/bin per program) sit at the basis projection floor
+    (0.00051-0.00093).
+  - At 2% noise, Kalman leads by 0.6% (lower bound 0.2%). This shows that the oracle saturates the task. It does not show where the Kalman
+  gain comes from; that question is untested.
+- **Rail-noise sweep:** this is not a monotone trend. From 0% to 5% noise, Kalman's pooled RMSE rises 29% and QS's
+  rises 18%, and the gain dips to 29.4%. Only at 10% does QS degrade faster, where the gain reaches 39.8%.
 - **Filter consistency** (`diagnostics.filter_consistency`):
   - NIS (d = 18): mean 19.8, 91.7% of samples inside the 95% band.
   - NEES (d = 5): mean 10.6, only 67.1% inside the band.
@@ -62,10 +67,22 @@ Rows come from `reported_only.amendment3_arm1_rail_noise_sweep`, `amendment3_arm
 
 - **Few programs.** With four programs, the bootstrap bound rests on 4 units. md5sum alone shows the Kalman gain is not
   universal, and the cal program depthconv was at −19.8%.
-- **Dry plant, not silicon.** Truth is 3D-ICE on the frozen modal-bank plant (plants sha `32d273d5…`, freeze
-  `4bbd0ae4…`). The result says nothing about measured sensors.
+- **Simulation, not silicon.**
+  - Truth is 3D-ICE 4.0 on the full G71 3D stack (`configs/stacks/g71_3d.yaml`; `truth-test.json` key).
+  - The estimators use the frozen, identified four-mode modal bank (plants sha `32d273d5…`, freeze `4bbd0ae4…`), so
+    the test is not a matched-plant evaluation.
+  - The result says nothing about measured sensors.
 - The recipe (τ 40 ms, QS σ 6 K) was fixed on tune/cal seeds before registration. Amendment 4's rail-only end point
   applies to the QS grid only.
+
+## Scorer change after registration (dated 23 Nov 2026)
+
+`score_test.py` changed once after it was queued with the registration tooling (#334). The first scoring call
+crashed before it wrote any number: an input check used `None in (...)`, and on numpy arrays that test raises. The
+fix checks each input against `None` one at a time (#336). No other line changed after #334. #334 already held
+the preamble-length guard (`prefix != PREAMBLE_SLOTS` raises), which was added in review before any truth run.
+Neither change touches a draw, a filter, an RMSE or the bootstrap. Scoring then ran once. A claim check (23 Nov)
+confirmed that the file hash in `inputs_sha256` matches the one that scored.
 
 ## Cost
 
