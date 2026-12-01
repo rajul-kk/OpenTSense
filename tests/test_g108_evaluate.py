@@ -21,8 +21,11 @@ def dry():
 
 
 @pytest.fixture
-def synthetic(dry):
-    scores = {name: dry[name] for name in ("dies", "stack", "shape", "cell_um", "split_counts", "placement")}
+def synthetic(dry, monkeypatch):
+    # the tree has moved on since G108's dry run (G109 rewrote g84/make_cases.py); test the logic at the dry pins
+    frozen = keepout.input_hashes(runner.RUN_INPUTS) | g108.dry_input_pins(dry)
+    monkeypatch.setattr(keepout, "input_hashes", lambda _inputs: dict(frozen))
+    scores ={name: dry[name] for name in ("dies", "stack", "shape", "cell_um", "split_counts", "placement")}
     scores = copy.deepcopy(scores)
     bootstrap = {"diff": 0.0, "ci95": [-0.1, 0.1], "p": 1.0, "groups": 4, "n_boot": 10000, "seed": 0}
     arm = {metric: {die: 1.0 for die in dry["dies"]} for metric in keepout.METRICS}
@@ -131,6 +134,14 @@ def assert_inconclusive(path, check):
     assert not result["checks"][check], result["checks"]
     assert result["verdict"] == "INCONCLUSIVE"
     assert "bars" not in result
+
+
+def test_input_drifted_from_the_dry_pin_is_inconclusive(tmp_path, synthetic, monkeypatch):
+    drifted = {**synthetic["key"]["inputs_sha256"], keepout.CASES: "0" * 64}   # key and tree agree, the dry pin does not
+    monkeypatch.setattr(keepout, "input_hashes", lambda _inputs: dict(drifted))
+    synthetic["key"]["inputs_sha256"] = dict(drifted)
+    write_run(tmp_path, synthetic)
+    assert_inconclusive(tmp_path, "inputs_sha256")
 
 
 def test_repeated_buried_site_is_inconclusive(tmp_path, synthetic):
