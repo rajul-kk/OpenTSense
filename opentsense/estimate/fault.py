@@ -1,14 +1,4 @@
-"""Sensor fault check for the Gaussian field model: predict each sensor from the others and drop one that disagrees.
-
-    loo_z(gf, S, y, noise)            -> (B, m) z of each reading against its prediction from the other m - 1 sensors
-    threshold(alpha, m)               -> two-sided Bonferroni z for m sensors: under the model a healthy case exceeds
-                                         it on any sensor with probability at most alpha
-    repair(gf, S, y, noise, z_max)    -> (field means (B, n), dropped sensor per case or -1)
-
-The z uses the leave-one-out posterior at the left-out sensor's pixel, std^2 + noise^2 (the posterior std already holds
-the truncation residual). One sensor at most is dropped per case (a single fault); the case is then re-estimated
-from the other m - 1 sensors.
-"""
+"""Sensor fault check for the Gaussian field model: drop a sensor its neighbours disagree with."""
 import numpy as np
 from scipy.stats import norm
 
@@ -44,3 +34,26 @@ def repair(gf, S, y, noise, z_max):
         keep = np.arange(len(S)) != i
         mean[rows] = gf.posterior(S[keep], y[rows][:, keep], noise).mean
     return mean, dropped
+
+
+def loo_weights(gf, S, noise):
+    """W (m, m): the leave-one-out prediction of sensor i is a_i + W[i] @ y (W[i, i] = 0)."""
+    S = np.asarray(S)
+    m = len(S)
+    W = np.zeros((m, m))
+    basis = np.vstack([np.zeros(m - 1), np.eye(m - 1)])
+    for i in range(m):
+        keep = np.arange(m) != i
+        mu = gf.posterior(S[keep], basis, noise).mean[:, S[i]]
+        W[i, keep] = mu[1:] - mu[0]
+    return W
+
+
+def offsets(gf, S, y_cal, noise, rcond=0.01):
+    S = np.asarray(S)
+    y_cal = np.atleast_2d(np.asarray(y_cal, dtype=np.float64))
+    resid = np.empty(len(S))
+    for i in range(len(S)):
+        keep = np.arange(len(S)) != i
+        resid[i] = float(np.mean(y_cal[:, i] - gf.posterior(S[keep], y_cal[:, keep], noise).mean[:, S[i]]))
+    return np.linalg.lstsq(np.eye(len(S)) - loo_weights(gf, S, noise), resid, rcond=rcond)[0]

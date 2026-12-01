@@ -1,14 +1,4 @@
-"""Calibrated uncertainty for a field estimate, and an out-of-distribution score from the sensor readings alone.
-
-Two bands, both of the form mean +- q * std (std from the Gaussian posterior):
-- marginal:     each pixel is inside with probability >= 1 - alpha; q is the conformal quantile of the pooled per-pixel
-                scores |T - mean| / std over the calibration fields.
-- simultaneous: the whole field is inside with probability >= 1 - alpha; q is the conformal quantile of the per-field
-                score max_i |T_i - mean_i| / std_i.
-Split conformal (Vovk et al. 2005; Lei et al. 2018): the guarantee needs the calibration and test fields to be
-exchangeable. Across packages it is not guaranteed, which is what `ood_report` measures.
-For the marginal band the pooled pixels of one field are not independent, so its guarantee is over a random pixel of a
-random field, and the finite-sample correction uses the number of fields."""
+"""Calibrated uncertainty for a field estimate, and an out-of-distribution score from the sensor readings alone."""
 from __future__ import annotations
 
 import numpy as np
@@ -70,8 +60,7 @@ def auroc(neg: np.ndarray, pos: np.ndarray) -> float:
 
 
 def ood_report(mahal2_cal, mahal2_id, mahal2_ood, m: int, alpha: float = 0.05) -> dict:
-    """OOD flag from the readings' Mahalanobis distance. Threshold: the conformal (1 - alpha) quantile of the calibration
-    scores (so the in-distribution false-alarm rate is about alpha), and the chi-squared(m) quantile for reference."""
+    """OOD flag from the readings' Mahalanobis distance."""
     thr = conformal_q(mahal2_cal, alpha)
     return dict(threshold=thr, chi2_threshold=float(chi2.ppf(1 - alpha, m)),
                 false_alarm_id=float(np.mean(np.asarray(mahal2_id) > thr)),
