@@ -46,6 +46,18 @@ Registered 23 Nov 2026 ([registration.md](registration.md)) and built the same d
 - **Provisional choices:** D1-D8 stand under the owner's delegation (decisions row 17); the protocol's "median
   difference" wording is still open for the student.
 
+## Untangle pass (23 Nov, after the gated build)
+
+An audit found two places where the registered `check.py` checks less than its bars
+say:
+- bar 3 trusts `v1.json`'s sha without loading `v1.npz`;
+- bar 2 on g71/S2 checks only that no test program is in train or cal, not that every split equals the pin.
+Both stronger checks were run read-only on the gated files afterwards and hold (`dry/untangle-u23.json`). The
+verdict stands. The checker itself is unchanged here; its fix is a dated amendment together with cva6.
+
+`make_cases.py` was untangled (shared SuperLU settings, one bin/sensor path for all stacks, budgets by die name). All
+four case sets rebuilt byte-identical: v1 `f5941ad7…`, g71 `ad8dcd19…`, S2 `f5e8caf0…`, S4 `78c630bb…`.
+
 ## Cost
 
 Under 2 min on the host (48, 20 and 49 s). Before that, the TT activity rerun (9,633 s, one heavy slot) and two
