@@ -1,10 +1,4 @@
-"""Score estimators on a case set with one command.
-
-    python -m opentsense.bench.score CASES.npz --estimators average,field_model,bayes_power --out DIR [--split test]
-
-Fits each estimator on the train split, predicts the scored split, and writes DIR/result.json (summaries per die and
-test tag, comparisons against the average baseline), DIR/per_case.npz and DIR/manifest.json.
-"""
+"""Score estimators on a case set with one command."""
 import argparse
 import json
 import os
@@ -41,8 +35,7 @@ def _compare(per, baseline, dies, groups, n_boot):
 
 
 def score(cs, names, split="test", baseline="average", n_boot=10000, estimators=None):
-    """`estimators`: optional {name: Estimator} used instead of a fresh REGISTRY[name]() (e.g. one holding a fit
-    shared across case sets with the same training fields); fit is still called on this case set."""
+    """Fit each estimator on train and score the split; `estimators` reuses given fits by name."""
     estimators = estimators or {}
     for k, e in estimators.items():
         if k not in names or e.name != k:

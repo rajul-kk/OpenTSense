@@ -43,8 +43,7 @@ def summary(values, groups):
 
 
 def bootstrap_diff(a, b, groups, n_boot=10000, seed=0):
-    """Group bootstrap of mean-over-groups(median a) - mean-over-groups(median b), paired by case.
-    Returns point estimate, 95% interval and the two-sided bootstrap p, 2 min(P(d <= 0), P(d >= 0))."""
+    """Group bootstrap of mean-over-groups(median a) - mean-over-groups(median b), paired by case."""
     ga, _ = group_stats(a, groups)
     gb, _ = group_stats(b, groups)
     keys = sorted(set(ga) & set(gb))
