@@ -1,13 +1,10 @@
-"""G110 estimators: learned maps from the readings (ridge, MLP) and the Ledoit-Wolf power prior.
-
-Kept out of `estimators.py`, whose sha G104/G107/G108 pin. Score them with `score(..., estimators=NEW)` or by name
-through `REGISTRY` here. sklearn is imported inside the fits: the package does not declare it.
-"""
+"""G110 estimators: learned maps from the readings (ridge, MLP) and the Ledoit-Wolf power prior."""
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 
+from ..estimate import regularise
 from .estimators import REGISTRY as BASE
-from .estimators import BayesPower, Estimator
+from .estimators import BayesPower, Estimator, Tikhonov
 
 
 class BayesLW(BayesPower):
@@ -24,9 +21,7 @@ class BayesLW(BayesPower):
 
 
 class BayesRef(BayesPower):
-    """bayes_power updated about the training cases' mean readings instead of H mu, so the binned model's fixed error
-    at each sensor (up to 2 K on g71's 10 x 10 bins) is not read as power. G77's `reference="readings"`
-    applied to the Bayes posterior."""
+    """bayes_power updated about the training mean readings, so the bin model's error is not read as power."""
     name = "bayes_ref"
 
     def fit(self, cs, idx):
@@ -47,9 +42,7 @@ def group_folds(groups, k=5, seed=0):
 
 
 class ReadingsMap(Estimator):
-    """Learned map from the readings to the flattened [T, P] of the training cases. Each config in `grid` is scored by
-    grouped 5-fold CV inside train on the sum of the T and P squared errors, each block divided by its training
-    variance; the best config is refitted on all of train. Subclasses give `grid`, `_fit` and `_apply`."""
+    """Learned map from the readings to the flattened [T, P] of the training cases."""
     grid = ()
 
     def fit(self, cs, idx):
@@ -73,8 +66,7 @@ class ReadingsMap(Estimator):
 
 
 class RidgeMap(ReadingsMap):
-    """Ridge regression on the standardised readings. A fixed `alpha` replaces the CV grid: `ridge_map_a10000`, the
-    grid's top, is the over-smoothed near-miss control."""
+    """Ridge regression on the standardised readings."""
     grid = tuple(np.logspace(-9, 4, 27))
 
     def __init__(self, alpha=None):
@@ -95,8 +87,7 @@ class RidgeMap(ReadingsMap):
 
 
 class MLP(ReadingsMap):
-    """Two hidden layers (sklearn MLPRegressor) from the standardised readings to the principal components (99.99%
-    energy, one common scale) of the variance-weighted targets. Grid: width x weight decay, fixed before any cal number."""
+    """Two-layer MLP from the standardised readings to the principal components of the weighted targets."""
     grid = ((64, 1e-4), (64, 1e-2), (256, 1e-4), (256, 1e-2))
 
     def __init__(self, seed=0):
@@ -121,3 +112,40 @@ class MLP(ReadingsMap):
 
 NEW = {f().name: f for f in (BayesLW, BayesRef, RidgeMap, lambda: RidgeMap(1e4), MLP, lambda: MLP(1), lambda: MLP(2))}
 REGISTRY = BASE | NEW
+
+
+def _forward(est, cs):
+    """LinearPower's R/H/shape/nb set-up without training power (estimators.py is sha-pinned)."""
+    if not (cs.has_power and cs.has_R):
+        raise ValueError(f"{est.name} needs P and R in the case set")
+    est.R = cs.R.astype(np.float64).reshape(cs.R.shape[0], -1)
+    est.shape, est.nb = cs.T.shape[1:], cs.P.shape[2]
+    est.H = est.R[:, cs.flat_sensors].T
+
+
+class FixedPrior(BayesPower):
+    """BayesPower with a given (mu, C) prior and no training cases; C = 0 is the nominal floor R mu."""
+
+    def __init__(self, name, mu, C):
+        self.name, self._mu, self._C = name, np.asarray(mu, np.float64), np.asarray(C, np.float64)
+
+    def fit(self, cs, idx):
+        _forward(self, cs)
+        self.mu, self.C = self._mu, self._C
+        self.HC = self.H @ self.C
+        self.HCH = self.HC @ self.H.T
+        return self
+
+
+class FixedTikhonov(Tikhonov):
+    """Tikhonov GCV about a given power mean mu (y0 = H mu), no training cases."""
+
+    def __init__(self, name, mu, rule="gcv"):
+        super().__init__(rule=rule)
+        self.name, self._mu = name, np.asarray(mu, np.float64)
+
+    def fit(self, cs, idx):
+        _forward(self, cs)
+        self.mu, self.svd = self._mu, regularise.Svd.of(self.H)
+        self.y0 = self.H @ self.mu
+        return self
