@@ -52,6 +52,6 @@ G82, G83, G86r, G88, G90) have none.
 | F42 | G109 | `gates/g109/` | 23 Nov | PASS | Benchmark v2 case set (integrity gate) |
 | F43 | G110 | `gates/g110/` | planned | | Learned vs classical on the frozen benchmark (plan rank 1b) |
 | F44 | G85 | none yet | planned | | Coupling sweep on the frozen benchmark (bond resistance, micro-bump to monolithic-like) |
-| F45 | G87 | none yet | planned | Wrong thermal model: discrepancy and joint k + HTC calibration |
-| F46 | G89 | none yet | planned | Unseen workloads and designs: group-level conformal margins |
-| F47 | G91 | none yet | planned | Release check: clean machine, pip and Docker |
+| F45 | G87 | none yet | planned | | Wrong thermal model: discrepancy and joint k + HTC calibration |
+| F46 | G89 | none yet | planned | | Unseen workloads and designs: group-level conformal margins |
+| F47 | G91 | none yet | planned | | Release check: clean machine, pip and Docker |
