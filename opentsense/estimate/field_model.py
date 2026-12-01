@@ -1,13 +1,4 @@
-"""Gaussian model of a temperature field and its posterior given a few point sensors.
-
-The prior is fitted to training fields: mean mu and covariance C = Phi diag(lam) Phi^T + diag(resid), where Phi holds the
-leading r eigenvectors of the empirical covariance and resid is the per-pixel variance the r modes leave out. With r equal
-to the covariance's rank this is plain Gaussian conditioning (kriging) on the empirical covariance; with smaller r it is
-Bayesian gappy POD.
-
-A reading at sensor pixels S is y = T[S] + e, e ~ N(0, noise^2 I). The truncation residual at the sensors is treated as
-independent noise (variance resid[S]); that is exact for r = rank and an approximation otherwise, which the conformal step
-in `calibrate` then corrects for."""
+"""Gaussian model of a temperature field and its posterior given a few point sensors."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -36,9 +27,7 @@ class GaussianField:
         self.rank, self.energy = rank, energy
 
     def fit(self, fields: np.ndarray | Iterable[np.ndarray]) -> "GaussianField":
-        """fields: (N, n) array, or an iterable of (b, n) chunks. Up to GRAM_MAX pixels the chunks stream into the
-        n x n Gram matrix (any N); above it they are stacked and the modes come from a thin SVD of the centred
-        fields, O(N^2 n) time and O(N n) memory, since an n x n covariance of a large stack does not fit in RAM."""
+        """fields: (N, n) array, or an iterable of (b, n) chunks."""
         chunks = [fields] if isinstance(fields, np.ndarray) else fields
         N, s, G, rows = 0, None, None, []
         for x in chunks:

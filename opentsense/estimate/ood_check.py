@@ -1,12 +1,4 @@
-"""Cross-package out-of-distribution check for sparse-sensor reconstruction on IC-ThermBench.
-
-For one level: fit the Gaussian field on the benchmark's train split, place m sensors, calibrate the bands on the first
-half of val, then score
-  ID:   the second half of val (packages seen in training: Case8 on level2-4, Case19 on level5), and
-  OOD:  each test case (Case9 and Case10; Case20), with duplicates of earlier fields dropped by default.
-The readings are the true temperature at the sensor pixels plus Gaussian noise of `noise` K.
-Usage: python -m opentsense.estimate.ood_check <level> <out.json> [--m 16,32] [--rank 64] [--noise 0.1] [--alpha 0.1]
-       [--methods qdeim,greedy_a,greedy_d,uniform,random] [--keep-duplicates]"""
+"""Cross-package out-of-distribution check for sparse-sensor reconstruction on IC-ThermBench."""
 from __future__ import annotations
 
 import argparse
@@ -70,9 +62,7 @@ def run(level, ms=(16, 32), rank=64, noise=0.1, alpha=0.1, methods=METHODS,
 
 
 def run_loco(level, m=32, rank=64, noise=0.1, alpha=0.1, methods=LOCO_METHODS, root=icthermbench.DEFAULT_ROOT, seed=0):
-    """Leave one case (package) out: for each case, fit on every other case, calibrate on a random 10% of those, and test
-    on the held-out case (fields byte-identical to any training or calibration field dropped). The ID row tests on a
-    further random 10% of the other cases, disjoint from fit and calibration."""
+    """Leave one case (package) out: fit, calibrate and test per held-out case."""
     t0 = time.time()
     lv = icthermbench.load(level, root)
     N, ny, nx = lv.T.shape
