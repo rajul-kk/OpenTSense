@@ -1,12 +1,4 @@
-"""Icarus-ready ASAP7 functional cell models, built from the pristine files shipped in the ORFS image.
-
-The library models feed every flip-flop through `delayed_*` wires that only the specify block's timing checks
-drive, so with the specify blocks gone (Icarus, zero delay) the core stays at X. The patch removes the specify
-blocks and the `delayed_*` declarations and wires each `delayed_X` back to pin X. LVT and SLVT copies are the
-same models with the cell suffix renamed (_R -> _L, _SL); they drop the UDP primitives, which the RVT files
-already define.
-Usage: python -m opentsense.power.asap7_models <pristine stdcell dir> <out dir> [R L SL]
-"""
+"""Icarus-ready ASAP7 functional cell models, built from the pristine files shipped in the ORFS image."""
 import glob
 import os
 import re

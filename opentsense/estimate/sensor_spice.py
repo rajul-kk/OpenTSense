@@ -1,17 +1,4 @@
-"""Temperature sensors simulated as circuits in ngspice (goal 18), with the models in the image (power.leak).
-
-    ring(kit, corner, vdd, temps_C, stages=RING_STAGES, load_F=RING_LOAD_F) -> {T_C: period (s)} or {"failed": ...}
-    dvbe(corner, temps_C, ratio=DVBE_RATIO, i_A=DVBE_I_A)                    -> {T_C: dVBE (V)} or {"failed": ...}
-
-ring: a ring oscillator of `stages` minimum inverters (ASAP7 INVx1 RVT at 0.7 V nominal; IHP sg13g2_inv_1 at 1.2 V),
-each node loaded by load_F (ASSUMED wiring), started from alternating node levels (uic); the period is the mean
-of cycles 7-10, and must agree with cycles 4-7 to RING_SETTLED (a harmonic mode or a start-up still settling
-fails). Its frequency falls with temperature and depends on supply and process corner: a ring-oscillator sensor
-reads temperature through that curve.
-dvbe: the IHP SG13G2 npn13g2 pair of a PTAT sensor, two transistors biased by ideal currents i_A and ratio x i_A;
-dVBE = (kT/q) ln(ratio) for an ideal device, so its deviation from that line is the circuit's own error. The bias
-circuit (and so its supply sensitivity) is not modelled.
-"""
+"""Temperature sensors simulated as circuits in ngspice (goal 18), with the models in the image (power.leak)."""
 import re
 
 from ..power.leak import ABORT, SPICE, _failed, ngspice
