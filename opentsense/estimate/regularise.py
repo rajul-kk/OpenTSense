@@ -1,19 +1,4 @@
-"""Tikhonov inversion of a linear forward model with the regularisation parameter chosen per case (G77).
-
-The problem is b = H x + e, e ~ N(0, sigma^2 I), solved about a prior mean mu:
-
-    x(lam) = mu + argmin_z ||H z - (b - H mu)||^2 + lam ||z||^2
-
-With the SVD H = U S V^T the solution and every quantity a parameter rule needs are sums over the singular values
-with filter factors f_i = s_i^2 / (s_i^2 + lam), so all rules are evaluated on a log-spaced lambda grid at once.
-
-Rules (each returns one lambda per case):
-- gcv: generalised cross-validation, ||r||^2 / (m - dof)^2; needs no noise level.
-- upre: unbiased predictive risk estimator, ||r||^2 + 2 sigma^2 dof - m sigma^2.
-- discrepancy: the largest lambda with ||r||^2 <= m sigma^2 (Morozov).
-- lcurve: the corner of (log ||r||, log ||x - mu||), as the point of largest curvature (Hansen).
-- oracle: the lambda with the smallest error against a known truth; for evaluation only, never inside an estimator.
-"""
+"""Tikhonov inversion of a linear forward model with the regularisation parameter chosen per case (G77)."""
 from dataclasses import dataclass
 
 import numpy as np
@@ -45,9 +30,7 @@ def default_grid(s, n=80, lo=1e-10, hi=1e2):
 
 
 def curves(svd, b, lams):
-    """Per case and lambda: squared residual, squared solution norm (about mu), and degrees of freedom.
-
-    b: (N, m) data with the prior mean's prediction already removed. Returns res2 (N, L), xn2 (N, L), dof (L,)."""
+    """Per case and lambda: squared residual, squared solution norm (about mu), and degrees of freedom."""
     beta = b @ svd.U                                        # (N, m)
     k = len(svd.s)
     bi, bo = beta[:, :k], beta[:, k:]

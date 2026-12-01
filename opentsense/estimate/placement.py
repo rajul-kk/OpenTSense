@@ -1,14 +1,4 @@
-"""Sensor placement on a fitted GaussianField. Every function returns flat pixel indices, best first, drawn from
-`allowed` (a boolean mask over pixels, default every pixel), with no repeats. greedy_a can start from sites already
-placed (`start`, kept first as given, inside `allowed` or not); only the sites it adds come from `allowed`.
-
-- qdeim:    QR with column pivoting on the leading modes (Drmac and Gugercin, SIAM J. Sci. Comput. 2016); beyond the
-            number of modes it continues with greedy_a.
-- greedy_a: A-optimal greedy: each step adds the sensor that most reduces the summed posterior variance of the field.
-- greedy_d: D-optimal greedy: each step adds the sensor with the largest predictive variance over its noise, which
-            maximises the log-determinant of the coefficient information (and the mutual information of a Gaussian).
-- uniform_grid, random_sites: baselines.
-`place` runs any of them by name."""
+"""Sensor placement on a fitted GaussianField."""
 from __future__ import annotations
 
 import numpy as np

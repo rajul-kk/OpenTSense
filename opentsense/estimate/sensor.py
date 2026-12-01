@@ -1,31 +1,4 @@
-"""On-die temperature sensor model: what a real sensor reports for a true temperature (goal 12).
-
-    reading = quantise(T + offset + gain * (T - T_TRIM) + noise, step)
-
-`offset` (K) and `gain` (relative slope error) are drawn once per sensor of one chip, so they are fixed across every
-reading of that chip; `noise` is drawn per reading. Temperatures are absolute (K); a rise-only caller adds its
-ambient first. Sampling: `sample` reads a transient field at every `period_s` (zero-order hold, the last sample
-until the next), which a steady case does not need.
-
-Correlated offsets (goal 17): process variation is smooth across a die, so neighbouring sensors share part of their
-offset. `Chip.draw(..., corr=Correlation(...))` splits each sensor's offset variance into an independent part and a
-share drawn from a zero-mean Gaussian field on the die with squared-exponential covariance of length `length_mm`;
-dies are independent (each comes from its own wafer). The total 1-sigma offset stays the profile's. The smooth
-field is drawn from a child generator (rng.spawn), so the chip's later per-reading noise is the same stream with or
-without `corr`; without it the draws are exactly those of the independent model.
-
-Profiles (offset and gain as 1-sigma; values graded B, from published sensors, not one product). offset_K is the
-cited whole-range figure and the gain term comes on top of it, so a profile is somewhat worse than its cited class
-(a conservative choice):
-- bjt_trimmed: BJT sensor after a one-point trim, +-0.4 K (3 sigma) over -40..125 C in 22 nm (TU Delft, JSSC 2025);
-  sigma 0.13 K, gain error 0.1%, 0.0625 K steps (a 12-bit-class code), noise 0.02 K.
-- ring_osc: ring-oscillator sensor after a one-point trim, about +-1.5 to 3 K (survey in Sensors 24(11), 2024,
-  PMC11154328); sigma 1.0 K, gain error 1%, 0.25 K steps, noise 0.1 K.
-- dts_1c: a production digital thermal sensor read through its 1 K register (Linux coretemp: 1 C resolution); its
-  accuracy is several K and generation-dependent (Intel 45 nm: -5/+10 C near 90 C, as quoted by Tom's Hardware,
-  graded C), so sigma 2.0 K, gain error 2%, 1 K steps, noise 0.1 K.
-- ideal_gauss: G84's model (exact temperature plus N(0, 0.1 K)), for comparison.
-"""
+"""On-die temperature sensor model: what a real sensor reports for a true temperature (goal 12)."""
 import zlib
 from dataclasses import dataclass
 
@@ -47,8 +20,7 @@ class Profile:
     noise_K: float      # 1-sigma per-reading noise
 
     def total_sigma(self, T_abs):
-        """The datasheet total a user would enter for readings around temperatures T_abs (K): offset, gain at the rms
-        distance from the trim point, quantisation and noise, in quadrature."""
+        """The datasheet total sigma a user would enter for readings around T_abs (K)."""
         gain_K = self.gain * float(np.sqrt(np.mean((np.asarray(T_abs, float) - T_TRIM) ** 2)))
         return float(np.sqrt(self.offset_K ** 2 + gain_K ** 2 + self.step_K ** 2 / 12 + self.noise_K ** 2))
 
@@ -103,9 +75,7 @@ class Chip:
 
 
 def sample(t_s, T, period_s, t0_s=0.0):
-    """Zero-order hold on sorted times t_s (n,) of a field T (n, ...): the sensor samples at t0 + k period (the first
-    time step at or after each instant, to rounding) and holds it. Where no sample has been taken yet (before t0, or a
-    sample instant before t_s[0]) the reading is NaN."""
+    """Zero-order hold of a field T (n, ...) sampled every `period` from t0."""
     t_s, T = np.asarray(t_s, float), np.asarray(T, float)
     if period_s <= 0 or len(T) != len(t_s) or np.any(np.diff(t_s) < 0):
         raise ValueError("need period_s > 0, one row of T per time, and sorted times")
