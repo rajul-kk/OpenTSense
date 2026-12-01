@@ -1,26 +1,4 @@
-"""Case-set format for the benchmark (protocol.md section 2).
-
-One .npz file holds a whole case set:
-
-| key | shape | meaning |
-|---|---|---|
-| T | (N, D, ny, nx) | true temperature rise above ambient per die (K), on the stack grid |
-| P | (N, D, nb) | true power per die and bin (W); optional |
-| readings | (N, m) | sensor readings (K), noise already added |
-| sensors | (m, 3) int | (die, row, col) of each sensor; row = y index from the die's lower edge |
-| noise_K | () | sensor noise standard deviation |
-| split | (N,) str | train, cal or test |
-| group | (N,) str | grouping unit (workload family x design); a group never spans splits |
-| tag | (N,) str | seen-group, unseen-workload, unseen-design or unseen-stack |
-| dies | (D,) str | die names, stack order |
-| buried | (D,) bool | die is buried (reported separately) |
-| cell_um | () | grid pitch (um), for hotspot distance |
-| R | (D * nb, D, ny, nx) | response of each power bin, K per W; optional (the stack knowledge an estimator may use) |
-| stack_id | () str | |
-
-An estimator sees the train split in full, and only `Public` (readings, sensors, noise, R, shapes) for the cases it
-predicts.
-"""
+"""Case-set format for the benchmark (protocol.md section 2)."""
 import hashlib
 from dataclasses import dataclass
 

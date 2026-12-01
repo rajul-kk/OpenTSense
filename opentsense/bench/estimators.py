@@ -1,8 +1,4 @@
-"""Estimator interface and the first entries.
-
-An estimator has `name`, `fit(cs, idx)` (it may read everything about the training cases idx) and
-`predict(pub)` -> {"T": (n, D, ny, nx), "P": (n, D, nb) or None}, where `pub` is `cases.Public` for the cases to score.
-"""
+"""Estimator interface and the first entries."""
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 
@@ -36,13 +32,11 @@ class Average(Estimator):
 
 
 class FieldModel(Estimator):
-    """`estimate.field_model.GaussianField` on the stacked die fields: Gaussian prior from training fields, conditioned
-    on the readings. Temperature only."""
+    """GaussianField on the stacked die fields, conditioned on the readings (temperature only)."""
     name = "field_model"
 
     def __init__(self, energy=0.9999, gf=None):
-        """`gf`: a GaussianField already fitted on the same training fields, reused instead of refitting (the fit
-        reads only the training fields, not the sensors or readings); fit checks it against them."""
+        """gf: a GaussianField already fitted on the same training fields, reused."""
         self.energy, self.prefit = energy, gf
 
     def fit(self, cs, idx):
@@ -67,8 +61,7 @@ class FieldModel(Estimator):
 
 
 class LinearPower(Estimator):
-    """Shared set-up for estimators that recover binned power through the linear forward model and map it back to
-    temperature with R: training-mean power mu, R flattened to (D*nb, D*ny*nx), and H = R at the sensor cells."""
+    """Shared set-up for binned-power estimators: training-mean power mu, flat R and H = R at the sensors."""
 
     def fit(self, cs, idx):
         if not (cs.has_power and cs.has_R):
@@ -88,9 +81,7 @@ class LinearPower(Estimator):
 
 
 class BayesPower(LinearPower):
-    """Cross-die Bayesian power recovery (as G42/G73): Gaussian prior on the binned power from the training cases,
-    linear forward model H = R at the sensor cells, posterior mean of the power, temperature = R applied to it.
-    Needs P and R in the case set."""
+    """Cross-die Bayesian power recovery (G42/G73): Gaussian power prior, posterior mean, T = R p."""
     name = "bayes_power"
 
     def __init__(self, shrink=1e-3):
@@ -114,19 +105,12 @@ class BayesPower(LinearPower):
 
 
 class Tikhonov(LinearPower):
-    """Regularised inversion about the training-mean power (G77): p = mu + argmin ||H z - (y - H mu)||^2 + lam ||z||^2,
-    with lam chosen per case by `rule` (gcv, upre, discrepancy, lcurve; see estimate.regularise). Unlike bayes_power it
-    uses no training covariance, only the mean. Needs P and R in the case set.
-
-    reference: what the readings are compared with. "model" is H mu, the model's prediction for the mean power; any
-    error the binned model makes at the sensors stays in the data. "readings" is the training cases' mean readings,
-    which carry the model's fixed error at each sensor, so only the case-to-case part remains (G77's lead)."""
+    """Regularised inversion about the training-mean power (G77), lambda chosen per case by `rule`."""
     SHORT = {"gcv": "gcv", "upre": "upre", "discrepancy": "dp", "lcurve": "lc"}
     REFERENCES = ("model", "readings")
 
     def __init__(self, rule="gcv", sigma_scale=1.0, reference="model"):
-        """sigma_scale: the noise level the rule is told, as a multiple of the true one (G77's wrong-sigma runs);
-        GCV and the L-curve do not use it."""
+        """sigma_scale: the noise level the rule is told, as a multiple of the true one."""
         if rule not in regularise.RULES:
             raise ValueError(f"unknown rule {rule!r}; expected one of {regularise.RULES}")
         if not sigma_scale > 0:
@@ -154,10 +138,7 @@ class Tikhonov(LinearPower):
 
 
 class Inverted(BayesPower):
-    """Deliberately wrong (G84 bar (b)): bayes_power with the sign of its update flipped, p = mu - G (y - H mu).
-    Its error is about twice the prior's wherever the right update helps, so it must score worse than `average`.
-    (Feeding another case's readings was tried first in the unit test and is not reliably worse than the average:
-    a donor case can sit closer to the truth than the training mean does.)"""
+    """Deliberately wrong (G84 bar (b)): bayes_power with the sign of its update flipped, p = mu - G (y - H mu)."""
     name = "inverted"
 
     def predict(self, pub):
