@@ -48,15 +48,20 @@ def test_v1_split_is_seeded_over_all_programs():
 
 
 @pytest.mark.parametrize("src_shape,dst_shape", [((4, 4), (22, 22)), ((4, 4), (15, 21)), ((32, 32), (15, 21))])
-def test_resample_rectangular_conserves_total(src_shape, dst_shape):
+def test_resample_rectangular_conserves_total_and_layout(src_shape, dst_shape):
     M = np.arange(1, np.prod(src_shape) + 1, dtype=float).reshape(src_shape)
     out = mc.resample(M, *dst_shape)
     assert out.shape == dst_shape and np.isclose(out.sum(), M.sum(), rtol=1e-12) and (out > 0).all()
-    slices = mc.bin_slices(22, 37, 20, 41)
-    mask = np.zeros((59, 61), int)
-    for r, c in slices:
+    assert out[0, 0] < out[0, -1] < out[-1, -1]          # the ramp keeps its direction
+
+
+@pytest.mark.parametrize("grid,box", [((30, 30), (4, 26, 4, 26)), ((59, 61), (22, 37, 20, 41))])
+def test_bin_slices_tile_the_powered_box_once(grid, box):
+    i0, i1, j0, j1 = box
+    mask = np.zeros(grid, int)
+    for r, c in mc.bin_slices(*box):
         mask[r, c] += 1
-    assert len(slices) == 100 and (mask[22:37, 20:41] == 1).all() and mask.sum() == 15 * 21
+    assert len(mc.bin_slices(*box)) == 100 and (mask[i0:i1, j0:j1] == 1).all() and mask.sum() == (i1 - i0) * (j1 - j0)
 
 
 @pytest.mark.parametrize("stack_name", ["s2", "s4"])
@@ -68,7 +73,7 @@ def test_s_stack_builder_with_synthetic_operator(tmp_path, monkeypatch, stack_na
     op_dir.mkdir()
     src = {d.name: i for i, d in enumerate(st.dies)}
     sp.save_npz(op_dir / "pact.A.npz", sp.eye(len(st.dies) * nx * ny, format="csc"))
-    (op_dir / "meta.json").write_text(json.dumps({"src": src}), encoding="utf-8")
+    (op_dir / "meta.json").write_text(json.dumps({"src": src, "cell_um": 500.0}), encoding="utf-8")
     np.savez_compressed(op_dir / "ref.npz", **{d.name: P_nom[d.name] for d in st.dies})
 
     cpu_dir = tmp_path / "cpu"
@@ -104,7 +109,7 @@ def test_s_stack_builder_with_synthetic_operator(tmp_path, monkeypatch, stack_na
         assert np.allclose(cs.P[:, :-1].sum(2), 1.5, rtol=0.16)
 
 
-def test_check_flags_wrong_inputs_leaks_and_s4_in_train():
+def test_check_flags_each_wrong_input_or_population():
     from types import SimpleNamespace
 
     from gates.g109 import check
@@ -116,12 +121,20 @@ def test_check_flags_wrong_inputs_leaks_and_s4_in_train():
             "programs_by_split": pin, "normalisation_programs": pin["train"], "plumbing_max_dT_K": {"top": 0.0},
             "spec": {"stack": "s4"}}
 
-    def cs(split):
+    def cs(split, group="crc32", sha="x"):
         return SimpleNamespace(split=np.array([split] * 2), tag=np.array(["unseen-stack"] * 2),
-                               group=np.array(["crc32"] * 2), sha256=lambda: "x")
+                               group=np.array([group] * 2), sha256=lambda: sha)
 
     assert all(check.check(good, cs("test")).values())
-    old_cpu = good["inputs_sha256"] | {"gates/g81b/record/result.json": manifest.file_sha256(
-        mc.os.path.join(mc.ROOT, "gates/g81b/record/result.json"))}
-    r = check.check(good | {"inputs_sha256": old_cpu, "normalisation_programs": pin["train"] + pin["test"]}, cs("train"))
-    assert not r["1_inputs_are_the_inventory"] and not r["2_split_pinned_train_norm"] and r["4_plumbing"]
+    old_cpu = {k: v for k, v in good["inputs_sha256"].items() if "ibex-tt" not in k} | {
+        "gates/g81b/record/result.json": manifest.file_sha256(mc.os.path.join(mc.ROOT, "gates/g81b/record/result.json"))}
+    g71 = good | {"spec": {"stack": "g71"}}
+    wrong = [("1_inputs_are_the_inventory", good | {"inputs_sha256": old_cpu}, cs("test")),
+             ("2_split_pinned_train_norm", good | {"normalisation_programs": pin["train"] + pin["test"]}, cs("test")),
+             ("2_split_pinned_train_norm", good, cs("train")),                     # S4 case in train
+             ("2_split_pinned_train_norm", good, cs("test", sha="y")),             # npz is not the manifest's
+             ("2_split_pinned_train_norm", g71, cs("train", pin["test"][0]))]      # G84 test program in train
+    for bar, info, c in wrong:
+        r = check.check(info, c)
+        assert not r[bar] and all(v for k, v in r.items() if k != bar), (bar, r)
+    assert all(check.check(g71, cs("train", pin["train"][0])).values())
