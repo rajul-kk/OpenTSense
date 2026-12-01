@@ -76,6 +76,32 @@ On S4 all 20 programs are test, so the unseen-stack contrast has 20 groups.
     `base` (the Ibex die), resampled to S4's `mid` bins and scaled to nominal power. Dies without a source die get
     `matern`.
 - **Pseudo-unseen dry:** fit on g71 train and predict S2 train/cal, and the reverse. The contract is fixed there.
+  Code: `gates/g110/unseen.py`, `bench/learned.py` `FixedPrior`/`FixedTikhonov`.
+
+### Pseudo-unseen dry (24 Nov; target train/cal only)
+
+`dry/unseen-v2.json`. Values are mean over groups of the group median, primary die: peak K / `pow_rel`. Matérn ℓ
+from the fixed grid (0.05-0.8) picked on target **train** only: **ℓ = 0.2** (both v1 and v2).
+
+| Direction | nominal | matern_l0.2 | tikhonov_nominal | bayes_carried | bayes_lw_carried |
+|---|---|---|---|---|---|
+| g71 → S2 `base`, train | 7.59 / 0.642 | 1.46 / 0.371 | 2.41 / 0.540 | 0.94 / 0.620 | 1.95 / 0.533 |
+| g71 → S2 `base`, cal | 7.01 / 0.582 | 1.40 / 0.361 | 2.76 / 0.500 | 0.37 / 0.563 | 1.92 / 0.490 |
+| S2 → g71 `bot`, train | 4.54 / 0.510 | 0.28 / 0.401 | 0.96 / 0.492 | 0.34 / 0.569 | 0.35 / 0.551 |
+| S2 → g71 `bot`, cal | 4.41 / 0.452 | 0.37 / 0.390 | 0.78 / 0.471 | 0.40 / 0.571 | 0.41 / 0.553 |
+
+- **v1 → v2:**
+  - v1 took the nominal mean of the Ibex/TPU dies from their G93 floorplan maps. `make_cases` replaces those maps
+    with Ibex/TPU power, so v1 put a 15× PHY strip (S2 base) or a 22× core/L3 contrast (S4 mid) into μ and C.
+  - v2 spreads the floorplan's die total uniformly over the binned silicon. Power error drops on S2 for every
+    estimator (nominal 1.11 → 0.64). Peak error rises (nominal 4.93 → 7.59 K): the strip had sat near the true peak
+    by chance.
+  - v1 is kept (`dry/unseen-v1.json`).
+- **g71 → S2 carry:** 64 of g71 `bot`'s 100 bins are dark (constant 0.0045 W). Its covariance is
+  zero there, so the carried prior pins most of S2 `base` to the nominal mean. S2 → S4 (full-die Ibex to full-die
+  Ibex) does not have this. The g71 → S2 direction understates the carried prior, and the registration says so.
+- **Reading (not a result):** on the held-back g71 die, the training-free Matérn prior is as good as the carried
+  priors on peak (0.28 vs 0.34 K train), and better on power.
 - **Population:** S4 all 20 programs (400 cases, 20 groups). Primary die `mid` (buried Ibex).
 
 ## Primary metrics and dies
