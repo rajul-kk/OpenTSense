@@ -1,14 +1,4 @@
-"""Parametric power map for a DRAM die in an HBM-style stack (G93a). Not derived from a DRAM design: there is no open
-HBM layout or power model to run, so this is a stated assumption, not a measurement.
-
-Layout (die-local, rows = y from the die's lower edge): a central horizontal TSV/IO strip, with banks on either side
-in a regular grid of `banks` = (rows, columns), separated by `gap` cells of periphery.
-Power = background (refresh, leakage, periphery; spread uniformly over the die)
-      + activation/read/write power, split over the banks by an access mix
-      + TSV/IO strip power (data movement through the stack).
-Totals are inputs. For scale, Thermo's datasets cap memory dies at 2-8 W/cm^2 and cite typical HBM3 die power density
-of about 0.1-0.5 W/cm^2 (Thermo docs/assumptions.md); a registration must fix the values it uses.
-"""
+"""Parametric power map for a DRAM die in an HBM-style stack (G93a)."""
 import numpy as np
 
 
@@ -36,8 +26,7 @@ def layout(shape, banks=(2, 4), gap=1, strip_frac=0.15):
 
 
 def die_map(shape, background_W, active_W, io_W, banks=(2, 4), gap=1, strip_frac=0.15, mix=None, seed=None):
-    """(ny, nx) power map in W. mix: per-bank share of active_W (sums to 1); default: Dirichlet(2) draw from `seed`,
-    i.e. uneven but not single-bank traffic."""
+    """(ny, nx) power map in W; `mix` is the per-bank share of active_W."""
     lab = layout(shape, banks, gap, strip_frac)
     nb = lab.max() + 1
     if mix is None:
@@ -55,12 +44,7 @@ def die_map(shape, background_W, active_W, io_W, banks=(2, 4), gap=1, strip_frac
 
 
 def window_maps(shape, bank_J, io_J, window_s, banks=(1, 4), gap=1, strip_frac=0.15):
-    """(nw, ny, nx) power maps in W from per-window memory energies (G81e: `power.dramenergy.windows`).
-
-    bank_J (nw, nb): each bank's energy in each window (commands plus its share of background), spread evenly over
-    that bank's area; io_J (nw,): interface energy, spread over the TSV/IO strip; window_s: window length in seconds
-    (a number or one per window). The default `banks` gives 8 banks, as in LPDDR4. Periphery cells get no power:
-    the energy model has no term for them."""
+    """(nw, ny, nx) power maps in W from per-window memory energies (G81e: `power.dramenergy.windows`)."""
     lab = layout(shape, banks, gap, strip_frac)
     bank_J = np.atleast_2d(np.asarray(bank_J, float))
     nw, nb = bank_J.shape

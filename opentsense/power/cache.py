@@ -1,15 +1,4 @@
-"""Memory hierarchy in front of the DRAM die (G81e step 2): CPU requests -> DRAM transactions.
-
-A request trace is four equal-length arrays: cycle, port ("I" instruction fetch or "D" data), we (write enable) and
-addr (byte address). Two hierarchies (G81e draft):
-
-- H1: separate I- and D-caches, set-associative with LRU replacement, write-back and write-allocate. A miss fetches
-  its whole line; evicting a dirty line first writes it back. Both become line-sized DRAM transactions.
-- H0: no cache. Every request is one DRAM transaction of the request's own size; an upper bound on traffic.
-
-Transactions keep the cycle of the request that caused them, in trace order (a write-back before the fill that evicted
-it). Lines still dirty at the end of the trace are not written back; `Stats.dirty_at_end` counts them.
-"""
+"""Memory hierarchy in front of the DRAM die (G81e step 2): CPU requests -> DRAM transactions."""
 from dataclasses import dataclass, field
 
 import numpy as np

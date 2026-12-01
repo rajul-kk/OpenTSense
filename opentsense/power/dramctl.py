@@ -1,19 +1,4 @@
-"""DRAM controller for the memory die (G81e step 3): DRAM transactions -> a timed command trace for DRAMPower.
-
-A small in-order, open-page controller. Each transaction (`power.cache.Txn`) becomes one or more bursts; a burst to a
-closed bank gets ACT first, a burst to another row in an open bank gets PRE then ACT. All-bank refresh (PREA, then
-REFA) is issued every tREFI, also through idle stretches. Times are DRAM clock cycles; the CPU clock converts with
-`cpu_ghz`.
-
-Address map (row:bank:column, as in the G81e draft): a row holds nbrOfColumns x width bits; consecutive rows of the
-address space rotate over the banks. `bank_salt` XORs a hash of the row into the bank index (the draft's bank-hash
-seed for the noise floor); `ref_phase` offsets the first refresh.
-
-Every timing rule is a minimum gap between two commands, defined once in `gaps`. The scheduler issues each command
-at the earliest time the gaps allow; `check` replays the trace through its own bank-state machine and tests every
-gap, independently of how the scheduler chose its times (G81e bar (v2)). Refresh may be postponed by up to
-8 x tREFI under JEDEC; the checker allows that and the scheduler never needs it.
-"""
+"""DRAM controller for the memory die (G81e step 3): DRAM transactions -> a timed command trace for DRAMPower."""
 from dataclasses import dataclass
 
 import numpy as np
@@ -37,11 +22,7 @@ def memspec_mismatches(spec, drsys):
 
 
 def gaps(spec):
-    """Minimum gaps in clock cycles, named "<first>_<then>" (same bank for act_col, act_pre, rd_pre, wr_pre and
-    pre_act; any bank otherwise). Write-to-read and write-to-precharge carry the extra clock of JEDEC LPDDR4, as
-    DRAMSys's CheckerLPDDR4 does (tWRRD = WL + tCK + BURST + tWTR; its tWRPRE and tRDPRE add 2 more clocks and subtract
-    6 for its multi-cycle command timing, which a one-timestamp trace does not model). Read-to-write is the JEDEC form
-    RL + BL/2 + tDQSCK + tWPRE + 1 - WL, with tDQSCK from the memspec."""
+    """Minimum gaps in clock cycles between DRAM commands, named "<first>_<then>"."""
     T, half = spec["t"], spec["arch"]["burstLength"] // 2
     return {
         "act_col": T["RCD"], "col_col": T["CCD"], "act_act": T["RRD"], "faw": T["FAW"],
@@ -69,8 +50,7 @@ class Trace:
         return self.spec["arch"]["nbrOfBanks"]
 
     def csv(self):
-        """DRAMPower command trace in G50a's format: time,cmd,0,0,bank,row,col[,data]. Toggle-rate modelling is off
-        in G50a's config, so RD/WR carry an all-zero data word of one burst."""
+        """DRAMPower command trace in G50a's format: time,cmd,0,0,bank,row,col[,data]."""
         a = self.spec["arch"]
         zero = "0" * (a["burstLength"] * a["width"] // 4)
         lines = []
@@ -173,8 +153,7 @@ class _Sched:
 
 
 def schedule(txn, spec=LPDDR4_3200, cpu_ghz=1.0, ref_phase=0, bank_salt=None, end_cycle=None):
-    """Command trace for transactions `txn` (power.cache.Txn), served in order. `end_cycle` (CPU cycles) extends the
-    trace, with its refreshes, to the end of the program so that idle time is counted."""
+    """Command trace for transactions `txn` (power.cache.Txn), served in order."""
     burst_bytes, _, _ = geometry(spec)
     cpu_to_dram = 1.0 / (cpu_ghz * 1e9) / spec["t"]["tCK"]
     s = _Sched(spec, ref_phase)
