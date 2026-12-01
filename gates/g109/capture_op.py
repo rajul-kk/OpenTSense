@@ -26,8 +26,8 @@ from opentsense.thermal import run
 CELL_UM = 500.0
 
 
-def capture(name, out=None):
-    out = out or os.path.join(HERE, "runs", f"op-{name}")
+def capture(name):
+    out = os.path.join(HERE, "runs", f"op-{name}")
     st, P = stacks.build(name, CELL_UM)
     at = run.stack_at(st, {l.name: stacks.LEAK_T_REF_K for l in st.layers})
     os.makedirs(out, exist_ok=True)

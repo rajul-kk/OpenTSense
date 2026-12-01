@@ -37,6 +37,7 @@ from opentsense.bench.cases import CaseSet
 from opentsense.estimate.placement import uniform_grid
 from opentsense.stack import model, to_pact
 from opentsense.thermal import response
+from opentsense.thermal.run import SUPERLU
 
 SEED, SEGS, NOISE, M_PER_DIE, NBIN = 84, 20, 0.1, 8, 10
 G71 = os.path.join(ROOT, "gates", "g71")
@@ -66,10 +67,8 @@ def spec_v1():
                     ("tpu_W1", "tpu_W2", "tpu_W3"), cpu_result_path=os.path.join(ROOT, "gates/g81b/record/result.json"))
 
 
-def spec_v2(cpu_run_dir=None, stack="g71", op_dir=None):
-    # shortcut: defaults to G81b's old-layout activity until the G109 TT rerun exists; pass --cpu-run then.
-    if stack != "g71" and op_dir is None:
-        op_dir = os.path.join(ROOT, "gates/g109/runs", f"op-{stack}")
+def spec_v2(cpu_run_dir=None, stack="g71"):
+    op_dir = None if stack == "g71" else os.path.join(ROOT, "gates/g109/runs", f"op-{stack}")
     return CaseSpec("v2", cpu_run_dir or os.path.join(ROOT, "gates/g81b/runs/main"),
                     os.path.join(ROOT, "gates/g100/record/tpu-800/maps.npz"), TPU_WORKLOADS,
                     split_pin_path=G84_SPLIT, stack=stack, op_dir=op_dir)
@@ -100,8 +99,7 @@ def _rel(path):
 
 def _make_solver(stack, A, src):
     nx, ny = stack.grid
-    lu = sla.splu(A.tocsc(), permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0.001,
-                  options={"Fact": "DOFACT", "Equil": False, "SymmetricMode": True})
+    lu = sla.splu(A.tocsc(), **SUPERLU)
     dies = [d.name for d in stack.dies]
 
     def solve(powers):
@@ -129,10 +127,10 @@ def factor_s(name, op_dir, hashed):
     """Load a G93 stack (500 um, 358.15 K) and its captured PACT operator (`gates/g109/capture_op.py`)."""
     from gates.g93 import stacks
     hashed(os.path.join(ROOT, "gates/g93/stacks.py"))
-    st, P_nom = stacks.build(name, 500.0)
-    j0, j1, i0, i1 = st.cells(stacks.powered(st, st.dies[0], P_nom)[0])
     with open(hashed(os.path.join(op_dir, "meta.json")), encoding="utf-8") as fh:
         meta = json.load(fh)
+    st, P_nom = stacks.build(name, meta["cell_um"])
+    j0, j1, i0, i1 = st.cells(stacks.powered(st, st.dies[0], P_nom)[0])
     # shortcut: expects capture_op.py layout (pact.A.npz + meta.json + ref.npz); upgrade if another format lands.
     stack, dies, solve = _make_solver(st, sp.load_npz(hashed(os.path.join(op_dir, "pact.A.npz"))), meta["src"])
     ref = np.load(hashed(os.path.join(op_dir, "ref.npz")))
@@ -174,12 +172,13 @@ def main(out, spec=None):
         T0 = solve([{d: Z[f"{key[d]}_s0"] for d in dies}])[0]
         F = np.load(hashed(os.path.join(G71, "runs/main/3d_fields.npz")))
         plumb = {d: float(np.abs(T0[i] - F[f"s0_{d}_pact"]).max()) for i, d in enumerate(dies)}
+        i0, i1, j0, j1 = 0, stack.grid[1], 0, stack.grid[0]
     else:
         stack, dies, solve, P_nom, (i0, i1, j0, j1), ref = factor_s(spec.stack, spec.op_dir, hashed)
-        dy, dx, bins = i1 - i0, j1 - j0, bin_slices(i0, i1, j0, j1)
         T0 = solve([P_nom])[0]
         plumb = {d: float(np.abs(T0[i] - ref[d]).max()) for i, d in enumerate(dies)}
     nx, ny = stack.grid
+    dy, dx, bins = i1 - i0, j1 - j0, bin_slices(i0, i1, j0, j1)
     print("plumbing vs PACT (max |dT| K):", plumb, flush=True)
 
     # CPU segments from spec.cpu_run_dir (G81b format: result.json + <prog>/timeline.csv)
@@ -201,8 +200,8 @@ def main(out, spec=None):
     hashed(__file__)
 
     powers, P_bins, meta = [], [], []
-    tier_w = None if is_g71 else [float(P_nom[d].sum()) for d in dies]
-    cpu_budget = CPU_BLOCK_W if is_g71 else (tier_w[-1] if spec.stack == "s2" else tier_w[1])
+    tier_w = None if is_g71 else {d: float(P_nom[d].sum()) for d in dies}
+    cpu_budget = CPU_BLOCK_W if is_g71 else tier_w["base" if spec.stack == "s2" else "mid"]
     for p in progs:
         X = tl[p]
         segs = np.array_split(np.arange(len(X)), SEGS)
@@ -219,15 +218,15 @@ def main(out, spec=None):
                 P_bins.append([M.reshape(NBIN, ny // NBIN, NBIN, nx // NBIN).sum((1, 3)).ravel() for M in (t, cpu)])
             elif spec.stack == "s2":
                 base = np.zeros((ny, nx)); base[i0:i1, j0:j1] = resample(share, dy, dx) * cpu_block
-                pm = {d: P_nom[d] * rng.uniform(0.85, 1.15) for d in dies[:-1]} | {"base": base}
+                pm = {d: P_nom[d] * rng.uniform(0.85, 1.15) for d in dies if d != "base"} | {"base": base}
                 powers.append(pm); w = "dram"
                 P_bins.append([[pm[d][r, c].sum() for r, c in bins] for d in dies])
             else:
                 wt, wb = TPU_WORKLOADS[rng.integers(3)], TPU_WORKLOADS[rng.integers(3)]
                 pm = {d: np.zeros((ny, nx)) for d in dies}
-                pm["top"][i0:i1, j0:j1] = tpu[wt] / tpu[wt].sum() * tier_w[0] * tpu_rel[wt] * rng.uniform(0.9, 1.1)
+                pm["top"][i0:i1, j0:j1] = tpu[wt] / tpu[wt].sum() * tier_w["top"] * tpu_rel[wt] * rng.uniform(0.9, 1.1)
                 pm["mid"][i0:i1, j0:j1] = resample(share, dy, dx) * cpu_block
-                pm["bot"][i0:i1, j0:j1] = tpu[wb] / tpu[wb].sum() * tier_w[2] * tpu_rel[wb] * rng.uniform(0.9, 1.1)
+                pm["bot"][i0:i1, j0:j1] = tpu[wb] / tpu[wb].sum() * tier_w["bot"] * tpu_rel[wb] * rng.uniform(0.9, 1.1)
                 powers.append(pm); w = f"{wt}/{wb}"
                 P_bins.append([[pm[d][r, c].sum() for r, c in bins] for d in dies])
             meta.append((p, w))
@@ -237,22 +236,13 @@ def main(out, spec=None):
     # bin operator: uniform power over each bin of each die (powered silicon only on S stacks)
     basis = []
     for d in dies:
-        if is_g71:
-            for b in range(NBIN * NBIN):
-                M = np.zeros((ny, nx)); bi, bj = divmod(b, NBIN); h = ny // NBIN
-                M[bi * h:(bi + 1) * h, bj * h:(bj + 1) * h] = 1.0 / (h * h)
-                basis.append({dd: (M if dd == d else np.zeros((ny, nx))) for dd in dies})
-        else:
-            for r, c in bins:
-                M = np.zeros((ny, nx)); M[r, c] = 1.0 / ((r.stop - r.start) * (c.stop - c.start))
-                basis.append({dd: (M if dd == d else np.zeros((ny, nx))) for dd in dies})
+        for r, c in bins:
+            M = np.zeros((ny, nx)); M[r, c] = 1.0 / ((r.stop - r.start) * (c.stop - c.start))
+            basis.append({dd: (M if dd == d else np.zeros((ny, nx))) for dd in dies})
     R = np.concatenate([solve(basis[k:k + 100]) for k in range(0, len(basis), 100)])
 
-    if is_g71:
-        sens = np.concatenate([[(i, *divmod(int(s), nx)) for s in uniform_grid((ny, nx), M_PER_DIE, offset=0.5)] for i in range(len(dies))])
-    else:
-        sites = [divmod(int(s), dx) for s in uniform_grid((dy, dx), M_PER_DIE, offset=0.5)]
-        sens = np.array([(i, i0 + r, j0 + c) for i in range(len(dies)) for r, c in sites])
+    sites = [divmod(int(s), dx) for s in uniform_grid((dy, dx), M_PER_DIE, offset=0.5)]
+    sens = np.array([(i, i0 + r, j0 + c) for i in range(len(dies)) for r, c in sites])
     readings = T[:, sens[:, 0], sens[:, 1], sens[:, 2]] + rng.normal(0, NOISE, (len(T), len(sens)))
     if not is_g71:   # S stacks: keep powered silicon only, so field metrics are not diluted by air/mould cells
         T, R = T[..., i0:i1, j0:j1], R[..., i0:i1, j0:j1]
