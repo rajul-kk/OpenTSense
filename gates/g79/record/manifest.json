@@ -1,0 +1,68 @@
+{
+ "gate": "G79",
+ "note": "written 23 Nov 2026 from record/result.json (score_test.py writes no manifest); no field is new",
+ "source": "runs/test-v1/result.json",
+ "recipe": {
+  "kalman_tau_s": 0.04,
+  "quasi_static_effective_sigma_K": 6.0
+ },
+ "seeds": [
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80
+ ],
+ "programs": [
+  "matmult-int",
+  "md5sum",
+  "nsichneu",
+  "qrduino"
+ ],
+ "inputs_sha256": {
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\runs\\step-deck-v2\\freeze.json": "4bbd0ae4310c2eaa38dfea2702b26eae111ec8c1cd239a42642faab0aa4921be",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\runs\\step-deck-v2\\plants.npz": "32d273d5a0cc6ed5f72159fa8d17a810748343b07fc48211d9338ab10c5e0f99",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\record\\floor-v3b.json": "3379914889d20cd28df44080c28ffd25cc0480562d34429e3a091ced68e3fcd7",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\runs\\preamble-v1\\steady.npy": "7185a2e5470ad061678b54fc8d2d4e565a55fe97e937a24c1d8fe08459e6bf3c",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\dry\\cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\dry\\cases.npz": "ef8d193c8107f5f77aa2e0f4650d80c70a0392522f57932ddd29362c15a3389e",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g84\\record\\result.json": "309213ad81929f19998283a89bcc6f2b6a75626fcbe2c62eb74c1082e6fbd8d9",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\configs\\stacks\\g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\manifest.json": "def8fff3ad3eec0537682c52c564994a85bef1ebca3134435b4328de64b5e4c8",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\matmult-int.npz": "aa06b04eb8f69e799525f26c2da005553090261a7acdde2eecdaf56f33dba157",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\md5sum.npz": "07d54637d03d5fb93ddf4d806ee2346e827bccdf545c2fda8d33933a98968edd",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\nsichneu.npz": "e2edaaa2617f428d36e1d7d57eb1ea96d2f876849ccc4b64f9dd8594ec3c0357",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\traces_test\\qrduino.npz": "c3afc0bf4ffcbbf41f4e743ae6ca9520ff44dc0c591f667a2953e30d9e6ace39",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\record\\cost-v1.json": "1036b0186b610934bbcf8f64606fc66f257164a320636c2a37dbf372a564ab03",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\truth.py": "83d2bf4c8445d8782469ea142e9704a5a052f1bca52f95d48a2a0804e06fd955",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\cost.py": "9ab6fd594ad9cf508bc8b20a64366760e8458563063944ea781aad7583a1469a",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\estimate\\trace.py": "13d8e46dc81e5ebf9648f4ae1abc31af52326141c9eaafcfcaa57c82ce4e0557",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\estimate\\workload.py": "c9b1c67a8b9d551f0b905947b356a650a2fae14ba5ce752d3eac2831df705e71",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\stack\\to_3dice.py": "5e34a12af00bd5069c3c4d80c481eb063b47c1f9d50b6174c67e79443da11a03",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\stack\\model.py": "93b1e2dc87bae30a0bbfcfc80ee24384bd70e672fb3d999e96d7eedee81847e8",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\thermal\\run.py": "5f621123ec438dbc9ba03054954719f3d804de3a73b687946b5e8af4f9060015",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\preamble_pilot.py": "dee6409b30a6c230448d76236dfbb63546fa817e0f4405600f4b59bb32884c3e",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\record\\preamble-v1.json": "c48f1e3d81ba92cea2f70e219067575b26a5944fc95f6b3d83ef1b42e560cd0f",
+  "gates\\g79\\runs\\truth-test\\record.json": "af242d5d69131fa1bdddf5b1d64ec718a77efe16dcb69bda17aad857c7e9ba76",
+  "gates\\g79\\runs\\truth-test\\matmult-int.npz": "f93d5500ea05984f93e13ada400668489e5baff99e1d86bc5de0ada5014e927c",
+  "gates\\g79\\runs\\truth-test\\md5sum.npz": "49689348c2edb524d7b9c5bfdd7098b8d2eee1196ffe180c0c2b9684f9a57656",
+  "gates\\g79\\runs\\truth-test\\nsichneu.npz": "12dad7c737b40e6094369ee3d9b7c44f14ed35156bfdf4737678ab337e8c22af",
+  "gates\\g79\\runs\\truth-test\\qrduino.npz": "c6d435d9779a388d202143c7707f3ffcb0c0022572a0e2c810dfced1139c7234",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\score_test.py": "a9824ae85e454c0ceccaaa97b65058687b33aabf5cc5943b5c4a81cccb7cbe46",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\floor.py": "2e26c0527e914a7e7f2fa4aa0be60cac46b2cc0e94de27d58e832006743f5575",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\gates\\g79\\dry\\floor_v3.py": "e6a80d894c595e5a9c3eb2cd06fc78d2834dfcf6de8dc5ddc807ecb574bfba2f",
+  "D:\\Work\\FYP-search\\fyp\\opentsense\\opentsense\\estimate\\dynamic.py": "ac0183cf642db8d4cb826b88862ecb7de0bc4efa6420c29d3c6596fcc5a6b2cd"
+ },
+ "runtime": {
+  "python": "3.10.0",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "openblas_num_threads": "2"
+ },
+ "complete": true
+}
