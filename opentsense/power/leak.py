@@ -1,5 +1,4 @@
-"""Cell leakage against temperature from ngspice and the models in the image, as in G53 (IHP PSP103) and G41 (ASAP7 BSIM-CMG).
-Usage: leak.py <ihp|asap7> <out.json> [tt|ss|ff]   (process corner; tt as G53/G41, ss and ff for G103)"""
+"""Cell leakage against temperature from ngspice (G53 IHP, G41 ASAP7). Usage: docs/code/power.md."""
 import json
 import os
 import re
@@ -21,17 +20,13 @@ IHP = {"inv_1_A0": ("Va a 0 0", f"X1 y a {PW} sg13g2_inv_1"), "inv_1_A1": (f"Va 
 ASAP7 = {"INVx1": ("A VDD VSS Y", [("A", 0), ("A", 1)]), "NAND2x1": ("A B VDD VSS Y", [("AB", 0), ("AB", 1)]), "DFFHQNx1": ("CLK D QN VDD VSS", [("D", 0), ("D", 1)])}
 
 
-# An aborted analysis prints zeros for its measurements, which a count of measurements alone accepts (leaklib found this in
-# G92c). Any abort text now fails the case; a transient also fails if it stopped at its first point ("No. of Data Rows : 1",
-# LVT AOI311xp33 in G92c). The op analyses (ASAP7) legitimately print one data row, so that clause applies to IHP only.
+# why: docs/code/power.md, leak.py `ABORT`
 ABORT = re.compile(r"simulation\(s\) aborted|timestep too small|failed!|no convergence|singular matrix", re.I)
 TRAN_STOPPED = re.compile(r"No\. of Data Rows\s*:\s*[01]\s*$", re.M)
 
 
 def _failed(why, out):
-    """A failed case: {'failed': text, 'outcome': why}. `why` is 'aborted' (abort text or a stopped transient), 'missing'
-    (too few measurements) or, from estimate.sensor_spice.ring, 'unsettled' (an oscillation whose period is still
-    changing); every consumer tests only for the 'failed' key. Shared with estimate.sensor_spice."""
+    """A failed case: {'failed': text, 'outcome': 'aborted' | 'missing' | 'unsettled'}."""
     return {"failed": f"{why}: " + out[-600:], "outcome": why}
 
 

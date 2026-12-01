@@ -1,24 +1,9 @@
-"""Memory-die energy per time window and bank from a DRAM command trace (G81e step 4).
-
-DRAMPower reports energy for a whole trace. Its core model is linear: each command type costs a fixed energy, and
-background energy accrues per cycle, split by whether the device is active (any bank open, or an all-bank refresh in
-its tRFCab; shared by the device) or precharged (booked per bank). The interface draws energy every cycle (clock and
-command bus) plus per command and per data burst. Both facts were found by fitting DRAMPower 6.3.1 runs (11 Nov):
-an idle trace with refreshes only has active background equal to (refreshes x tRFCab) x the per-cycle rate.
-This module fits those coefficients once from DRAMPower runs
-(`fit`) and then splits any trace into windows from its counts and durations (`windows`), which DRAMPower cannot do
-without one run per window. `features` and `predict_totals` let a caller check the fitted model against DRAMPower on
-traces it was not fitted on. Precharges are counted per bank actually closed (a PREA counts once per open bank).
-
-The trace is `power.dramctl.Trace`; times are DRAM clock cycles, and its memspec gives the bank count and tRFCab.
-"""
+"""Memory-die energy per time window and bank from a DRAM command trace (G81e step 4)."""
 from dataclasses import asdict, dataclass
 
 import numpy as np
 
-# Each energy term is a Model coefficient times the trace feature of the same name.
-# Core terms, booked per bank: DRAMPower's per-bank output field -> term. refa and closed are per device (every bank
-# gets the device's count).
+# why: docs/code/power.md, dramenergy.py `PER_BANK`
 PER_BANK = {"ACT": "act", "PRE": "pre", "RD": "rd", "WR": "wr", "REF_AB": "refa", "BG_PRE": "closed"}
 # Interface terms, per window: coefficient -> feature (rd and wr summed over banks).
 IO = {"io_cycle": "length", "io_cmd": "ncmd", "io_rd": "rd", "io_wr": "wr"}
@@ -49,8 +34,7 @@ assert set(DYNAMIC) <= set(Model.__dataclass_fields__), "every DYNAMIC term must
 
 
 def _open_intervals(tr, nb):
-    """Per bank, the (start, end) cycles it is open, and every precharge of an open bank as (time, bank, by PREA). PRE and
-    PREA both count once per bank they close; the trace's END closes anything still open without a precharge."""
+    """Per bank, the (start, end) cycles it is open, and every precharge of an open bank as (time, bank, by PREA)."""
     end = int(tr.time[tr.cmd == "END"][0]) if (tr.cmd == "END").any() else int(tr.time[-1])
     start = [None] * nb
     iv = [[] for _ in range(nb)]
@@ -71,8 +55,7 @@ def _open_intervals(tr, nb):
 
 
 def _overlap(intervals, edges):
-    """Cycles each [edges[i], edges[i+1]) window overlaps a list of disjoint intervals: the difference of the
-    covered length up to each edge (prefix sums, O(intervals + windows) memory)."""
+    """Cycles each window overlaps a list of disjoint intervals."""
     edges = np.asarray(edges, float)
     if not intervals:
         return np.zeros(len(edges) - 1)
@@ -99,8 +82,7 @@ def _union(iv_lists):
 
 
 def features(tr, edges=None):
-    """Counts and durations per window (rows) and bank. With edges=None, one window covering the whole trace. Each
-    REFA keeps the device in active background for the trace's tRFCab."""
+    """Counts and durations per window (rows) and bank."""
     nb, rfc = tr.banks, tr.spec["t"]["RFCab"]
     iv, closes, end = _open_intervals(tr, nb)
     refresh = [(int(t), int(t) + rfc) for t in tr.time[tr.cmd == "REFA"].tolist()]
@@ -148,16 +130,14 @@ def _io_columns(f):
 
 
 def _energy(f, m):
-    """Core energy per window and bank (nw, nb) without the shared active background, that background (nw,), and
-    interface energy (nw,)."""
+    """Core energy per window and bank, the shared active background, and interface energy."""
     core = sum(getattr(m, key) * _per_bank(f, key) for key in PER_BANK.values())
     io = _io_columns(f) @ np.array([getattr(m, c) for c in IO])
     return core, m.any_open * f["any_open"], io
 
 
 def fit(runs):
-    """Least-squares coefficients from DRAMPower runs: [(trace, DRAMPower JSON dict)]. Returns (Model, residuals),
-    where residuals gives each output field's largest relative error over the runs."""
+    """Least-squares coefficients from DRAMPower runs: [(trace, DRAMPower JSON dict)]."""
     rows = {k: ([], []) for k in list(PER_BANK) + ["bg_act", "io"]}
     for tr, out in runs:
         f = features(tr)
@@ -183,10 +163,7 @@ def fit(runs):
 
 
 def windows(tr, model, edges):
-    """Energy (J) per window: 'bank' (nw, nb) core energy booked to each bank, 'io' (nw,) interface energy, 'total'
-    (nw,), and their DYNAMIC parts 'dyn_bank' (nw, nb) and 'dyn_io' (nw,). Shared active background: the time some
-    bank is open is split by each bank's open time; the time only a refresh holds the device active is split evenly
-    over all banks (an all-bank refresh works every bank)."""
+    """Energy (J) per window: per-bank core, interface, total, and their dynamic parts."""
     nb = tr.banks
     f = features(tr, edges)
     core, _, io = _energy(f, model)
@@ -203,7 +180,6 @@ def windows(tr, model, edges):
 
 
 def predict_totals(tr, model):
-    """Whole-trace prediction in DRAMPower's terms, for checking a fitted model: per-bank core (without the shared
-    active background), the shared active background, interface dynamic energy and the total."""
+    """Whole-trace prediction in DRAMPower's terms, for checking a fitted model."""
     core, bg, io = (x[0] for x in _energy(features(tr), model))
     return {"bank_core": core, "bg_act": bg, "io": io, "total": core.sum() + bg + io}

@@ -1,21 +1,4 @@
-"""Leakage-only Liberty generator: re-solve every leakage state of every cell in ngspice at several temperatures and
-write one .lib per temperature, identical to the shipped file except the leakage values (G92, generalised in G92b).
-
-Each state is planned from the cell's own Liberty logic before any SPICE run:
-- its input levels are the pins it names (unnamed inputs are held low);
-- a cell with an ff, latch or clock-gate statetable has one stored value s; the state's named outputs, evaluated with the
-  output functions, say which s it needs, and an active clear/preset or an open latch forces s;
-- a state that no s satisfies, or whose s contradicts a forced s, cannot be held by the circuit. It is classed
-  `unreachable`, and takes the leakage of the state the circuit does hold at the same inputs (G92b registration);
-- a state that leaves s free (outputs do not depend on it) is solved at s = 0 and s = 1 and averaged (`free`);
-- a sum-of-products state is expanded into its minterms over the pins it names; its value is the mean over the
-  reachable minterms.
-s is set by a capture sequence, then held. Every output pin is measured over the window and checked against the
-planned level within 10% of VDD, so a state that was not reached is detected, not mis-measured.
-
-Usage (inside the OpenTSense image): leaklib.py <kit> <out dir> <jobs> <shipped .lib[.gz]> [more libs...]
-Writes <out dir>/leak_states.json and <out dir>/<lib stem>_<T>C.lib for every lib and T in TEMPS.
-"""
+"""Leakage-only Liberty generator: SPICE leakage per cell state, one .lib per temperature (G92)."""
 import gzip
 import itertools
 import json
@@ -33,9 +16,7 @@ KITS = {
     "ihp": dict(vdd=1.2, cells=f"{SPICE}/ihp/sg13g2_stdcell.spice", osdi=("psp103", "psp103_nqs", "r3_cmc", "mosvar"),
                 models=".lib cornerMOSlv.lib mos_tt\n.lib cornerDIO.lib dio_tt"),
     "asap7": dict(vdd=0.7, cells=f"{SPICE}/asap7/cells_R.sp", osdi=("bsimcmg",), models=f".include {SPICE}/asap7/asap7_tt_osdi.lib\n.options cshunt=1e-14"),
-    # node shunt: no DC current; lets the transient pass clock edges. 1 fF in G92b; 10 fF in G92c, where 1 fF still let 24 states
-    # (large clock gates, SDFHx4/SDFLx4, some latches) stop. G92c showed the shunt does move constant-input states by 0.1-1% at
-    # 25 C (deep stacks: the 25 C solve is ill-conditioned), so it is kept at 10 fF and G92d's regression is against G92c.
+    # why: docs/code/power.md, leaklib.py `asap7`
 }
 KITS["asap7_lvt"] = dict(KITS["asap7"], cells=f"{SPICE}/asap7/cells_L.sp")      # G92c: the same kit with LVT cells
 
@@ -58,8 +39,7 @@ SETTLE = True                             # captured states are settled (G92c: D
 
 
 def ngspice(name, deck, osdi, keep=()):
-    """As leak.ngspice, but one solver thread per job: ngspice's default worker threads busy-wait, and many parallel
-    jobs then starve each other (G92 Amendment 4). Results are unchanged. `keep`: files the run writes, returned as bytes."""
+    """As leak.ngspice, but one solver thread per job (G92 Amendment 4)."""
     with tempfile.TemporaryDirectory() as d:
         init = "set num_threads=1\n" + f"setcs sourcepath = ( $sourcepath {SPICE}/ihp/models {SPICE}/asap7 )\n" + "".join(f"osdi '{SPICE}/osdi/{m}.osdi'\n" for m in osdi)
         open(os.path.join(d, ".spiceinit"), "w").write(init)
@@ -83,7 +63,6 @@ def raw_last(b):
     return dict(zip(names_, row))
 
 
-# ---------------- Liberty boolean expressions ----------------
 TOK = re.compile(r"\s*([A-Za-z_][\w\[\]]*|[01]|[!'&*|+^()]|\s)")
 
 
@@ -209,7 +188,6 @@ def minterms(expr, pins=None):
     return out
 
 
-# ---------------- Liberty parsing ----------------
 def blocks(txt, head):
     """Yield (name, start, end) of every `head (name) {...}` group, end exclusive, brace-matched."""
     for m in re.finditer(head + r"\s*\(([^)]*)\)\s*\{", txt):
@@ -290,7 +268,6 @@ def subckt_pins(path):
     return out
 
 
-# ---------------- state planning ----------------
 def _env(seq, s):
     return {seq["var1"]: s, **({seq["var2"]: 1 - s} if seq["var2"] else {})}
 
@@ -308,10 +285,7 @@ def _closest(F, free, want):
 
 
 def plan(cell, info, when):
-    """One product state -> list of solve plans (1, or 2 if the stored value is free) and flags.
-    A plan: dict(F=input levels, s=stored value or None, forced=bool, expect={out pin: level}, ic={inout pin: level}).
-    G92c: an output whose three_state expression is true at F is high-impedance. It has no planned level, is left
-    floating (the isolated cell's own DC level), and is not checked; the plan is flagged `hiz`."""
+    """One product state -> list of solve plans (1, or 2 if the stored value is free) and flags."""
     ps, flags = _plan(cell, info, when)
     tri = info.get("tri", {})
     for p in ps:
@@ -427,9 +401,7 @@ def is_capture(info, p):
 
 
 CONT = (10e-3, 100e-6)                    # G92c continuation transient: end and maximum step, s
-# G92d: the continuation runs in stages ending at these times after the capture (s), each stage continuing from the last one's
-# end with a maximum step of 1/100 of its length. The state is settled at the first stage end whose supply current is within
-# FLAT of the current one decade earlier; its value is that current. Not flat by the last stage: the plan fails.
+# why: docs/code/power.md, leaklib.py `STAGES`
 STAGES = (1e-4, 1e-3, 1e-2, 1e-1, 1.0)
 FLAT = 0.005
 # ...or within FLOOR_A of it (A). The ASAP7 supply current at 25 C moves in steps of about 0.9 pA from stage to stage, whatever
@@ -437,10 +409,7 @@ FLAT = 0.005
 FLOOR_A = 2e-12
 CONT_OPTS = ""                            # extra .options for continuation decks only
 RETRY = True                             # G92d: a failed constant-input solve is retried once without its .nodeset hint
-# G92e: a stage's current is the time-weighted mean of i(vdd) over the last TAIL of the stage (at least 10 solver steps, as
-# the maximum step is 1/100 of the stage), not its last point. The last point of a Gear transient at large steps carries
-# step-to-step noise of a few pA (G92d: SDFHx3 alternated by about 2 pW at 25 C). The .ic seeds and the level check still
-# use the last point. TAIL = 0 is G92d's last-point value.
+# why: docs/code/power.md, leaklib.py `TAIL`
 TAIL = 0.1
 
 # Explicit outcomes (G92e; G92d kept them only as a free-text tail).
@@ -454,11 +423,7 @@ SKIPPED, CELL_SOLVED, KEPT_SHIPPED = "skipped", "solved", "kept_shipped"
 
 
 def settle_deck(cell, info, order, p, kit, t, last, mode, span=None):
-    """Settling, at temperature t with every input constant at its final level.
-    mode 'cont': continue the transient from `last` (.ic, uic) for `span` = (length, maximum step) s, default CONT; with no
-                 edges left the step may grow to the maximum.
-    mode 'op':   DC solve with every node seeded (.nodeset) from `last`. G92c used its solution as the state's value; G92d keeps
-                 it only as a cross-check, because seeded DC can land on the other stored value of a bistable cell (G92c)."""
+    """Settling deck at temperature t with every input held at its final level."""
     span = span or CONT
     K = KITS[kit]
     vdd = K["vdd"]
@@ -494,8 +459,7 @@ def _current(last):
 
 
 def raw_tail_current(b, frac):
-    """Binary ngspice raw file -> time-weighted mean of the supply current over the last `frac` of the run (trapezoids,
-    clipped at the window start), or None if the file has no supply current. frac = 0: the last point."""
+    """Time-weighted mean supply current over the last `frac` of an ngspice raw file."""
     if not frac:
         return _current(raw_last(b))
     import struct
@@ -564,7 +528,7 @@ def solve(job):
                 status[t] = NO_CAPTURE
                 continue
             last, prev, elapsed, trace[t] = raw_last(files[f"r{t}.raw"]), None, 0.0, []
-            status[t] = NOT_FLAT                              # until a stage says otherwise
+            status[t] = NOT_FLAT
             for end in STAGES:
                 span = end - elapsed
                 co, cf = ngspice(f"{name}_c{t}_{end:g}", settle_deck(cell, ctx["info"], ctx["order"], p, kit, t, last, "cont", (span, span / 100)),
@@ -579,7 +543,7 @@ def solve(job):
                 lv = {q.upper(): last.get(f"n_{q}".lower(), last.get(f"v(n_{q})".lower())) for q in p["expect"]}
                 trace[t].append((end, cur))
                 if cur is None or not all(lvl(x, q) for q, x in lv.items()):
-                    status[t] = LEVEL_LOST                    # the stored value was lost during the continuation
+                    status[t] = LEVEL_LOST
                     break
                 if prev and abs(cur - prev) <= max(FLAT * prev, FLOOR_A * vdd * 1e12):
                     pw[t], v[t], flat[t], t_settled[t] = cur, lv, cur / prev - 1, end
@@ -622,8 +586,7 @@ def solve(job):
 
 
 def write_lib(txt, cells, T):
-    """Shipped text with every non-VSS leakage value of every CELL_SOLVED cell replaced by the SPICE value at T. Every other
-    cell (SKIPPED, KEPT_SHIPPED) is written with its shipped values; main() lists them, so none is kept silently."""
+    """Shipped Liberty text with every solved leakage value replaced by the SPICE value at T."""
     pieces, last = [], 0
     for name, s, e in blocks(txt, r"\bcell"):
         c = cells.get(name)
