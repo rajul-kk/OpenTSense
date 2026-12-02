@@ -1,6 +1,4 @@
-"""Clock facts from a layout's own SDC (ORFS 6_final.sdc, ASAP7: times in ps), for the testbench (lint L6).
-Only the command forms ORFS writes are read; any other option, a value list, or a period too short to be in ps is
-refused rather than guessed (L5)."""
+"""Clock facts from a layout's own SDC (ORFS 6_final.sdc, ASAP7: times in ps), for the testbench (lint L6)."""
 import math
 import re
 
@@ -39,16 +37,12 @@ def _port_period(path, sdc):
 
 
 def half_ps(path):
-    """Half the clock period in whole ps (the testbench toggles the clock every half period). Only clocks on a port
-    count: ORFS adds a virtual vclk_* with the same period."""
+    """Half the clock period in whole ps (the testbench toggles the clock every half period)."""
     return int(_port_period(path, _read(path)) // 2)
 
 
 def input_ps(path):
-    """When inputs reach the core, as signed off: the input clock's latency + the largest input delay, rounded up.
-    The input clock is the one every set_input_delay names: ORFS's virtual vclk_*, with the port clock's period and
-    not propagated. With no set_clock_latency on it its latency is 0, the SDC default STA used (decision 10, G96 TPU).
-    Driving inputs on the ideal edge of the propagated clock instead races the clock tree (G96)."""
+    """When inputs reach the core, as signed off: the input clock's latency + the largest input delay, rounded up."""
     sdc = _read(path)
     period = _port_period(path, sdc)
     delays = sdc["set_input_delay"]

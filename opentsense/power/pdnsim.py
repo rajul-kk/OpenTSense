@@ -1,10 +1,4 @@
-"""OpenROAD PDNSim output files.
-
-    voltages(path, worst) -> {instance: its worst terminal voltage}
-
-The voltage file (`analyze_power_grid -voltage_file`) is CSV: Instance, Terminal, Layer, X location, Y location,
-Voltage, one row per terminal. G97's evaluate.py carries its own copy of this reader (a frozen gate script).
-"""
+"""OpenROAD PDNSim output files. Format notes: docs/code/power.md."""
 
 
 def voltages(path, worst):

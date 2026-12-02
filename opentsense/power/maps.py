@@ -41,8 +41,7 @@ def tile_index(xy, box, grid):
 
 
 def tile_map(inst, box, pos, grid, col=3):
-    """Sum column `col` of each instance into a (ny, nx) map (rows from the die's lower edge).
-    Instances without a location (hierarchical modules, whose children are listed and placed) are skipped and counted."""
+    """Sum column `col` of each instance into a (ny, nx) map (rows from the die's lower edge)."""
     M = np.zeros((grid[1], grid[0]))
     missing = 0
     for n, v in inst.items():
