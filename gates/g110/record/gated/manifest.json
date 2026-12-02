@@ -1,0 +1,30 @@
+{
+ "gate": "G110",
+ "script": "gates/g110/run.py",
+ "verdict": "PASS",
+ "complete": true,
+ "pinned_case_set_shas": {
+  "gates/g109/runs/gated/g71.npz": "ad8dcd19ded4cfa21715552d078bf68519079b5825dc362fb8096f4a246c390f",
+  "gates/g109/runs/gated/s2.npz": "f5e8caf05c9c0cf375e88ddeca572b19cccbd85cad7caa1768a4307955e31c32",
+  "gates/g109/runs/gated/s4.npz": "78c630bb897e9c31fb1ca9e402d75cfffe561b065c3a73e8ff3abd5497891b6d",
+  "gates/g109/runs/amend/cva6.npz": "68fe61519c762dd94999b05df0959ef80cfea792599d9fec4a0b1e2557783e39",
+  "gates/g109/runs/amend/g71_swapped.npz": "794ea0ab732176768ab3d5d767c2dc274b5a9ee3023132540088cccb57b9a2d8",
+  "gates/g109/runs/amend/g71_p_asap7_ring.npz": "bf5988e634b6dfca57b0d1ff7b90124ba67789bc3794a693320fbfed01cf27b8",
+  "gates/g109/runs/amend/s2_p_asap7_ring.npz": "177edcd49f037539eeeb2ad477c3fb391cc175710a5835868d02c0b9e0109ea9",
+  "gates/g109/runs/amend/s4_p_asap7_ring.npz": "6f4fa16dce2f22393658a8a354c7a4a5d07bcdedb323d4da36fb979a954a1a16"
+ },
+ "inputs_sha256": {
+  "gates/g109/runs/op-s2/meta.json": "c9e752340faab21e530be240b0710499f7a16a54f94398f35b747348e5b8708d",
+  "gates/g109/runs/op-s4/meta.json": "f90b055d459acdcae45197e5ed9faee9f441f38a8025bd9f2a22ecae19d6fb07",
+  "gates/g110/run.py": "a19b3476fd4c3b5d84551d82f6b450c6ec07f1407bee826938e96ce97bca1737",
+  "gates/g110/unseen.py": "ef3cdc0d5b9b3fbd02a490357c454d48a4c78021b547b59560cdaeed61f93259",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g93/stacks.py": "75fe5bdbfd1f08926676d60837f15a8adc503b1dd763b6050b43d7e32d2c9d9a",
+  "opentsense/bench/estimators.py": "28c4ba7a89503810a5fb68d3abb5e91a2d40b3ca45462f2804936808b49fd12d",
+  "opentsense/bench/learned.py": "5ed51be5f04f0dfbf3b6e66dfa9c7970ac4719eaa0be50a64bd41d23085a798d",
+  "opentsense/bench/metrics.py": "018e71602d627488ab080f9ef4fbb7e5a8d6c969b13f29a1dc5a8b3e51f3230d",
+  "opentsense/bench/score.py": "ed97d499287f11ff13a01fc88e25cdca1ef6bbedd413ff03a2661981a074cb12"
+ },
+ "wall_s": 2098.99,
+ "peak_rss_GB": 2.304
+}
