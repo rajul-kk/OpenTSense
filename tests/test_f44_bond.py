@@ -1,8 +1,10 @@
 """F44 (G85) bond tiers: stack edit and DFS."""
+import warnings
+
 import numpy as np
 
 from gates.f44.capture_bond import TIERS, tier_stack
-from gates.f44.dry_floor import dfs_per_die
+from gates.f44.dry_floor import dfs_per_die, rank_trends
 
 
 def test_tier_stack_changes_only_the_bond():
@@ -45,3 +47,11 @@ def test_dfs_per_die_bounds():
 def test_dfs_per_die_keeps_die_order_under_coupling():
     d = dfs_per_die(_CS(10.0, 0.1, bot_gain=0.05, cross=0.5))   # top well seen, bot weak and mixed into top
     assert d["top"] > 3.5 and d["bot"] < d["top"] - 1.0
+
+
+def test_rank_trends_leaves_out_constant_series():
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")                  # scipy warns, not raises, on constant input
+        out = rank_trends({"up": [1, 2, 3], "flat": [1, 2, 3], "flat_x": [1, 1, 1], "tied": [1, 2, 3]},
+                          {"up": [0.1, 0.2, 0.3], "flat": [0.5, 0.5, 0.5], "flat_x": [0.1, 0.2, 0.3], "tied": [1, 1, 2]})
+    assert out.keys() == {"up", "tied"} and out["up"] == 1.0 and 0 < out["tied"] < 1

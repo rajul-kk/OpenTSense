@@ -72,6 +72,12 @@ def boot_ci(d, reps=10_000, seed=0):
     return [float(np.quantile(m, 0.025)), float(np.quantile(m, 0.975))]
 
 
+def rank_trends(xs, ys):
+    """Spearman of ys[k] against xs[k] per key; keys where either side is constant have no rank trend and are
+    left out (e.g. `average`'s power error ignores the operator, so it is the same on every tier)."""
+    return {k: float(spearmanr(xs[k], y)[0]) for k, y in ys.items() if np.ptp(y) > 0 and np.ptp(xs[k]) > 0}
+
+
 def main(out, tiers):
     os.makedirs(out, exist_ok=True)
     tiers = [BASE] + [t for t in tiers if t != BASE]
@@ -115,15 +121,18 @@ def main(out, tiers):
     r = [TIERS[t][0] for t in thick]
     if len(thick) < 3:   # too few tiers for a rank trend
         thick = []
-    summary["trend_spearman_vs_R"] = {} if not thick else {
-        key: float(spearmanr(r, [summary["tiers"][t]["score"][key] for t in thick])[0])
-        for key in summary["tiers"][BASE]["score"]}
-    summary["dfs_vs_error_spearman"] = {} if not thick else {
-        f"{n}/{d}/pow_rel": float(spearmanr([summary["tiers"][t]["dfs"][d] for t in thick],
-                                            [summary["tiers"][t]["score"][f"{n}/{d}/pow_rel"] for t in thick])[0])
-        for n in NAMES if n != "field_model" for d in dies}
-    with open(Path(out) / "summary.json", "w", encoding="utf-8") as fh:
+    series = {key: [summary["tiers"][t]["score"][key] for t in thick] for key in summary["tiers"][BASE]["score"]}
+    pow_keys = [f"{n}/{d}/pow_rel" for n in NAMES if n != "field_model" for d in dies]
+    trends = {"trend_spearman_vs_R": ({k: r for k in series}, series),
+              "dfs_vs_error_spearman": ({k: [summary["tiers"][t]["dfs"][k.split("/")[1]] for t in thick]
+                                         for k in pow_keys}, {k: series[k] for k in pow_keys})}
+    for name, (xs, ys) in trends.items():
+        summary[name] = rank_trends(xs, ys) if thick else {}
+        summary[f"{name}_constant"] = sorted(set(ys) - set(summary[name])) if thick else []
+    tmp = Path(out) / "summary.json.tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(summary, fh, indent=1, allow_nan=False)
+    os.replace(tmp, Path(out) / "summary.json")
     manifest.write(str(Path(out) / "manifest.json"), {"script": "gates/f44/dry_floor.py", "seeds": list(SEEDS),
                                                     "estimators": list(NAMES), "tiers": list(tiers)})
     print("wrote", Path(out) / "summary.json", flush=True)

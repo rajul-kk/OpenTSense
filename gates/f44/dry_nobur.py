@@ -61,8 +61,10 @@ def main(out, tiers):
                 d = g - group_vec(u[BASE], n, "peak_err_K", i, groups)
                 row[n].update(diff=float(d.mean()), ci95=boot_ci(d))
         res["tiers"][t] = row
-    with open(Path(out) / "nobur.json", "w", encoding="utf-8") as fh:
+    tmp = Path(out) / "nobur.json.tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(res, fh, indent=1, allow_nan=False)
+    os.replace(tmp, Path(out) / "nobur.json")
     print("wrote", Path(out) / "nobur.json", flush=True)
 
 
