@@ -13,12 +13,7 @@ _TIME_RTOL = 4 * np.finfo(float).eps
 
 @dataclass(frozen=True)
 class SlotGrid:
-    """A filter slot of length dt and m equal solver rows of length step.
-
-    Row zero ends at step. Slot k ends at (k+1)*dt, on row m*(k+1)-1, as in
-    `gates/g94/solve.py::on_grid`. For one map per row, run the solver with
-    transient=(step, step) and one power map per row.
-    """
+    """A filter slot of length dt and m equal solver rows of length step."""
 
     dt: float
     step: float
@@ -50,13 +45,7 @@ class SlotGrid:
 
 
 def gather_sites(fields, dies, sites):
-    """Extract (n_rows, n_sites) in site ID order from runner fields {die: (n_rows, ny, nx)}.
-
-    As in G84, each ID is a row in sites, with (die index into dies, y row from
-    the lower edge, x column). Temperatures keep their input units. For runner
-    maps in absolute K, subtract the stack ambient from the gathered values
-    before applying the lag.
-    """
+    """Extract (n_rows, n_sites) in site ID order from runner fields {die: (n_rows, ny, nx)}."""
     sites = np.asarray(sites)
     if (sites.ndim != 2 or sites.shape[1] != 3 or not len(sites)
             or sites.dtype.kind not in "iu" or np.any(sites < 0) or np.any(sites[:, 0] >= len(dies))):
@@ -84,11 +73,7 @@ def gather_sites(fields, dies, sites):
 
 
 def read_tmap_sites(path, shape_yx, cells_yx, n_maps):
-    """Read selected (y, x) cells of one 3D-ICE Tmap file without materializing the field.
-
-    Use the same lower-edge rows, whitespace-separated values and `%` comments as
-    `to_3dice.read_tmaps`. Require exactly the planned number of complete maps.
-    """
+    """Read selected (y, x) cells of one 3D-ICE Tmap file without materializing the field."""
     ny, nx = shape_yx
     cells = np.asarray(cells_yx)
     if (n_maps <= 0 or ny <= 0 or nx <= 0 or cells.ndim != 2 or cells.shape[1] != 2
@@ -126,11 +111,7 @@ def _trace(values, name):
 
 
 def sensor_lag(site_rise, grid, tau, initial_rise):
-    """Lag (n_rows, n_sites) temperatures by holding each solver row-end rise over its row.
-
-    initial_rise is the sensor state at t=0, scalar or one value per site.
-    Ambient is 0 K rise. tau=0 is the instantaneous sensor limit.
-    """
+    """Lag (n_rows, n_sites) temperatures by holding each solver row-end rise over its row."""
     rise = _trace(site_rise, "site temperature rise")
     initial = np.asarray(initial_rise, dtype=float)
     if initial.shape not in ((), (rise.shape[1],)) or not np.all(np.isfinite(initial)):
@@ -149,11 +130,7 @@ def sensor_lag(site_rise, grid, tau, initial_rise):
 
 
 def sample_temperature(lagged_rise, grid, n_slots, sigma_T, rng):
-    """Return one noisy temperature-rise reading per completed slot and site.
-
-    rng is the caller's temperature-noise child Generator. Both arms should
-    use the same returned readings.
-    """
+    """Return one noisy temperature-rise reading per completed slot and site."""
     rise = _trace(lagged_rise, "lagged temperature rise")
     if len(rise) != n_slots * grid.m:           # a trace at another resolution must not be sampled silently
         raise ValueError(f"temperature trace has {len(rise)} rows, not {n_slots} slots of {grid.m}")
@@ -166,12 +143,7 @@ def sample_temperature(lagged_rise, grid, n_slots, sigma_T, rng):
 
 
 def rail_observation(totals_W, stated_std_W, rng):
-    """Return rail and rail_std, both (n_slots, n_dies), in W.
-
-    The synthetic meter uses 2% of the true total for its draw. The filter gets
-    the same caller-supplied stated error in every slot, one value per die.
-    Use a separate rail-noise child Generator and share both outputs across arms.
-    """
+    """Return rail and rail_std, both (n_slots, n_dies), in W."""
     totals = _trace(totals_W, "true rail totals")
     stated = np.asarray(stated_std_W, dtype=float)
     if np.any(totals < 0):
@@ -183,13 +155,7 @@ def rail_observation(totals_W, stated_std_W, rng):
 
 
 def slot_power(window_edges, window_power, grid):
-    """Return slot-average W from contiguous piecewise-constant windows.
-
-    window_edges gives seconds from zero and covers whole slots to roundoff: form it as integer cycle
-    indices times the cycle period, not a cumulative sum of durations (that drifts past the check).
-    Each row of window_power applies from its left edge to its right edge.
-    Trailing dimensions (such as die and bin) are preserved.
-    """
+    """Return slot-average W from contiguous piecewise-constant windows."""
     edges = np.asarray(window_edges, dtype=float)
     power = np.asarray(window_power, dtype=float)
     if (power.ndim == 0 or not all(power.shape) or not np.all(np.isfinite(power))

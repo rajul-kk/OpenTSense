@@ -1,10 +1,4 @@
-"""APOLLO-style linear power meter: shared signal selection, per-output refit, weight quantisation.
-
-Selection follows the shape of APOLLO (Xie et al., MICRO 2021): a sparse linear model on per-signal toggle counts,
-one signal set for the whole design. APOLLO uses a minimax-concave penalty on one output; here the outputs are the
-per-region powers and the shared support comes from the multi-task Lasso (l2,1 penalty), so every region reads the
-same N signals. Weights are then refitted by least squares on the raw counts and quantised per output.
-"""
+"""APOLLO-style linear power meter: shared signal selection, per-output refit, weight quantisation."""
 import numpy as np
 from sklearn.linear_model import lasso_path
 
@@ -17,11 +11,7 @@ def distinct_columns(X):
 
 
 def select_shared(X, Y, n, n_alphas=60, eps=1e-3):
-    """Pick n columns of X for all outputs Y (n_samples, n_outputs) with the multi-task Lasso path.
-
-    Walks the path from the largest penalty down and returns the first n columns to enter, ties within one step
-    broken by the l2 norm of their coefficient row. Raises if the path never reaches n active columns.
-    """
+    """Pick n columns of X for all outputs Y (n_samples, n_outputs) with the multi-task Lasso path."""
     mu, sd = X.mean(axis=0), X.std(axis=0)
     if np.any(sd == 0):
         raise ValueError("constant column passed to select_shared; filter with distinct_columns first")

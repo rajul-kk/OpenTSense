@@ -1,16 +1,4 @@
-"""Causal per-slot power estimation from sparse temperature readings (G79): plant identification by ERA, and two
-estimators that share one power prior and one observation model, an augmented-state Kalman filter and a
-quasi-static Bayesian inverse.
-
-Time convention (G79 draft, "Time conventions"): with slot length dt and zero-based k, the input u[k] acts on
-[k dt, (k+1) dt) and the reading y[k] is taken at (k+1) dt, so
-
-    x[k+1] = A x[k] + B u[k],    y[k] = C x[k+1] + v[k].
-
-States and readings are deviations from ambient. Inputs are power-basis coefficients c (P_bins = D c), so the plant
-is identified, and estimates are made, in coefficient space; scoring maps back with the basis. A first-order sensor
-lag is part of the identified plant when the identification responses were taken at the lagged sensors.
-"""
+"""Causal per-slot power estimation from sparse temperature readings (G79)."""
 from dataclasses import dataclass
 
 import numpy as np
@@ -45,9 +33,7 @@ class Plant:
 
 
 def markov_from_steps(S):
-    """Markov parameters (K, p, m) from step responses S (K, p, m), S[k] = reading at slot k for a unit input held
-    from slot 0 on, so S[k] = h[0] + ... + h[k]. A first row of exact zeros is the t = 0 sample, one slot early:
-    refused, since ERA would absorb the shift into a plausible stable plant."""
+    """Markov parameters (K, p, m) from step responses S (K, p, m)."""
     S = np.asarray(S, float)
     if not np.any(S[0]):
         raise ValueError("S[0] is all zero: the step responses start at t = 0, not at the end of slot 0")
@@ -55,11 +41,7 @@ def markov_from_steps(S):
 
 
 def era(h, order, rows=None, rank_tol=1e-10, max_bytes=2 ** 30):
-    """Eigensystem realisation of order `order` from Markov parameters h (K, p, m), with `rows` block rows and the
-    rest of h as columns. Raises ValueError if `order` exceeds the Hankel matrix's numerical rank (a kept singular
-    value below rank_tol times the largest), the realisation is not stable (spectral radius >= 1), or one Hankel
-    matrix would exceed max_bytes (the SVD needs about four such arrays): truncate h to the identification horizon
-    and check the tail and steady gain on held-out responses instead."""
+    """Eigensystem realisation of order `order` from Markov parameters h (K, p, m)."""
     h = np.asarray(h, float)
     K, p, m = h.shape
     r = rows or (K - 1) // 2
@@ -87,9 +69,7 @@ def era(h, order, rows=None, rank_tol=1e-10, max_bytes=2 ** 30):
 
 @dataclass(frozen=True)
 class PowerPrior:
-    """Train-fitted power basis D (bins, r) with orthonormal columns, coefficient mean mu (r) and covariance S
-    (r, r), and a mean-reverting process c[k] = mu + phi (c[k-1] - mu) + w with phi = exp(-dt / tau), which keeps
-    the stationary covariance S."""
+    """Train-fitted power basis, coefficient mean and covariance, and a mean-reverting process."""
     D: np.ndarray
     mu: np.ndarray
     S: np.ndarray
@@ -97,11 +77,7 @@ class PowerPrior:
 
     @classmethod
     def fit(cls, P_train, rank, dt, tau, keep=None, floor=1e-9, rank_tol=1e-10):
-        """From train bin powers (N, bins): an orthonormal basis of the train mean and the rows of `keep` (q, bins),
-        e.g. the rail rows, so the mean and every rail total of a projected power are exact; then the leading
-        principal directions of the train variation in the complement of that span, up to `rank` columns in all;
-        and the coefficients' mean and covariance. Raises ValueError if the fixed directions are dependent or
-        number more than rank, or if the complement has fewer than the remaining columns above rank_tol."""
+        """Fit the basis, mean and covariance from train bin powers (N, bins)."""
         P = np.asarray(P_train, float)
         fixed = np.vstack([P.mean(0)] + ([] if keep is None else [np.asarray(keep, float)])).T
         U, sv, _ = np.linalg.svd(fixed, full_matrices=False)
@@ -127,8 +103,7 @@ class PowerPrior:
 
 
 def _gaussian_update(mean, cov, H, y, noise_var):
-    """Posterior of a Gaussian (mean, cov) after y = H z + v, v ~ N(0, diag(noise_var)). Joseph form: it stays
-    positive semi-definite when an observation is nearly exact (a rail total near zero has a tiny 2% error)."""
+    """Posterior of a Gaussian (mean, cov) after y = H z + v, v ~ N(0, diag(noise_var))."""
     Sy = H @ cov @ H.T + np.diag(noise_var)
     G = np.linalg.solve(Sy, H @ cov).T
     I_GH = np.eye(len(mean)) - G @ H
@@ -137,9 +112,7 @@ def _gaussian_update(mean, cov, H, y, noise_var):
 
 
 def _slots(Y, p, sigma_T, rail, q, rail_std):
-    """Per slot: the observation vector and its noise variances, the temperatures (K, p) then, when given, the rail
-    totals (K, q) with standard deviations rail_std (K, q). rail_std is the meter's stated error, not a function
-    of the true total. Every value must be finite: one NaN would poison the Kalman state for all later slots."""
+    """Per slot: the observation vector and its noise variances."""
     Y = np.asarray(Y, float)
     if not (np.isfinite(sigma_T) and sigma_T > 0):
         raise ValueError("sigma_T must be finite and positive")
@@ -185,8 +158,7 @@ class KalmanEstimator:
                                                            np.asarray(rail_rows, float) @ prior.D]
 
     def run(self, Y, rail=None, rail_std=None, x0=None):
-        """Coefficient estimates (K, m); slot k uses readings and rail up to slot k only. x0: the thermal state at
-        t = 0 (default ambient), given to every arm alike."""
+        """Coefficient estimates (K, m), causal: slot k uses readings and rail up to slot k."""
         n, H = self.n, _rows(self.H_temp, self.H_rail, rail)
         z = np.r_[np.zeros(n) if x0 is None else x0, self.prior.mu]
         P = np.zeros((len(z), len(z)))
@@ -200,8 +172,7 @@ class KalmanEstimator:
 
 
 class QuasiStaticEstimator:
-    """Each slot on its own: the prior N(mu, S) conditioned on the readings through the steady response
-    C (I - A)^-1 B, as if the stack had settled at that slot's power (G44's steady Bayesian inverse)."""
+    """Each slot on its own, through the steady response (G44's steady Bayesian inverse)."""
 
     def __init__(self, plant, prior, sigma_T, rail_rows=None):
         self.prior, self.sigma_T = prior, float(sigma_T)
