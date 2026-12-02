@@ -43,12 +43,7 @@ def _read_directive_tokens(first_line: bytes, fh) -> list[bytes]:
 
 
 def parse_vcd_header(path, scope=("tb", "dut")) -> list[SignalEntry]:
-    """Return deduplicated 1-bit signals under `scope` in first-seen order.
-
-    Every signal outside `scope` (e.g. testbench counters/markers in `tb` or `$rootio`)
-    and every multi-bit variable is excluded. Aliased 1-bit variables sharing a VCD id
-    code are merged, keeping the first hierarchical name and counting all aliases.
-    """
+    """Return deduplicated 1-bit signals under `scope` in first-seen order."""
     scope_tuple = tuple(scope)
     if not scope_tuple:
         raise ValueError("scope must be non-empty")
@@ -152,10 +147,10 @@ def _validate_vector_line(body: bytes, line_no: int) -> None:
     vid = body[sp + 1 :]
     if not _is_valid_id(vid) or not val:
         raise ValueError(f"malformed vector VCD line {line_no}: {body[:80]!r}")
-    if body[0] in (98, 66):  # b / B
+    if body[0] in (98, 66):
         if not _VEC_CHARS.issuperset(val):
             raise ValueError(f"invalid binary vector value on line {line_no}: {body[:80]!r}")
-    else:  # r / R
+    else:
         try:
             float(val)
         except ValueError as exc:
@@ -163,15 +158,7 @@ def _validate_vector_line(body: bytes, line_no: int) -> None:
 
 
 def count_toggles(path, ids) -> tuple[np.ndarray, np.ndarray]:
-    """Count 0/1 value changes and x/z value changes per signal id in one binary pass.
-
-    Excludes both explicit `$dumpvars ... $end` blocks and the initial timestamp dump
-    (e.g. Verilator's first `#<t0>` block or IEEE-1364 `#0` dump). Raises ValueError on
-    malformed lines or non-monotonic timestamps.
-
-    Returns:
-        (counts, xz_counts): pair of 1-D uint32 arrays aligned with `ids`.
-    """
+    """Count 0/1 value changes and x/z value changes per signal id in one binary pass."""
     id_to_idx = _build_id_index(ids)
     n = len(id_to_idx)
     counts = [0] * n
@@ -239,12 +226,12 @@ def count_toggles(path, ids) -> tuple[np.ndarray, np.ndarray]:
                     raise ValueError(f"malformed scalar VCD line {line_no}: {raw[:80]!r}")
                 continue
 
-            # Hot path 2: binary or real vector value change (validated, skipped for 1-bit ids).
+
             if b0 == 98 or b0 == 66 or b0 == 114 or b0 == 82:
                 _validate_vector_line(_strip_eol(raw), line_no)
                 continue
 
-            # Timestamp marker #<t>
+
             if b0 == 35:
                 if in_dumpvars:
                     raise ValueError(f"timestamp inside $dumpvars on line {line_no}")
@@ -262,7 +249,7 @@ def count_toggles(path, ids) -> tuple[np.ndarray, np.ndarray]:
                     counting = True
                 continue
 
-            # Blank / whitespace-only line
+
             if b0 in (10, 13, 32, 9):
                 stripped = raw.strip()
                 if not stripped:
@@ -273,7 +260,7 @@ def count_toggles(path, ids) -> tuple[np.ndarray, np.ndarray]:
                 else:
                     raise ValueError(f"malformed indented VCD body line {line_no}: {raw[:80]!r}")
 
-            # Scalar x / X / z / Z
+
             if b0 in _SCALAR_XZ:
                 vid = _strip_eol(raw)[1:]
                 idx = get(vid)
@@ -289,7 +276,7 @@ def count_toggles(path, ids) -> tuple[np.ndarray, np.ndarray]:
                     raise ValueError(f"malformed x/z scalar VCD line {line_no}: {raw[:80]!r}")
                 continue
 
-            # Body directives ($dumpvars, $end, $comment, $dumpoff, $dumpon, $dumpall)
+
             if b0 == 36:
                 toks = raw.split()
                 cmd = toks[0]
