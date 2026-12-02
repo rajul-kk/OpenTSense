@@ -1,42 +1,4 @@
-"""Stack -> HotSpot 7 grid-model input (config, layer configuration file, one floorplan per layer, power trace).
-
-HotSpot's layer file (.lcf) lists layers from the one farthest from the sink (layer 0) to the one next to it, and
-HotSpot always adds two package layers after the last one: a heat spreader and a heat sink, square, of side
-s_spreader / s_sink. The sink cells connect to ambient through r_convec * s_sink^2 / (cell area), i.e. a per-cell
-heat transfer coefficient h = 1 / (r_convec * s_sink^2). To match 3D-ICE's and PACT's per-cell HTC on the sink face,
-both package layers are made 1 nm thick (copper): their vertical resistance and lateral conductance are then
-negligible against any real layer (to be confirmed in the G93a dry run).
-The sink's convection share is counted 1.5 times by HotSpot's detailed-3D model: the sink cell's rz includes
-r_convec * s_sink^2 / (cell area) (populate_R_model_grid), the sink-to-ambient branch uses that rz in full
-(build_transient_grid_matrix: "all nodes are connected to the ambient", R = rz), and the spreader-to-sink branch
-uses rz_spreader/2 + rz_sink/2 (find_res, detailed_3D branch). So r_convec = (2/3) / (htc * s_sink^2) gives a total
-cell-to-ambient resistance of 1 / (htc * cell area), as in 3D-ICE and PACT (checked on a small stack, G93a).
-Both package layers must be at least as large as the chip, and strictly larger: HotSpot builds peripheral package nodes
-from (side - chip size), and an exactly chip-sized spreader makes the system singular (SuperLU then leaves the power
-vector in place, and the grid dump prints power, not temperature). The side is 1.001 x the chip's longer side; with
-1 nm layers the result moved by < 1e-3 K between 1.0001x and 1.1x (G93a dry run).
-
-Every layer's floorplan covers our grid with rectangles of whole cells, one unit per rectangle of equal material (and,
-on a source layer, equal power per cell in every slot); HotSpot's grid (grid_rows x grid_cols) is our grid, so with
-grid_map_mode avg each cell gets exactly its own material and power, as with one unit per cell. Per-cell units hit
-HotSpot's limits on large stacks: MAX_UNITS = 8192 per floorplan and trace, and an n_units^2 wire-density matrix per
-floorplan (flp.c), about 620 MB per layer at 8800 cells (G93 S3). Block floorplans and regions need a few dozen.
-With regions, each unit carries its own volumetric heat capacity and resistivity, which needs -detailed_3D on (used
-always, for one code path). Dies: bulk sublayers carry no power, the source layer does.
-The power trace is one line of names and one line of values per slot over every source unit; the image's HotSpot
-reads lines of up to LINE_SIZE - 1 characters (raised to 1048576 by the image patch, G93a amendment 1; stock: 65536).
-
-Transient (G94): power maps are (n_slots, ny, nx), one trace row per slot, sampling_intvl = the slot. Built with
-SuperLU (as the image is), HotSpot advances each interval by ONE backward-Euler step of the whole interval (its
-adaptive loop is commented out: RCutil.c backward_euler, temperature_grid.c compute_temp_grid), so its time step is
-the slot, and the step of transient = (step, slot) is not used: refine by splitting slots into rows. It starts from
-init_temp (ambient here; HotSpot's default is 333.15 K) and dumps the grid after each row (-grid_transient_file,
-6 decimals with the image patch's amendment 2).
-HotSpot multiplies every capacitance by C_FACTOR = 0.333, "fitting factor to match floworks (due to lumping)"
-(temperature.h, RCutil.c getcap), so cv is written divided by it: the network then holds the physical heat capacity,
-as in 3D-ICE and PACT. Without it HotSpot heated about 3x too fast (G94 probe, 16 Nov: 7.77 against 5.60 K at 12 ms on
-a small stack; 5.58 K with it). Steady results do not depend on cv.
-"""
+"""Stack -> HotSpot 7 grid-model input (config, layer configuration file, one floorplan per layer, power trace)."""
 import os
 
 import numpy as np
@@ -101,8 +63,7 @@ def _flp(path, stack, layer, prefix, rects, P=None):
 
 
 def write(stack, power, workdir, transient=None):
-    """power: {die layer name: (ny, nx) array in W}, or (n_slots, ny, nx) with transient = (step_s, slot_s).
-    Returns (paths dict, {die: HotSpot layer index of its source})."""
+    """power: {die layer name: (ny, nx) array in W}, or (n_slots, ny, nx) with transient = (step_s, slot_s)."""
     if transient is None:
         stack.check_steady(power)
         power = {k: np.asarray(v)[None] for k, v in power.items()}

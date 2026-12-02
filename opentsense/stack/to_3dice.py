@@ -1,19 +1,4 @@
-"""Stack -> 3D-ICE 4.0 input (.stk, one .flp per die, one .lyt per layer with regions).
-
-3D-ICE works in micrometres, so k is in W/(um K) and cv in J/(um^3 K). Power maps are (ny, nx) arrays in W,
-row i = y index i from the die's lower edge. Each grid cell becomes one floorplan element.
-Stack element names get an S_ prefix because some words (e.g. spreader) are 3D-ICE keywords.
-A material with k_lateral is written with three conductivities, and opposite_htc becomes a second heat sink on the
-other face (3D-ICE 4.0 grammar: `topsink bottomsink`); neither HotSpot nor PACT has them. A cold plate becomes a
-`microchannel 2rm` definition and a channel element under a cover layer on top of the stack, with no heat sink
-(the coolant takes the heat; 3D-ICE refuses a channel as the top-most element; units um, ml/min and W/(um^2 K) as in
-its mc2rm tests).
-A layer with regions gets a layout file: the layer's material is the base, and each rectangle of a layout overrides
-it (3D-ICE 4.0 `layout`, cells not covered keep the base material). A die with regions uses pre-declared layer types
-for its bulk and source, because only a declared layer can carry a layout.
-Transient (G94): power maps are (n_slots, ny, nx); each element gets one power value per slot, the solver runs
-`transient step S, slot T`, and each die's Tmap is written at the end of every slot (`read_tmaps` splits the file).
-"""
+"""Stack -> 3D-ICE 4.0 input (.stk, one .flp per die, one .lyt per layer with regions)."""
 import math
 import os
 
@@ -34,10 +19,7 @@ def write_flp(path, P, cell_x, cell_y):
 
 
 def steps_per_slot(step, slot):
-    """Steps per slot as 3D-ICE's parser computes it from the values we write (%.6e): both are multiplied by 10
-    until whole, then divided as uint32 (stack_description_parser.y, types.h). Checked in the image (G94 probe,
-    16 Nov): step 3e-4, slot 1.5e-3 needs 10^20 as floats, overflows uint32, and runs with a wrong slot length and no
-    error. So refuse any pair that is not exact in that arithmetic."""
+    """Steps per slot as 3D-ICE's parser computes it from the values we write."""
     st, sl = float(f"{step:.6e}"), float(f"{slot:.6e}")
     for _ in range(10):
         if st.is_integer() and sl.is_integer():
@@ -70,8 +52,7 @@ def write_lyt(path, stack, layer, cx, cy):
 
 
 def write(stack, power, workdir, transient=None):
-    """power: {die layer name: (ny, nx) array in W}, or (n_slots, ny, nx) with transient = (step_s, slot_s).
-    Returns the .stk path; maps go to tmap_<die>.txt (the final map, or one per slot)."""
+    """power: {die layer name: (ny, nx) array in W}, or (n_slots, ny, nx) with transient = (step_s, slot_s)."""
     if transient is None:
         stack.check_steady(power)
     else:

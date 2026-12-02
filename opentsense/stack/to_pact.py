@@ -1,13 +1,4 @@
-"""Stack -> PACT input (layer CSV, stack config, model config, per-layer floorplan and ptrace CSVs).
-
-PACT attaches its heat sink after the LAST layer it is given. With the sink on top that is the reverse of our
-top-first order; with the sink at the bottom it is our order. PACT (as released) only accepts a fixed set of
-material labels, so our materials are mapped onto them, the label's properties coming from our material. Beyond
-those labels a material keeps its own name, which needs the image's PACT patch (pact-labels.patch: any label with a
-section in the stack config is an isotropic solid). Each die becomes a bulk layer plus a source layer. Layers with
-regions get one label per grid cell.
-PACT numbers its grid rows from the opposite edge to ours; `rows` and `cell` are the only places that know it.
-"""
+"""Stack -> PACT input (layer CSV, stack config, model config, per-layer floorplan and ptrace CSVs)."""
 import os
 
 import numpy as np
@@ -65,8 +56,7 @@ properties = htc, thickness (m), thermalresistivity ((m-k)/w), specificheatcapac
 
 
 def rows(M):
-    """A (..., ny, nx) map in our row order <-> PACT's: PACT row r is our row ny-1-r (the map is its own inverse;
-    point-source check in exploratory gate G47)."""
+    """A (..., ny, nx) map in our row order <-> PACT's (its own inverse)."""
     return M[..., ::-1, :]
 
 
@@ -77,8 +67,7 @@ def cell(stack, layer, i, j):
 
 
 def rhs(stack, power, src):
-    """Power pattern {die: (ny, nx) W} as a right-hand side in PACT's (layer, row, col) node order, up to the last
-    source layer (PACT's own b adds the ambient term on the layer next to the sink)."""
+    """Power pattern {die: (ny, nx) W} as a right-hand side in PACT's node order."""
     nx, ny = stack.grid
     b = np.zeros((max(src.values()) + 1, ny, nx))
     for d, P in power.items():
@@ -87,8 +76,7 @@ def rhs(stack, power, src):
 
 
 def capacity(stack):
-    """Heat capacity of every PACT node (J/K) in PACT's order, as PACT's Solid.py sets it: cv x cell volume; the
-    sink film is PACT's last node layer."""
+    """Heat capacity of every PACT node (J/K) in PACT's order, as PACT's Solid.py sets it."""
     nx, ny = stack.grid
     cell_m2 = stack.size_um[0] * stack.size_um[1] * 1e-12 / (nx * ny)
     cv = {m: v.cv for m, v in stack.materials.items()}
