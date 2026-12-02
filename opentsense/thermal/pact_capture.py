@@ -1,10 +1,4 @@
-"""Run PACT.py unchanged, but save the conductance matrix A and right-hand side b it hands to SuperLU.
-
-PACT's SuperLU solver assembles A (one node per grid cell per layer, flattened as layer, row, col) and calls
-scipy.sparse.linalg.splu once. Saving A lets the response operator reuse PACT's own model for many power
-patterns with one factorisation (see thermal.response).
-Usage (from $PACT_SRC): python pact_capture.py <out prefix> <PACT.py args...>
-"""
+"""Run PACT.py unchanged, but save the conductance matrix A and right-hand side b it hands to SuperLU."""
 import runpy
 import sys
 

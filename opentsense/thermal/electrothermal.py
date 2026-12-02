@@ -1,15 +1,9 @@
-"""Gate-level leakage-temperature loop on a linear thermal operator (G92).
-
-Each instance carries its own leakage at a few temperatures (from per-temperature Liberty files). Its leakage at
-its tile's temperature is interpolated log-linearly, extending the last segment beyond the table. Tile power is
-dynamic power plus the summed instance leakage, and the steady loop is T = T_amb + R @ P(T).
-"""
+"""Gate-level leakage-temperature loop on a linear thermal operator (G92)."""
 import numpy as np
 
 
 def segment(t, x):
-    """Segment index k and weight w of each x on an ascending table t; outside it the end segments extend outwards
-    (w < 0 or > 1). The one log-linear rule of LeakModel and map_leakage."""
+    """Segment index k and weight w of each x on an ascending table t (log-linear rule)."""
     k = np.clip(np.searchsorted(t, x) - 1, 0, len(t) - 2)
     return k, (x - t[k]) / (t[k + 1] - t[k])
 
@@ -56,9 +50,7 @@ def solve(R, dyn, leak, T_amb, tol=1e-10, max_it=500, T0=None):
 
 
 def perron(M, close=1e-12, max_it=10000):
-    """Perron root of M >= 0 with no zero row, by power iteration from x = 1, as the Collatz–Wielandt bracket
-    lo <= rho <= hi (G101: closes to 1e-12 in 5 to 13 iterations, 110 to 240 times faster than eigvals at 1,024
-    tiles). Returns (lo, hi, x) with x the right Perron vector, or None if the bracket does not close."""
+    """Perron root of M >= 0 by power iteration, as the Collatz-Wielandt bracket (lo, hi, x)."""
     x = np.ones(len(M))
     for _ in range(max_it):
         y = M @ x
@@ -71,10 +63,7 @@ def perron(M, close=1e-12, max_it=10000):
 
 
 def rho(R, leak, T, h=0.5):
-    """Spectral radius of R @ diag(dP_leak/dT) at T, by central difference of each tile's own leakage. Power
-    iteration where its bracket is valid (M >= 0, no zero row) and closes; dense eigvals otherwise. Where the
-    difference stencil overflows (leakage at T + h, or the loop gain, beyond float range: T far past the table), the
-    loop gain is unbounded: inf. Non-finite T or R is an input error, not a runaway: ValueError."""
+    """Spectral radius of R @ diag(dP_leak/dT) at T, by central difference of each tile's own leakage."""
     if not (np.all(np.isfinite(T)) and np.all(np.isfinite(R))):
         raise ValueError("rho: T and R must be finite")
     with np.errstate(over="ignore", invalid="ignore"):
@@ -100,11 +89,7 @@ def amplification(R, dyn, leak, T_amb, T_star):
 
 
 def map_leakage(P_ref, share, T_ref_K, temps_C, curve):
-    """Per-cell leakage on die maps, for thermal.run.solve_kT's `leak`: each cell's power P_ref (W) at T_ref_K splits
-    into dynamic (1 - share) P_ref, fixed, and leakage share P_ref, which follows `curve` (relative leakage at
-    temps_C, log-linear between them and along the end segments beyond, as LeakModel) normalised to 1 at T_ref_K.
-    share: one value or {die: value}, each in [0, 1]. Returns (dynamic maps, leak) with leak(maps) -> {die: leakage
-    map (W)} at the maps' temperatures (K), and leak(None) -> the leakage at T_ref_K (share x P_ref)."""
+    """Per-cell leakage on die maps, for thermal.run.solve_kT's `leak`."""
     t = np.asarray(temps_C, float)
     if len(t) < 2 or np.any(np.diff(t) <= 0) or not t[0] <= T_ref_K - 273.15 <= t[-1]:
         raise ValueError("temps_C must ascend and hold T_ref_K")

@@ -1,8 +1,4 @@
-"""Linear response operator of a stack, from PACT's own conductance matrix.
-
-The steady model is linear: rise = G^-1 P. One PACT run (with capture) gives G; it is factorised once with the
-same SuperLU options PACT uses, and each basis power pattern becomes one right-hand side.
-"""
+"""Linear response operator of a stack, from PACT's own conductance matrix."""
 import os
 
 import numpy as np
@@ -15,10 +11,7 @@ from .run import SUPERLU, run_pact
 
 
 def build(stack, basis, workdir, batch=64, observe=None, dtype=np.float64):
-    """basis: list of {die: (ny, nx) W}. Returns R with R[k][die] = rise map (ny, nx) for basis pattern k,
-    as an array of shape (n_basis, n_dies, ny, nx) with dies in stack order.
-    observe (G93a, for large multi-die stacks): {die: (ny, nx) bool mask}. Then only those cells are kept, and R has
-    shape (n_basis, n_observed), cells ordered by die (in `observe` order) then row-major. dtype=np.float32 halves R."""
+    """Response R (n_basis, n_dies, ny, nx) of the stack to each basis power pattern."""
     nx, ny = stack.grid
     lu, src, n = _factor(stack, basis[0], workdir)
     if observe is not None:
@@ -37,8 +30,7 @@ def build(stack, basis, workdir, batch=64, observe=None, dtype=np.float64):
 
 
 def _factor(stack, power, workdir):
-    """One captured PACT run on `power`: the factorised matrix, {die: PACT source layer}, and the system size.
-    Checks our right-hand side layout against PACT's, which must agree on every layer but the top (ambient term)."""
+    """One captured PACT run on `power`: the factorised matrix, {die: PACT source layer}, and the system size."""
     nx, ny = stack.grid
     _, src = run_pact(stack, power, workdir, capture=True, return_src=True)
     A = sp.load_npz(os.path.join(workdir, "pact.A.npz")).tocsc()
