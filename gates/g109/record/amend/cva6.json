@@ -1,0 +1,58 @@
+{
+ "sha256": "68fe61519c762dd94999b05df0959ef80cfea792599d9fec4a0b1e2557783e39",
+ "cases": 60,
+ "split": {
+  "train": 0,
+  "cal": 0,
+  "test": 60
+ },
+ "tag": "unseen-design",
+ "design": "cva6",
+ "corner": "FF",
+ "cva6_kernels": [
+  "k0",
+  "k1",
+  "k2"
+ ],
+ "cva6_totals_W": {
+  "k0": 0.08605269246184517,
+  "k1": 0.08625374686609372,
+  "k2": 0.0861777711123191
+ },
+ "cva6_tile_rel_vs_g75": {
+  "k0": 5.202736412314323e-05,
+  "k1": 5.346680952028143e-05,
+  "k2": 4.9251927729713615e-05
+ },
+ "inputs_sha256": {
+  "../../_build/g52/asap7-cva6/inst_loc.csv": "0f45c1e2cb6d78cd73629484c7da80605e0350caf18a12ac8ac838c973690b01",
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g109/amend_cases.py": "50284b7ac9a1d35242291640cafd3750794662a4da85796978e996602d5cc31f",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g75/record/result.json": "01603459561c9e299bbf97d56dd4bd89086660b0cc2151e5795b0a1cbc741845",
+  "gates/g75/runs/main/power/cva6_k0.txt": "fb3a59f4e7fc35c595c5e8ab4e50b201ca92df42e8a906eb5a5a7d51f84b9ca3",
+  "gates/g75/runs/main/power/cva6_k1.txt": "297ce18140b3ae1fafa7d206320853fd9fca8c1859b2f3ac75434ce13a75c82c",
+  "gates/g75/runs/main/power/cva6_k2.txt": "3941df56f3377ef58c3f962b62f2de9f1e141cd289e2e7f750c8df4983e0eca7"
+ },
+ "plumbing_max_dT_K": {
+  "top": 0.004996597333082775,
+  "bot": 0.004998536709450718
+ },
+ "seed": 1091,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   42.990017505712466,
+   67.24816911063265
+  ],
+  "bot": [
+   35.77187148873254,
+   55.135222712323085
+  ]
+ }
+}
