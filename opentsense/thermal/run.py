@@ -1,7 +1,4 @@
-"""Run 3D-ICE, PACT and HotSpot on a stack and read back per-die temperature maps (K, shape (ny, nx), row i = y index i).
-
-All three are expected inside the OpenTSense image: 3D-ICE-Emulator and hotspot on PATH, PACT in $PACT_SRC.
-"""
+"""Run 3D-ICE, PACT and HotSpot on a stack and read back per-die temperature maps."""
 import itertools
 import os
 import subprocess
@@ -24,8 +21,7 @@ HOTSPOT_EXE = os.environ.get("HOTSPOT_EXE", "hotspot")
 
 
 def run_3dice(stack, power, workdir, timeout=7200, transient=None):
-    """Steady: {die: (ny, nx)}. With transient = (step_s, slot_s) and (n_slots, ny, nx) power: {die: (n_slots, ny,
-    nx)}, the map at the end of each slot (one Tmap per slot, appended; checked in the image, G94, 16 Nov)."""
+    """3D-ICE steady maps {die: (ny, nx)}, or end-of-slot maps with `transient`."""
     stk = to_3dice.write(stack, power, workdir, transient=transient)
     r = subprocess.run([ICE_EXE, os.path.basename(stk)], cwd=workdir, capture_output=True, text=True, timeout=timeout)
     if r.returncode:
@@ -36,8 +32,7 @@ def run_3dice(stack, power, workdir, timeout=7200, transient=None):
 
 
 def _per_die(solver, stack, power, transient, T):
-    """{die: (n_dumps, ny, nx)} read back -> {die: (ny, nx)} steady or {die: (n_slots, ny, nx)}, after checking that
-    the solver wrote one map per slot."""
+    """Solver dumps -> {die: (ny, nx)} steady or {die: (n_slots, ny, nx)}, one map per slot checked."""
     want = 1 if transient is None else stack.check_transient(power)
     if any(len(v) != want for v in T.values()):
         raise RuntimeError(f"{solver} wrote {({d: len(v) for d, v in T.items()})} maps per die, expected {want}")
@@ -49,8 +44,7 @@ def read_pact(path, nx, ny):
 
 
 def run_pact(stack, power, workdir, timeout=7200, capture=False, return_src=False, transient=None):
-    """capture=True also saves PACT's matrix and right-hand side as <workdir>/pact.A.npz and pact.b.npy.
-    transient = (step_s, slot_s) with (n_slots, ny, nx) maps: see pact_transient."""
+    """PACT steady maps; capture=True also saves its matrix and right-hand side."""
     if transient is not None:
         if capture or return_src:
             raise ValueError("capture and return_src apply to steady runs only")
@@ -68,10 +62,7 @@ def run_pact(stack, power, workdir, timeout=7200, capture=False, return_src=Fals
 
 
 def pact_transient(stack, power, workdir, step, slot, timeout=7200):
-    """{die: (n_slots, ny, nx)} at the end of each slot, on PACT's own network: its conductance matrix A (captured
-    from one steady PACT run) and its node capacities C (cv x cell volume, as Solid.py), integrated by backward Euler,
-    C (T_k+1 - T_k) / step + A T_k+1 = P, from ambient. PACT's own transient path calls Xyce, which the image lacks,
-    and its power PWL delays every slot by one slot (G94 draft, 16 Nov)."""
+    """End-of-slot maps on PACT's own network, integrated by backward Euler."""
     n_slots = stack.check_transient(power)
     k = round(slot / step)
     if k < 1 or abs(k * step - slot) > 1e-9 * slot:
@@ -97,9 +88,7 @@ def pact_transient(stack, power, workdir, step, slot, timeout=7200):
 
 
 def read_hotspot(lines, layers, nx, ny):
-    """HotSpot's grid steady or transient dump, as lines: per dump ("t = ..." opens each one in a transient dump),
-    "Layer n:" then one "index temperature" line per cell, row 0 at the top edge (temperature_grid.c set_bgmap), so
-    rows are flipped to ours. Returns {layer index: (n_dumps, ny, nx)}."""
+    """HotSpot's grid steady or transient dump, rows flipped to ours."""
     out, cur, vals = {l: [] for l in layers}, None, []
     for line in itertools.chain(lines, ["t = end"]):
         if line.startswith(("Layer", "t =")):
@@ -156,15 +145,7 @@ class Runaway(RuntimeError):
 
 
 def solve_kT(run, stack, power, workdir, tol_K=0.01, max_it=20, leak=None):
-    """Steady maps with temperature-dependent conductivity (materials with k_T_exp) and, if `leak` is given,
-    temperature-dependent power, for any of the three runners. The solvers are linear, so this is a fixed-point
-    loop: each layer gets its own copy of every such material at the layer's temperature (a die: the mean over its
-    T-dependent cells; a passive layer: the mean of its nearest die or dies), and each die's power is `power` plus
-    leak(maps) at the previous solve's maps (electrothermal.map_leakage; the first solve at leak(None), the
-    leakage at its reference temperature), until no map moves by more than tol_K. One k per layer, not per cell: a
-    hotspot's own lower k is not modelled. A leakage loop that runs away raises Runaway as soon as a map passes
-    RUNAWAY_RISE_K above ambient; one that is still moving after max_it solves raises RuntimeError.
-    Returns (maps, iterations)."""
+    """Steady maps with temperature-dependent conductivity and leakage, by fixed-point iteration."""
     if leak is None and not any(m.k_T_exp for m in stack.materials.values()):
         return run(stack, power, workdir), 1
     T = {l.name: stack.ambient_K for l in stack.layers}

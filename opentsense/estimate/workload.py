@@ -119,13 +119,7 @@ def toggle_power(toggles, block_mean_W):
 
 
 def program_trace(active_region_W, sleep_region_W, sleep_rows, layout, grid, clock_ps, window_cycles, phase_windows):
-    """Build alternating active and sleep phases and integrate the retained slots.
-
-    Every active phase starts at the program's first power row and repeats in
-    order. Sleep phases replay the supplied G81b sleep maps in their recorded
-    order. Indices are zero-based timeline rows in the program or in idle,
-    selected by source_window_sleep. Solver state carries across phases.
-    """
+    """Build alternating active and sleep phases and integrate the retained slots."""
     active_region_W = np.asarray(active_region_W, dtype=float)
     sleep_region_W = np.asarray(sleep_region_W, dtype=float)
     sleep_rows = np.asarray(sleep_rows)
