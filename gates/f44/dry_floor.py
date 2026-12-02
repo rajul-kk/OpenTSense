@@ -1,0 +1,133 @@
+"""F44 (G85) dry floor: grouped 5-fold CV inside train on each bond tier's g71 case set. Never test.
+
+    python gates/f44/dry_floor.py OUT_DIR [tier ...]
+
+Per tier and fold seed (0, 1, 2), G110's out-of-fold scorer (`gates/g110/dry/floor.py::oof`) gives one prediction
+per train case. One unit = one (tier, seed) npz; done units are skipped (A17). `summary.json` holds, per tier and
+die, each estimator's mean-over-groups score, the paired cross-tier contrast `tier - r13` with its SD across fold
+seeds (the floor), and the DFS per die from the tier's bin operator, the train power covariance and the noise.
+"""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from scipy.stats import spearmanr
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from gates.f44.capture_bond import TIERS
+from gates.g110.dry.floor import FIELDS, group_means, oof
+from opentsense import manifest
+from opentsense.bench.cases import CaseSet
+
+NAMES = ("average", "field_model", "bayes_power", "bayes_ref", "ridge_map")
+SEEDS = (0, 1, 2)
+KEYS = ("peak_err_K", "pow_rel")
+BASE = "r13"
+
+
+def dfs_per_die(cs):
+    """Degrees of freedom for signal per die: tr(K H) over that die's bins, prior = train power covariance."""
+    tr = cs.idx("train")
+    P = cs.P[tr].reshape(len(tr), -1).astype(float)              # (n, D * bins)
+    C = np.cov(P, rowvar=False)
+    s = cs.sensors
+    R = cs.R.astype(float)                                         # (D * bins, D, ny, nx)
+    H = R[:, s[:, 0], s[:, 1], s[:, 2]].T                          # (sensors, D * bins)
+    K = C @ H.T @ np.linalg.inv(H @ C @ H.T + float(cs.noise_K) ** 2 * np.eye(len(H)))
+    KH = K @ H
+    nb = P.shape[1] // len(cs.dies)
+    return {d: float(np.trace(KH[i * nb:(i + 1) * nb, i * nb:(i + 1) * nb])) for i, d in enumerate(cs.dies)}
+
+
+def tier_units(cs, tier, out):
+    units = {}
+    for seed in SEEDS:
+        f = Path(out) / f"{tier}_seed{seed}.npz"
+        if not f.exists():
+            t0 = time.perf_counter()
+            per, _ = oof(cs, NAMES, seed)
+            tmp = f.with_suffix(".tmp.npz")
+            np.savez_compressed(tmp, **{f"{n}/{k}": v for n, m in per.items() for k, v in m.items()})
+            os.replace(tmp, f)
+            print(f"{tier} seed {seed}: {time.perf_counter() - t0:.0f} s", flush=True)
+        with np.load(f) as z:
+            units[seed] = {n: {k: z[f"{n}/{k}"] for k in FIELDS} for n in NAMES}
+    return units
+
+
+def group_vec(u, n, k, i, groups):
+    g = group_means(u[n][k][:, i], groups)
+    return np.array([g[x] for x in sorted(g)])
+
+
+def boot_ci(d, reps=10_000, seed=0):
+    """95% group-bootstrap interval of the mean of per-group differences d."""
+    rng = np.random.default_rng(seed)
+    m = d[rng.integers(0, len(d), (reps, len(d)))].mean(1)
+    return [float(np.quantile(m, 0.025)), float(np.quantile(m, 0.975))]
+
+
+def main(out, tiers):
+    os.makedirs(out, exist_ok=True)
+    tiers = [BASE] + [t for t in tiers if t != BASE]
+    with open(HERE / "runs" / "cases" / f"{BASE}.tier.json", encoding="utf-8") as fh:
+        if not json.load(fh).get("reproduces_g109_g71"):
+            raise ValueError(f"{BASE} does not reproduce G109's gated g71 case set")
+    cases = {t: CaseSet.load(HERE / "runs" / "cases" / f"{t}.npz") for t in tiers}
+    tr = cases[BASE].idx("train")
+    groups = cases[BASE].group[tr]
+    for t, cs in cases.items():   # A2/A4, train rows only: tiers share cases, groups and sites with the base
+        b = cases[BASE]
+        if not (np.array_equal(cs.split, b.split) and np.array_equal(cs.group[tr], groups)
+                and np.array_equal(cs.sensors, b.sensors) and np.array_equal(cs.P[tr], b.P[tr])):
+            raise ValueError(f"{t}: train cases differ from {BASE} beyond the operator")
+    units = {t: tier_units(cs, t, out) for t, cs in cases.items()}
+    dies = list(cases[BASE].dies)
+    summary = {"base": BASE, "groups": len(np.unique(groups)),
+               "floor_note": "floor_sd = SD over 3 fold seeds of the paired tier - base contrast (fold assignment "
+                             "only; same programs and noise draw); ci95 = group bootstrap over train programs",
+               "tiers": {}}
+    for t, cs in cases.items():
+        row = {"r_mm2K_per_W": TIERS[t][0], "bond_um": TIERS[t][1], "case_set_sha256": cs.sha256(),
+               "dfs": dfs_per_die(cs), "score": {}, "vs_base": {}}
+        for k in KEYS:
+            for i, d in enumerate(dies):
+                for n in NAMES:
+                    if n == "field_model" and k == "pow_rel":   # field_model predicts no power
+                        continue
+                    gt = np.mean([group_vec(units[t][sd], n, k, i, groups) for sd in SEEDS], 0)
+                    row["score"][f"{n}/{d}/{k}"] = float(gt.mean())
+                    if t != BASE:
+                        per_seed = [group_vec(units[t][sd], n, k, i, groups).mean()
+                                    - group_vec(units[BASE][sd], n, k, i, groups).mean() for sd in SEEDS]
+                        gd = gt - np.mean([group_vec(units[BASE][sd], n, k, i, groups) for sd in SEEDS], 0)
+                        row["vs_base"][f"{n}/{d}/{k}"] = {"diff": float(gd.mean()),
+                                                           "floor_sd": float(np.std(per_seed, ddof=1)),
+                                                           "between_program_sd": float(gd.std(ddof=1)),
+                                                           "ci95": boot_ci(gd)}
+        summary["tiers"][t] = row
+    thick = [t for t in tiers if TIERS[t][1] == TIERS[BASE][1]]
+    r = [TIERS[t][0] for t in thick]
+    if len(thick) < 3:   # too few tiers for a rank trend
+        thick = []
+    summary["trend_spearman_vs_R"] = {} if not thick else {
+        key: float(spearmanr(r, [summary["tiers"][t]["score"][key] for t in thick])[0])
+        for key in summary["tiers"][BASE]["score"]}
+    summary["dfs_vs_error_spearman"] = {} if not thick else {
+        f"{n}/{d}/pow_rel": float(spearmanr([summary["tiers"][t]["dfs"][d] for t in thick],
+                                            [summary["tiers"][t]["score"][f"{n}/{d}/pow_rel"] for t in thick])[0])
+        for n in NAMES if n != "field_model" for d in dies}
+    with open(Path(out) / "summary.json", "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=1, allow_nan=False)
+    manifest.write(str(Path(out) / "manifest.json"), {"script": "gates/f44/dry_floor.py", "seeds": list(SEEDS),
+                                                    "estimators": list(NAMES), "tiers": list(tiers)})
+    print("wrote", Path(out) / "summary.json", flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2:] or list(TIERS))
