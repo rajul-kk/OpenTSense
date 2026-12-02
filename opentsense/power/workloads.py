@@ -1,10 +1,4 @@
-"""Workloads for the ASAP7 ibex and TPU power runs: host reference results, TPU stimulus, and output checks.
-
-ibex programs (rv32imc, built from gates/g72/inputs/ibex_sw) write a checksum to 0x8000 and set the done flag at 0x8004;
-`ibex_expected` recomputes each checksum on the host with the same 32-bit arithmetic as kernels.c.
-The TPU testbench streams one 130-bit word {w_valid, w_data, a_valid, a_data} per cycle and logs every result row;
-`tpu_stimulus` makes the stimulus and the reference rows (8x8 int8 tiles, numpy seed 36).
-"""
+"""Workloads for the ASAP7 ibex and TPU power runs: host reference results, TPU stimulus, and output checks."""
 import json
 import re
 
@@ -64,8 +58,7 @@ def _pack(row, w):
 
 
 def tpu_stimulus(out_dir, kinds=("W1", "W2", "W3")):
-    """Writes stim_<kind>.hex and ref_<kind>.json. W1 dense random int8, W2 NN-like (50% sparse non-negative
-    activations), W3 idle (all zero). The generator is shared and drawn in this order, as in G36."""
+    """Writes stim_<kind>.hex and ref_<kind>.json."""
     rng = np.random.default_rng(36)
     N = TPU_N
     for kind in kinds:

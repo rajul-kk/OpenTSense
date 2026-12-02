@@ -1,46 +1,4 @@
-"""Stack description: one YAML file per stack.
-
-Layers are listed from the heat sink downwards (top first), matching 3D-ICE's stack order.
-Units in the YAML are SI except lengths, which are in micrometres. Example:
-
-    name: single_die
-    size_um: [1000, 1000]
-    grid: [32, 32]
-    ambient_K: 300
-    heat_sink: {htc: 5.0e4}          # W/(m^2 K); side: top (default) or bottom
-    materials:
-      silicon: {k: 130, cv: 1.63566e6}   # W/(m K), J/(m^3 K)
-    layers:
-      - {name: spreader, material: copper, thickness_um: 500}
-      - {name: tim, material: tim, thickness_um: 25}
-      - {name: die0, die: true, material: silicon, thickness_um: 50, source_um: 2}
-
-Optional per layer:
-- n_sub: split the layer, or a die's bulk, into n_sub equal sublayers; every solver uses one node per sublayer, so
-  thick layers need splitting for hotspots to converge.
-- source_side (dies): bottom (the default) or top.
-- regions: lateral material map. The layer's `material` fills the layer (for a chiplet layer, the gap: underfill or
-  mould); each region {material, rect_um: [x, y, w, h]} overrides it inside its rectangle, through the whole layer
-  (for a die: bulk and source). Rectangles must lie on the cell grid and must not overlap. x runs along size_um[0]
-  (grid columns), y along size_um[1] (grid rows), from the lower-left corner.
-
-Optional per material (package-level realism, 16 Nov):
-- k_lateral: in-plane conductivity when it differs from k, which is then the vertical one (bump, TSV and bond layers;
-  `bond_material` computes both). Only 3D-ICE models the difference; HotSpot and PACT are isotropic and use k.
-- k_T_exp: k (and k_lateral) scale as (T / 300 K)^-k_T_exp; k is the 300 K value. Silicon is about 1.3. Solvers are
-  linear, so `thermal.run.solve_kT` iterates on each layer's temperature.
-
-Optional heat_sink key opposite_htc: a second convective boundary on the face away from the sink (the path down
-through package and board), W/(m^2 K). Only 3D-ICE has it; HotSpot and PACT refuse such a stack.
-
-Optional `coldplate` (a ColdPlate, set in code, goal 19): a liquid cold plate of straight microchannels on the sink
-face in place of the uniform coefficient (htc is then unused). The coolant enters at ambient_K and warms along the
-channels, so the field tilts from inlet to outlet. Only 3D-ICE models channels (its 2-resistor model, 2RM);
-HotSpot and PACT refuse such a stack.
-
-Power maps are (ny, nx) arrays over the whole stack footprint, one per die layer. `place` puts a die-local map into
-a rectangle of the footprint.
-"""
+"""Stack description: one YAML file per stack."""
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -76,8 +34,7 @@ class ColdPlate:
 
 
 def bond_material(k_metal, k_fill, fraction, cv_metal, cv_fill):
-    """Effective material of a layer of parallel metal columns (bumps, TSVs, hybrid-bond pads) at area `fraction` in
-    a fill: vertical k by the parallel rule, in-plane k by Maxwell-Garnett for aligned cylinders, cv by volume."""
+    """Effective material of a layer of parallel metal columns at area `fraction`."""
     f = fraction
     k_lat = k_fill * ((1 + f) * k_metal + (1 - f) * k_fill) / ((1 - f) * k_metal + (1 + f) * k_fill)
     return Material(f * k_metal + (1 - f) * k_fill, f * cv_metal + (1 - f) * cv_fill, k_lat)
@@ -150,8 +107,7 @@ class Stack:
         return M
 
     def place(self, P, rect_um):
-        """A die-local power map P (rows = y from the rectangle's lower edge) -> (ny, nx) map over the footprint.
-        P's shape must equal the rectangle's cell count."""
+        """A die-local power map P (rows = y from the rectangle's lower edge) -> (ny, nx) map over the footprint."""
         j0, j1, i0, i1 = self.cells(rect_um)
         _need(P.shape == (i1 - i0, j1 - j0), f"map {P.shape} does not fit {(i1 - i0, j1 - j0)} cells")
         nx, ny = self.grid
@@ -181,8 +137,7 @@ class Stack:
         _need(self.coldplate is None, f"{solver} has no channel model; a cold plate needs 3D-ICE")
 
     def sublayers(self):
-        """(layer, kind, thickness um) for every solver sublayer, starting at the side away from the heat sink.
-        kind is "src" for a die's source layer, "bulk" for its bulk sublayers and "" for a passive layer."""
+        """(layer, kind, thickness um) for every solver sublayer, from the side away from the sink."""
         up = self.sink_side == "top"
         for l in (reversed(self.layers) if up else self.layers):
             if l.die:

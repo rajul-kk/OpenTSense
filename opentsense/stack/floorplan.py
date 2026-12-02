@@ -1,21 +1,4 @@
-"""Block floorplans for millimetre-scale dies (G93): rectangles from published die layouts, one power density each.
-
-This is the way HotSpot's own ev6.flp was made (blocks read off a die photo). A floorplan YAML:
-
-    name: zen3_ccd
-    size_um: [w, h]
-    total_W: 85                    # optional: scale every block's density by one factor so the die sums to this
-    background_W_mm2: 0.05         # area no block covers (periphery, fill)
-    sources: {isscc22: "AMD, ISSCC 2022 2.7 ...", ...}
-    blocks:
-      - {name: core0, rect_um: [x, y, w, h], W_mm2: 2.0, kind: logic, source: isscc22, grade: assumption}
-
-`grade` says where each block's position and size come from: primary (the designer's own paper or slides),
-secondary (press or teardown reports), assumption (stated here, to sweep). Densities are per block and uniform:
-at G93's cells (0.25 to 0.5 mm) the 97 um texture of a routed tile averages out inside one cell, so only the block
-layout and its densities reach the solver. `density_from_maps` gives a routed tile's mean density, so a block can
-take its density from our own real-activity runs. `power_map` rasterises by exact area overlap, so totals are kept.
-"""
+"""Block floorplans for millimetre-scale dies (G93): rectangles from published die layouts, one power density each."""
 from dataclasses import dataclass, field
 
 import numpy as np
