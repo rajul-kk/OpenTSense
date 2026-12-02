@@ -173,6 +173,80 @@ whitening, gave 0.159 and 0.212 K and took 42 s.
   leads on S2. On buried power both learned maps are far ahead of `bayes_power` on g71 (0.07 against 0.38), which
   repeats G84's finding that the power prior does worse than the average there. The floor and the bar come next.
 
+## Floor (24 Nov; grouped 5-fold CV inside train, fold seeds 0-2, MLP seeds 0-2)
+
+`runs/floor-v1/summary.json` (script `dry/floor.py`). Each train case gets one out-of-fold prediction per fold seed.
+Score = mean over the 12 programs of the program median; floor = SD of a contrast over the reruns (3 fold seeds, × 3
+MLP seeds where an MLP is in the pair).
+
+| Out-of-fold, g71 `bot` / S2 `base` | peak K | `pow_rel` |
+|---|---|---|
+| `average` | 4.90 / 2.63 | 0.256 / 0.266 |
+| `field_model` | **0.178 / 0.143** | – |
+| `bayes_power` | 0.493 / 0.741 | 0.379 / 0.054 |
+| `bayes_lw` | 0.480 / 0.753 | 0.315 / 0.053 |
+| `bayes_ref` | 2.04 / 0.365 | 0.130 / **0.042** |
+| `ridge_map` | 0.184 / 0.171 | **0.122 / 0.041** |
+| `mlp` (mean of 3 seeds) | 0.475 / 0.464 | 0.187 / 0.081 |
+| `ridge_map_a10000` (control) | 3.75 / 2.10 | 0.256 / 0.219 |
+
+- **Best on train CV** (this run fixes the family's "best"):
+  - learned: `ridge_map` on both metrics;
+  - classical: `field_model` on peak, `bayes_ref` on power.
+- **Contrasts** (effect, floor SD, between-program SD), g71 / S2:
+  - `ridge_map − field_model`, peak: +0.006 / +0.028 K. The floor SD is 0.010 / 0.021 K. **Inside 3× floor on g71.**
+    No coincidence by the 0.01 K rule: the median per-case peak difference is 0.059 / 0.078 K.
+  - `ridge_map − bayes_ref`, power: −0.008 / −0.001. The floor SD is 0.0006 / 0.0005; the between-program SD is
+    0.014 / 0.007.
+  - `mlp − ridge_map`, peak: +0.29 / +0.29 K. The floor SD is 0.037 / 0.086 K. The MLP is worse beyond 3× floor on
+    both stacks.
+- **The MLP is unstable out of fold:**
+  - out of fold (192 training cases): 0.47 K;
+  - train → cal (240 cases): 0.14 K;
+  - between-program SD: 0.53-0.58 K.
+  The smoke's "MLP leads" was cal luck plus 25% more data.
+- **What binds:** the floor SDs are 5-30× smaller than the between-program SDs. 3× floor is a low bar, so the
+  group-bootstrap lower bound over 4 test groups decides every verdict.
+
+## Near-miss controls on cal (24 Nov)
+
+`dry/controls-v1.json` (script `dry/controls.py`). Fit on train, scored on cal's 4 groups. Control − reference, with the
+group-bootstrap 95% interval:
+
+| Control vs reference | g71 `bot` | S2 `base` |
+|---|---|---|
+| `ridge_map_a10000` vs `ridge_map`, peak K | +3.28 [+2.54, +3.77] | +0.84 [+0.22, +1.46] |
+| `bayes_ref` with the wrong die's prior vs `bayes_ref`, `pow_rel` | +0.059 [+0.036, +0.083] | +0.056 [+0.021, +0.086] |
+| the same, peak K | +0.058 [−0.000, +0.116] | +0.63 [+0.21, +0.92] |
+
+- Both controls are worse beyond 3× floor, with the lower bound above 0, on their primary metric on both stacks, so
+  the bar would refuse them.
+- The exception is the wrong-die prior's peak error on g71, which does not separate. There, `bayes_ref`'s
+  temperature is dominated by R's bin error (above), so peak error cannot tell its priors apart. Power is that
+  estimator's primary metric.
+
+## Proposed bars (for registration after `g109-amend`; decided under the owner's 23 Nov delegation)
+
+The sealed run is train → test on the amended sets.
+
+- **A contrast "holds"** when both are true:
+  - |effect| ≥ 3 × its floor SD above;
+  - the group-bootstrap 95% interval excludes 0.
+- **"Ties"** when the effect is within 3× floor.
+- **Otherwise inconclusive.** Holm p is reported, not gated.
+
+| # | Contrast (primary die) | Predicted from the dry |
+|---|---|---|
+| 1a | `ridge_map` vs `field_model`, peak, g71 and S2 | tie on both (S2 +0.028 K against 3× floor 0.062 K) |
+| 1b | `ridge_map` vs `bayes_ref`, `pow_rel`, g71 and S2 | tie |
+| 2 | `mlp` (3-seed mean) vs `ridge_map`, peak, g71 and S2 | MLP worse, holds |
+| 3a | S4 `mid`: `matern_l0.2`, `tikhonov_nominal`, `bayes_carried`, `bayes_lw_carried` each vs `nominal`, peak | each better, holds (pseudo-unseen: 4-16× lower) |
+| 3b | S4 `mid`: `bayes_carried` (S2 `base` prior) vs `matern_l0.2`, peak and `pow_rel` | tie on peak; Matérn better on power (S2 → g71 dry) |
+
+- **S4's estimators are training-free and deterministic,** so reruns have no spread and 3a/3b have no floor. Their
+  bar is the interval alone, over 20 programs.
+- A wrong prediction is reported as such. It is not a failure of the gate.
+
 ## What it does not claim
 
 It makes no claim that a placement gain is an estimator gain (Track P stays G80). Programs are G84's 20 Embench-style
