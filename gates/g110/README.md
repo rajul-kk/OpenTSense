@@ -88,10 +88,10 @@ Negative `diff` favours the first estimator (`A - B`). `holds`: $|\text{diff}| \
 
 ## Amendment, 24 Nov 2026 (devloop review, after the run)
 
-An independent review found two gaps in `run.py` that the run did not hit. The verdict is unchanged.
+One independent review (code-review, 24 Nov; the planned second review did not run) found two gaps in `run.py` that the run did not hit. The verdict is unchanged.
 
-- `run.py` pins and checks only the 8 primary/extension CaseSet SHAs, while registration §2 says every listed set is checked. Checked after the run: each of the 22 amendment-variant units in `runs/gated/units/*.json` has a `case_set.sha256` equal to its pin in `../g109/record/amend/variants.json` (22 of 22 match).
-- `complete` is hard-coded to `true` and non-finite values would be written as `null`. Checked after the run: every primary contrast `diff` in `result.json` is finite on both arms. The `null` entries are `pow_rel`/`total_rel` for estimators that do not predict power, plus `floor_sd` for the deterministic S4 contrasts (3a/3b), as registered.
-- The run was not resumed (single start, the 21.7 min pause was host sleep), so the resume path that could re-score the g71 test split did not run.
+- `run.py` pins and checks only the 8 primary/extension CaseSet SHAs, while registration §2 says every listed set is checked. Checked after the run: each of the 22 amendment-variant units in `runs/gated/units/*.json` has a `case_set.sha256` (computed by `CaseSet.sha256()` from the loaded arrays, `run.py:294`) equal to its pin in `../g109/record/amend/variants.json` (22 of 22 match).
+- `complete` is hard-coded to `true` and non-finite values would be written as `null`. Checked after the run: every primary contrast `diff` in `result.json` is finite on both arms. The `null` entries are `pow_rel`/`total_rel` of `field_model` only, which returns no power (`opentsense/bench/estimators.py`, `"P": None`), plus `floor_sd` for the deterministic S4 contrasts (3a/3b), as registered.
+- The run was not resumed: `runs/gated/run.log` has 27 unit lines, one per unit, and no cached-unit line. So the resume path that could re-score the g71 test split did not run.
 - Changes from the draft and where they are stated: the `p_asap7_ring` arm reuses the ideal-sensor floor SDs (`registration.md` §4, before the run); the sweep runs the 7 core estimators with `mlp` meaning the single seed-0 MLP (`registration.md` §3 lists `mlp`, not `mlp_3seed`; the seed is not spelled out there); the draft's wrong-die prior control is not among the 4 registered sanity controls (§5), so it was not run on test.
 - Claim fixes made in this amendment: unit count 26 → 27; the s4 `p_ihp_ring` range; the `3.93 K` value is a total σ, not an offset; the MLP explanation and the D7 statements are marked as untested.
