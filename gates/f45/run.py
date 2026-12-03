@@ -84,7 +84,8 @@ def main(out):
     for w, cs in cases.items():
         if cs.sha256() != PINNED[w]:
             raise RuntimeError(f"{w}: case set sha {cs.sha256()} != pinned {PINNED[w]}")
-        assert np.array_equal(cs.split, cases[NOMINAL].split) and np.array_equal(cs.group, cases[NOMINAL].group)
+        if not (np.array_equal(cs.split, cases[NOMINAL].split) and np.array_equal(cs.group, cases[NOMINAL].group)):
+            raise RuntimeError(f"{w}: split or groups differ from {NOMINAL}")
     grid = {w: cases[w] for w in worlds.GRID}
     tr, cal, te = (cases[NOMINAL].idx(s) for s in ("train", "cal", "test"))
     fit = {w: REGISTRY[NAME]().fit(cs, tr) for w, cs in grid.items()}
