@@ -1,0 +1,48 @@
+{
+ "time_utc": "2026-11-24T16:30:02+00:00",
+ "host": "Rajul",
+ "python": "3.10.0",
+ "repo": {
+  "commit": "9987e5c53ebe341dc2ae94af0df81d703ec71768",
+  "dirty": true
+ },
+ "image": null,
+ "orfs_image": null,
+ "tools": {
+  "iverilog": null,
+  "verilator": null,
+  "ngspice": null,
+  "3dice_commit": "cat: /opt/3d-ice/COMMIT: No such file or directory",
+  "superlu_mt_commit": "fatal: cannot change to '/opt/3d-ice/superlu_mt-4.0.0': No such file or directory",
+  "pact_commit": "cat: /opt/pact/COMMIT: No such file or directory",
+  "spice_models_checksum": "cat: /opt/spice/CHECKSUM: No such file or directory",
+  "ca_certificates": null
+ },
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "PyYAML": "6.0.3",
+  "pytest": "9.0.2"
+ },
+ "script": "gates/f44/dry_floor.py",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "estimators": [
+  "average",
+  "field_model",
+  "bayes_power",
+  "bayes_ref",
+  "ridge_map"
+ ],
+ "tiers": [
+  "r13",
+  "r1p2",
+  "r1p2_thin",
+  "r0p3",
+  "r0p3_thin"
+ ]
+}

@@ -155,6 +155,18 @@ line, not the log), `runs/cases/r13.tier.json`, `runs/floor-v1.log`.
      (−0.54) and `ridge_map` (−0.49) would miss ≤ −0.8. Should the DFS bar be on the top die, both dies, or
      reported only?
 
+## Owner decisions (24 Nov 2026, 15:25, "do recommended")
+
+1. Control 2 is gated on `ridge_map`'s buried peak error: `r13_nobur8` `> 0.30 K` while `r13` with buried sensors
+   `< 0.25 K`. The decision did not say which verdict a Control 2 failure gives; asked separately, the owner
+   chose INCONCLUSIVE (25 Nov, also for open3d G4b's `zlow`).
+2. The thin control gets a paired `thick − thin` floor and a second twin, `r0p3_thin` (t = 2 µm, R'' = 0.3; captured
+   36 s, parity 0.005 K, case `24d9bba2…`). The floors come from `floor-v2` (`dry_floor.py` `thin_pairs`).
+3. No noise-redraw floor. The group-bootstrap 95% CI is binding; the fold-only floor is disclosed.
+4. DFS is reported only.
+
+The bars as registered are in [registration.md](registration.md).
+
 ## Lints checked
 
 - **A2:** `r13` must reproduce G109's gated g71 sha (`runs/cases/r13.tier.json`). Every other tier's split,

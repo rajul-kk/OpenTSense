@@ -94,6 +94,16 @@ def rank_trends(xs, ys):
     return {k: float(spearmanr(xs[k], y)[0]) for k, y in ys.items() if np.ptp(y) > 0 and np.ptp(xs[k]) > 0}
 
 
+def paired(ua, ub, n, k, i, groups):
+    """a - b by fold seed (seed -> unit dicts): diff of seed-averaged group medians, its SD across seeds (the
+    floor), the between-program SD and the group-bootstrap 95% CI."""
+    per_seed = [group_vec(ua[sd], n, k, i, groups).mean() - group_vec(ub[sd], n, k, i, groups).mean() for sd in SEEDS]
+    gd = np.mean([group_vec(ua[sd], n, k, i, groups) for sd in SEEDS], 0) - \
+        np.mean([group_vec(ub[sd], n, k, i, groups) for sd in SEEDS], 0)
+    return {"diff": float(gd.mean()), "floor_sd": float(np.std(per_seed, ddof=1)),
+            "between_program_sd": float(gd.std(ddof=1)), "ci95": boot_ci(gd)}
+
+
 def main(out, tiers):
     os.makedirs(out, exist_ok=True)
     tiers = [BASE] + [t for t in tiers if t != BASE]
@@ -116,14 +126,13 @@ def main(out, tiers):
                     gt = np.mean([group_vec(units[t][sd], n, k, i, groups) for sd in SEEDS], 0)
                     row["score"][f"{n}/{d}/{k}"] = float(gt.mean())
                     if t != BASE:
-                        per_seed = [group_vec(units[t][sd], n, k, i, groups).mean()
-                                    - group_vec(units[BASE][sd], n, k, i, groups).mean() for sd in SEEDS]
-                        gd = gt - np.mean([group_vec(units[BASE][sd], n, k, i, groups) for sd in SEEDS], 0)
-                        row["vs_base"][f"{n}/{d}/{k}"] = {"diff": float(gd.mean()),
-                                                           "floor_sd": float(np.std(per_seed, ddof=1)),
-                                                           "between_program_sd": float(gd.std(ddof=1)),
-                                                           "ci95": boot_ci(gd)}
+                        row["vs_base"][f"{n}/{d}/{k}"] = paired(units[t], units[BASE], n, k, i, groups)
         summary["tiers"][t] = row
+    # owner decision 2 (24 Nov): each thick tier with a thin twin gets its own paired thick - thin floor
+    summary["thin_pairs"] = {
+        f"{t}-{t}_thin": {f"{n}/{d}/pow_rel": paired(units[t], units[f"{t}_thin"], n, "pow_rel", i, groups)
+                          for i, d in enumerate(dies) for n in NAMES if n != "field_model"}
+        for t in cases if f"{t}_thin" in cases}
     thick = [t for t in tiers if TIERS[t][1] == TIERS[BASE][1]]
     r = [TIERS[t][0] for t in thick]
     if len(thick) < 3:   # too few tiers for a rank trend
