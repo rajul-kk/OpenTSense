@@ -1,0 +1,11 @@
+r13_test: 44 s
+r10_test: 45 s
+r5_test: 45 s
+r2p5_test: 46 s
+r1p2_test: 49 s
+r0p3_test: 47 s
+r1p2_thin_test: 46 s
+r0p3_thin_test: 45 s
+r13_nobur8_test: 45 s
+verdict PASS -> gates\f44\runs\gated\result.json
+rc=0
