@@ -126,9 +126,12 @@ line, not the log), `runs/cases/r13.tier.json`, `runs/floor-v1.log`.
 
   Without buried sensors, a thinner bond helps the buried peak of the field estimators, as the expectation stated
   before the run. At `r13` their error is about 3 × the with-sensor value (0.543 vs 0.184 K for `ridge_map`). By
-  `r0p3` the gap is 0.035 K. The design says this control "must miss the peak bar", but the proposed bars set no
-  peak bar, so the pass/fail form of Control 2 is open for the owner (see below). This uses one fold seed and has
-  no floor of its own.
+  `r0p3` the gap is 0.035 K. That gap is not a paired contrast: the with-sensor column is a 3-seed mean on the
+  original case set, while `nobur8` is fold seed 0 on a variant with its own noise seed. The design says this
+  control "must miss the peak bar", but the proposed bars set no peak bar, so the pass/fail form of Control 2 is
+  open for the owner (see below). This control uses one fold seed and has no floor of its own.
+  `bayes_power` at `r13` without buried sensors (6.95 K) is worse than `average` (4.90 K). The cause is
+  unverified and not diagnosed.
 
 ## Proposed bars (owner to fix)
 
@@ -147,17 +150,31 @@ line, not the log), `runs/cases/r13.tier.json`, `runs/floor-v1.log`.
      with-sensor layout meets. The dry run gives `ridge_map` 0.543 K without buried sensors vs 0.184 K with them.
   2. A paired `r1p2 − r1p2_thin` floor, and a thin twin at `r0p3`, if the thin control is to be gated.
   3. Whether to add the noise-redraw floor, since the fold floor is near zero (L96).
+  4. The buried DFS bar cannot fail on its own. Buried DFS and buried `pow_rel` are both monotone in R'', so
+     ρ = −1.0 follows from the primary trend. The top die is the only independent test, and there `bayes_ref`
+     (−0.54) and `ridge_map` (−0.49) would miss ≤ −0.8. Should the DFS bar be on the top die, both dies, or
+     reported only?
 
 ## Lints checked
 
 - **A2:** `r13` must reproduce G109's gated g71 sha (`runs/cases/r13.tier.json`). Every other tier's split,
   sensors, train groups and train `P` must equal `r13`'s before scoring, and each case json names its tier operator
   (`build.record_tier_inputs`).
-- **A4:** tiers share cases, sites and noise draws, so every contrast is like with like. Only the operator changes,
-  and the thin control isolates bond thickness.
+- **A4:** tiers share cases and sites (checked: `dry_floor.load_paired`, also used by `dry_nobur.py`), and the noise
+  draw by construction (`build.py` reuses G84's seeds; not checked by the scorer). Every contrast is like with like:
+  only the operator changes, and the thin control isolates bond thickness.
 - **A9:** one tier table (`capture_bond.TIERS`); `build.py` imports it.
 - **A10:** cost is measured on `r13` before the other tiers.
-- **A14:** outputs go under `runs/` per tier, and reruns get new names.
+- **A14:** outputs go under `runs/` per tier, and reruns get new names. One exception: `floor-v1/summary.json` was
+  regenerated in place twice from the same 21 units (summary-code fixes). The first code's output is kept as
+  `runs/floor-v1/summary.v0.json`, and the intermediate `b12eb283…` is gone. Against v0, the scores agree to a
+  relative 4e-16, `diff` to 2e-13, and `floor_sd` is identical. `between_program_sd` differs (up to 0.80 relative)
+  because v0 used an earlier definition; the current one is the SD over programs of the seed-averaged per-group
+  difference.
+- **A17 (24 Nov fix):** new CV units store the case sha that made them, and reuse refuses a missing or different
+  pin (`dry_floor.cv_unit`). The v1 units predate the pin, so the current code refuses `runs/floor-v1` and
+  `runs/nobur-v1`. A check on pinned scratch copies gave `summary.json` byte-identical (`634d5496…`) and
+  `nobur.json` tiers equal.
 - **A15:** `r13` must reproduce G109's sha.
 - **A16/A17:** one unit per tier, skipped if `meta.json` exists, with the end marker written last.
 - **A21:** PACT is the only solver here. Cross-solver checks are G87's.
