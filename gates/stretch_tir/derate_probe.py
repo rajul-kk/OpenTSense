@@ -8,10 +8,10 @@ fourth stage (X3, n3 to n4; the three stages before it set its input slew). The 
 derating; the 25 C delay is printed so it can be checked against the Liberty table at the same slew and load.
 
 With --vdd (open3d G4c), the same chains run at each listed supply (input swing and measurement threshold follow the
-supply) and the output is a (T, V) grid whose ratios are normalised to 25 C at the nominal 0.7 V. Without --vdd the
-output is goal 14's, byte for byte.
+supply) and the output is a (T, V) grid whose ratios are normalised to 25 C at the nominal 0.7 V. --temps (grid
+only) replaces TEMPS_C and must include 25 C. Without --vdd the output is goal 14's, byte for byte.
 
-Usage (in the image): python gates/stretch_tir/derate_probe.py <out.json> [--vdd 0.63 0.665 0.7]
+Usage (in the image): python gates/stretch_tir/derate_probe.py <out.json> [--vdd 0.63 0.665 0.7 [--temps 0 25 150]]
 """
 import argparse
 import json
@@ -19,7 +19,8 @@ import re
 import sys
 
 sys.path.insert(0, ".")
-from opentsense.power.leaklib import ngspice  # noqa: E402  (loads the BSIM-CMG OSDI model; one thread per run)
+# ngspice loads the BSIM-CMG OSDI model; one thread per run
+from opentsense.power.leaklib import ngspice
 
 TEMPS_C = (0, 25, 50, 75, 100, 125)
 VDD = 0.7
@@ -44,7 +45,7 @@ def deck(cell, pins, temp, vdd=VDD):
 
 def run(cell, pins, temp, vdd=VDD):
     out = ngspice("probe", deck(cell, pins, temp, vdd), ("bsimcmg",))
-    v = {k: float(x) for k, x in re.findall(r"^(tr|tf)\s*=\s*([-+0-9.eE]+)", out, re.M)}
+    v = {k: float(x) for k, x in re.findall(r"^(tr|tf)\s*=\s*([-+0-9.eE]+)", out, re.MULTILINE)}
     if set(v) != {"tr", "tf"}:
         raise RuntimeError(f"{cell} at {temp} C, {vdd} V: no measurement\n{out[-1500:]}")
     return v
@@ -57,7 +58,8 @@ def main(out):
         d25 = (rows[25]["tr"] + rows[25]["tf"]) / 2
         res[name] = {str(t): {"rise_ps": r["tr"] * 1e12, "fall_ps": r["tf"] * 1e12,
                               "ratio": (r["tr"] + r["tf"]) / 2 / d25} for t, r in rows.items()}
-    json.dump({"vdd": VDD, "corner": "TT", "cells": res}, open(out, "w"), indent=1)
+    with open(out, "w") as f:  # no encoding argument: goal 14's bytes (ASCII) stay as they were
+        json.dump({"vdd": VDD, "corner": "TT", "cells": res}, f, indent=1)
     for name, rows in res.items():
         print(name, " ".join(f"{t}C:{r['ratio']:.3f}" for t, r in rows.items()),
               f"(25 C rise {rows['25']['rise_ps']:.2f} ps, fall {rows['25']['fall_ps']:.2f} ps)")
@@ -69,17 +71,17 @@ def grid_ratios(rows, vdds, temps=TEMPS_C, vnom=VDD):
     return {v: {t: (rows[(v, t)]["tr"] + rows[(v, t)]["tf"]) / 2 / d_nom for t in temps} for v in vdds}
 
 
-def main_grid(out, vdds):
-    if VDD not in vdds:
-        raise ValueError(f"--vdd must include the nominal {VDD} V (the normalisation point)")
+def main_grid(out, vdds, temps=TEMPS_C):
+    if VDD not in vdds or 25 not in temps:
+        raise ValueError(f"--vdd must include the nominal {VDD} V and --temps 25 C (the normalisation point)")
     res = {}
     for name, (cell, pins) in CELLS.items():
-        rows = {(v, t): run(cell, pins, t, v) for v in vdds for t in TEMPS_C}
-        ratios = grid_ratios(rows, vdds)
+        rows = {(v, t): run(cell, pins, t, v) for v in vdds for t in temps}
+        ratios = grid_ratios(rows, vdds, temps)
         res[name] = {str(v): {str(t): {"rise_ps": rows[(v, t)]["tr"] * 1e12, "fall_ps": rows[(v, t)]["tf"] * 1e12,
-                                       "ratio": ratios[v][t]} for t in TEMPS_C} for v in vdds}
+                                       "ratio": ratios[v][t]} for t in temps} for v in vdds}
     with open(out, "w", encoding="utf-8") as f:
-        json.dump({"vdd_nominal": VDD, "vdds": list(vdds), "temps_c": list(TEMPS_C), "corner": "TT",
+        json.dump({"vdd_nominal": VDD, "vdds": list(vdds), "temps_c": list(temps), "corner": "TT",
                    "normalised_to": f"25 C, {VDD} V", "cells": res}, f, indent=1)
     for name, by_v in res.items():
         for v, rows in by_v.items():
@@ -90,8 +92,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--vdd", type=float, nargs="+", help="supplies for a (T, V) grid; omit for goal 14's output")
+    ap.add_argument("--temps", type=int, nargs="+", help="grid temperatures in C (default TEMPS_C); needs --vdd")
     args = ap.parse_args()
+    if args.temps and not args.vdd:
+        ap.error("--temps needs --vdd")
     if args.vdd:
-        main_grid(args.out, tuple(sorted(set(args.vdd))))
+        main_grid(args.out, tuple(sorted(set(args.vdd))), tuple(sorted(set(args.temps or TEMPS_C))))
     else:
         main(args.out)
