@@ -55,3 +55,27 @@ def test_rank_trends_leaves_out_constant_series():
         out = rank_trends({"up": [1, 2, 3], "flat": [1, 2, 3], "flat_x": [1, 1, 1], "tied": [1, 2, 3]},
                           {"up": [0.1, 0.2, 0.3], "flat": [0.5, 0.5, 0.5], "flat_x": [0.1, 0.2, 0.3], "tied": [1, 1, 2]})
     assert out.keys() == {"up", "tied"} and out["up"] == 1.0 and 0 < out["tied"] < 1
+
+
+def test_cv_unit_refuses_unpinned_or_stale_cache(tmp_path, monkeypatch):
+    import pytest
+
+    import gates.f44.dry_floor as df
+    monkeypatch.setattr(df, "oof", lambda cs, names, seed: ({n: {k: np.zeros(3) for k in df.FIELDS}
+                                                            for n in names}, None))
+
+    class Cases:
+        def __init__(self, sha):
+            self.sha = sha
+
+        def sha256(self):
+            return self.sha
+
+    f = tmp_path / "u.npz"
+    df.cv_unit(Cases("a"), f, 0)                        # computes and pins
+    assert set(df.cv_unit(Cases("a"), f, 0)) == set(df.NAMES)   # reuses
+    with pytest.raises(ValueError, match="not pinned"):
+        df.cv_unit(Cases("b"), f, 0)                    # cases changed since
+    np.savez(tmp_path / "legacy.npz", x=np.zeros(1))
+    with pytest.raises(ValueError, match="not pinned"):
+        df.cv_unit(Cases("a"), tmp_path / "legacy.npz", 0)   # unit written before the pin

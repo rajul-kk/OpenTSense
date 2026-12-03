@@ -44,20 +44,36 @@ def dfs_per_die(cs):
     return {d: float(np.trace(KH[i * nb:(i + 1) * nb, i * nb:(i + 1) * nb])) for i, d in enumerate(cs.dies)}
 
 
-def tier_units(cs, tier, out):
-    units = {}
-    for seed in SEEDS:
-        f = Path(out) / f"{tier}_seed{seed}.npz"
-        if not f.exists():
-            t0 = time.perf_counter()
-            per, _ = oof(cs, NAMES, seed)
-            tmp = f.with_suffix(".tmp.npz")
-            np.savez_compressed(tmp, **{f"{n}/{k}": v for n, m in per.items() for k, v in m.items()})
-            os.replace(tmp, f)
-            print(f"{tier} seed {seed}: {time.perf_counter() - t0:.0f} s", flush=True)
-        with np.load(f) as z:
-            units[seed] = {n: {k: z[f"{n}/{k}"] for k in FIELDS} for n in NAMES}
-    return units
+def cv_unit(cs, f, seed):
+    """Out-of-fold scores of `cs` at fold `seed`, cached in `f` with the case sha that made them (A17)."""
+    sha = cs.sha256()
+    if not f.exists():
+        t0 = time.perf_counter()
+        per, _ = oof(cs, NAMES, seed)
+        tmp = f.with_suffix(".tmp.npz")
+        np.savez_compressed(tmp, case_sha256=sha, **{f"{n}/{k}": v for n, m in per.items() for k, v in m.items()})
+        os.replace(tmp, f)
+        print(f"{f.stem}: {time.perf_counter() - t0:.0f} s", flush=True)
+    with np.load(f) as z:
+        if "case_sha256" not in z or str(z["case_sha256"]) != sha:
+            raise ValueError(f"{f}: cached unit is not pinned to case set {sha[:12]}; use a new OUT_DIR")
+        return {n: {k: z[f"{n}/{k}"] for k in FIELDS} for n in NAMES}
+
+
+def load_paired(tiers):
+    """Case sets per tier, after checking the base reproduces G109's g71 set and every tier shares its train rows,
+    groups, sites and power (A2/A4): only the operator may differ."""
+    with open(HERE / "runs" / "cases" / f"{BASE}.tier.json", encoding="utf-8") as fh:
+        if not json.load(fh).get("reproduces_g109_g71"):
+            raise ValueError(f"{BASE} does not reproduce G109's gated g71 case set")
+    cases = {t: CaseSet.load(HERE / "runs" / "cases" / f"{t}.npz") for t in tiers}
+    b = cases[BASE]
+    tr = b.idx("train")
+    for t, cs in cases.items():
+        if not (np.array_equal(cs.split, b.split) and np.array_equal(cs.group[tr], b.group[tr])
+                and np.array_equal(cs.sensors, b.sensors) and np.array_equal(cs.P[tr], b.P[tr])):
+            raise ValueError(f"{t}: train cases differ from {BASE} beyond the operator")
+    return cases
 
 
 def group_vec(u, n, k, i, groups):
@@ -81,18 +97,9 @@ def rank_trends(xs, ys):
 def main(out, tiers):
     os.makedirs(out, exist_ok=True)
     tiers = [BASE] + [t for t in tiers if t != BASE]
-    with open(HERE / "runs" / "cases" / f"{BASE}.tier.json", encoding="utf-8") as fh:
-        if not json.load(fh).get("reproduces_g109_g71"):
-            raise ValueError(f"{BASE} does not reproduce G109's gated g71 case set")
-    cases = {t: CaseSet.load(HERE / "runs" / "cases" / f"{t}.npz") for t in tiers}
-    tr = cases[BASE].idx("train")
-    groups = cases[BASE].group[tr]
-    for t, cs in cases.items():   # A2/A4, train rows only: tiers share cases, groups and sites with the base
-        b = cases[BASE]
-        if not (np.array_equal(cs.split, b.split) and np.array_equal(cs.group[tr], groups)
-                and np.array_equal(cs.sensors, b.sensors) and np.array_equal(cs.P[tr], b.P[tr])):
-            raise ValueError(f"{t}: train cases differ from {BASE} beyond the operator")
-    units = {t: tier_units(cs, t, out) for t, cs in cases.items()}
+    cases = load_paired(tiers)
+    groups = cases[BASE].group[cases[BASE].idx("train")]
+    units = {t: {sd: cv_unit(cs, Path(out) / f"{t}_seed{sd}.npz", sd) for sd in SEEDS} for t, cs in cases.items()}
     dies = list(cases[BASE].dies)
     summary = {"base": BASE, "groups": len(np.unique(groups)),
                "floor_note": "floor_sd = SD over 3 fold seeds of the paired tier - base contrast (fold assignment "
