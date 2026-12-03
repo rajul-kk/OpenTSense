@@ -1,0 +1,172 @@
+{
+ "sha256": "8b56dd8b3266063efa86f5421bb024506edd888649410e7809e9edd3d89b9d39",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "g71",
+  "op_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "4710aed0c040a3b974efa2eabe3952ad6dbe178f656a061dd91e2dfe467de988",
+  "gates/f45/cross_solver.py": "4e51905944b78f7dbe807a4e895d9108fca8755dbc9ba93770b325c0a2d39679"
+ },
+ "plumbing_max_dT_K": {
+  "top": 0.004996597333082775,
+  "bot": 0.004998536709450718
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   41.06944806296218,
+   68.32352022055328
+  ],
+  "bot": [
+   25.778243717601725,
+   60.6638423457158
+  ]
+ },
+ "world": {
+  "name": "ice_r13_h1",
+  "truth": "3D-ICE steady (basis of actual case maps), G71 stack as built",
+  "R": "PACT (G71 operator)",
+  "basis": [
+   {
+    "die": "top",
+    "rank": 4,
+    "basis_cases": [
+     180,
+     286,
+     344,
+     365
+    ],
+    "power_rel_residual": 5.325912376956804e-15
+   },
+   {
+    "die": "bot",
+    "rank": 17,
+    "basis_cases": [
+     55,
+     63,
+     81,
+     85,
+     92,
+     100,
+     101,
+     120,
+     134,
+     175,
+     208,
+     221,
+     300,
+     336,
+     367,
+     379,
+     392
+    ],
+    "power_rel_residual": 8.867831617626718e-15
+   }
+  ],
+  "check": {
+   "pact_basis_vs_direct_max_K": 8.384404281969182e-13,
+   "ice_basis_vs_direct_max_K": {
+    "0": 0.002004798276452391,
+    "157": 0.0015374635460538855,
+    "311": 0.0019543738055318727
+   },
+   "ice_tmap_bound_K": {
+    "0": 0.0031823239734876793,
+    "157": 0.002619424452779191,
+    "311": 0.002706365603316187
+   },
+   "ice_vs_pact_max_K": 0.4626900867876742
+  },
+  "wall_s": 685.6
+ }
+}
