@@ -1,0 +1,17 @@
+r13_seed0: 242 s
+r13_seed1: 246 s
+r13_seed2: 254 s
+r1p2_seed0: 230 s
+r1p2_seed1: 246 s
+r1p2_seed2: 239 s
+r1p2_thin_seed0: 260 s
+r1p2_thin_seed1: 260 s
+r1p2_thin_seed2: 261 s
+r0p3_seed0: 250 s
+r0p3_seed1: 204 s
+r0p3_seed2: 223 s
+r0p3_thin_seed0: 222 s
+r0p3_thin_seed1: 230 s
+r0p3_thin_seed2: 225 s
+wrote gates\f44\runs\floor-v2\summary.json
+rc=0
