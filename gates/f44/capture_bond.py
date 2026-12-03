@@ -29,9 +29,10 @@ from opentsense.stack import model
 from opentsense.thermal import run
 
 BOND_UM = 20.0
-# tier -> (R'' in mm^2 K/W, bond thickness um). r13 is G71 as built (20 um at k 1.5).
+# tier -> (R'' in mm^2 K/W, bond thickness um). r13 is G71 as built (20 um at k 1.5). r0p3_thin added 24 Nov
+# (owner decision 2: thin twin at the steepest tier).
 TIERS = {"r13": (BOND_UM / 1.5, BOND_UM), "r10": (10.0, BOND_UM), "r5": (5.0, BOND_UM), "r2p5": (2.5, BOND_UM),
-         "r1p2": (1.2, BOND_UM), "r0p3": (0.3, BOND_UM), "r1p2_thin": (1.2, 2.0)}
+         "r1p2": (1.2, BOND_UM), "r0p3": (0.3, BOND_UM), "r1p2_thin": (1.2, 2.0), "r0p3_thin": (0.3, 2.0)}
 STACK_YAML = os.path.join(ROOT, "configs", "stacks", "g71_3d.yaml")
 MAPS = os.path.join(ROOT, "gates", "g71", "inputs", "maps.npz")
 
