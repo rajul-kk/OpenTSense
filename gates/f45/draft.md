@@ -150,7 +150,7 @@ cal), `blend_tr` to its train means. Mean over fold seeds (SD):
 - At nominal the blend is the nominal arm, so the cross-solver world (nominal stack) is predicted a null contrast.
 - Cost: about 10 min (3 seeds × 5 folds × 18 `ridge_map` fits), medium slot.
 
-## Design (provisional; owner questions below)
+## Design (superseded by registration.md and decisions row 21: the nearest pick and the reflected control below were replaced by the blend and the anti control)
 
 - **Worlds:**
   - Calibration grid: the bond tiers above × HTC {0.7, 1, 1.4} × nominal (Q2). That is new PACT captures (heavy,
