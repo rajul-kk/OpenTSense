@@ -45,6 +45,7 @@ def result(log):
 
 
 progs = sorted(f[:-4] for f in os.listdir(os.path.join(RUN, "windows")) if f.endswith(".txt"))
+progs = [p for p in progs if re.search(os.environ.get("G81B_ONLY", "."), p)]  # same filter as run.sh
 idle_expected = re.search(r"idle npass=\d+ expected=(\w+)", open(os.path.join(RUN, "sw", "build.log")).read()).group(1)
 out, ok_a, ok_b, ok_c = {"programs": {}}, True, True, True
 for p in progs:
@@ -107,6 +108,8 @@ out["reported"] = dict(
     g30_spread=G30_SPREAD)
 out["reported"]["prediction_wider_than_g30"] = bool(out["reported"]["suite_spread_program_means"] and out["reported"]["suite_spread_program_means"] > G30_SPREAD)
 out.update(a=bool(ok_a), b=bool(ok_b), c=bool(ok_c), verdict="PASS" if ok_a and ok_b and ok_c else "FAIL")
+if os.environ.get("G81B_ONLY", ".") != ".":     # program subset (probe run): no verdict
+    out["verdict"] = "PARTIAL"
 json.dump(out, open(os.path.join(RUN, "result.json"), "w"), indent=1, default=float)
 manifest.write(os.path.join(RUN, "manifest.json"), {"gate": "G81b"})
 print("reported", json.dumps(out["reported"], default=float))

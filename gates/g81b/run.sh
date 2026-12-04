@@ -10,7 +10,8 @@ ID=$1; R=gates/g81b/runs/$ID; mkdir -p $R
 set -a; . docker/versions.env; set +a
 # G109 overrides (defaults = the gated G81b run): G81B_SRC (sim inputs), G81B_LAYOUT (routed layout), G81B_ONLY (program regex)
 SRC=${G81B_SRC:-gates/g72/runs/main}; ONLY=${G81B_ONLY:-.}
-REPO=$(pwd -W 2>/dev/null || pwd); B=$(cd ${G81B_LAYOUT:-../../_build/asap7/asap7-ibex} && pwd -W 2>/dev/null || pwd)
+REPO=$(pwd -W 2>/dev/null || pwd); B=$(cd ${G81B_LAYOUT:-../../_build/asap7/asap7-ibex} && (pwd -W 2>/dev/null || pwd)) \
+  || { echo "no layout dir ${G81B_LAYOUT:-../../_build/asap7/asap7-ibex}"; exit 1; }
 dk() { MSYS_NO_PATHCONV=1 docker run --rm -v "$REPO:/work" -w /work "$@"; }
 S=/work/$R/sim/obj/simv; MAX=6000000
 t0=$(date +%s)
@@ -40,7 +41,7 @@ for d in $(ls $R/windows/*.txt | xargs -n1 basename | sed 's/\.txt$//' | grep -E
   echo "$d power: $(ls $R/$d/power | wc -l) windows; $(grep -h -m1 Annotated $R/$d/power/*.txt | sort | uniq -c | tr '\n' ' ')"
 done | tee $R/power.log
 t4=$(date +%s)
-dk -e G81B_SRC=$SRC -e OPENTSENSE_IMAGE="$(docker image inspect opentsense:g93a --format '{{.Id}}')" -e CC_IMAGE="$(docker image inspect opentsense:g81b-cc --format '{{.Id}}')" \
+dk -e G81B_SRC=$SRC -e G81B_ONLY="$ONLY" -e OPENTSENSE_IMAGE="$(docker image inspect opentsense:g93a --format '{{.Id}}')" -e CC_IMAGE="$(docker image inspect opentsense:g81b-cc --format '{{.Id}}')" \
   -e ORFS_IMAGE="$ORFS_IMAGE" opentsense:g93a python gates/g81b/evaluate.py $R 2>&1 | tee $R/evaluate.log
 RC=${PIPESTATUS[0]}
 echo "{\"build_s\": $((t1-t0)), \"idle_pass1_s\": $((t2-t1)), \"sims_s\": $((t3-t2)), \"power_s\": $((t4-t3)), \"total_s\": $(( $(date +%s)-t0 ))}" | tee $R/timing.json
