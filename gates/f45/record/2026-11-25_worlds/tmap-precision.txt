@@ -1,0 +1,2 @@
+# first data row of a 3D-ICE Tmap (gates/f45/runs/tmap-probe.log): values printed to 3 decimals
+320.574  320.582  320.597  320.620  320.650  320.688  320.732  320.783  320.841  320.904  320.973  321.047  321.125  321

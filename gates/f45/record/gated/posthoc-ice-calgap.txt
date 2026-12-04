@@ -1,0 +1,3 @@
+# post-hoc (after the sealed run), cal split only: L2 norm over 16 sensors of the cal-mean reading difference
+ice - r13 cal mean gap K 0.124 max sensor 0.0952 mean shift -0.0081
+r10 - r13 1.845 r13_h0.7 - r13 29.518

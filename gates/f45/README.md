@@ -66,17 +66,24 @@ Peak contrast (reported only, calibrated − uncalibrated, floor 0.0953 K):
 
 - **Calibrating from cal readings alone works on the parametric worlds.** The HTC estimate is within 0.4% on all
   three. The bond estimate is within 6% on `x7` and `x3.5` (6.61 vs 7, 3.31 vs 3.5), but 62% high on `x0.6`
-  (0.97 vs 0.6), where the low tiers sit close together in readings. Calibration still cuts `pow_rel` by 31–47%
-  against re-centring (0.090 vs 0.131, 0.098 vs 0.185, 0.130 vs 0.216).
-- **The continuous blend, not a grid pick, is what holds.** The nearest grid world by train-mean readings was nominal
-  for `x7_h0.85` and `r10_h1.4` for `x3.5_h1.2`, neither close to the truth. This is what dry v5 predicted for the
-  nearest-pick arm (draft §v5).
+  (0.97 vs 0.6). The low-bond end was the least identifiable in the dry too: v6a recovered `r1p2` (R'' 1.2) as 1.20–1.60 from cal means and 1.51–1.63 from train means
+  (`dry/means-v6a.json`). Calibration still cuts `pow_rel` by 31–47% against re-centring (0.090 vs 0.131, 0.098 vs
+  0.185, 0.130 vs 0.216).
+- **Why a continuous blend rather than a grid pick (dry evidence; the sealed run scored no nearest-pick arm).** In dry
+  v5 and v6b the nearest-pick arm fell short of 3× floor on interior worlds or lost to re-centring (draft §v5, §v6b).
+  In the sealed run the `nearest` field shows the same pattern: the nearest grid world by train-mean readings was
+  nominal for `x7_h0.85` and `r10_h1.4` for `x3.5_h1.2`, neither close to the truth. That pick matches cal against
+  train means, so its error mixes the discrete pick with the 1.22 K workload gap (dry v6a); which one dominates is
+  untested.
 - **Re-centring fixes power but not the field.** On every parametric world the re-centred peak error (1.6–6.1 K) is
   worse than doing nothing (0.23–0.54 K). Calibrated peak error is 0.11–0.15 K.
 - **The 3D-ICE world is invisible to this calibration.** theta-hat lands on nominal (weight 0.99 on `r13_h1`), so the
-  calibrated arm equals re-centring there (+0.0001). Uncalibrated is the best arm on power there (0.078 against 0.083).
-  The solver difference (up to 0.46 K in T, `record/2026-11-25_worlds/ice_r13_h1.json`) is not a bond/HTC shift, so a
-  bond × HTC grid cannot express it. This is the expected null (registration §5), not evidence that the solvers agree.
+  calibrated arm equals re-centring on power there (+0.0001; on peak it matches uncalibrated, 0.139 vs 0.137 K). Uncalibrated is the best arm on power there (0.078 against 0.083).
+  Post hoc, on the cal split only (`record/gated/posthoc-ice-calgap.txt`): the 3D-ICE world's cal-mean readings differ
+  from r13's by 0.124 K (L2 over 16 sensors), against 1.845 K for the smallest bond step (r10 vs r13, same file). So the cal
+  readings carry too little of the solver difference (up to 0.46 K in T, `ice_vs_pact_max_K` in
+  `record/2026-11-25_worlds/ice_r13_h1.json`) for this calibration to resolve. Nominal is also the top bond tier, the
+  edge of the search box. This is the expected null (registration §5), not evidence that the solvers agree.
 
 ## 5. Limits
 
@@ -93,7 +100,7 @@ Peak contrast (reported only, calibrated − uncalibrated, floor 0.0953 K):
 
 The dry history is in [draft.md](draft.md):
 - v1–v3: tier probe;
-- v4: leave-one-world-out;
-- v5: out of fold, which showed that the nearest pick and the reflected control fail;
+- v4: leave-one-world-out, which showed the reflected control degenerate (equal to re-centring on 5 of 17 worlds);
+- v5: out of fold, which showed that the nearest pick falls short on interior worlds;
 - v6a: means only;
 - v6b: the blend, plus the dev worlds.
