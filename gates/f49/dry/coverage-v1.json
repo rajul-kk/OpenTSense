@@ -1,0 +1,178 @@
+{
+ "aha-mont64": {
+  "split": "train",
+  "f_windows": 981,
+  "tt_rows": 981,
+  "aligned": true,
+  "txn": 34,
+  "dyn_share": 0.0023271069273026086,
+  "cv_total": 0.24494998267188023,
+  "cv_dyn": 16.876598283718025,
+  "mean_J_per_window": 4.2666136257620634e-08
+ },
+ "crc32": {
+  "split": "train",
+  "f_windows": 984,
+  "tt_rows": 984,
+  "aligned": true,
+  "txn": 25,
+  "dyn_share": 0.001689716273065199,
+  "cv_total": 0.2460116498056728,
+  "cv_dyn": 27.792789044602664,
+  "mean_J_per_window": 4.260227200497255e-08
+ },
+ "edn": {
+  "split": "train",
+  "f_windows": 1041,
+  "tt_rows": 1041,
+  "aligned": true,
+  "txn": 102,
+  "dyn_share": 0.006498676851773755,
+  "cv_total": 0.2523677158499821,
+  "cv_dyn": 12.037933510738922,
+  "mean_J_per_window": 4.287147684480975e-08
+ },
+ "huffbench": {
+  "split": "train",
+  "f_windows": 829,
+  "tt_rows": 829,
+  "aligned": true,
+  "txn": 1477,
+  "dyn_share": 0.09639698308248712,
+  "cv_total": 0.3612445179633951,
+  "cv_dyn": 2.882609779833295,
+  "mean_J_per_window": 4.8344647474510217e-08
+ },
+ "idle": {
+  "split": "train",
+  "f_windows": 371,
+  "tt_rows": 371,
+  "aligned": true,
+  "txn": 13,
+  "dyn_share": 0.002420468868383762,
+  "cv_total": 0.24451244759237595,
+  "cv_dyn": 14.527061266058434,
+  "mean_J_per_window": 4.268294558405196e-08
+ },
+ "nettle-aes": {
+  "split": "train",
+  "f_windows": 970,
+  "tt_rows": 970,
+  "aligned": true,
+  "txn": 15005,
+  "dyn_share": 0.4876852987524224,
+  "cv_total": 0.2815889751354291,
+  "cv_dyn": 0.5474747249076114,
+  "mean_J_per_window": 9.065711797606459e-08
+ },
+ "nettle-sha256": {
+  "split": "train",
+  "f_windows": 987,
+  "tt_rows": 987,
+  "aligned": true,
+  "txn": 14693,
+  "dyn_share": 0.47721057272531386,
+  "cv_total": 0.42419041592611556,
+  "cv_dyn": 0.8597067931420446,
+  "mean_J_per_window": 8.797449883639372e-08
+ },
+ "picojpeg": {
+  "split": "train",
+  "f_windows": 987,
+  "tt_rows": 987,
+  "aligned": true,
+  "txn": 1357,
+  "dyn_share": 0.08644485687377819,
+  "cv_total": 0.24960371236129725,
+  "cv_dyn": 1.508979005754003,
+  "mean_J_per_window": 4.9585025215436724e-08
+ },
+ "sglib-combined": {
+  "split": "train",
+  "f_windows": 1101,
+  "tt_rows": 1101,
+  "aligned": true,
+  "txn": 1099,
+  "dyn_share": 0.058082618729219965,
+  "cv_total": 0.27656527584588486,
+  "cv_dyn": 2.6605281740357656,
+  "mean_J_per_window": 4.665446251060018e-08
+ },
+ "statemate": {
+  "split": "train",
+  "f_windows": 1017,
+  "tt_rows": 1017,
+  "aligned": true,
+  "txn": 50,
+  "dyn_share": 0.0032826644613467553,
+  "cv_total": 0.25062795450431563,
+  "cv_dyn": 23.18634283032431,
+  "mean_J_per_window": 4.2679726893064874e-08
+ },
+ "tarfind": {
+  "split": "train",
+  "f_windows": 1024,
+  "tt_rows": 1023,
+  "aligned": false,
+  "txn": 2570,
+  "dyn_share": 0.1266745006773903,
+  "cv_total": 0.25716421053315297,
+  "cv_dyn": 1.365860886424544,
+  "mean_J_per_window": 5.2403809412287496e-08
+ },
+ "ud": {
+  "split": "train",
+  "f_windows": 985,
+  "tt_rows": 985,
+  "aligned": true,
+  "txn": 51,
+  "dyn_share": 0.003489299490456146,
+  "cv_total": 0.24563660022508552,
+  "cv_dyn": 14.781066991048935,
+  "mean_J_per_window": 4.270587759307098e-08
+ },
+ "depthconv": {
+  "split": "cal",
+  "f_windows": 992,
+  "tt_rows": 992,
+  "aligned": true,
+  "txn": 22,
+  "dyn_share": 0.0014991786213452943,
+  "cv_total": 0.24440450748753587,
+  "cv_dyn": 28.693458443146216,
+  "mean_J_per_window": 4.2589195792831327e-08
+ },
+ "slre": {
+  "split": "cal",
+  "f_windows": 1009,
+  "tt_rows": 1009,
+  "aligned": true,
+  "txn": 62,
+  "dyn_share": 0.004111578419498266,
+  "cv_total": 0.2622963771599614,
+  "cv_dyn": 23.00111774321764,
+  "mean_J_per_window": 4.272917223369381e-08
+ },
+ "wikisort": {
+  "split": "cal",
+  "f_windows": 1502,
+  "tt_rows": 1502,
+  "aligned": true,
+  "txn": 2090,
+  "dyn_share": 0.08217839816095672,
+  "cv_total": 0.2897443253183716,
+  "cv_dyn": 2.0885773270680286,
+  "mean_J_per_window": 4.8032781028487766e-08
+ },
+ "xgboost": {
+  "split": "cal",
+  "f_windows": 4981,
+  "tt_rows": 4981,
+  "aligned": true,
+  "txn": 85064,
+  "dyn_share": 0.5187232857117161,
+  "cv_total": 0.24568573435989097,
+  "cv_dyn": 0.44431150779687206,
+  "mean_J_per_window": 9.689103939155621e-08
+ }
+}
