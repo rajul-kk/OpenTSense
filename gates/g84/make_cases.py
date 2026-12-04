@@ -60,6 +60,7 @@ class CaseSpec:
     cpu_result_path: str | None = None
     stack: str = "g71"
     op_dir: str | None = None
+    cpu_scale: float = 1.0                      # absolute CPU block budget factor (F50's budget-scaled arms)
 
 
 def spec_v1():
@@ -201,7 +202,7 @@ def main(out, spec=None):
 
     powers, P_bins, meta = [], [], []
     tier_w = None if is_g71 else {d: float(P_nom[d].sum()) for d in dies}
-    cpu_budget = CPU_BLOCK_W if is_g71 else tier_w["base" if spec.stack == "s2" else "mid"]
+    cpu_budget = (CPU_BLOCK_W if is_g71 else tier_w["base" if spec.stack == "s2" else "mid"]) * spec.cpu_scale
     for p in progs:
         X = tl[p]
         segs = np.array_split(np.arange(len(X)), SEGS)
