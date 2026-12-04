@@ -1,0 +1,132 @@
+{
+ "windows": {
+  "crc32/w005": {
+   "tt_total_W": 0.0066640107,
+   "g109_total_W": 0.0066640107,
+   "tt_control_rel_diff": 0.0,
+   "tt_map_max_rel_diff": 0.0,
+   "SS": {
+    "group_total_ratio": {
+     "Sequential": 0.7891730521160978,
+     "Combinational": 0.794182716537524,
+     "Clock": 0.7836612836371631,
+     "Total": 0.7893183034655091
+    },
+    "leakage_ratio": 13.846841163659246,
+    "region_ratio_min": 0.7876154716008038,
+    "region_ratio_max": 0.8048831813822126,
+    "region_ratio_spread": 0.021924035781461626,
+    "share_cosine_to_tt": 0.9999985883753427
+   },
+   "FF": {
+    "group_total_ratio": {
+     "Sequential": 1.2754490437146064,
+     "Combinational": 1.3137290683889187,
+     "Clock": 1.323787037794962,
+     "Total": 1.303620873537913
+    },
+    "leakage_ratio": 0.7182235207715426,
+    "region_ratio_min": 1.276435305544066,
+    "region_ratio_max": 1.3234898003579145,
+    "region_ratio_spread": 0.03686398723810913,
+    "share_cosine_to_tt": 0.9999926423994812
+   }
+  },
+  "crc32/w015": {
+   "tt_total_W": 0.00663665589,
+   "g109_total_W": 0.00663665589,
+   "tt_control_rel_diff": 0.0,
+   "tt_map_max_rel_diff": 0.0,
+   "SS": {
+    "group_total_ratio": {
+     "Sequential": 0.7891704048670244,
+     "Combinational": 0.7943292416848616,
+     "Clock": 0.7836612836371631,
+     "Total": 0.7893490858692088
+    },
+    "leakage_ratio": 13.845423123065551,
+    "region_ratio_min": 0.7876139815748581,
+    "region_ratio_max": 0.8057372002547978,
+    "region_ratio_spread": 0.02301028054847598,
+    "share_cosine_to_tt": 0.9999985554160491
+   },
+   "FF": {
+    "group_total_ratio": {
+     "Sequential": 1.275451035359541,
+     "Combinational": 1.3137518127498626,
+     "Clock": 1.323787037794962,
+     "Total": 1.3035902754934006
+    },
+    "leakage_ratio": 0.717741167117036,
+    "region_ratio_min": 1.2760769840979191,
+    "region_ratio_max": 1.3229665897760092,
+    "region_ratio_spread": 0.036745122952936304,
+    "share_cosine_to_tt": 0.9999928552865915
+   }
+  },
+  "nettle-aes/w005": {
+   "tt_total_W": 0.00652798126,
+   "g109_total_W": 0.00652798126,
+   "tt_control_rel_diff": 0.0,
+   "tt_map_max_rel_diff": 0.0,
+   "SS": {
+    "group_total_ratio": {
+     "Sequential": 0.7891938777416456,
+     "Combinational": 0.793688578448299,
+     "Clock": 0.7836612836371631,
+     "Total": 0.7890815084846
+    },
+    "leakage_ratio": 13.851987568719032,
+    "region_ratio_min": 0.78716967524258,
+    "region_ratio_max": 0.8072266469420966,
+    "region_ratio_spread": 0.025479858193642624,
+    "share_cosine_to_tt": 0.9999984638882051
+   },
+   "FF": {
+    "group_total_ratio": {
+     "Sequential": 1.2754959930460046,
+     "Combinational": 1.3144638224427883,
+     "Clock": 1.323787037794962,
+     "Total": 1.3039174073854496
+    },
+    "leakage_ratio": 0.72865663037713,
+    "region_ratio_min": 1.274744277006699,
+    "region_ratio_max": 1.3255606615982607,
+    "region_ratio_spread": 0.03986398331662766,
+    "share_cosine_to_tt": 0.9999929604108688
+   }
+  },
+  "nettle-aes/w015": {
+   "tt_total_W": 0.00655067433,
+   "g109_total_W": 0.00655067433,
+   "tt_control_rel_diff": 0.0,
+   "tt_map_max_rel_diff": 0.0,
+   "SS": {
+    "group_total_ratio": {
+     "Sequential": 0.7892023388037651,
+     "Combinational": 0.7936551167220776,
+     "Clock": 0.7836612836371631,
+     "Total": 0.7890876724442506
+    },
+    "leakage_ratio": 13.852848550025728,
+    "region_ratio_min": 0.7869882387060476,
+    "region_ratio_max": 0.806966865742854,
+    "region_ratio_spread": 0.02538618247923874,
+    "share_cosine_to_tt": 0.9999984864771626
+   },
+   "FF": {
+    "group_total_ratio": {
+     "Sequential": 1.275482713979784,
+     "Combinational": 1.3142427787393158,
+     "Clock": 1.323787037794962,
+     "Total": 1.3038578518373696
+    },
+    "leakage_ratio": 0.7278263455909988,
+    "region_ratio_min": 1.2750958839032052,
+    "region_ratio_max": 1.3257488381898346,
+    "region_ratio_spread": 0.03972481985556664,
+    "share_cosine_to_tt": 0.9999924205705791
+   }
+  }
+ }
+}
