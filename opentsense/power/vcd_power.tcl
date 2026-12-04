@@ -6,7 +6,9 @@
 set L /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM
 read_db $::env(RES)/6_final.odb
 foreach vt $::env(VTS) {
-  foreach f [glob $L/asap7sc7p5t_{AO,INVBUF,OA,SIMPLE}_${vt}_$::env(CORNER)_nldm_2*.lib.gz $L/asap7sc7p5t_SEQ_${vt}_$::env(CORNER)_nldm_2*.lib] { read_liberty $f }
+  # one Liberty file per cell family, the oldest date code (FF ships two SIMPLE versions; TT and SS only the oldest)
+  foreach fam {AO INVBUF OA SIMPLE} { read_liberty [lindex [lsort [glob $L/asap7sc7p5t_${fam}_${vt}_$::env(CORNER)_nldm_2*.lib.gz]] 0] }
+  read_liberty [lindex [lsort [glob $L/asap7sc7p5t_SEQ_${vt}_$::env(CORNER)_nldm_2*.lib]] 0]
 }
 read_sdc $::env(RES)/6_final.sdc
 read_spef $::env(RES)/6_final.spef
