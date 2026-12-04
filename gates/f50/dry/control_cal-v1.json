@@ -1,0 +1,82 @@
+{
+ "g71/average/peak_err_K": {
+  "rebuilt": 4.906796932220459,
+  "g109": 4.906796932220459,
+  "abs_diff": 0.0
+ },
+ "g71/average/pow_rel": {
+  "rebuilt": 0.09482154250144958,
+  "g109": 0.09482154250144958,
+  "abs_diff": 0.0
+ },
+ "g71/field_model/peak_err_K": {
+  "rebuilt": 0.1390721169435487,
+  "g109": 0.1390721169435487,
+  "abs_diff": 0.0
+ },
+ "g71/field_model/pow_rel": {
+  "rebuilt": null,
+  "g109": null,
+  "abs_diff": null
+ },
+ "g71/bayes_ref/peak_err_K": {
+  "rebuilt": 2.127667486844957,
+  "g109": 2.127667486844957,
+  "abs_diff": 0.0
+ },
+ "g71/bayes_ref/pow_rel": {
+  "rebuilt": 0.0764969649174486,
+  "g109": 0.07649696491744816,
+  "abs_diff": 4.440892098500626e-16
+ },
+ "g71/ridge_map/peak_err_K": {
+  "rebuilt": 0.15218448236969895,
+  "g109": 0.15218448236969628,
+  "abs_diff": 2.6645352591003757e-15
+ },
+ "g71/ridge_map/pow_rel": {
+  "rebuilt": 0.07047297809516584,
+  "g109": 0.07047297809516544,
+  "abs_diff": 4.0245584642661925e-16
+ },
+ "s2/average/peak_err_K": {
+  "rebuilt": 1.2956538200378418,
+  "g109": 1.2956538200378418,
+  "abs_diff": 0.0
+ },
+ "s2/average/pow_rel": {
+  "rebuilt": 0.09307176154106855,
+  "g109": 0.09307176154106855,
+  "abs_diff": 0.0
+ },
+ "s2/field_model/peak_err_K": {
+  "rebuilt": 0.2596012713654403,
+  "g109": 0.2596012713654403,
+  "abs_diff": 0.0
+ },
+ "s2/field_model/pow_rel": {
+  "rebuilt": null,
+  "g109": null,
+  "abs_diff": null
+ },
+ "s2/bayes_ref/peak_err_K": {
+  "rebuilt": 0.3876776033667708,
+  "g109": 0.38767760336676815,
+  "abs_diff": 2.6645352591003757e-15
+ },
+ "s2/bayes_ref/pow_rel": {
+  "rebuilt": 0.03714900244199478,
+  "g109": 0.03714900244199475,
+  "abs_diff": 3.469446951953614e-17
+ },
+ "s2/ridge_map/peak_err_K": {
+  "rebuilt": 0.2699360902849346,
+  "g109": 0.2699360902849346,
+  "abs_diff": 0.0
+ },
+ "s2/ridge_map/pow_rel": {
+  "rebuilt": 0.03730488613673977,
+  "g109": 0.03730488613673974,
+  "abs_diff": 2.7755575615628914e-17
+ }
+}

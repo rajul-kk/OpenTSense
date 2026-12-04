@@ -1,0 +1,12 @@
+{
+ "make_cases_sha256": "58693990aaf10651b1b39b2a2ce7cd2ff5fda94a65c08c99073b3b8b38b97582",
+ "dry_rows_complete": true,
+ "g71": {
+  "sha_equal": false,
+  "arrays_equal": false
+ },
+ "s2": {
+  "sha_equal": false,
+  "arrays_equal": false
+ }
+}
