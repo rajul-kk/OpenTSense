@@ -91,7 +91,8 @@ Estimator step (`dry/estimators.py` -> `dry/est-v1/summary.json`): G110's within
 Reading: gating does not hurt the learned estimators; it helps them (g71 ridge peak error 0.184 -> 0.131 K, power
 error 0.122 -> 0.096), while the workload-blind `average` baseline gets worse (power error 0.256 -> 0.334). A
 plausible cause (unverified): gating widens the spread of power across programs, so the workload signal grows
-against fixed sensor noise. So G109's ungated maps make the estimator results conservative, not optimistic.
+against fixed sensor noise. (Superseded, 27 Nov: these arms keep G84's budget, so the train-median program draws the
+same watts in every arm; and on test the improvement did not appear, see `README.md`.)
 `field_model` has no power output (NaN in the summary). Control: the ungated rebuild
 matches G109's `runs/gated/{g71,s2}.npz` to 5e-14 K in every reading (no array missing or reshaped), but not byte for
 byte. Two rebuilds of the same set differ by the same 5e-14 K in `readings` only, with T and P identical
