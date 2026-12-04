@@ -1,0 +1,40 @@
+{
+ "time_utc": "2026-11-27T15:16:51+00:00",
+ "host": "Rajul",
+ "python": "3.10.0",
+ "repo": {
+  "commit": "c87e5a6a883cadb77c0849aafd149fe531e196a2",
+  "dirty": true
+ },
+ "image": null,
+ "orfs_image": null,
+ "tools": {
+  "iverilog": null,
+  "verilator": null,
+  "ngspice": null,
+  "3dice_commit": "cat: /opt/3d-ice/COMMIT: No such file or directory",
+  "superlu_mt_commit": "fatal: cannot change to '/opt/3d-ice/superlu_mt-4.0.0': No such file or directory",
+  "pact_commit": "cat: /opt/pact/COMMIT: No such file or directory",
+  "spice_models_checksum": "cat: /opt/spice/CHECKSUM: No such file or directory",
+  "ca_certificates": null
+ },
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "PyYAML": "6.0.3",
+  "pytest": "9.0.2"
+ },
+ "script": "gates/f49/run.py",
+ "estimators": [
+  "average",
+  "field_model",
+  "bayes_ref",
+  "ridge_map"
+ ],
+ "bars": {
+  "peak_err_K": 0.5,
+  "pow_rel": 0.35
+ },
+ "verdict": "FAIL"
+}
