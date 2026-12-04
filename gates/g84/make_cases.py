@@ -61,6 +61,7 @@ class CaseSpec:
     stack: str = "g71"
     op_dir: str | None = None
     cpu_scale: float = 1.0                      # absolute CPU block budget factor (F50's budget-scaled arms)
+    dram_dir: str | None = None                 # S2 only: F49's per-bank DRAM energies (<prog>.npz + .json); None = seeded maps
 
 
 def spec_v1():
@@ -145,6 +146,47 @@ def resample(M, ny, nx=None):
     return (np.kron(M, np.ones((ny, nx))) / (ny * nx)).reshape(ny, ky, nx, kx).sum((1, 3))
 
 
+def dram_maps(dram_dir, progs, rows, norm_progs, dies, full_shape, box, hashed):
+    """F49: {program: [per segment {die: (ny, nx) W map}]} from per-window, per-bank DRAM energies.
+
+    Each die's segment energy (8 banks + IO, summed over the segment's windows, which align with the timeline rows)
+    goes onto `power.dram.layout`'s (1, 4) layout (8 banks, as LPDDR4; the seeded maps use 16) and IO strip, as W
+    over the segment's duration, on the die footprint box = (i0, i1, j0, j1) of the full grid (the seeded maps sit
+    there too; the margin around it is air). One factor for all
+    dies and programs puts the median over `norm_progs` of a program's mean die power at the seeded maps' budget
+    (stacks.S2_DRAM_W): same watts as the seeded maps, real shape and variation. Programs without a file are absent
+    (they keep the seeded maps; F49's dry gives test programs no energies)."""
+    from gates.g93 import stacks as g93
+    from opentsense.power import dram
+    i0, i1, j0, j1 = box
+
+    def placed(m):
+        full = np.zeros(full_shape)
+        full[i0:i1, j0:j1] = m
+        return full
+
+    raw = {}
+    for p in progs:
+        f = os.path.join(dram_dir, f"{p}.npz")
+        if not os.path.exists(f):
+            continue
+        z = np.load(hashed(f))
+        with open(hashed(os.path.join(dram_dir, f"{p}.json")), encoding="utf-8") as fh:
+            info = json.load(fh)
+        if info["windows"] != rows[p]:
+            raise ValueError(f"{p}: {info['windows']} DRAM windows vs {rows[p]} timeline rows")
+        segs = np.array_split(np.arange(rows[p]), SEGS)
+        raw[p] = [{d: placed(dram.window_maps((i1 - i0, j1 - j0), z[f"d{k}_bank_J"][s].sum(0)[None],
+                                              z[f"d{k}_io_J"][s].sum(), len(s) * info["window_s"], banks=(1, 4))[0])
+                   for k, d in enumerate(dies)} for s in segs]
+    missing = [p for p in norm_progs if p not in raw]
+    if missing:
+        raise ValueError(f"normalisation programs without DRAM energies: {missing}")
+    med = np.median([np.mean([sum(m.sum() for m in seg.values()) / len(dies) for seg in raw[p]]) for p in norm_progs])
+    k = g93.S2_DRAM_W / med
+    return {p: [{d: m * k for d, m in seg.items()} for seg in segs] for p, segs in raw.items()}
+
+
 def bin_slices(i0, i1, j0, j1, nbin=NBIN):
     """nbin x nbin (row_slice, col_slice) partitioning powered silicon [i0:i1, j0:j1] via np.array_split."""
     rs = [slice(int(a[0]), int(a[-1]) + 1) for a in np.array_split(np.arange(i0, i1), nbin)]
@@ -202,12 +244,18 @@ def main(out, spec=None):
 
     powers, P_bins, meta = [], [], []
     tier_w = None if is_g71 else {d: float(P_nom[d].sum()) for d in dies}
+    dmaps = {}
+    if spec.dram_dir:
+        if spec.stack != "s2":
+            raise ValueError("dram_dir applies to the S2 stack only")
+        core = [d for d in dies if d != "base"]
+        dmaps = dram_maps(spec.dram_dir, progs, {p: len(tl[p]) for p in progs}, norm_progs, core, (ny, nx), (i0, i1, j0, j1), hashed)
     cpu_budget = (CPU_BLOCK_W if is_g71 else tier_w["base" if spec.stack == "s2" else "mid"]) * spec.cpu_scale
     for p in progs:
         X = tl[p]
         segs = np.array_split(np.arange(len(X)), SEGS)
         mean_tog = X.sum(1).mean()
-        for s in segs:
+        for si, s in enumerate(segs):
             share = X[s].sum(0).reshape(4, 4)
             share = share / share.sum() if share.sum() > 0 else np.full((4, 4), 1 / 16)   # idle asleep: no toggles, 0 W
             cpu_block = cpu_budget * g81b[p]["dyn_W"]["mean"] / med * X[s].sum(1).mean() / mean_tog
@@ -220,6 +268,8 @@ def main(out, spec=None):
             elif spec.stack == "s2":
                 base = np.zeros((ny, nx)); base[i0:i1, j0:j1] = resample(share, dy, dx) * cpu_block
                 pm = {d: P_nom[d] * rng.uniform(0.85, 1.15) for d in dies if d != "base"} | {"base": base}
+                if p in dmaps:   # the seeded draws above still run, so the sensor noise stream is unchanged
+                    pm = dmaps[p][si] | {"base": base}
                 powers.append(pm); w = "dram"
                 P_bins.append([[pm[d][r, c].sum() for r, c in bins] for d in dies])
             else:
