@@ -3,10 +3,11 @@
 # idle pass-1 log (gates/g81b/runs/g109-ibex-tt) so every window covers the same cycles as G109's.
 #  0. layout inputs (once): netlist, cell models (G100's, which hold ICGx1), placement csv;
 #  1. Verilator build (G81b's build_sim.sh with G81B_SRC);  2. windowed sims, 2 at a time;  3. OpenSTA power per window.
-# Each window's VCD is deleted once its power file has a Total line (a full set of VCDs is ~1.2 GB per program and
+# Each window's VCD is deleted once its power report is complete (check_power.py; a full set of VCDs is ~1.2 GB per program and
 # filled D: on 28 Nov); run one or two programs per call so VCDs never pile up.
-# Resumes per program: a program that passes simok (exit 0, RESULT = G109's, each window's VCD or power) is not re-simulated; a power file with a Total line
-# is not redone. Inputs are hashed into the run; a changed hash stops the run (A17).
+# Resumes per program: a program that passes simok (exit 0, RESULT = G109's, each window's VCD or power) is not re-simulated; a complete power file
+# is not redone. Inputs are hashed into the run; a changed hash stops the run (A17), and any run but traincal must
+# have traincal's inputs exactly.
 # Programs: train/cal only unless the first argument is --sealed (F50b's registered run).
 # Usage (host, from opentsense/): bash gates/f50/real/capture.sh [--sealed] <run_id> <program>...
 set -uo pipefail
@@ -51,6 +52,8 @@ mkdir -p $R
 if [ -f $R/inputs.sha256 ]; then cmp -s $R/inputs.sha256 $R/inputs.now.sha256 || { echo "inputs changed since this run started"; exit 1; }
 else mv $R/inputs.now.sha256 $R/inputs.sha256; fi
 rm -f $R/inputs.now.sha256
+REF=gates/f50/real/runs/traincal/inputs.sha256   # every later run (the sealed test capture) uses traincal's inputs
+[ "$ID" = traincal ] || cmp -s $REF $R/inputs.sha256 || { echo "inputs differ from traincal's ($REF)"; exit 1; }
 [ -d $R/sw ] || cp -r $G/sw $R/sw; [ -d $R/windows ] || cp -r $G/windows $R/windows
 [ -d $R/idle_pass1 ] || { mkdir -p $R/idle_pass1 && cp $G/idle_pass1/run.log $R/idle_pass1/; }
 diff -rq $G/sw $R/sw > /dev/null && diff -rq $G/windows $R/windows > /dev/null && cmp -s $G/idle_pass1/run.log $R/idle_pass1/run.log \
@@ -63,10 +66,9 @@ if [ ! -f $R/sim/built ]; then   # a marker, not -x: Git Bash reports -x false f
 fi
 t1=$(date +%s)
 wins() { seq -f "w%03g" 0 $(( $(grep -c . $R/windows/$1.txt) - 1 )); }
-NLOC=$(( $(wc -l < $SRC/power/ibex_loc.csv) - 1 ))   # placed instances; a complete report lists at least these
-powered() {  # Total line and a full per-instance listing (Total comes first, so it alone can't prove completeness)
-  grep -q "^Total" $R/$1/power/$2.txt 2>/dev/null \
-    && [ "$(awk 'NF==5 && $1 ~ /^[0-9]\.[0-9]+e[-+][0-9]+$/' $R/$1/power/$2.txt | wc -l)" -ge $NLOC ]
+ANN=56289   # pins OpenSTA annotates on the gated netlist (every one of traincal's 339 windows; same layout by hash)
+powered() {  # Total line, every placed instance listed, placed power > 0, ANN pins annotated (check_power.py)
+  [ -f $R/$1/power/$2.txt ] && python gates/f50/real/check_power.py $SRC/power/ibex_loc.csv $R/$1/power/$2.txt $ANN
 }
 simok() {  # sim and VCD renaming exited 0, RESULT line (result, done, cycles) equals G109's, every window written,
            # and each window still has its VCD or already has its power (VCDs are deleted once powered: D: space)
@@ -99,5 +101,5 @@ for p in $PROGS; do
   echo "$p power: $(ls $R/$p/power/*.txt | wc -l) windows; $(grep -h -m1 Annotated $R/$p/power/*.txt | sort | uniq -c | tr '\n' ' ')"
 done | tee -a $R/power.log
 miss=0; for p in $PROGS; do for w in $(wins $p); do powered $p $w || miss=$((miss+1)); done; done
-[ $miss -eq 0 ] || { echo "$miss windows have no power Total line"; exit 1; }
+[ $miss -eq 0 ] || { echo "$miss windows have no complete power report"; exit 1; }
 echo "{\"build_s\": $((t1-t0)), \"sims_s\": $((t2-t1)), \"power_s\": $(( $(date +%s)-t2 )), \"programs\": \"$PROGS\"}" | tee -a $R/timing.jsonl
