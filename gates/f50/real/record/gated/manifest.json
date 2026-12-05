@@ -1,0 +1,61 @@
+{
+ "time_utc": "2026-11-28T10:58:08+00:00",
+ "host": "Rajul",
+ "python": "3.10.0",
+ "repo": {
+  "commit": "38dc0ca199958272215c16cfe01812cfbf2b5c69",
+  "dirty": true
+ },
+ "image": null,
+ "orfs_image": null,
+ "tools": {
+  "iverilog": null,
+  "verilator": null,
+  "ngspice": null,
+  "3dice_commit": "cat: /opt/3d-ice/COMMIT: No such file or directory",
+  "superlu_mt_commit": "fatal: cannot change to '/opt/3d-ice/superlu_mt-4.0.0': No such file or directory",
+  "pact_commit": "cat: /opt/pact/COMMIT: No such file or directory",
+  "spice_models_checksum": "cat: /opt/spice/CHECKSUM: No such file or directory",
+  "ca_certificates": null
+ },
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "PyYAML": "6.0.3",
+  "pytest": "9.0.2"
+ },
+ "script": "gates/f50/real/run.py",
+ "run": "test",
+ "pinned": {
+  "gates/f50/real/runs/traincal/inputs.sha256": "dbc4f6c848163f530b302067dcbfecc3af5eadd42d942f56ed87cab9e79e7010",
+  "gates/f50/real/dry/levels-v1.json": "32777a835fbe4bda55d47c6f38cafc96f826c291399c6181c6aa5149b5bb901f",
+  "gates/f50/runs/gated/gating-test.jsonl": "b51bcd11689ccf3326bfae2df6cfdaa3187aa85f22b5c4e943e0172d54432353",
+  "gates/g110/record/gated/result.json": "b88d5c6266ebd61a01f310d2c3d259c5128e6e2c8742024e46bece07df836f83",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/run.log": "64bd83f54af6cc0b15883c6ca7357da5a3a6d48ff7963fb4daf162648f8a0563",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/run.log": "0efb2189f101b12bf713e489e2cf399939aa06472673a7327dadac8cb1a68a34",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/run.log": "21423e6b8cd19e323f834aeec04e679f0acc8ba04f40b245a9cc9462eaef64cf",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/run.log": "1ab0cafa687f5e28562831251d42fb59a8bea4756c1c584bfbd0998922054a97",
+  "gates/f50/record/gated/result.json": "6e82fc425a53be118f5853b514fdc6e8859075bdc8c36cdf37adf20be2b9dd9e",
+  "gates/f50/runs/gated/units/g71_flop.npz": "c31375a3ae5ca73e9cbd5176fd19abcbfce78fdf9659320f97805fd20eda313b",
+  "gates/f50/runs/gated/units/g71_flop.json": "925f6a12377626342e678ae0a212d7cd3d27dee6d537ee396818d0d4768acc77",
+  "gates/f50/runs/gated/units/g71_tree.npz": "a8cfd3fda4556589d43afcd02ec59a76cd6e87579e8ec84d64b7c84d8e069fd0",
+  "gates/f50/runs/gated/units/g71_tree.json": "ff79fe4e61455ece840f5ae250e927d3e8c50258ffa979a4de3e748af90ce91e",
+  "gates/f50/runs/gated/units/s2_flop.npz": "fcf1023bbb66d4cbdf45b0c990ff21a5b8cde415471efbc5ce4b83943cc4c847",
+  "gates/f50/runs/gated/units/s2_flop.json": "ddabafded4b074d9e3c069513b3e8439eed61a51d8ed2118e12bd15a3e318d7a",
+  "gates/f50/runs/gated/units/s2_tree.npz": "d8a0c7a54ffd8699228e746370f1d2b7df6ccd3ea9b3188d1a252d7435c70ae3",
+  "gates/f50/runs/gated/units/s2_tree.json": "bb8ee2c875cd8f5311857a0bffeeb585002eb6fc12369798147d1152ddb68824",
+  "gates/f50/real/check_power.py": "885d257d63146ff91b4cc173e9b2a5e8f6ebad0b23345db2f5baa143527551b8",
+  "gates/f50/real/capture.sh": "2309de947c0ef7603496dcd8357be3fad69ff5fd0538c8a392b0eecebf40641f",
+  "gates/f50/real/capture_each.sh": "e4e15d3d749bccf36e3e7ced2a3bed2af7eae085775964b8b51a7ffc03909912"
+ },
+ "estimators": [
+  "average",
+  "field_model",
+  "bayes_ref",
+  "ridge_map"
+ ]
+}
