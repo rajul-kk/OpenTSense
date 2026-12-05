@@ -96,7 +96,7 @@ def main():
     if not want <= known:
         sys.exit(f"programs not in part (a)'s records: {sorted(want - known)}")
     icgs = icg_names()
-    per, missing = {}, []
+    per, missing, windows = {}, [], []
     for a in part_a:
         if a["program"] not in want:
             continue
@@ -104,7 +104,10 @@ def main():
         if not f.exists():
             missing.append(f"{a['program']}/{a['window']}")
             continue
-        per.setdefault(a["program"], []).append(window_row(a, f, box, pos, icgs))
+        row = window_row(a, f, box, pos, icgs)
+        per.setdefault(a["program"], []).append(row)
+        windows.append({"program": a["program"], "window": a["window"], "real_W": row["real_W"],
+                        "icg_W": row["icg_W"], **{f"{arm}_W": a[f"{arm}_W"] for arm in ARMS}})
     if missing:
         sys.exit(f"{len(missing)} part (a) windows have no real power file, e.g. {missing[:3]}")
     programs = {p: summarise(rows) for p, rows in sorted(per.items())}
@@ -115,7 +118,8 @@ def main():
         overall[t] = {s: sum(p[t][s] for p in programs.values()) for s in LANDINGS}
     overall["windows"] = sum(p["windows"] for p in programs.values())
     overall["icg_cells"] = len(icgs)
-    out = {"run": sys.argv[1], "part_a": str(PART_A.relative_to(ROOT)), "programs": programs, "overall": overall}
+    out = {"run": sys.argv[1], "part_a": str(PART_A.relative_to(ROOT)), "programs": programs, "overall": overall,
+           "windows": windows}
     out_path.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(overall, indent=1))
 
