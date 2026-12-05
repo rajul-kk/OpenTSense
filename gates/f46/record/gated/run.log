@@ -1,0 +1,7 @@
+g71_workload scored
+g71_ihp scored
+g71_cva6 scored
+g71_hotspot scored
+s2_workload scored
+verdict PASS {"primary": {"g71_workload": true, "s2_workload": true}, "control": {"g71_workload": true, "s2_workload": true}}
+rc=0

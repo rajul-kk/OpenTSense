@@ -1,0 +1,45 @@
+{
+ "time_utc": "2026-11-28T10:48:26+00:00",
+ "host": "Rajul",
+ "python": "3.10.0",
+ "repo": {
+  "commit": "38dc0ca199958272215c16cfe01812cfbf2b5c69",
+  "dirty": true
+ },
+ "image": null,
+ "orfs_image": null,
+ "tools": {
+  "iverilog": null,
+  "verilator": null,
+  "ngspice": null,
+  "3dice_commit": "cat: /opt/3d-ice/COMMIT: No such file or directory",
+  "superlu_mt_commit": "fatal: cannot change to '/opt/3d-ice/superlu_mt-4.0.0': No such file or directory",
+  "pact_commit": "cat: /opt/pact/COMMIT: No such file or directory",
+  "spice_models_checksum": "cat: /opt/spice/CHECKSUM: No such file or directory",
+  "ca_certificates": null
+ },
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "PyYAML": "6.0.3",
+  "pytest": "9.0.2"
+ },
+ "script": "gates/f46/run.py",
+ "pinned": {
+  "gates/f46/dry/probe.py": "f7e3c2a51e507ba4f1895297e7859170409b867169a5c3d7f3bef121770277dc",
+  "gates/f46/dry/probe-v2.json": "5e62a8c1ba1595c3654662bbbf74a768c1c534694bd5677e8b951f99f83a425b",
+  "opentsense/estimate/calibrate.py": "e7bca9379531e9398c248d4e62d2fbfdcec51b4b49623900c60fe82612bb3737",
+  "opentsense/bench/learned.py": "5ed51be5f04f0dfbf3b6e66dfa9c7970ac4719eaa0be50a64bd41d23085a798d",
+  "opentsense/bench/cases.py": "ba4322c2c4859b2a1aad36aae7ae1e6af8b85da862f02316ad32b4d201b0ebbe",
+  "gates/g109/runs/gated/g71.npz": "b4aae7dcfa19cd3fb75c6cbbd3ed3372600883855657366c4a2c493a7e26500d",
+  "gates/g109/runs/gated/s2.npz": "909a042db8c04be8f4f06e224df5d6441534ee85913614dfc258d6140c73d50e"
+ },
+ "case_sha256": {
+  "g71_workload": "d0b0f4300f289490770f568c0ede45fd7e0df2326a17870f6fe3ae984a2d3f4b",
+  "s2_workload": "987199d61d08503e44c5ce60a60423747b659ea39035e590b564d2923bcad2bf",
+  "g71_ihp": "faf64765b7d55cb55bb0c7363ba8fb1283d185bdf9b7a25a128566c834d46042",
+  "g71_cva6": "f68054da2b73055bdfa990f368131892293aaed611e2f9b9b9cd218476b853ca",
+  "g71_hotspot": "32143c03af64c5d6e26fdf16dfe5f609f1fe2205592a3ecdcd61b71f0202f360"
+ }
+}
