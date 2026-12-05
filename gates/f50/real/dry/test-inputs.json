@@ -1,0 +1,37 @@
+{
+ "programs": {
+  "matmult-int": {
+   "problems": [],
+   "hex_words": 613,
+   "cycles": 1095382,
+   "windows": 20,
+   "timeline_rows": 1096
+  },
+  "md5sum": {
+   "problems": [],
+   "hex_words": 452,
+   "cycles": 1029272,
+   "windows": 20,
+   "timeline_rows": 1030
+  },
+  "nsichneu": {
+   "problems": [],
+   "hex_words": 4083,
+   "cycles": 1001164,
+   "windows": 20,
+   "timeline_rows": 1002
+  },
+  "qrduino": {
+   "problems": [],
+   "hex_words": 2719,
+   "cycles": 836956,
+   "windows": 20,
+   "timeline_rows": 837
+  }
+ },
+ "gating_test_keys": {
+  "rows": 80,
+  "match": true
+ },
+ "ok": true
+}
