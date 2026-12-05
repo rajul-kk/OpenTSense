@@ -1,0 +1,381 @@
+{
+ "run": "traincal",
+ "part_a": "gates\\f50\\dry\\gating-v2.jsonl",
+ "programs": {
+  "aha-mont64": {
+   "real_W": 0.0048495677105750284,
+   "icg_W": 4.6614081131999994e-05,
+   "unplaced_W": 0.0001967711615,
+   "real_over_ungated": 0.6824891753868914,
+   "map_r_ungated": 0.8585876773873176,
+   "real_over_flop": 0.9741255265541454,
+   "map_r_flop": 0.8387109336959271,
+   "real_over_tree": 1.406821467629407,
+   "map_r_tree": 0.8274029709975916,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "crc32": {
+   "real_W": 0.004284908498009624,
+   "icg_W": 4.7153026090999994e-05,
+   "unplaced_W": 0.0001470384741,
+   "real_over_ungated": 0.6447912092327365,
+   "map_r_ungated": 0.8687869757131421,
+   "real_over_flop": 0.9496857249549988,
+   "map_r_flop": 0.8741605300602555,
+   "real_over_tree": 1.4280397062077,
+   "map_r_tree": 0.8677999437970173,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "depthconv": {
+   "real_W": 0.0037297359158770284,
+   "icg_W": 4.794651213349999e-05,
+   "unplaced_W": 0.00011951528724999999,
+   "real_over_ungated": 0.6020251870142634,
+   "map_r_ungated": 0.8417304314877783,
+   "real_over_flop": 0.919454958295348,
+   "map_r_flop": 0.8552015976824874,
+   "real_over_tree": 1.4941652414318485,
+   "map_r_tree": 0.8607785129968966,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "edn": {
+   "real_W": 0.0037332858258950826,
+   "icg_W": 4.731829899499999e-05,
+   "unplaced_W": 0.00013246565685,
+   "real_over_ungated": 0.5913628546144836,
+   "map_r_ungated": 0.8487874747116537,
+   "real_over_flop": 0.8960197957481593,
+   "map_r_flop": 0.8568777952568434,
+   "real_over_tree": 1.4456729426055361,
+   "map_r_tree": 0.8382757146922785,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "huffbench": {
+   "real_W": 0.003866233517689132,
+   "icg_W": 4.78651403535e-05,
+   "unplaced_W": 0.00014631634125,
+   "real_over_ungated": 0.6105841998463096,
+   "map_r_ungated": 0.8466132076280174,
+   "real_over_flop": 0.9096705437017542,
+   "map_r_flop": 0.8709069414569572,
+   "real_over_tree": 1.4764556345353492,
+   "map_r_tree": 0.8936778169319273,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "idle": {
+   "real_W": 0.0026582272705200573,
+   "icg_W": 3.1017664424999995e-05,
+   "unplaced_W": 0.0001121598325,
+   "real_over_ungated": 0.5818539931069924,
+   "map_r_ungated": 0.7857289353618252,
+   "real_over_flop": 0.8942871005796196,
+   "map_r_flop": 0.8411262319890356,
+   "real_over_tree": 1.5186918761422208,
+   "map_r_tree": 0.880932153797102,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 39,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 39,
+    "above_ungated": 0
+   },
+   "windows": 39
+  },
+  "nettle-aes": {
+   "real_W": 0.004276088877839311,
+   "icg_W": 4.9745372761500004e-05,
+   "unplaced_W": 0.00012985077775,
+   "real_over_ungated": 0.6490469347898697,
+   "map_r_ungated": 0.8401017017234294,
+   "real_over_flop": 0.9568028047299554,
+   "map_r_flop": 0.8268971070873111,
+   "real_over_tree": 1.4462341179408207,
+   "map_r_tree": 0.8026180222126544,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "nettle-sha256": {
+   "real_W": 0.005056185638012026,
+   "icg_W": 4.86284329195e-05,
+   "unplaced_W": 0.00020211863375,
+   "real_over_ungated": 0.7039050160126852,
+   "map_r_ungated": 0.8480651593314503,
+   "real_over_flop": 0.9981340039035596,
+   "map_r_flop": 0.8126845044802156,
+   "real_over_tree": 1.3881936103435906,
+   "map_r_tree": 0.7846087904424365,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "picojpeg": {
+   "real_W": 0.0035993789975177597,
+   "icg_W": 4.87518855285e-05,
+   "unplaced_W": 0.00012470064215,
+   "real_over_ungated": 0.5909575463327041,
+   "map_r_ungated": 0.8450405708026663,
+   "real_over_flop": 0.9101930676850769,
+   "map_r_flop": 0.8684145368013949,
+   "real_over_tree": 1.5180039829670497,
+   "map_r_tree": 0.8834830122435781,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "sglib-combined": {
+   "real_W": 0.003432519812193925,
+   "icg_W": 4.7822665435499994e-05,
+   "unplaced_W": 0.0001318398923,
+   "real_over_ungated": 0.5685786881621364,
+   "map_r_ungated": 0.8438869512856629,
+   "real_over_flop": 0.8795797085093052,
+   "map_r_flop": 0.8759804394851309,
+   "real_over_tree": 1.5087597620470012,
+   "map_r_tree": 0.9117870285549052,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "slre": {
+   "real_W": 0.0035507241615543267,
+   "icg_W": 4.7855559224499995e-05,
+   "unplaced_W": 0.0001265940616,
+   "real_over_ungated": 0.5817910388664229,
+   "map_r_ungated": 0.833901024417688,
+   "real_over_flop": 0.8944549914478448,
+   "map_r_flop": 0.8604681902889346,
+   "real_over_tree": 1.5064497771073395,
+   "map_r_tree": 0.8887515198121217,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "statemate": {
+   "real_W": 0.0030825207049458934,
+   "icg_W": 4.920286118949998e-05,
+   "unplaced_W": 6.935991315999999e-05,
+   "real_over_ungated": 0.5335348253466645,
+   "map_r_ungated": 0.8200068781713375,
+   "real_over_flop": 0.8484809660852812,
+   "map_r_flop": 0.8632295488216344,
+   "real_over_tree": 1.5476193054266543,
+   "map_r_tree": 0.9025942676784505,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "tarfind": {
+   "real_W": 0.003186431143990287,
+   "icg_W": 4.559439936499999e-05,
+   "unplaced_W": 0.00012765067005,
+   "real_over_ungated": 0.5418674784823722,
+   "map_r_ungated": 0.8207024800084421,
+   "real_over_flop": 0.8548283240651663,
+   "map_r_flop": 0.8553936922865493,
+   "real_over_tree": 1.526202334086399,
+   "map_r_tree": 0.8870052386861824,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "ud": {
+   "real_W": 0.0029973144705052767,
+   "icg_W": 4.640307301399999e-05,
+   "unplaced_W": 8.525357135e-05,
+   "real_over_ungated": 0.5307365012045265,
+   "map_r_ungated": 0.828346236737576,
+   "real_over_flop": 0.8581221987390879,
+   "map_r_flop": 0.8600730882009686,
+   "real_over_tree": 1.6418621462840979,
+   "map_r_tree": 0.881284104676934,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "wikisort": {
+   "real_W": 0.003548300446355365,
+   "icg_W": 4.840851614399999e-05,
+   "unplaced_W": 0.00013846685094999998,
+   "real_over_ungated": 0.5778057494002495,
+   "map_r_ungated": 0.8486478142664616,
+   "real_over_flop": 0.8976550019553518,
+   "map_r_flop": 0.8705918421015499,
+   "real_over_tree": 1.495709179640671,
+   "map_r_tree": 0.8794964697331589,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  },
+  "xgboost": {
+   "real_W": 0.003942877189763328,
+   "icg_W": 4.914761993199999e-05,
+   "unplaced_W": 0.00011565065504999999,
+   "real_over_ungated": 0.6270989755358289,
+   "map_r_ungated": 0.8434900583995617,
+   "real_over_flop": 0.9495486911988995,
+   "map_r_flop": 0.8581557047079454,
+   "real_over_tree": 1.5219011846366408,
+   "map_r_tree": 0.8692822249271625,
+   "landing_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "landing_without_icg_counts": {
+    "below_tree": 0,
+    "inside": 20,
+    "above_ungated": 0
+   },
+   "windows": 20
+  }
+ },
+ "overall": {
+  "real_W": 0.003664557456697394,
+  "icg_W": 4.7860349788999997e-05,
+  "unplaced_W": 0.00012875072390000001,
+  "real_over_ungated": 0.5911602004735939,
+  "map_r_ungated": 0.8436885048426124,
+  "real_over_flop": 0.9036627728285529,
+  "map_r_flop": 0.859114396454457,
+  "real_over_tree": 1.5010794783740051,
+  "map_r_tree": 0.8802143117651304,
+  "landing_counts": {
+   "below_tree": 0,
+   "inside": 339,
+   "above_ungated": 0
+  },
+  "landing_without_icg_counts": {
+   "below_tree": 0,
+   "inside": 339,
+   "above_ungated": 0
+  },
+  "windows": 339,
+  "icg_cells": 75
+ }
+}

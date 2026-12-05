@@ -1,0 +1,23 @@
+{
+ "real_W": 0.003664557456697394,
+ "icg_W": 4.7860349788999997e-05,
+ "unplaced_W": 0.00012875072390000001,
+ "real_over_ungated": 0.5911602004735939,
+ "map_r_ungated": 0.8436885048426124,
+ "real_over_flop": 0.9036627728285529,
+ "map_r_flop": 0.859114396454457,
+ "real_over_tree": 1.5010794783740051,
+ "map_r_tree": 0.8802143117651304,
+ "landing_counts": {
+  "below_tree": 0,
+  "inside": 339,
+  "above_ungated": 0
+ },
+ "landing_without_icg_counts": {
+  "below_tree": 0,
+  "inside": 339,
+  "above_ungated": 0
+ },
+ "windows": 339,
+ "icg_cells": 75
+}
