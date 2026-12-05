@@ -1,0 +1,157 @@
+{
+ "g71_test": {
+  "stack": "g71_3d",
+  "tag": "unseen-workload",
+  "role": "scored",
+  "note": "G109 test split (4 programs)",
+  "sha256": "ad8dcd19ded4cfa21715552d078bf68519079b5825dc362fb8096f4a246c390f",
+  "cases": 80,
+  "groups": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ],
+  "path": "gates/g109/runs/gated/g71.npz"
+ },
+ "s2_test": {
+  "stack": "g93_s2_hbm",
+  "tag": "unseen-workload",
+  "role": "scored",
+  "note": "G109 test split (4 programs)",
+  "sha256": "f5e8caf05c9c0cf375e88ddeca572b19cccbd85cad7caa1768a4307955e31c32",
+  "cases": 80,
+  "groups": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ],
+  "path": "gates/g109/runs/gated/s2.npz"
+ },
+ "s4": {
+  "stack": "g93_s4_3tier",
+  "tag": "unseen-stack",
+  "role": "scored",
+  "note": "G109, no train/cal",
+  "sha256": "78c630bb897e9c31fb1ca9e402d75cfffe561b065c3a73e8ff3abd5497891b6d",
+  "cases": 400,
+  "groups": [
+   "aha-mont64",
+   "crc32",
+   "depthconv",
+   "edn",
+   "huffbench",
+   "idle",
+   "matmult-int",
+   "md5sum",
+   "nettle-aes",
+   "nettle-sha256",
+   "nsichneu",
+   "picojpeg",
+   "qrduino",
+   "sglib-combined",
+   "slre",
+   "statemate",
+   "tarfind",
+   "ud",
+   "wikisort",
+   "xgboost"
+  ],
+  "path": "gates/g109/runs/gated/s4.npz"
+ },
+ "cva6_k0k2": {
+  "stack": "g71_3d",
+  "tag": "unseen-design",
+  "role": "scored",
+  "note": "Part A, FF corner",
+  "sha256": "68fe61519c762dd94999b05df0959ef80cfea792599d9fec4a0b1e2557783e39",
+  "cases": 60,
+  "groups": [
+   "cva6_k0",
+   "cva6_k1",
+   "cva6_k2"
+  ],
+  "path": "gates/g109/runs/amend/cva6.npz"
+ },
+ "g71_workload": {
+  "stack": "g71_3d",
+  "tag": "unseen-workload",
+  "role": "scored",
+  "note": "built by F46 (gates/f46/build_cases.py) and scored once by F46's sealed run, 28 Nov 2026",
+  "sha256": "d0b0f4300f289490770f568c0ede45fd7e0df2326a17870f6fe3ae984a2d3f4b",
+  "cases": 100,
+  "groups": [
+   "cubic",
+   "minver",
+   "nbody",
+   "primecount",
+   "st"
+  ],
+  "path": "gates/f46/cases/v1/g71_workload.npz"
+ },
+ "s2_workload": {
+  "stack": "g93_s2_hbm",
+  "tag": "unseen-workload",
+  "role": "scored",
+  "note": "built by F46 (gates/f46/build_cases.py) and scored once by F46's sealed run, 28 Nov 2026",
+  "sha256": "987199d61d08503e44c5ce60a60423747b659ea39035e590b564d2923bcad2bf",
+  "cases": 100,
+  "groups": [
+   "cubic",
+   "minver",
+   "nbody",
+   "primecount",
+   "st"
+  ],
+  "path": "gates/f46/cases/v1/s2_workload.npz"
+ },
+ "g71_ihp": {
+  "stack": "g71_3d",
+  "tag": "unseen-design-ihp",
+  "role": "scored",
+  "note": "built by F46 (gates/f46/build_cases.py) and scored once by F46's sealed run, 28 Nov 2026",
+  "sha256": "faf64765b7d55cb55bb0c7363ba8fb1283d185bdf9b7a25a128566c834d46042",
+  "cases": 100,
+  "groups": [
+   "ihp_k0",
+   "ihp_k1",
+   "ihp_k2",
+   "ihp_k3",
+   "ihp_k4"
+  ],
+  "path": "gates/f46/cases/v1/g71_ihp.npz"
+ },
+ "g71_hotspot": {
+  "stack": "g71_3d",
+  "tag": "unseen-hotspot",
+  "role": "scored",
+  "note": "built by F46 (gates/f46/build_cases.py) and scored once by F46's sealed run, 28 Nov 2026",
+  "sha256": "32143c03af64c5d6e26fdf16dfe5f609f1fe2205592a3ecdcd61b71f0202f360",
+  "cases": 160,
+  "groups": [
+   "hot_z0",
+   "hot_z1",
+   "hot_z2",
+   "hot_z3",
+   "hot_z4",
+   "hot_z5",
+   "hot_z6",
+   "hot_z7"
+  ],
+  "path": "gates/f46/cases/v1/g71_hotspot.npz"
+ },
+ "g71_cva6": {
+  "stack": "g71_3d",
+  "tag": "unseen-design-cva6",
+  "role": "report only (2 groups)",
+  "note": "built by F46 (gates/f46/build_cases.py) and scored once by F46's sealed run, 28 Nov 2026",
+  "sha256": "f68054da2b73055bdfa990f368131892293aaed611e2f9b9b9cd218476b853ca",
+  "cases": 40,
+  "groups": [
+   "cva6_k3",
+   "cva6_k4"
+  ],
+  "path": "gates/f46/cases/v1/g71_cva6.npz"
+ }
+}
