@@ -42,3 +42,9 @@ gates/g93/dry/floor_image*.log
 # G79p raw extraction (toggles, labels, per-window cache) and job logs stay local; the record keeps the manifest
 gates/g79p/dry/extract-*/
 gates/g79p/dry/*.log
+# F46: capture outputs, the sealed case sets (hashes in gates/f46/registration.md; rebuilt by build_cases.py) and the
+# Embench sources taken from the pinned clone's history (embench-1.0 / 1b2731f^) with their compiled images
+gates/f46/capture/runs/
+gates/f46/cases/v1/*.npz
+gates/f46/sw_probe/src/
+gates/f46/sw_probe/out/
