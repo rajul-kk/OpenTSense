@@ -1,0 +1,518 @@
+{
+ "levels_sha256": "32777a835fbe4bda55d47c6f38cafc96f826c291399c6181c6aa5149b5bb901f",
+ "ratios": {
+  "real": {
+   "aha-mont64": 0.6829086564315631,
+   "crc32": 0.644889774356605,
+   "edn": 0.5922004861871165,
+   "huffbench": 0.606178775872333,
+   "idle": 0.5795239399443177,
+   "nettle-aes": 0.6382974123075154,
+   "nettle-sha256": 0.688607728952167,
+   "picojpeg": 0.5971870813458648,
+   "sglib-combined": 0.5850167838138018,
+   "statemate": 0.5329001061802083,
+   "tarfind": 0.5420364041411886,
+   "ud": 0.5354571911854034,
+   "depthconv": 0.601444097804663,
+   "slre": 0.5798144286544107,
+   "wikisort": 0.5826690628789046,
+   "xgboost": 0.6266418735633167
+  }
+ },
+ "budget_scale": {
+  "real": 1.0,
+  "real_budget": 0.5946732950077516
+ },
+ "control_part_a_ratios_reproduced": true,
+ "arms": {
+  "real": {
+   "g71": {
+    "cv_key": {
+     "case_set_sha256": "32ba1aeda2b31e6222726a755576198fb77943f613eaefaf21431b3f231102da",
+     "die": "bot",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "estimators": [
+      "average",
+      "field_model",
+      "bayes_ref",
+      "ridge_map"
+     ],
+     "code_sha256": {
+      "gates/f50/dry/estimators.py": "d06b6ac98fe5c756b2a7d523153a37444c02b69204ddaabf42e75f1da7aecb89",
+      "gates/g110/dry/floor.py": "da7ab85ca020b84300b08481c8695a9f4f86788b6a677b2421b90c4dbe08f3db",
+      "opentsense/__init__.py": "f4a38e1833ad3fcea97462959c76ea2a877f7aba20e8592166a46f493e43f47c",
+      "opentsense/bench/__init__.py": "ca26efdf01fb1d8d5dc3e439db48ea7a0350f8c55212aa771acdf0a1a1bebfe7",
+      "opentsense/bench/cases.py": "ba4322c2c4859b2a1aad36aae7ae1e6af8b85da862f02316ad32b4d201b0ebbe",
+      "opentsense/bench/estimators.py": "28c4ba7a89503810a5fb68d3abb5e91a2d40b3ca45462f2804936808b49fd12d",
+      "opentsense/bench/learned.py": "5ed51be5f04f0dfbf3b6e66dfa9c7970ac4719eaa0be50a64bd41d23085a798d",
+      "opentsense/bench/metrics.py": "018e71602d627488ab080f9ef4fbb7e5a8d6c969b13f29a1dc5a8b3e51f3230d",
+      "opentsense/bench/readings.py": "11ca6e0959d3c542ef190f99a494e22407b58b75ce99fb44cf58d321217a6880",
+      "opentsense/bench/score.py": "ed97d499287f11ff13a01fc88e25cdca1ef6bbedd413ff03a2661981a074cb12",
+      "opentsense/estimate/__init__.py": "833837b187b586c7f7177ddf5500973a91969cbdae1fdeabb31554c097a43144",
+      "opentsense/estimate/calibrate.py": "e7bca9379531e9398c248d4e62d2fbfdcec51b4b49623900c60fe82612bb3737",
+      "opentsense/estimate/dynamic.py": "582b7d1698709087578df5470d53acb0ebf096f36f00c6a90f5812713ab840f4",
+      "opentsense/estimate/fault.py": "30e33baa784dfd642e6e2365496d8e572bde87c8e330f7c01ebb203e77940a5b",
+      "opentsense/estimate/field_model.py": "2b372d9d85077c51814a302f968cd8802db33761dfa9dbc2d5d86353fedbde74",
+      "opentsense/estimate/icthermbench.py": "0251151028142bca5577c719e5adc8b9a20fe0e0f8505667a765e52fd2c587eb",
+      "opentsense/estimate/ood_check.py": "efd051ef9503d2393f0f149fa546199b33363179762ac32f23f5051ce4c83b6e",
+      "opentsense/estimate/placement.py": "c4af44ca97a2f48905015be8648d15eadf470eacff73ef2f9b52b73a8b844811",
+      "opentsense/estimate/regularise.py": "9218f80b0d1779d770275224b43ce47d07b316e49fbcd0dd1be1adc0504c68d1",
+      "opentsense/estimate/sensor.py": "2d8d5c937d1a69cf0e0f38f710b95f4cb55101fb7507ecd7ea778e20b4f824be",
+      "opentsense/estimate/sensor_circuit.py": "0fdf58b3db9adf851e348d972f6dad340b0972c4c14a57500a21914996075787",
+      "opentsense/estimate/sensor_spice.py": "7fab78e386b69470fad1848fd9dab5695f926feee5ca80553de05f2496f0db4e",
+      "opentsense/estimate/trace.py": "d696fcd16976fecba5a9836da5f58c1104f325a9877971b97c0d42483005890e",
+      "opentsense/estimate/workload.py": "2b09fa97dae6f6145c99665705dc73ae328a5565965c4872368b3eabe6c24571",
+      "opentsense/manifest.py": "01b2e21768af404d400b7332bda5acd49aad96bb0b8ce60919fd2974ecbfe7f4",
+      "opentsense/power/__init__.py": "614f4ba0e17ec845b53e6e03c34726b0de4c7d045913715ca8aafc3a1cb60c6a",
+      "opentsense/power/asap7_models.py": "cea871eb27dd8a757b16ef889e30e626fe75c88402459e51b21a758f8d2cc03e",
+      "opentsense/power/cache.py": "8ccf0eb532dd3415a6ece65ffa49c318ca479af209b29ece6872e2f8c9e7a82d",
+      "opentsense/power/dram.py": "a08cace3634a5b7be3874cbdf06f288eeedef21960846886f6f08493d679c1d1",
+      "opentsense/power/dramctl.py": "750b7bdae03c4be192ace6ba1ada78129e56f0f27468b06418cf40b10d10d1fd",
+      "opentsense/power/dramenergy.py": "2b79dea8a34f16e57bf9e85c7ebd29d6459724653d25981507fe687c28601b74",
+      "opentsense/power/leak.py": "7081c1849cb04a249f3fe368ff4ecdcc8d1d06ce27ea3b2277fc78d2031fd23b",
+      "opentsense/power/leaklib.py": "c419fa0f66769046d441b436a63cac26a4a8c0e157a09308a9b08248b7199ecc",
+      "opentsense/power/maps.py": "07125132c48c2ef9928aed091ee230f0883c34d4b785618756ad82b77e5d2e4b",
+      "opentsense/power/meter.py": "792efcbfea7f7dcaec9eaaf48c791096abde33f1efac3e6a4dbaefe6656ed4e4",
+      "opentsense/power/pdnsim.py": "0547cdb89340082bf15c1f25a2a3172b6fd5239119ddee317cc8047279ffde35",
+      "opentsense/power/sdc.py": "832cffbf7d68ea49d4234e7745620bd833d4b324c7ec7b6d036210685b7a2124",
+      "opentsense/power/vcdtoggle.py": "a55f689f810553804e08f902a176d3a2cc83c8193ef5764437924702c3802fa2",
+      "opentsense/power/workloads.py": "f1f99441296aa18737df88252d9f5aa38d43d79ce0456d93095ccd9de72e372b",
+      "opentsense/stack/__init__.py": "91f78ac84806222cc55d781832b0a2a5f10fc90b44691977d254482fd429faaa",
+      "opentsense/stack/floorplan.py": "aa48e6fd284a6d63054e8590b081dac4214abc1e110a52c3ab947a2f861e8107",
+      "opentsense/stack/model.py": "99d9afbe84ccdea8d0375c593914341535d5907a4f5503327856797932f5a572",
+      "opentsense/stack/to_3dice.py": "b3de296d3f94412f79e711fb05398e3f8d5d41b9a1132a9cbaaa83f51d2bbeff",
+      "opentsense/stack/to_hotspot.py": "90be12152861cd8cdd0ba1e8dd2c5751bbe31e11e09fbe307eb39d483cc8cbbf",
+      "opentsense/stack/to_pact.py": "1385b1434bf579dd4ac27f51d4cb7389b3c48dd8c05b558b3d9cf8869910578a",
+      "opentsense/thermal/__init__.py": "ff4e34fbe10eec0a00cac51d5ad7188db2ca2816b59db9e0f61499d487e4a84e",
+      "opentsense/thermal/electrothermal.py": "f695410e31fa2961f5a6cac872bf71afb3b23103c5787c4afc173af17fe21144",
+      "opentsense/thermal/pact_capture.py": "938e4376fe287f6861b5bed8c5231db1fc022af1e7fae0c8e9567333a99731ab",
+      "opentsense/thermal/response.py": "b4c90d32765b2be51ab09c7a053351206c5b853aa6beb9f8129e621f87675f00",
+      "opentsense/thermal/run.py": "90d2dc4601d890451cbf7f6a38f2322fafee5f1ff979a11b7719090bd2cea0d2",
+      "opentsense/thermal/runaway.py": "fc939f7328172ee07b202d68d67f4f5e7482feee2a0f3e99b3f39934f3e49759"
+     }
+    },
+    "errors": {
+     "average": {
+      "peak_err_K": [
+       4.77487309773763,
+       4.999150276184082,
+       4.97338342666626
+      ],
+      "pow_rel": [
+       0.30908648452411097,
+       0.29424913848439854,
+       0.30391830081741017
+      ]
+     },
+     "field_model": {
+      "peak_err_K": [
+       0.131043220626028,
+       0.1292016772566574,
+       0.1527389395875772
+      ],
+      "pow_rel": [
+       NaN,
+       NaN,
+       NaN
+      ]
+     },
+     "bayes_ref": {
+      "peak_err_K": [
+       2.082745258484627,
+       2.063093553082079,
+       2.0526718543270346
+      ],
+      "pow_rel": [
+       0.11040127699652473,
+       0.10990438324648798,
+       0.1173610703673653
+      ]
+     },
+     "ridge_map": {
+      "peak_err_K": [
+       0.13431136270634556,
+       0.13344494801185972,
+       0.14971552179990497
+      ],
+      "pow_rel": [
+       0.0961129599719104,
+       0.09927585630700585,
+       0.10547628210982639
+      ]
+     }
+    },
+    "cv_s": 681
+   },
+   "s2": {
+    "cv_key": {
+     "case_set_sha256": "a039cc19cd241859ada0707d63105f9020268ab383100d64f61ff79ff31645f7",
+     "die": "base",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "estimators": [
+      "average",
+      "field_model",
+      "bayes_ref",
+      "ridge_map"
+     ],
+     "code_sha256": {
+      "gates/f50/dry/estimators.py": "d06b6ac98fe5c756b2a7d523153a37444c02b69204ddaabf42e75f1da7aecb89",
+      "gates/g110/dry/floor.py": "da7ab85ca020b84300b08481c8695a9f4f86788b6a677b2421b90c4dbe08f3db",
+      "opentsense/__init__.py": "f4a38e1833ad3fcea97462959c76ea2a877f7aba20e8592166a46f493e43f47c",
+      "opentsense/bench/__init__.py": "ca26efdf01fb1d8d5dc3e439db48ea7a0350f8c55212aa771acdf0a1a1bebfe7",
+      "opentsense/bench/cases.py": "ba4322c2c4859b2a1aad36aae7ae1e6af8b85da862f02316ad32b4d201b0ebbe",
+      "opentsense/bench/estimators.py": "28c4ba7a89503810a5fb68d3abb5e91a2d40b3ca45462f2804936808b49fd12d",
+      "opentsense/bench/learned.py": "5ed51be5f04f0dfbf3b6e66dfa9c7970ac4719eaa0be50a64bd41d23085a798d",
+      "opentsense/bench/metrics.py": "018e71602d627488ab080f9ef4fbb7e5a8d6c969b13f29a1dc5a8b3e51f3230d",
+      "opentsense/bench/readings.py": "11ca6e0959d3c542ef190f99a494e22407b58b75ce99fb44cf58d321217a6880",
+      "opentsense/bench/score.py": "ed97d499287f11ff13a01fc88e25cdca1ef6bbedd413ff03a2661981a074cb12",
+      "opentsense/estimate/__init__.py": "833837b187b586c7f7177ddf5500973a91969cbdae1fdeabb31554c097a43144",
+      "opentsense/estimate/calibrate.py": "e7bca9379531e9398c248d4e62d2fbfdcec51b4b49623900c60fe82612bb3737",
+      "opentsense/estimate/dynamic.py": "582b7d1698709087578df5470d53acb0ebf096f36f00c6a90f5812713ab840f4",
+      "opentsense/estimate/fault.py": "30e33baa784dfd642e6e2365496d8e572bde87c8e330f7c01ebb203e77940a5b",
+      "opentsense/estimate/field_model.py": "2b372d9d85077c51814a302f968cd8802db33761dfa9dbc2d5d86353fedbde74",
+      "opentsense/estimate/icthermbench.py": "0251151028142bca5577c719e5adc8b9a20fe0e0f8505667a765e52fd2c587eb",
+      "opentsense/estimate/ood_check.py": "efd051ef9503d2393f0f149fa546199b33363179762ac32f23f5051ce4c83b6e",
+      "opentsense/estimate/placement.py": "c4af44ca97a2f48905015be8648d15eadf470eacff73ef2f9b52b73a8b844811",
+      "opentsense/estimate/regularise.py": "9218f80b0d1779d770275224b43ce47d07b316e49fbcd0dd1be1adc0504c68d1",
+      "opentsense/estimate/sensor.py": "2d8d5c937d1a69cf0e0f38f710b95f4cb55101fb7507ecd7ea778e20b4f824be",
+      "opentsense/estimate/sensor_circuit.py": "0fdf58b3db9adf851e348d972f6dad340b0972c4c14a57500a21914996075787",
+      "opentsense/estimate/sensor_spice.py": "7fab78e386b69470fad1848fd9dab5695f926feee5ca80553de05f2496f0db4e",
+      "opentsense/estimate/trace.py": "d696fcd16976fecba5a9836da5f58c1104f325a9877971b97c0d42483005890e",
+      "opentsense/estimate/workload.py": "2b09fa97dae6f6145c99665705dc73ae328a5565965c4872368b3eabe6c24571",
+      "opentsense/manifest.py": "01b2e21768af404d400b7332bda5acd49aad96bb0b8ce60919fd2974ecbfe7f4",
+      "opentsense/power/__init__.py": "614f4ba0e17ec845b53e6e03c34726b0de4c7d045913715ca8aafc3a1cb60c6a",
+      "opentsense/power/asap7_models.py": "cea871eb27dd8a757b16ef889e30e626fe75c88402459e51b21a758f8d2cc03e",
+      "opentsense/power/cache.py": "8ccf0eb532dd3415a6ece65ffa49c318ca479af209b29ece6872e2f8c9e7a82d",
+      "opentsense/power/dram.py": "a08cace3634a5b7be3874cbdf06f288eeedef21960846886f6f08493d679c1d1",
+      "opentsense/power/dramctl.py": "750b7bdae03c4be192ace6ba1ada78129e56f0f27468b06418cf40b10d10d1fd",
+      "opentsense/power/dramenergy.py": "2b79dea8a34f16e57bf9e85c7ebd29d6459724653d25981507fe687c28601b74",
+      "opentsense/power/leak.py": "7081c1849cb04a249f3fe368ff4ecdcc8d1d06ce27ea3b2277fc78d2031fd23b",
+      "opentsense/power/leaklib.py": "c419fa0f66769046d441b436a63cac26a4a8c0e157a09308a9b08248b7199ecc",
+      "opentsense/power/maps.py": "07125132c48c2ef9928aed091ee230f0883c34d4b785618756ad82b77e5d2e4b",
+      "opentsense/power/meter.py": "792efcbfea7f7dcaec9eaaf48c791096abde33f1efac3e6a4dbaefe6656ed4e4",
+      "opentsense/power/pdnsim.py": "0547cdb89340082bf15c1f25a2a3172b6fd5239119ddee317cc8047279ffde35",
+      "opentsense/power/sdc.py": "832cffbf7d68ea49d4234e7745620bd833d4b324c7ec7b6d036210685b7a2124",
+      "opentsense/power/vcdtoggle.py": "a55f689f810553804e08f902a176d3a2cc83c8193ef5764437924702c3802fa2",
+      "opentsense/power/workloads.py": "f1f99441296aa18737df88252d9f5aa38d43d79ce0456d93095ccd9de72e372b",
+      "opentsense/stack/__init__.py": "91f78ac84806222cc55d781832b0a2a5f10fc90b44691977d254482fd429faaa",
+      "opentsense/stack/floorplan.py": "aa48e6fd284a6d63054e8590b081dac4214abc1e110a52c3ab947a2f861e8107",
+      "opentsense/stack/model.py": "99d9afbe84ccdea8d0375c593914341535d5907a4f5503327856797932f5a572",
+      "opentsense/stack/to_3dice.py": "b3de296d3f94412f79e711fb05398e3f8d5d41b9a1132a9cbaaa83f51d2bbeff",
+      "opentsense/stack/to_hotspot.py": "90be12152861cd8cdd0ba1e8dd2c5751bbe31e11e09fbe307eb39d483cc8cbbf",
+      "opentsense/stack/to_pact.py": "1385b1434bf579dd4ac27f51d4cb7389b3c48dd8c05b558b3d9cf8869910578a",
+      "opentsense/thermal/__init__.py": "ff4e34fbe10eec0a00cac51d5ad7188db2ca2816b59db9e0f61499d487e4a84e",
+      "opentsense/thermal/electrothermal.py": "f695410e31fa2961f5a6cac872bf71afb3b23103c5787c4afc173af17fe21144",
+      "opentsense/thermal/pact_capture.py": "938e4376fe287f6861b5bed8c5231db1fc022af1e7fae0c8e9567333a99731ab",
+      "opentsense/thermal/response.py": "b4c90d32765b2be51ab09c7a053351206c5b853aa6beb9f8129e621f87675f00",
+      "opentsense/thermal/run.py": "90d2dc4601d890451cbf7f6a38f2322fafee5f1ff979a11b7719090bd2cea0d2",
+      "opentsense/thermal/runaway.py": "fc939f7328172ee07b202d68d67f4f5e7482feee2a0f3e99b3f39934f3e49759"
+     }
+    },
+    "errors": {
+     "average": {
+      "peak_err_K": [
+       3.180042584737142,
+       3.292160987854004,
+       3.356207529703776
+      ],
+      "pow_rel": [
+       0.3131082079683741,
+       0.30065882361183566,
+       0.3101251230885585
+      ]
+     },
+     "field_model": {
+      "peak_err_K": [
+       0.1278556093390888,
+       0.14443291190039856,
+       0.14068087618845881
+      ],
+      "pow_rel": [
+       NaN,
+       NaN,
+       NaN
+      ]
+     },
+     "bayes_ref": {
+      "peak_err_K": [
+       0.34782995651701015,
+       0.35557088130003206,
+       0.34736027323616864
+      ],
+      "pow_rel": [
+       0.03690802516954627,
+       0.035840639109802376,
+       0.03435408514933919
+      ]
+     },
+     "ridge_map": {
+      "peak_err_K": [
+       0.14119732098576274,
+       0.14956171520745412,
+       0.15000581605711286
+      ],
+      "pow_rel": [
+       0.03332928244865643,
+       0.03367578502140683,
+       0.0326634849445478
+      ]
+     }
+    },
+    "cv_s": 183
+   }
+  },
+  "real_budget": {
+   "g71": {
+    "cv_key": {
+     "case_set_sha256": "ccfbe4061961e73746b5e6fac4b45928d80206c761dc5b4c16311a778ffd37ff",
+     "die": "bot",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "estimators": [
+      "average",
+      "field_model",
+      "bayes_ref",
+      "ridge_map"
+     ],
+     "code_sha256": {
+      "gates/f50/dry/estimators.py": "d06b6ac98fe5c756b2a7d523153a37444c02b69204ddaabf42e75f1da7aecb89",
+      "gates/g110/dry/floor.py": "da7ab85ca020b84300b08481c8695a9f4f86788b6a677b2421b90c4dbe08f3db",
+      "opentsense/__init__.py": "f4a38e1833ad3fcea97462959c76ea2a877f7aba20e8592166a46f493e43f47c",
+      "opentsense/bench/__init__.py": "ca26efdf01fb1d8d5dc3e439db48ea7a0350f8c55212aa771acdf0a1a1bebfe7",
+      "opentsense/bench/cases.py": "ba4322c2c4859b2a1aad36aae7ae1e6af8b85da862f02316ad32b4d201b0ebbe",
+      "opentsense/bench/estimators.py": "28c4ba7a89503810a5fb68d3abb5e91a2d40b3ca45462f2804936808b49fd12d",
+      "opentsense/bench/learned.py": "5ed51be5f04f0dfbf3b6e66dfa9c7970ac4719eaa0be50a64bd41d23085a798d",
+      "opentsense/bench/metrics.py": "018e71602d627488ab080f9ef4fbb7e5a8d6c969b13f29a1dc5a8b3e51f3230d",
+      "opentsense/bench/readings.py": "11ca6e0959d3c542ef190f99a494e22407b58b75ce99fb44cf58d321217a6880",
+      "opentsense/bench/score.py": "ed97d499287f11ff13a01fc88e25cdca1ef6bbedd413ff03a2661981a074cb12",
+      "opentsense/estimate/__init__.py": "833837b187b586c7f7177ddf5500973a91969cbdae1fdeabb31554c097a43144",
+      "opentsense/estimate/calibrate.py": "e7bca9379531e9398c248d4e62d2fbfdcec51b4b49623900c60fe82612bb3737",
+      "opentsense/estimate/dynamic.py": "582b7d1698709087578df5470d53acb0ebf096f36f00c6a90f5812713ab840f4",
+      "opentsense/estimate/fault.py": "30e33baa784dfd642e6e2365496d8e572bde87c8e330f7c01ebb203e77940a5b",
+      "opentsense/estimate/field_model.py": "2b372d9d85077c51814a302f968cd8802db33761dfa9dbc2d5d86353fedbde74",
+      "opentsense/estimate/icthermbench.py": "0251151028142bca5577c719e5adc8b9a20fe0e0f8505667a765e52fd2c587eb",
+      "opentsense/estimate/ood_check.py": "efd051ef9503d2393f0f149fa546199b33363179762ac32f23f5051ce4c83b6e",
+      "opentsense/estimate/placement.py": "c4af44ca97a2f48905015be8648d15eadf470eacff73ef2f9b52b73a8b844811",
+      "opentsense/estimate/regularise.py": "9218f80b0d1779d770275224b43ce47d07b316e49fbcd0dd1be1adc0504c68d1",
+      "opentsense/estimate/sensor.py": "2d8d5c937d1a69cf0e0f38f710b95f4cb55101fb7507ecd7ea778e20b4f824be",
+      "opentsense/estimate/sensor_circuit.py": "0fdf58b3db9adf851e348d972f6dad340b0972c4c14a57500a21914996075787",
+      "opentsense/estimate/sensor_spice.py": "7fab78e386b69470fad1848fd9dab5695f926feee5ca80553de05f2496f0db4e",
+      "opentsense/estimate/trace.py": "d696fcd16976fecba5a9836da5f58c1104f325a9877971b97c0d42483005890e",
+      "opentsense/estimate/workload.py": "2b09fa97dae6f6145c99665705dc73ae328a5565965c4872368b3eabe6c24571",
+      "opentsense/manifest.py": "01b2e21768af404d400b7332bda5acd49aad96bb0b8ce60919fd2974ecbfe7f4",
+      "opentsense/power/__init__.py": "614f4ba0e17ec845b53e6e03c34726b0de4c7d045913715ca8aafc3a1cb60c6a",
+      "opentsense/power/asap7_models.py": "cea871eb27dd8a757b16ef889e30e626fe75c88402459e51b21a758f8d2cc03e",
+      "opentsense/power/cache.py": "8ccf0eb532dd3415a6ece65ffa49c318ca479af209b29ece6872e2f8c9e7a82d",
+      "opentsense/power/dram.py": "a08cace3634a5b7be3874cbdf06f288eeedef21960846886f6f08493d679c1d1",
+      "opentsense/power/dramctl.py": "750b7bdae03c4be192ace6ba1ada78129e56f0f27468b06418cf40b10d10d1fd",
+      "opentsense/power/dramenergy.py": "2b79dea8a34f16e57bf9e85c7ebd29d6459724653d25981507fe687c28601b74",
+      "opentsense/power/leak.py": "7081c1849cb04a249f3fe368ff4ecdcc8d1d06ce27ea3b2277fc78d2031fd23b",
+      "opentsense/power/leaklib.py": "c419fa0f66769046d441b436a63cac26a4a8c0e157a09308a9b08248b7199ecc",
+      "opentsense/power/maps.py": "07125132c48c2ef9928aed091ee230f0883c34d4b785618756ad82b77e5d2e4b",
+      "opentsense/power/meter.py": "792efcbfea7f7dcaec9eaaf48c791096abde33f1efac3e6a4dbaefe6656ed4e4",
+      "opentsense/power/pdnsim.py": "0547cdb89340082bf15c1f25a2a3172b6fd5239119ddee317cc8047279ffde35",
+      "opentsense/power/sdc.py": "832cffbf7d68ea49d4234e7745620bd833d4b324c7ec7b6d036210685b7a2124",
+      "opentsense/power/vcdtoggle.py": "a55f689f810553804e08f902a176d3a2cc83c8193ef5764437924702c3802fa2",
+      "opentsense/power/workloads.py": "f1f99441296aa18737df88252d9f5aa38d43d79ce0456d93095ccd9de72e372b",
+      "opentsense/stack/__init__.py": "91f78ac84806222cc55d781832b0a2a5f10fc90b44691977d254482fd429faaa",
+      "opentsense/stack/floorplan.py": "aa48e6fd284a6d63054e8590b081dac4214abc1e110a52c3ab947a2f861e8107",
+      "opentsense/stack/model.py": "99d9afbe84ccdea8d0375c593914341535d5907a4f5503327856797932f5a572",
+      "opentsense/stack/to_3dice.py": "b3de296d3f94412f79e711fb05398e3f8d5d41b9a1132a9cbaaa83f51d2bbeff",
+      "opentsense/stack/to_hotspot.py": "90be12152861cd8cdd0ba1e8dd2c5751bbe31e11e09fbe307eb39d483cc8cbbf",
+      "opentsense/stack/to_pact.py": "1385b1434bf579dd4ac27f51d4cb7389b3c48dd8c05b558b3d9cf8869910578a",
+      "opentsense/thermal/__init__.py": "ff4e34fbe10eec0a00cac51d5ad7188db2ca2816b59db9e0f61499d487e4a84e",
+      "opentsense/thermal/electrothermal.py": "f695410e31fa2961f5a6cac872bf71afb3b23103c5787c4afc173af17fe21144",
+      "opentsense/thermal/pact_capture.py": "938e4376fe287f6861b5bed8c5231db1fc022af1e7fae0c8e9567333a99731ab",
+      "opentsense/thermal/response.py": "b4c90d32765b2be51ab09c7a053351206c5b853aa6beb9f8129e621f87675f00",
+      "opentsense/thermal/run.py": "90d2dc4601d890451cbf7f6a38f2322fafee5f1ff979a11b7719090bd2cea0d2",
+      "opentsense/thermal/runaway.py": "fc939f7328172ee07b202d68d67f4f5e7482feee2a0f3e99b3f39934f3e49759"
+     }
+    },
+    "errors": {
+     "average": {
+      "peak_err_K": [
+       4.559393882751465,
+       4.558712800343831,
+       4.546356678009033
+      ],
+      "pow_rel": [
+       0.2976674710710843,
+       0.28268187244733173,
+       0.29218287486582994
+      ]
+     },
+     "field_model": {
+      "peak_err_K": [
+       0.12067043881676742,
+       0.12806145912444458,
+       0.14761966628714696
+      ],
+      "pow_rel": [
+       NaN,
+       NaN,
+       NaN
+      ]
+     },
+     "bayes_ref": {
+      "peak_err_K": [
+       1.7036330554430263,
+       1.6851895145665974,
+       1.6785884745099875
+      ],
+      "pow_rel": [
+       0.13121839377805047,
+       0.12941779426815841,
+       0.13885192722662346
+      ]
+     },
+     "ridge_map": {
+      "peak_err_K": [
+       0.13238805411785126,
+       0.1227268280197397,
+       0.14756234131183663
+      ],
+      "pow_rel": [
+       0.12695138281234766,
+       0.12305699659053286,
+       0.13363951063265522
+      ]
+     }
+    },
+    "cv_s": 679
+   },
+   "s2": {
+    "cv_key": {
+     "case_set_sha256": "e11db633b7ec305cc0dd3a463ad67ee45ea5a2156d45a9fef0f214625177de7e",
+     "die": "base",
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "estimators": [
+      "average",
+      "field_model",
+      "bayes_ref",
+      "ridge_map"
+     ],
+     "code_sha256": {
+      "gates/f50/dry/estimators.py": "d06b6ac98fe5c756b2a7d523153a37444c02b69204ddaabf42e75f1da7aecb89",
+      "gates/g110/dry/floor.py": "da7ab85ca020b84300b08481c8695a9f4f86788b6a677b2421b90c4dbe08f3db",
+      "opentsense/__init__.py": "f4a38e1833ad3fcea97462959c76ea2a877f7aba20e8592166a46f493e43f47c",
+      "opentsense/bench/__init__.py": "ca26efdf01fb1d8d5dc3e439db48ea7a0350f8c55212aa771acdf0a1a1bebfe7",
+      "opentsense/bench/cases.py": "ba4322c2c4859b2a1aad36aae7ae1e6af8b85da862f02316ad32b4d201b0ebbe",
+      "opentsense/bench/estimators.py": "28c4ba7a89503810a5fb68d3abb5e91a2d40b3ca45462f2804936808b49fd12d",
+      "opentsense/bench/learned.py": "5ed51be5f04f0dfbf3b6e66dfa9c7970ac4719eaa0be50a64bd41d23085a798d",
+      "opentsense/bench/metrics.py": "018e71602d627488ab080f9ef4fbb7e5a8d6c969b13f29a1dc5a8b3e51f3230d",
+      "opentsense/bench/readings.py": "11ca6e0959d3c542ef190f99a494e22407b58b75ce99fb44cf58d321217a6880",
+      "opentsense/bench/score.py": "ed97d499287f11ff13a01fc88e25cdca1ef6bbedd413ff03a2661981a074cb12",
+      "opentsense/estimate/__init__.py": "833837b187b586c7f7177ddf5500973a91969cbdae1fdeabb31554c097a43144",
+      "opentsense/estimate/calibrate.py": "e7bca9379531e9398c248d4e62d2fbfdcec51b4b49623900c60fe82612bb3737",
+      "opentsense/estimate/dynamic.py": "582b7d1698709087578df5470d53acb0ebf096f36f00c6a90f5812713ab840f4",
+      "opentsense/estimate/fault.py": "30e33baa784dfd642e6e2365496d8e572bde87c8e330f7c01ebb203e77940a5b",
+      "opentsense/estimate/field_model.py": "2b372d9d85077c51814a302f968cd8802db33761dfa9dbc2d5d86353fedbde74",
+      "opentsense/estimate/icthermbench.py": "0251151028142bca5577c719e5adc8b9a20fe0e0f8505667a765e52fd2c587eb",
+      "opentsense/estimate/ood_check.py": "efd051ef9503d2393f0f149fa546199b33363179762ac32f23f5051ce4c83b6e",
+      "opentsense/estimate/placement.py": "c4af44ca97a2f48905015be8648d15eadf470eacff73ef2f9b52b73a8b844811",
+      "opentsense/estimate/regularise.py": "9218f80b0d1779d770275224b43ce47d07b316e49fbcd0dd1be1adc0504c68d1",
+      "opentsense/estimate/sensor.py": "2d8d5c937d1a69cf0e0f38f710b95f4cb55101fb7507ecd7ea778e20b4f824be",
+      "opentsense/estimate/sensor_circuit.py": "0fdf58b3db9adf851e348d972f6dad340b0972c4c14a57500a21914996075787",
+      "opentsense/estimate/sensor_spice.py": "7fab78e386b69470fad1848fd9dab5695f926feee5ca80553de05f2496f0db4e",
+      "opentsense/estimate/trace.py": "d696fcd16976fecba5a9836da5f58c1104f325a9877971b97c0d42483005890e",
+      "opentsense/estimate/workload.py": "2b09fa97dae6f6145c99665705dc73ae328a5565965c4872368b3eabe6c24571",
+      "opentsense/manifest.py": "01b2e21768af404d400b7332bda5acd49aad96bb0b8ce60919fd2974ecbfe7f4",
+      "opentsense/power/__init__.py": "614f4ba0e17ec845b53e6e03c34726b0de4c7d045913715ca8aafc3a1cb60c6a",
+      "opentsense/power/asap7_models.py": "cea871eb27dd8a757b16ef889e30e626fe75c88402459e51b21a758f8d2cc03e",
+      "opentsense/power/cache.py": "8ccf0eb532dd3415a6ece65ffa49c318ca479af209b29ece6872e2f8c9e7a82d",
+      "opentsense/power/dram.py": "a08cace3634a5b7be3874cbdf06f288eeedef21960846886f6f08493d679c1d1",
+      "opentsense/power/dramctl.py": "750b7bdae03c4be192ace6ba1ada78129e56f0f27468b06418cf40b10d10d1fd",
+      "opentsense/power/dramenergy.py": "2b79dea8a34f16e57bf9e85c7ebd29d6459724653d25981507fe687c28601b74",
+      "opentsense/power/leak.py": "7081c1849cb04a249f3fe368ff4ecdcc8d1d06ce27ea3b2277fc78d2031fd23b",
+      "opentsense/power/leaklib.py": "c419fa0f66769046d441b436a63cac26a4a8c0e157a09308a9b08248b7199ecc",
+      "opentsense/power/maps.py": "07125132c48c2ef9928aed091ee230f0883c34d4b785618756ad82b77e5d2e4b",
+      "opentsense/power/meter.py": "792efcbfea7f7dcaec9eaaf48c791096abde33f1efac3e6a4dbaefe6656ed4e4",
+      "opentsense/power/pdnsim.py": "0547cdb89340082bf15c1f25a2a3172b6fd5239119ddee317cc8047279ffde35",
+      "opentsense/power/sdc.py": "832cffbf7d68ea49d4234e7745620bd833d4b324c7ec7b6d036210685b7a2124",
+      "opentsense/power/vcdtoggle.py": "a55f689f810553804e08f902a176d3a2cc83c8193ef5764437924702c3802fa2",
+      "opentsense/power/workloads.py": "f1f99441296aa18737df88252d9f5aa38d43d79ce0456d93095ccd9de72e372b",
+      "opentsense/stack/__init__.py": "91f78ac84806222cc55d781832b0a2a5f10fc90b44691977d254482fd429faaa",
+      "opentsense/stack/floorplan.py": "aa48e6fd284a6d63054e8590b081dac4214abc1e110a52c3ab947a2f861e8107",
+      "opentsense/stack/model.py": "99d9afbe84ccdea8d0375c593914341535d5907a4f5503327856797932f5a572",
+      "opentsense/stack/to_3dice.py": "b3de296d3f94412f79e711fb05398e3f8d5d41b9a1132a9cbaaa83f51d2bbeff",
+      "opentsense/stack/to_hotspot.py": "90be12152861cd8cdd0ba1e8dd2c5751bbe31e11e09fbe307eb39d483cc8cbbf",
+      "opentsense/stack/to_pact.py": "1385b1434bf579dd4ac27f51d4cb7389b3c48dd8c05b558b3d9cf8869910578a",
+      "opentsense/thermal/__init__.py": "ff4e34fbe10eec0a00cac51d5ad7188db2ca2816b59db9e0f61499d487e4a84e",
+      "opentsense/thermal/electrothermal.py": "f695410e31fa2961f5a6cac872bf71afb3b23103c5787c4afc173af17fe21144",
+      "opentsense/thermal/pact_capture.py": "938e4376fe287f6861b5bed8c5231db1fc022af1e7fae0c8e9567333a99731ab",
+      "opentsense/thermal/response.py": "b4c90d32765b2be51ab09c7a053351206c5b853aa6beb9f8129e621f87675f00",
+      "opentsense/thermal/run.py": "90d2dc4601d890451cbf7f6a38f2322fafee5f1ff979a11b7719090bd2cea0d2",
+      "opentsense/thermal/runaway.py": "fc939f7328172ee07b202d68d67f4f5e7482feee2a0f3e99b3f39934f3e49759"
+     }
+    },
+    "errors": {
+     "average": {
+      "peak_err_K": [
+       1.8691141605377197,
+       1.9414366881052654,
+       1.9715301990509033
+      ],
+      "pow_rel": [
+       0.31310815333078307,
+       0.3006587962930401,
+       0.31012508397301036
+      ]
+     },
+     "field_model": {
+      "peak_err_K": [
+       0.10211295870256205,
+       0.10871528437103765,
+       0.10426778207391314
+      ],
+      "pow_rel": [
+       NaN,
+       NaN,
+       NaN
+      ]
+     },
+     "bayes_ref": {
+      "peak_err_K": [
+       0.23774728141279144,
+       0.24176870737901165,
+       0.2246804788511294
+      ],
+      "pow_rel": [
+       0.041104955690318905,
+       0.04028751472184793,
+       0.038768224255039514
+      ]
+     },
+     "ridge_map": {
+      "peak_err_K": [
+       0.10811119070745212,
+       0.11423932377121722,
+       0.09928290403571927
+      ],
+      "pow_rel": [
+       0.03887069060415825,
+       0.03936049494699961,
+       0.038814629303177285
+      ]
+     }
+    },
+    "cv_s": 184
+   }
+  }
+ }
+}
