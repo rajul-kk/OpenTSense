@@ -3,7 +3,9 @@
 # idle pass-1 log (gates/g81b/runs/g109-ibex-tt) so every window covers the same cycles as G109's.
 #  0. layout inputs (once): netlist, cell models (G100's, which hold ICGx1), placement csv;
 #  1. Verilator build (G81b's build_sim.sh with G81B_SRC);  2. windowed sims, 2 at a time;  3. OpenSTA power per window.
-# Resumes per program: a program that passes simok (exit 0, RESULT = G109's, all windows and VCDs) is not re-simulated; a power file with a Total line
+# Each window's VCD is deleted once its power file has a Total line (a full set of VCDs is ~1.2 GB per program and
+# filled D: on 28 Nov); run one or two programs per call so VCDs never pile up.
+# Resumes per program: a program that passes simok (exit 0, RESULT = G109's, each window's VCD or power) is not re-simulated; a power file with a Total line
 # is not redone. Inputs are hashed into the run; a changed hash stops the run (A17).
 # Programs: train/cal only unless the first argument is --sealed (F50b's registered run).
 # Usage (host, from opentsense/): bash gates/f50/real/capture.sh [--sealed] <run_id> <program>...
@@ -54,20 +56,31 @@ rm -f $R/inputs.now.sha256
 diff -rq $G/sw $R/sw > /dev/null && diff -rq $G/windows $R/windows > /dev/null && cmp -s $G/idle_pass1/run.log $R/idle_pass1/run.log \
   || { echo "run-local sw/windows/idle_pass1 copies differ from $G"; exit 1; }
 S=/work/$R/sim/obj/simv; MAX=6000000
-if [ ! -x $R/sim/obj/simv ]; then
+if [ ! -f $R/sim/built ]; then   # a marker, not -x: Git Bash reports -x false for simv (no .exe), so every call rebuilt
+  rm -rf $R/sim
   dk -e G81B_SRC=$SRC -e G81B_TB=gates/f50/real/tb opentsense:g93a bash gates/g81b/build_sim.sh $R/sim > $R/sim_build.log 2>&1 || { echo "sim build failed"; tail $R/sim_build.log; exit 1; }
+  touch $R/sim/built
 fi
 t1=$(date +%s)
-simok() {  # sim and VCD renaming exited 0, RESULT line (result, done, cycles) equals G109's, every window written
+wins() { seq -f "w%03g" 0 $(( $(grep -c . $R/windows/$1.txt) - 1 )); }
+NLOC=$(( $(wc -l < $SRC/power/ibex_loc.csv) - 1 ))   # placed instances; a complete report lists at least these
+powered() {  # Total line and a full per-instance listing (Total comes first, so it alone can't prove completeness)
+  grep -q "^Total" $R/$1/power/$2.txt 2>/dev/null \
+    && [ "$(awk 'NF==5 && $1 ~ /^[0-9]\.[0-9]+e[-+][0-9]+$/' $R/$1/power/$2.txt | wc -l)" -ge $NLOC ]
+}
+simok() {  # sim and VCD renaming exited 0, RESULT line (result, done, cycles) equals G109's, every window written,
+           # and each window still has its VCD or already has its power (VCDs are deleted once powered: D: space)
   [ -f $R/$1/done ] && [ "$(grep -h RESULT $R/$1/run.log)" = "$(grep -h RESULT $G/$1/run.log)" ] \
-    && grep -Eq "WINDOWS written=([0-9]+) requested=\1 truncated=0" $R/$1/run.log \
-    && [ "$(ls $R/$1/w*.vcd 2>/dev/null | wc -l)" -eq "$(grep -c . $R/windows/$1.txt)" ]
+    && grep -Eq "WINDOWS written=([0-9]+) requested=\1 truncated=0" $R/$1/run.log || return 1
+  for w in $(wins $1); do [ -e $R/$1/$w.vcd ] || powered $1 $w || return 1; done
 }
 todo=""
 for p in $PROGS; do
   if simok $p; then continue; fi
   rm -rf $R/$p; todo="$todo $p"
 done
+free_gb=$(( $(df -Pk . | awk 'NR==2 {print $4}') / 1048576 ))
+[ -z "$todo" ] || [ $free_gb -ge 3 ] || { echo "only $free_gb GB free on this drive; sims need about 1.2 GB per program"; exit 1; }
 echo $todo | tr ' ' '\n' | grep . | xargs -P 2 -I{} bash -c \
   "s=\$(date +%s); MSYS_NO_PATHCONV=1 docker run --rm -v '$REPO:/work' -w /work/$R opentsense:g93a bash -c 'mkdir -p {} && cd {} && \
    $S +hex=/work/$R/sw/{}.hex +max=$MAX +windows=/work/$R/windows/{}.txt +win_len=1000 +vcd_prefix=raw_ > run.log 2>&1; rc=\$?; \
@@ -79,15 +92,12 @@ bad=""; for p in $PROGS; do simok $p || bad="$bad $p"; done
 [ -z "$bad" ] || { echo "sims failed or incomplete:$bad (see sims.log); no power run"; exit 1; }
 for p in $PROGS; do
   mkdir -p $R/$p/power
-  for v in $R/$p/w*.vcd; do
-    [ -e "$v" ] || continue
-    o=$R/$p/power/$(basename $v .vcd).txt
-    grep -q "^Total" $o 2>/dev/null && continue
-    pw /work/$v $o.tmp && mv $o.tmp $o
+  for w in $(wins $p); do
+    powered $p $w || { pw /work/$R/$p/$w.vcd $R/$p/power/$w.txt.tmp && mv $R/$p/power/$w.txt.tmp $R/$p/power/$w.txt; }
+    powered $p $w && rm -f $R/$p/$w.vcd   # the VCD is only needed for power; re-simulate to get it back
   done
   echo "$p power: $(ls $R/$p/power/*.txt | wc -l) windows; $(grep -h -m1 Annotated $R/$p/power/*.txt | sort | uniq -c | tr '\n' ' ')"
 done | tee -a $R/power.log
-miss=0; for v in $(for p in $PROGS; do ls $R/$p/w*.vcd; done); do
-  grep -q "^Total" $R/$(basename $(dirname $v))/power/$(basename $v .vcd).txt 2>/dev/null || miss=$((miss+1)); done
+miss=0; for p in $PROGS; do for w in $(wins $p); do powered $p $w || miss=$((miss+1)); done; done
 [ $miss -eq 0 ] || { echo "$miss windows have no power Total line"; exit 1; }
 echo "{\"build_s\": $((t1-t0)), \"sims_s\": $((t2-t1)), \"power_s\": $(( $(date +%s)-t2 )), \"programs\": \"$PROGS\"}" | tee -a $R/timing.jsonl
