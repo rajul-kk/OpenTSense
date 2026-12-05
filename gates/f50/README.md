@@ -56,11 +56,40 @@ in `record/gated/result.json` under `contrasts`.
 
 G109/G110's ungated CPU maps do not flatter the estimators: emulated clock gating, which widens the power spread
 across programs from 1.25x to 1.87x (dry), leaves their test errors unchanged at the same budget, and at a reduced
-budget lowers errors in K at a small cost in relative power error. Part (b) (real clock-gate insertion) was not run
-and stays an owner question.
+budget lowers errors in K at a small cost in relative power error. Part (b) (real clock-gate insertion) is a separate
+gate, started 27 Nov 2026 on the owner's "do part b"; its status is in section 5 and it does not change this verdict.
 
 Caveats: gating is emulated (per cycle from the VCD, without gate cells' own power, `draft.md`); 4 test groups, so
 CIs are wide; the bar is a point difference.
 
 Lints checked: A2, A4/L23, A9, A15, A16/A17, A25 (every number above is from `record/gated/result.json` or the
 cited dry files), A26, L110.
+
+## 5. Part (b): real clock gating (in progress, not registered)
+
+Plan and checks: `real/draft.md`. No bars are set and no test program has been simulated or scored. Steps done:
+
+| Step | Result | Source |
+|---|---|---|
+| 1. Synthesis with `INFER_CLKGATES=1` | 75 ICGs; 1,898 of 1,938 flops behind one, none with an unconnected enable | `real/runs/census-synth.json` |
+| 2. Route, TT 1,400 ps | setup WNS +22.3 ps (G99 +20.0), TNS 0; the same 75 ICGs and 1,898 gated flops in `6_final` | `real/runs/route-compare.json`, `census-final.json` |
+| | die 5,081 µm² (G99 5,887); clock-buffer area 148 vs 56 µm²; setup skew 125 vs 25 ps | `real/runs/route-compare.json` |
+| 3. Smoke, crc32 and idle | first try: idle stopped early (exit 3, 18 of 39 windows), crc32 fine | `real/runs/smoke/sims.log` |
+| | after the testbench fix: idle 370,965 cycles, 39/39 windows; crc32 983,657 cycles, 20/20 windows; both RESULT lines equal G109's | `real/runs/smoke2/sims.log`, `gates/g81b/runs/g109-ibex-tt/*/run.log` |
+
+**Why idle stopped early.** Flops behind a clock gate never reset in simulation. The async-reset flop model resets
+only on a falling reset edge, and G81b's testbench holds reset low from time zero, so there is none. Flops on the free
+clock still reset because their clock ticks during reset; flops behind a closed gate don't, and Verilator starts them
+at 0. On Ibex that left debug single-step on, so the sleep state woke at once. The fix is a testbench copy
+(`real/tb/`) whose reset starts high and falls at 0.1 ns, with the same 5 reset cycles. G81b's own testbench is
+unchanged (`gates/g81b/tb/`, last commit 11 Nov 2026).
+
+**Control: the new testbench on G109's ungated netlist** (`real/control_tb.sh`, `real/runs/smoke2.log`). crc32 and
+idle give the same RESULT lines and cycle counts as G109. Every activity-timeline row is byte-identical except row 0
+(cycles 0–1,000, the reset), which differs by -56 and +5 toggles in two regions out of about 1.4–1.8 M. The first power
+window starts at cycle 10,000, so no power window changes and part (a)'s G109 captures stand. The check was first
+written as whole-file equality, which failed on row 0; it was narrowed on 28 Nov 2026, as dated in the script.
+
+**Next:** train/cal captures, then a dry comparison with part (a)'s levels and the G110 estimators (draft steps 4–5).
+Then bars from the owner. The smaller die and the 5x larger clock skew are differences in design, not only in gating
+(A4, `real/draft.md`).
