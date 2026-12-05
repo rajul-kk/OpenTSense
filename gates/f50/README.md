@@ -90,6 +90,49 @@ idle give the same RESULT lines and cycle counts as G109. Every activity-timelin
 window starts at cycle 10,000, so no power window changes and part (a)'s G109 captures stand. The check was first
 written as whole-file equality, which failed on row 0; it was narrowed on 28 Nov 2026, as dated in the script.
 
-**Next:** train/cal captures, then a dry comparison with part (a)'s levels and the G110 estimators (draft steps 4–5).
-Then bars from the owner. The smaller die and the 5x larger clock skew are differences in design, not only in gating
+**4. Train/cal captures** (`real/runs/traincal2.log`, `real/runs/traincal/sims.log`). 16 programs, 339 windows,
+every RESULT line equal to G109's, every window annotated.
+
+**5a. Power levels against part (a)'s emulated arms** (`real/compare_levels.py`, `real/dry/levels-v1.json`). Medians
+per program, then over the 16 programs; the range is across programs.
+
+| Real gated power / part (a) arm | Median | Range |
+|---|---|---|
+| ungated | 0.591 | 0.531–0.704 |
+| flop (clock tree free-running) | 0.904 | 0.848–0.998 |
+| tree (whole gated subtree off) | 1.501 | 1.388–1.642 |
+
+All 339 windows fall between the tree and ungated levels, and still do with the 75 ICG cells' own power removed (1.0–1.6%
+of the total per program). Map shape, as Pearson r of 4x4 tile shares: 0.844 against ungated, 0.859 against flop, 0.880 against tree
+(ranges 0.79–0.87, 0.81–0.88, 0.78–0.91). The two dies differ, so r compares shape on a normalised grid only (A4).
+The real routed arm draws about 10% less than the emulated flop arm. How much of that comes from gating and how much
+from the different layout, placement and clock tree is not separated (A4).
+
+**5b. G110's estimators on the real level** (`real/estimators.py`, `real/dry/est-v1/summary.json`). Each train/cal
+program's CPU power in G109's result is scaled by its real/ungated ratio. Test programs are left unscaled and are not
+scored. Then part (a)'s pipeline runs unchanged: G84 case sets, G110's within-train 5-fold CV, seeds 0–2, primary die. Before
+any build, the same window rows reproduce part (a)'s flop and tree ratios to 1e-12. Mean error over 3 seeds
+(seed SD at most 0.021 K for ridge_map, field_model and bayes_ref, and at most 0.133 K for average, from the summaries):
+
+| Stack, metric, estimator | ungated | flop | tree | **real** | real, budget-scaled |
+|---|---|---|---|---|---|
+| g71 peak K, ridge_map | 0.184 | 0.158 | 0.131 | **0.139** | 0.134 |
+| g71 peak K, field_model | 0.178 | 0.151 | 0.133 | **0.138** | 0.132 |
+| g71 peak K, bayes_ref | 2.038 | 2.053 | 2.071 | **2.066** | 1.689 |
+| g71 peak K, average | 4.899 | 4.831 | 5.022 | **4.916** | 4.555 |
+| g71 relative power, ridge_map | 0.122 | 0.110 | 0.096 | **0.100** | 0.128 |
+| S2 peak K, ridge_map | 0.171 | 0.155 | 0.144 | **0.147** | 0.107 |
+| S2 peak K, field_model | 0.143 | 0.137 | 0.134 | **0.138** | 0.105 |
+| S2 peak K, bayes_ref | 0.365 | 0.357 | 0.345 | **0.350** | 0.235 |
+| S2 peak K, average | 2.625 | 2.796 | 3.833 | **3.276** | 1.927 |
+| S2 relative power, ridge_map | 0.041 | 0.037 | 0.031 | **0.033** | 0.039 |
+
+Ungated/flop/tree come from part (a)'s `dry/est-v1/summary.json`. The budget-scaled arm multiplies G84's CPU budget by
+0.595, the ratio of train-median real to train-median ungated CPU power (A27, as part (a)'s `run.py`). field_model makes no power
+estimate, so its relative-power cells are empty, as in part (a). Real-arm errors sit between the flop and tree arms in
+every cell but one (S2 field_model, 0.138 against flop's 0.137). ridge_map and field_model do better than on the ungated
+chip (ridge_map peak error lower by 0.045 K on g71 and 0.024 K on S2). bayes_ref is mixed (worse on g71, better on S2),
+and the average baseline does worse on both stacks. These are train-only CV numbers, not the test result.
+
+**Next:** bars from the owner, then F50b's registration and the sealed test capture. The smaller die and the 5x larger clock skew are differences in design, not only in gating
 (A4, `real/draft.md`).

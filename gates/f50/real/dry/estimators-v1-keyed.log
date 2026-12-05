@@ -1,0 +1,554 @@
+plumbing vs PACT (max |dT| K): {'top': 0.004996597333082775, 'bot': 0.004998536709450718}
+400 cases from 20 programs; solving
+{
+ "sha256": "32ba1aeda2b31e6222726a755576198fb77943f613eaefaf21431b3f231102da",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.00368407557216352,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": "gates/f50/real/dry/est-v1/result_real.json",
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/f50/real/dry/est-v1/result_real.json": "3833e4b6cea25a0dfcc0291bbbcc5fa9b925cff070a6be55e4196141a48f47d1",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 0.004996597333082775,
+  "bot": 0.004998536709450718
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   40.783529793426666,
+   70.75908478859752
+  ],
+  "bot": [
+   25.745102228671378,
+   67.49596365064164
+  ]
+ }
+}
+g71 real built 47 s
+C:\Users\rajul\AppData\Local\Programs\Python\Python310\lib\site-packages\numpy\_core\fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+C:\Users\rajul\AppData\Local\Programs\Python\Python310\lib\site-packages\numpy\_core\_methods.py:145: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+g71 real cv 681 s
+plumbing vs PACT (max |dT| K): {'d0': 0.004985414001025035, 'd1': 0.004997937461634905, 'd2': 0.004994028557160135, 'd3': 0.0049866694775193565, 'd4': 0.004988872553045809, 'd5': 0.004998635412478691, 'd6': 0.00499178178856674, 'd7': 0.004979743327441, 'base': 0.004994410734740384}
+400 cases from 20 programs; solving
+{
+ "sha256": "a039cc19cd241859ada0707d63105f9020268ab383100d64f61ff79ff31645f7",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.00368407557216352,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": "gates/f50/real/dry/est-v1/result_real.json",
+  "stack": "s2",
+  "op_dir": "gates/g109/runs/op-s2",
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "gates/f50/real/dry/est-v1/result_real.json": "3833e4b6cea25a0dfcc0291bbbcc5fa9b925cff070a6be55e4196141a48f47d1",
+  "gates/g109/runs/op-s2/meta.json": "c9e752340faab21e530be240b0710499f7a16a54f94398f35b747348e5b8708d",
+  "gates/g109/runs/op-s2/pact.A.npz": "828898931dafce39eefc69ca77338b149515528af69b25587a2819698ef06830",
+  "gates/g109/runs/op-s2/ref.npz": "1331cd0580808d5afd0290a12bf8133fbb92cfc69170257bd1fd313ee81aee25",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4",
+  "gates/g93/stacks.py": "75fe5bdbfd1f08926676d60837f15a8adc503b1dd763b6050b43d7e32d2c9d9a"
+ },
+ "plumbing_max_dT_K": {
+  "d0": 0.004985414001025035,
+  "d1": 0.004997937461634905,
+  "d2": 0.004994028557160135,
+  "d3": 0.0049866694775193565,
+  "d4": 0.004988872553045809,
+  "d5": 0.004998635412478691,
+  "d6": 0.00499178178856674,
+  "d7": 0.004979743327441,
+  "base": 0.004994410734740384
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "d0": [
+   8.24601401548018,
+   20.134142408238375
+  ],
+  "d1": [
+   10.071236948366911,
+   25.025392139404083
+  ],
+  "d2": [
+   11.437229530530493,
+   30.0640271835003
+  ],
+  "d3": [
+   12.654326688701545,
+   35.151855302024224
+  ],
+  "d4": [
+   13.658476941588932,
+   40.120231784399756
+  ],
+  "d5": [
+   14.142966723396702,
+   44.56082402290105
+  ],
+  "d6": [
+   14.402240143003546,
+   48.993392276712605
+  ],
+  "d7": [
+   14.458937934155353,
+   53.691376224145365
+  ],
+  "base": [
+   14.058635428335531,
+   58.64877112586411
+  ]
+ }
+}
+s2 real built 18 s
+s2 real cv 183 s
+plumbing vs PACT (max |dT| K): {'top': 0.004996597333082775, 'bot': 0.004998536709450718}
+400 cases from 20 programs; solving
+{
+ "sha256": "ccfbe4061961e73746b5e6fac4b45928d80206c761dc5b4c16311a778ffd37ff",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.00368407557216352,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": "gates/f50/real/dry/est-v1/result_real.json",
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 0.5946732950077516,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/f50/real/dry/est-v1/result_real.json": "3833e4b6cea25a0dfcc0291bbbcc5fa9b925cff070a6be55e4196141a48f47d1",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 0.004996597333082775,
+  "bot": 0.004998536709450718
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   39.903793064158,
+   66.5108352147081
+  ],
+  "bot": [
+   25.73504597092907,
+   56.86532860034134
+  ]
+ }
+}
+g71 real_budget built 46 s
+g71 real_budget cv 679 s
+plumbing vs PACT (max |dT| K): {'d0': 0.004985414001025035, 'd1': 0.004997937461634905, 'd2': 0.004994028557160135, 'd3': 0.0049866694775193565, 'd4': 0.004988872553045809, 'd5': 0.004998635412478691, 'd6': 0.00499178178856674, 'd7': 0.004979743327441, 'base': 0.004994410734740384}
+400 cases from 20 programs; solving
+{
+ "sha256": "e11db633b7ec305cc0dd3a463ad67ee45ea5a2156d45a9fef0f214625177de7e",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.00368407557216352,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": "gates/f50/real/dry/est-v1/result_real.json",
+  "stack": "s2",
+  "op_dir": "gates/g109/runs/op-s2",
+  "cpu_scale": 0.5946732950077516,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "gates/f50/real/dry/est-v1/result_real.json": "3833e4b6cea25a0dfcc0291bbbcc5fa9b925cff070a6be55e4196141a48f47d1",
+  "gates/g109/runs/op-s2/meta.json": "c9e752340faab21e530be240b0710499f7a16a54f94398f35b747348e5b8708d",
+  "gates/g109/runs/op-s2/pact.A.npz": "828898931dafce39eefc69ca77338b149515528af69b25587a2819698ef06830",
+  "gates/g109/runs/op-s2/ref.npz": "1331cd0580808d5afd0290a12bf8133fbb92cfc69170257bd1fd313ee81aee25",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4",
+  "gates/g93/stacks.py": "75fe5bdbfd1f08926676d60837f15a8adc503b1dd763b6050b43d7e32d2c9d9a"
+ },
+ "plumbing_max_dT_K": {
+  "d0": 0.004985414001025035,
+  "d1": 0.004997937461634905,
+  "d2": 0.004994028557160135,
+  "d3": 0.0049866694775193565,
+  "d4": 0.004988872553045809,
+  "d5": 0.004998635412478691,
+  "d6": 0.00499178178856674,
+  "d7": 0.004979743327441,
+  "base": 0.004994410734740384
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "d0": [
+   8.241419460251324,
+   15.512813011905093
+  ],
+  "d1": [
+   10.067608410459181,
+   19.06842513535513
+  ],
+  "d2": [
+   11.433211863149749,
+   22.624290731042873
+  ],
+  "d3": [
+   12.649934268600575,
+   26.17866476321848
+  ],
+  "d4": [
+   13.65372933985401,
+   29.560259032506607
+  ],
+  "d5": [
+   14.133026945736614,
+   32.34321258595755
+  ],
+  "d6": [
+   14.391037348097731,
+   35.02791995593085
+  ],
+  "d7": [
+   14.446387324326567,
+   37.86630017348795
+  ],
+  "base": [
+   14.044602810377611,
+   40.7608638984552
+  ]
+ }
+}
+s2 real_budget built 19 s
+s2 real_budget cv 184 s
+wrote gates\f50\real\dry\est-v1\summary.json
+rc=0
