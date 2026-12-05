@@ -1,0 +1,196 @@
+{
+ "g71": {
+  "arms": {
+   "pooled": {
+    "group_mean": 0.9416666666666668,
+    "overall": 0.9416666666666668,
+    "group_min": 0.7999999999999999,
+    "half_width_K": 1.0215032622059255
+   },
+   "dwr_pool": {
+    "group_mean": 0.9875000000000002,
+    "overall": 0.9875000000000002,
+    "group_min": 0.9499999999999998,
+    "half_width_K": 1.3542436995919307
+   },
+   "dwr_gmax": {
+    "group_mean": 1.0,
+    "overall": 1.0,
+    "group_min": 1.0,
+    "half_width_K": 4.570790134969765
+   },
+   "act_class": {
+    "group_mean": 0.9916666666666667,
+    "overall": 0.9916666666666667,
+    "group_min": 0.9833333333333334,
+    "half_width_K": 2.305293370485989
+   },
+   "ctrl_median": {
+    "group_mean": 0.47500000000000003,
+    "overall": 0.47500000000000003,
+    "group_min": 0.13333333333333333,
+    "half_width_K": 0.5328637367981273
+   }
+  },
+  "guard": {
+   "v1": {
+    "target_viol": 0.01,
+    "t_lim_K": 51.25571060180664,
+    "exceed_frac": 0.35,
+    "viol_E": 0.0,
+    "viol_R": 0.0125,
+    "throughput_E": 0.625,
+    "throughput_R": 0.65,
+    "E_minus_R": -0.025,
+    "E_minus_R_ci95": [
+     -0.075,
+     0.025
+    ],
+    "oracle": {
+     "E": {
+      "margin_K": -0.24807121799531018,
+      "realised_viol": 0.0,
+      "throughput": 0.65
+     },
+     "R": {
+      "margin_K": 1.0590796502376705,
+      "realised_viol": 0.0,
+      "throughput": 0.6
+     }
+    }
+   },
+   "v5": {
+    "target_viol": 0.05,
+    "t_lim_K": 51.25571060180664,
+    "exceed_frac": 0.35,
+    "viol_E": 0.05416666666666666,
+    "viol_R": 0.05,
+    "throughput_E": 0.7041666666666667,
+    "throughput_R": 0.7,
+    "E_minus_R": 0.004166666666666666,
+    "E_minus_R_ci95": [
+     -0.0375,
+     0.05
+    ],
+    "oracle": {
+     "E": {
+      "margin_K": -0.6001881478929363,
+      "realised_viol": 0.05,
+      "throughput": 0.7
+     },
+     "R": {
+      "margin_K": -0.25445319474842165,
+      "realised_viol": 0.05,
+      "throughput": 0.7
+     }
+    }
+   }
+  },
+  "cases": 80,
+  "groups": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ],
+  "s_cal_seed_sd": 0.04130422963417787
+ },
+ "s2": {
+  "arms": {
+   "pooled": {
+    "group_mean": 0.9958333333333332,
+    "overall": 0.9958333333333332,
+    "group_min": 0.9833333333333334,
+    "half_width_K": 0.8600531441337983
+   },
+   "dwr_pool": {
+    "group_mean": 1.0,
+    "overall": 1.0,
+    "group_min": 1.0,
+    "half_width_K": 1.0343765066382886
+   },
+   "dwr_gmax": {
+    "group_mean": 1.0,
+    "overall": 1.0,
+    "group_min": 1.0,
+    "half_width_K": 1.9993370128097243
+   },
+   "act_class": {
+    "group_mean": 1.0,
+    "overall": 1.0,
+    "group_min": 1.0,
+    "half_width_K": 1.3321923691835897
+   },
+   "ctrl_median": {
+    "group_mean": 0.4291666666666667,
+    "overall": 0.4291666666666667,
+    "group_min": 0.08333333333333333,
+    "half_width_K": 0.41105282877967514
+   }
+  },
+  "guard": {
+   "v1": {
+    "target_viol": 0.01,
+    "t_lim_K": 36.172393798828125,
+    "exceed_frac": 0.6875,
+    "viol_E": 0.0125,
+    "viol_R": 0.075,
+    "throughput_E": 0.325,
+    "throughput_R": 0.15,
+    "E_minus_R": 0.175,
+    "E_minus_R_ci95": [
+     -0.1,
+     0.65
+    ],
+    "oracle": {
+     "E": {
+      "margin_K": 0.49412680827327904,
+      "realised_viol": 0.0,
+      "throughput": 0.3125
+     },
+     "R": {
+      "margin_K": 4.308337084652447,
+      "realised_viol": 0.0,
+      "throughput": 0.05
+     }
+    }
+   },
+   "v5": {
+    "target_viol": 0.05,
+    "t_lim_K": 36.172393798828125,
+    "exceed_frac": 0.6875,
+    "viol_E": 0.025,
+    "viol_R": 0.0875,
+    "throughput_E": 0.3375,
+    "throughput_R": 0.1875,
+    "E_minus_R": 0.15,
+    "E_minus_R_ci95": [
+     -0.15,
+     0.625
+    ],
+    "oracle": {
+     "E": {
+      "margin_K": -0.2971202668661661,
+      "realised_viol": 0.05,
+      "throughput": 0.3625
+     },
+     "R": {
+      "margin_K": 3.66734978306706,
+      "realised_viol": 0.05,
+      "throughput": 0.125
+     }
+    }
+   }
+  },
+  "cases": 80,
+  "groups": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ],
+  "s_cal_seed_sd": 0.0395313296331211
+ },
+ "wall_s": 147.1,
+ "peak_rss_GB": 0.163
+}

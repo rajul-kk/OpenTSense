@@ -1,0 +1,65 @@
+{
+ "pinned": true,
+ "tags": {
+  "g71_workload": {
+   "ok": true,
+   "groups": [
+    "cubic",
+    "minver",
+    "nbody",
+    "primecount",
+    "st"
+   ],
+   "cases": 100,
+   "sha256": "d0b0f4300f289490770f568c0ede45fd7e0df2326a17870f6fe3ae984a2d3f4b"
+  },
+  "s2_workload": {
+   "ok": true,
+   "groups": [
+    "cubic",
+    "minver",
+    "nbody",
+    "primecount",
+    "st"
+   ],
+   "cases": 100,
+   "sha256": "987199d61d08503e44c5ce60a60423747b659ea39035e590b564d2923bcad2bf"
+  },
+  "g71_ihp": {
+   "ok": true,
+   "groups": [
+    "ihp_k0",
+    "ihp_k1",
+    "ihp_k2",
+    "ihp_k3",
+    "ihp_k4"
+   ],
+   "cases": 100,
+   "sha256": "faf64765b7d55cb55bb0c7363ba8fb1283d185bdf9b7a25a128566c834d46042"
+  },
+  "g71_cva6": {
+   "ok": true,
+   "groups": [
+    "cva6_k3",
+    "cva6_k4"
+   ],
+   "cases": 40,
+   "sha256": "f68054da2b73055bdfa990f368131892293aaed611e2f9b9b9cd218476b853ca"
+  },
+  "g71_hotspot": {
+   "ok": true,
+   "groups": [
+    "hot_z0",
+    "hot_z1",
+    "hot_z2",
+    "hot_z3",
+    "hot_z4",
+    "hot_z5",
+    "hot_z6",
+    "hot_z7"
+   ],
+   "cases": 160,
+   "sha256": "32143c03af64c5d6e26fdf16dfe5f609f1fe2205592a3ecdcd61b71f0202f360"
+  }
+ }
+}
