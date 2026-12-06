@@ -188,3 +188,137 @@ switch + idle, both directions) on the same die, as a new exploratory output (v1
 realistic cooling at most 0.56 K against 22 K for concentrated hotspots, and F46's margins already covering unseen
 programs, (a) is unlikely to be able to fail there; on S2 the idle-wake direction (up to 6.1 K) is the case to check
 first.
+
+## Part (a) exploratory proxy design (29 Nov 2026; written before any number is computed)
+
+Not part (a) itself: no estimator is fitted or scored, so no margin is tested. It asks whether movement alone could
+make (a) fail on S2, using the movement statistic as a stand-in for the estimator's error. Lints checked: L23/A4 (one
+die per comparison; calibration and held-out pairs use the same statistic and aggregation); A31 (same pairs and
+mean over programs as part (b)); L130 (spatial cooling is per direction; both idle directions enter the pool as
+separate pairs); A10 (cost: the part (b) loads, about 1 min, 1.4 GB); L110 (the threshold quantile 0.90 is fixed
+here, not chosen after looking).
+
+**Data.** S2 only (G71 carries one moving source, so it has nothing to hold out). Train+cal rows of G109 `s2.npz`
+(calibration source: seeded DRAM plus CPU segment shares) and F49 `s2_real.npz` (held-out source: real DRAM traffic),
+dies `base` and d0-d7. F49's test rows stay unread.
+
+**Statistic.** Spatial cooling per ordered pair (part (b)), pooled over the four classes (within, switch, to_idle,
+from_idle), each pair labelled by its active program. Threshold q = the 0.90 quantile of the calibration pairs,
+each program weighted equally. Exceedance = share of a program's pairs above q, then the mean over programs.
+- Held-out exceedance: q from all 16 calibration programs, applied to `s2_real`'s pairs.
+- Unseen-program reference (noise floor): leave one calibration program out, q from the other 15, exceedance on
+  the left-out program, mean over programs (the analogue of F46's unseen-program coverage).
+- Static-only control: the same two numbers with q from the `within` class only.
+
+**Reading rule (fixed now).** Per die, excess = held-out exceedance minus the unseen-program reference.
+- excess >= 0.10: movement alone can push the held-out source outside the calibration spread; (a) can fail on
+  this die, and it is the die to register first.
+- excess <= 0.03: movement gives no reason for (a) to fail there.
+- between: reported, unclear.
+The static-only control should show a larger excess than the pooled one if the idle and switch movement is real.
+
+**Predictions.** d0-d2 (real switch cooling 1.0-2.1 K against 0.05-0.21 K seeded): excess >= 0.10 with the pooled
+threshold. `base`: excess <= 0.03 (the CPU shares are the same in both builds; only DRAM heat differs). d4-d7:
+<= 0.03. Static-only control: larger excess on every die.
+
+## Part (a) exploratory proxy result (29 Nov 2026; train+cal only, no estimator)
+
+Run: `held_out_a.py` into `dry/held_out_a.json` (rc 0, 6.7 s). A post-hoc noise floor was added afterwards: the
+d0-d2 pooled thresholds (0.04-0.16 K) sit at the 0.1 K sensor noise. That rerun went into `held_out_a_v2.json`
+(7.9 s; every v1 field identical). Exceedance means the share of pairs above the calibration's 0.90 threshold, mean
+over programs. "Above noise" uses max(threshold, 0.1 K).
+
+| Die | Pooled threshold (K) | Held-out exceedance | Unseen-program reference | Excess | Held-out above noise | Static-only excess |
+|---|---|---|---|---|---|---|
+| base | 3.523 | 0.152 | 0.096 | +0.057 | 0.152 | +0.290 |
+| d0 | 0.037 | 0.585 | 0.098 | +0.486 | 0.480 | +0.719 |
+| d1 | 0.096 | 0.527 | 0.097 | +0.430 | 0.526 | +0.679 |
+| d2 | 0.163 | 0.447 | 0.097 | +0.350 | 0.447 | +0.652 |
+| d3 | 0.661 | 0.304 | 0.100 | +0.204 | 0.304 | +0.409 |
+| d4 | 1.160 | 0.265 | 0.098 | +0.167 | 0.265 | +0.367 |
+| d5 | 1.368 | 0.259 | 0.099 | +0.159 | 0.259 | +0.314 |
+| d6 | 2.025 | 0.205 | 0.103 | +0.102 | 0.205 | +0.254 |
+| d7 | 2.610 | 0.175 | 0.106 | +0.069 | 0.175 | +0.265 |
+
+**Reading rule, literal.** Excess >= 0.10 on d0-d6: movement alone can push the held-out source outside the
+calibration spread there. d7 (+0.069) and base (+0.057) fall between, unclear. No die is at or below 0.03. The
+static-only control has the larger excess on every die, as predicted.
+
+**Predictions.** d0-d2 >= 0.10: held (+0.35 to +0.49). Static-only larger: held. base <= 0.03: missed (+0.057; the
+CPU shares are the same in both builds, so the base die's extra exceedance comes from the DRAM heat conducted down,
+a guess not checked). d4-d7 <= 0.03: missed (+0.07 to +0.17).
+
+**Noise.** The noise floor barely moves the held-out rates (d0 0.585 to 0.480, d1 0.527 to 0.526, d2-d7 unchanged to 3 decimals for the
+pooled threshold), so the excess is not argmax flips between near-tied cells.
+
+**What it does and does not show.** It shows that real DRAM traffic moves the DRAM-die peaks outside the seeded
+build's spread, most on the dies nearest the CPU (d0-d2). It does not show that margins fail: the statistic is
+movement, not estimator error, and an estimator that reads the bank activity could follow the movement. So (a) is
+worth registering on S2 with the DRAM dies as the place it can fail, and the dry run has to score a frozen and a
+refit estimator (inventory consequence 5) before a bar is set. The registered test needs fresh programs (F49's test
+split is spent).
+
+**v3 correction (29 Nov, after review; written before the v3 run).** The review found the v1/v2 reference
+invalid, so the excess column above does not measure what the design says:
+1. The leave-one-program-out reference leaked the left-out program. A switch pair (q, p) is labelled by its start
+   program q, so it stayed in the threshold even though its cooling is measured on p's field.
+2. The static-only column scored the held-out build on all four pair classes but the reference on `within` only,
+   so it would show an excess even with no shift.
+3. Both builds hold the same 15 active programs (not 16: `idle` is never an active program), so an unseen-program
+   rate is the wrong baseline for a same-program source shift.
+v3 instead scores both builds on the same pooled pairs under the same threshold. Excess = held-out exceedance minus
+calibration exceedance, a paired per-program difference with a 95% program-bootstrap interval
+(`metrics.bootstrap_diff`, one value per program; the threshold is fixed, not re-estimated per resample). Per-class
+rates are reported because the pool is 82.6% switch pairs (per program: 380 within, 5,600 switch, 400 to_idle and 400
+from_idle). The reading rule keeps its cut-offs, plus an interval condition: excess >= 0.10 with the interval's
+lower end above 0 means it can fail; excess <= 0.03 means no reason to fail; anything else is unclear. Output:
+`held_out_a_v3.json`. v1 and v2 stay as run.
+
+**v3 result** (`held_out_a_v3.json`, rc 0, 8.9 s). Excess = held-out minus calibration exceedance on the same pairs,
+with a 95% program-bootstrap interval (15 programs).
+
+| Die | Threshold (K) | Held-out | Calibration | Excess [95%] | Above-noise excess | from_idle held / cal | switch held / cal |
+|---|---|---|---|---|---|---|---|
+| base | 3.523 | 0.152 | 0.100 | +0.052 [+0.040, +0.068] | +0.052 | 0.29 / 0.16 | 0.16 / 0.11 |
+| d0 | 0.037 | 0.585 | 0.098 | +0.487 [+0.344, +0.626] | +0.464 | 0.65 / 0.04 | 0.60 / 0.11 |
+| d1 | 0.096 | 0.527 | 0.100 | +0.427 [+0.315, +0.554] | +0.444 | 0.65 / 0.19 | 0.54 / 0.10 |
+| d2 | 0.163 | 0.447 | 0.100 | +0.347 [+0.214, +0.498] | +0.347 | 0.63 / 0.13 | 0.45 / 0.11 |
+| d3 | 0.661 | 0.304 | 0.099 | +0.205 [+0.061, +0.372] | +0.205 | 0.48 / 0.24 | 0.31 / 0.09 |
+| d4 | 1.160 | 0.265 | 0.100 | +0.165 [+0.030, +0.324] | +0.165 | 0.47 / 0.36 | 0.27 / 0.10 |
+| d5 | 1.368 | 0.259 | 0.100 | +0.159 [+0.023, +0.320] | +0.159 | 0.43 / 0.25 | 0.27 / 0.10 |
+| d6 | 2.025 | 0.205 | 0.100 | +0.105 [+0.001, +0.234] | +0.105 | 0.37 / 0.15 | 0.22 / 0.11 |
+| d7 | 2.610 | 0.175 | 0.100 | +0.076 [+0.009, +0.179] | +0.076 | 0.33 / 0.17 | 0.18 / 0.11 |
+
+Reading rule (v3): d0-d6 can fail (excess >= 0.10, interval above 0). d6 is borderline, with a lower end of +0.001.
+base is unclear: its interval [+0.040, +0.068] sits inside (0.03, 0.10). d7 is unclear: its point estimate +0.076 is
+below 0.10, and its interval [+0.009, +0.179] spans both cut-offs.
+
+The interval is anti-conservative. Switch pairs are scored on the destination program's field, so the 15
+per-program differences share destination programs and are not independent; the threshold is also held fixed. Read
+"interval above 0" as indicative only, and do not lean on d6.
+
+The noise floor changes the pooled excess only on d0 and d1, by at most 0.023. On d0, held-out drops 0.585 to 0.480
+and calibration 0.098 to 0.016, so the two drops partly cancel. Above noise, the d0-d2 excess is still +0.35 to +0.46:
+it is not argmax flips between near-tied cells.
+
+The within-program class barely moves (held-out 0.00-0.12, at the raw threshold). Switch pairs supply 81-89% of the
+pooled excess on every die, because they are 82.6% of the pairs. Idle wake (from_idle) has the largest per-class gap
+on base (0.29 against 0.16) but supplies about 14% of base's excess.
+
+**Static-only control (v3).** The `within` thresholds are at or below the sensor noise (0.000-0.087 K), so they are
+read above the 0.1 K floor. Above noise, the held-out build exceeds them on 0.29-0.53 of its pooled pairs on every
+die, against the nominal 0.10. The calibration build exceeds them on 0.42-0.61 on d3-d7 and base, but on only
+0.02-0.16 on d0-d2. So a static-only calibration fails on the held-out build on every die, and on the calibration
+build itself away from the CPU. The held-out minus calibration column under this threshold compares the builds, not
+whether the control fails: above noise it is +0.31 to +0.46 on d0-d2, +0.016 on d3, and negative on d4-d7 and base.
+On those dies the seeded build exceeds the sub-noise within threshold more often; at the pooled thresholds the
+held-out build exceeds more on every die. `per_class` rates are at the raw threshold. The v1/v2 sentence "the
+static-only control has the larger excess on every die" was an artefact of finding 2 and is withdrawn.
+
+**What it does and does not show (replaces the v1/v2 paragraph).** Real DRAM traffic makes the old peak site cool by
+more than the seeded build's 0.90 threshold far more often on d0-d6, mainly through program switches (81-89% of the excess).
+Spatial cooling mixes peak displacement with the field's contrast, so this is "movement-weighted cooling", not
+displacement alone. It does not show that margins fail: there is no estimator, and one that reads bank activity
+could follow the movement. (a) is worth registering on S2 with the DRAM dies d0-d2 as the first place it can fail. Its
+dry run must score a frozen and a refit estimator (inventory consequence 5) before a bar is set, on fresh programs
+(F49's test split is spent).
