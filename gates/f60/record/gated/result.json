@@ -1,0 +1,2008 @@
+{
+ "designs": {
+  "ibex": {
+   "parity_k1_g97": true,
+   "monotone_and_bounded": true,
+   "factors": {
+    "k1": {
+     "valid": true,
+     "worst_tile_squeeze_mV": 2.549999999999998,
+     "share_of_vdd": 0.0036428571428571404,
+     "density_scaled_worst_mV": 4.003499999999997,
+     "ratio_to_k1": {
+      "k0": 1.0,
+      "k1": 1.0,
+      "k2": 1.0,
+      "k3": 1.0,
+      "k4": 1.0
+     },
+     "native_decision": "nominal-VDD maps stand",
+     "density_decision": "nominal-VDD maps stand",
+     "windows": {
+      "k0": {
+       "sta_total_W": 0.00444693258,
+       "g100_total_W": 0.00444693258,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00445,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00445,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00445,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00445,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 1.3719999999999288,
+        "worst_vss_rise_mV": 1.2409999999999999,
+        "worst_squeeze_mV": 2.400999999999964,
+        "worst_tile_squeeze_mV": 2.400999999999964,
+        "worst_vdd_drop_share_of_vdd": 0.0019599999999998985,
+        "worst_vss_rise_share_of_vdd": 0.0017728571428571429,
+        "worst_squeeze_share_of_vdd": 0.0034299999999999487,
+        "worst_tile_squeeze_share_of_vdd": 0.0034299999999999487,
+        "mean_squeeze_mV": 0.3953318373703396,
+        "spearman_squeeze_vs_power": 0.8242253637360674,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 1.3719999999999288,
+        "worst_vss_rise_mV": 1.2409999999999999,
+        "worst_squeeze_mV": 2.400999999999964,
+        "worst_tile_squeeze_mV": 2.400999999999964,
+        "worst_vdd_drop_share_of_vdd": 0.0019599999999998985,
+        "worst_vss_rise_share_of_vdd": 0.0017728571428571429,
+        "worst_squeeze_share_of_vdd": 0.0034299999999999487,
+        "worst_tile_squeeze_share_of_vdd": 0.0034299999999999487,
+        "mean_squeeze_mV": 0.3953318373703396,
+        "spearman_squeeze_vs_power": 0.8242253637360674,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k1": {
+       "sta_total_W": 0.00481579732,
+       "g100_total_W": 0.00481579732,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00482,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00482,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00482,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00482,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 1.2889999999999846,
+        "worst_vss_rise_mV": 1.303,
+        "worst_squeeze_mV": 2.549999999999998,
+        "worst_tile_squeeze_mV": 2.549999999999998,
+        "worst_vdd_drop_share_of_vdd": 0.0018414285714285496,
+        "worst_vss_rise_share_of_vdd": 0.0018614285714285714,
+        "worst_squeeze_share_of_vdd": 0.0036428571428571404,
+        "worst_tile_squeeze_share_of_vdd": 0.0036428571428571404,
+        "mean_squeeze_mV": 0.4302387802778359,
+        "spearman_squeeze_vs_power": 0.8370893311010725,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 1.2889999999999846,
+        "worst_vss_rise_mV": 1.303,
+        "worst_squeeze_mV": 2.549999999999998,
+        "worst_tile_squeeze_mV": 2.549999999999998,
+        "worst_vdd_drop_share_of_vdd": 0.0018414285714285496,
+        "worst_vss_rise_share_of_vdd": 0.0018614285714285714,
+        "worst_squeeze_share_of_vdd": 0.0036428571428571404,
+        "worst_tile_squeeze_share_of_vdd": 0.0036428571428571404,
+        "mean_squeeze_mV": 0.4302387802778359,
+        "spearman_squeeze_vs_power": 0.8370893311010725,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k2": {
+       "sta_total_W": 0.00470176572,
+       "g100_total_W": 0.00470176572,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0047,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0047,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0047,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0047,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 1.3299999999999423,
+        "worst_vss_rise_mV": 1.239,
+        "worst_squeeze_mV": 2.3839999999999515,
+        "worst_tile_squeeze_mV": 2.3839999999999515,
+        "worst_vdd_drop_share_of_vdd": 0.0018999999999999178,
+        "worst_vss_rise_share_of_vdd": 0.0017700000000000003,
+        "worst_squeeze_share_of_vdd": 0.003405714285714217,
+        "worst_tile_squeeze_share_of_vdd": 0.003405714285714217,
+        "mean_squeeze_mV": 0.4199256117053534,
+        "spearman_squeeze_vs_power": 0.8340122365544622,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 1.3299999999999423,
+        "worst_vss_rise_mV": 1.239,
+        "worst_squeeze_mV": 2.3839999999999515,
+        "worst_tile_squeeze_mV": 2.3839999999999515,
+        "worst_vdd_drop_share_of_vdd": 0.0018999999999999178,
+        "worst_vss_rise_share_of_vdd": 0.0017700000000000003,
+        "worst_squeeze_share_of_vdd": 0.003405714285714217,
+        "worst_tile_squeeze_share_of_vdd": 0.003405714285714217,
+        "mean_squeeze_mV": 0.4199256117053534,
+        "spearman_squeeze_vs_power": 0.8340122365544622,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k3": {
+       "sta_total_W": 0.00439068396,
+       "g100_total_W": 0.00439068396,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00439,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00439,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00439,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00439,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 1.4399999999999968,
+        "worst_vss_rise_mV": 1.2409999999999999,
+        "worst_squeeze_mV": 2.526999999999997,
+        "worst_tile_squeeze_mV": 2.526999999999997,
+        "worst_vdd_drop_share_of_vdd": 0.002057142857142853,
+        "worst_vss_rise_share_of_vdd": 0.0017728571428571429,
+        "worst_squeeze_share_of_vdd": 0.003609999999999996,
+        "worst_tile_squeeze_share_of_vdd": 0.003609999999999996,
+        "mean_squeeze_mV": 0.3898545637115835,
+        "spearman_squeeze_vs_power": 0.8231764843233693,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 1.4399999999999968,
+        "worst_vss_rise_mV": 1.2409999999999999,
+        "worst_squeeze_mV": 2.526999999999997,
+        "worst_tile_squeeze_mV": 2.526999999999997,
+        "worst_vdd_drop_share_of_vdd": 0.002057142857142853,
+        "worst_vss_rise_share_of_vdd": 0.0017728571428571429,
+        "worst_squeeze_share_of_vdd": 0.003609999999999996,
+        "worst_tile_squeeze_share_of_vdd": 0.003609999999999996,
+        "mean_squeeze_mV": 0.3898545637115835,
+        "spearman_squeeze_vs_power": 0.8231764843233693,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k4": {
+       "sta_total_W": 0.0016920917,
+       "g100_total_W": 0.0016920917,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00169,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00169,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00169,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00169,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 1.0059999999999514,
+        "worst_vss_rise_mV": 1.03,
+        "worst_squeeze_mV": 1.8849999999999514,
+        "worst_tile_squeeze_mV": 1.8849999999999514,
+        "worst_vdd_drop_share_of_vdd": 0.0014371428571427877,
+        "worst_vss_rise_share_of_vdd": 0.0014714285714285717,
+        "worst_squeeze_share_of_vdd": 0.0026928571428570737,
+        "worst_tile_squeeze_share_of_vdd": 0.0026928571428570737,
+        "mean_squeeze_mV": 0.1467241075453461,
+        "spearman_squeeze_vs_power": 0.7592928786141766,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 1.0059999999999514,
+        "worst_vss_rise_mV": 1.03,
+        "worst_squeeze_mV": 1.8849999999999514,
+        "worst_tile_squeeze_mV": 1.8849999999999514,
+        "worst_vdd_drop_share_of_vdd": 0.0014371428571427877,
+        "worst_vss_rise_share_of_vdd": 0.0014714285714285717,
+        "worst_squeeze_share_of_vdd": 0.0026928571428570737,
+        "worst_tile_squeeze_share_of_vdd": 0.0026928571428570737,
+        "mean_squeeze_mV": 0.1467241075453461,
+        "spearman_squeeze_vs_power": 0.7592928786141766,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      }
+     }
+    },
+    "k3": {
+     "valid": true,
+     "worst_tile_squeeze_mV": 7.008999999999983,
+     "share_of_vdd": 0.010012857142857119,
+     "density_scaled_worst_mV": 11.004129999999973,
+     "ratio_to_k1": {
+      "k0": 2.748438150770545,
+      "k1": 2.7486274509803876,
+      "k2": 2.7525167785235394,
+      "k3": 2.714285714285682,
+      "k4": 2.6668435013263108
+     },
+     "native_decision": "nominal-VDD maps stand",
+     "density_decision": "nominal-VDD maps stand",
+     "windows": {
+      "k0": {
+       "sta_total_W": 0.00444693258,
+       "g100_total_W": 0.00444693258,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00445,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00445,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00445,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00445,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 3.7729999999999153,
+        "worst_vss_rise_mV": 3.398,
+        "worst_squeeze_mV": 6.59899999999998,
+        "worst_tile_squeeze_mV": 6.59899999999998,
+        "worst_vdd_drop_share_of_vdd": 0.005389999999999879,
+        "worst_vss_rise_share_of_vdd": 0.004854285714285715,
+        "worst_squeeze_share_of_vdd": 0.009427142857142828,
+        "worst_tile_squeeze_share_of_vdd": 0.009427142857142828,
+        "mean_squeeze_mV": 0.8961044919873324,
+        "spearman_squeeze_vs_power": 0.8365188163255182,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 3.7729999999999153,
+        "worst_vss_rise_mV": 3.398,
+        "worst_squeeze_mV": 6.59899999999998,
+        "worst_tile_squeeze_mV": 6.59899999999998,
+        "worst_vdd_drop_share_of_vdd": 0.005389999999999879,
+        "worst_vss_rise_share_of_vdd": 0.004854285714285715,
+        "worst_squeeze_share_of_vdd": 0.009427142857142828,
+        "worst_tile_squeeze_share_of_vdd": 0.009427142857142828,
+        "mean_squeeze_mV": 0.8961044919873324,
+        "spearman_squeeze_vs_power": 0.8365188163255182,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k1": {
+       "sta_total_W": 0.00481579732,
+       "g100_total_W": 0.00481579732,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00482,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00482,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00482,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00482,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 3.5479999999999956,
+        "worst_vss_rise_mV": 3.585,
+        "worst_squeeze_mV": 7.008999999999983,
+        "worst_tile_squeeze_mV": 7.008999999999983,
+        "worst_vdd_drop_share_of_vdd": 0.005068571428571422,
+        "worst_vss_rise_share_of_vdd": 0.005121428571428572,
+        "worst_squeeze_share_of_vdd": 0.010012857142857119,
+        "worst_tile_squeeze_share_of_vdd": 0.010012857142857119,
+        "mean_squeeze_mV": 0.9762410754538676,
+        "spearman_squeeze_vs_power": 0.8489582713136378,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 3.5479999999999956,
+        "worst_vss_rise_mV": 3.585,
+        "worst_squeeze_mV": 7.008999999999983,
+        "worst_tile_squeeze_mV": 7.008999999999983,
+        "worst_vdd_drop_share_of_vdd": 0.005068571428571422,
+        "worst_vss_rise_share_of_vdd": 0.005121428571428572,
+        "worst_squeeze_share_of_vdd": 0.010012857142857119,
+        "worst_tile_squeeze_share_of_vdd": 0.010012857142857119,
+        "mean_squeeze_mV": 0.9762410754538676,
+        "spearman_squeeze_vs_power": 0.8489582713136378,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k2": {
+       "sta_total_W": 0.00470176572,
+       "g100_total_W": 0.00470176572,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0047,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0047,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0047,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0047,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 3.6519999999999886,
+        "worst_vss_rise_mV": 3.3930000000000002,
+        "worst_squeeze_mV": 6.561999999999984,
+        "worst_tile_squeeze_mV": 6.561999999999984,
+        "worst_vdd_drop_share_of_vdd": 0.005217142857142841,
+        "worst_vss_rise_share_of_vdd": 0.004847142857142858,
+        "worst_squeeze_share_of_vdd": 0.009374285714285693,
+        "worst_tile_squeeze_share_of_vdd": 0.009374285714285693,
+        "mean_squeeze_mV": 0.9524940571334445,
+        "spearman_squeeze_vs_power": 0.8461094432364289,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 3.6519999999999886,
+        "worst_vss_rise_mV": 3.3930000000000002,
+        "worst_squeeze_mV": 6.561999999999984,
+        "worst_tile_squeeze_mV": 6.561999999999984,
+        "worst_vdd_drop_share_of_vdd": 0.005217142857142841,
+        "worst_vss_rise_share_of_vdd": 0.004847142857142858,
+        "worst_squeeze_share_of_vdd": 0.009374285714285693,
+        "worst_tile_squeeze_share_of_vdd": 0.009374285714285693,
+        "mean_squeeze_mV": 0.9524940571334445,
+        "spearman_squeeze_vs_power": 0.8461094432364289,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k3": {
+       "sta_total_W": 0.00439068396,
+       "g100_total_W": 0.00439068396,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00439,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00439,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00439,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00439,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 3.96199999999991,
+        "worst_vss_rise_mV": 3.411,
+        "worst_squeeze_mV": 6.85899999999991,
+        "worst_tile_squeeze_mV": 6.85899999999991,
+        "worst_vdd_drop_share_of_vdd": 0.005659999999999872,
+        "worst_vss_rise_share_of_vdd": 0.004872857142857143,
+        "worst_squeeze_share_of_vdd": 0.0097985714285713,
+        "worst_tile_squeeze_share_of_vdd": 0.0097985714285713,
+        "mean_squeeze_mV": 0.8829212877576511,
+        "spearman_squeeze_vs_power": 0.8348156738770872,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 3.96199999999991,
+        "worst_vss_rise_mV": 3.411,
+        "worst_squeeze_mV": 6.85899999999991,
+        "worst_tile_squeeze_mV": 6.85899999999991,
+        "worst_vdd_drop_share_of_vdd": 0.005659999999999872,
+        "worst_vss_rise_share_of_vdd": 0.004872857142857143,
+        "worst_squeeze_share_of_vdd": 0.0097985714285713,
+        "worst_tile_squeeze_share_of_vdd": 0.0097985714285713,
+        "mean_squeeze_mV": 0.8829212877576511,
+        "spearman_squeeze_vs_power": 0.8348156738770872,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k4": {
+       "sta_total_W": 0.0016920917,
+       "g100_total_W": 0.0016920917,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00169,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00169,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00169,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00169,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 2.685999999999966,
+        "worst_vss_rise_mV": 2.852,
+        "worst_squeeze_mV": 5.026999999999966,
+        "worst_tile_squeeze_mV": 5.026999999999966,
+        "worst_vdd_drop_share_of_vdd": 0.003837142857142809,
+        "worst_vss_rise_share_of_vdd": 0.004074285714285714,
+        "worst_squeeze_share_of_vdd": 0.0071814285714285235,
+        "worst_tile_squeeze_share_of_vdd": 0.0071814285714285235,
+        "mean_squeeze_mV": 0.3314255912127062,
+        "spearman_squeeze_vs_power": 0.7723729989933806,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 2.685999999999966,
+        "worst_vss_rise_mV": 2.852,
+        "worst_squeeze_mV": 5.026999999999966,
+        "worst_tile_squeeze_mV": 5.026999999999966,
+        "worst_vdd_drop_share_of_vdd": 0.003837142857142809,
+        "worst_vss_rise_share_of_vdd": 0.004074285714285714,
+        "worst_squeeze_share_of_vdd": 0.0071814285714285235,
+        "worst_tile_squeeze_share_of_vdd": 0.0071814285714285235,
+        "mean_squeeze_mV": 0.3314255912127062,
+        "spearman_squeeze_vs_power": 0.7723729989933806,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      }
+     }
+    },
+    "k10": {
+     "valid": true,
+     "worst_tile_squeeze_mV": 22.02299999999998,
+     "share_of_vdd": 0.03146142857142854,
+     "density_scaled_worst_mV": 34.576109999999964,
+     "ratio_to_k1": {
+      "k0": 8.6851311953354,
+      "k1": 8.636470588235293,
+      "k2": 8.706795302013587,
+      "k3": 8.44202611792639,
+      "k4": 8.171352785146054
+     },
+     "native_decision": "IR matters",
+     "density_decision": "IR matters",
+     "windows": {
+      "k0": {
+       "sta_total_W": 0.00444693258,
+       "g100_total_W": 0.00444693258,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00445,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00445,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00445,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00445,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 11.846999999999941,
+        "worst_vss_rise_mV": 10.661,
+        "worst_squeeze_mV": 20.85299999999998,
+        "worst_tile_squeeze_mV": 20.85299999999998,
+        "worst_vdd_drop_share_of_vdd": 0.01692428571428563,
+        "worst_vss_rise_share_of_vdd": 0.015230000000000002,
+        "worst_squeeze_share_of_vdd": 0.029789999999999973,
+        "worst_tile_squeeze_share_of_vdd": 0.029789999999999973,
+        "mean_squeeze_mV": 2.38786517890073,
+        "spearman_squeeze_vs_power": 0.8440046761073721,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 11.846999999999941,
+        "worst_vss_rise_mV": 10.661,
+        "worst_squeeze_mV": 20.85299999999998,
+        "worst_tile_squeeze_mV": 20.85299999999998,
+        "worst_vdd_drop_share_of_vdd": 0.01692428571428563,
+        "worst_vss_rise_share_of_vdd": 0.015230000000000002,
+        "worst_squeeze_share_of_vdd": 0.029789999999999973,
+        "worst_tile_squeeze_share_of_vdd": 0.029789999999999973,
+        "mean_squeeze_mV": 2.38786517890073,
+        "spearman_squeeze_vs_power": 0.8440046761073721,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k1": {
+       "sta_total_W": 0.00481579732,
+       "g100_total_W": 0.00481579732,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00482,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00482,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00482,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00482,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 11.156999999999972,
+        "worst_vss_rise_mV": 11.275,
+        "worst_squeeze_mV": 22.02299999999998,
+        "worst_tile_squeeze_mV": 22.02299999999998,
+        "worst_vdd_drop_share_of_vdd": 0.01593857142857139,
+        "worst_vss_rise_share_of_vdd": 0.016107142857142858,
+        "worst_squeeze_share_of_vdd": 0.03146142857142854,
+        "worst_tile_squeeze_share_of_vdd": 0.03146142857142854,
+        "mean_squeeze_mV": 2.6041651911963166,
+        "spearman_squeeze_vs_power": 0.8564013466903398,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 11.156999999999972,
+        "worst_vss_rise_mV": 11.275,
+        "worst_squeeze_mV": 22.02299999999998,
+        "worst_tile_squeeze_mV": 22.02299999999998,
+        "worst_vdd_drop_share_of_vdd": 0.01593857142857139,
+        "worst_vss_rise_share_of_vdd": 0.016107142857142858,
+        "worst_squeeze_share_of_vdd": 0.03146142857142854,
+        "worst_tile_squeeze_share_of_vdd": 0.03146142857142854,
+        "mean_squeeze_mV": 2.6041651911963166,
+        "spearman_squeeze_vs_power": 0.8564013466903398,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k2": {
+       "sta_total_W": 0.00470176572,
+       "g100_total_W": 0.00470176572,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0047,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0047,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0047,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0047,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 11.483999999999938,
+        "worst_vss_rise_mV": 10.631,
+        "worst_squeeze_mV": 20.75699999999997,
+        "worst_tile_squeeze_mV": 20.75699999999997,
+        "worst_vdd_drop_share_of_vdd": 0.0164057142857142,
+        "worst_vss_rise_share_of_vdd": 0.015187142857142857,
+        "worst_squeeze_share_of_vdd": 0.029652857142857102,
+        "worst_tile_squeeze_share_of_vdd": 0.029652857142857102,
+        "mean_squeeze_mV": 2.5398608959383138,
+        "spearman_squeeze_vs_power": 0.853527533975167,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 11.483999999999938,
+        "worst_vss_rise_mV": 10.631,
+        "worst_squeeze_mV": 20.75699999999997,
+        "worst_tile_squeeze_mV": 20.75699999999997,
+        "worst_vdd_drop_share_of_vdd": 0.0164057142857142,
+        "worst_vss_rise_share_of_vdd": 0.015187142857142857,
+        "worst_squeeze_share_of_vdd": 0.029652857142857102,
+        "worst_tile_squeeze_share_of_vdd": 0.029652857142857102,
+        "mean_squeeze_mV": 2.5398608959383138,
+        "spearman_squeeze_vs_power": 0.853527533975167,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k3": {
+       "sta_total_W": 0.00439068396,
+       "g100_total_W": 0.00439068396,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00439,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00439,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00439,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00439,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 12.44999999999996,
+        "worst_vss_rise_mV": 10.789,
+        "worst_squeeze_mV": 21.332999999999963,
+        "worst_tile_squeeze_mV": 21.332999999999963,
+        "worst_vdd_drop_share_of_vdd": 0.01778571428571423,
+        "worst_vss_rise_share_of_vdd": 0.015412857142857143,
+        "worst_squeeze_share_of_vdd": 0.030475714285714234,
+        "worst_tile_squeeze_share_of_vdd": 0.030475714285714234,
+        "mean_squeeze_mV": 2.350825976474401,
+        "spearman_squeeze_vs_power": 0.8415516721193103,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 12.44999999999996,
+        "worst_vss_rise_mV": 10.789,
+        "worst_squeeze_mV": 21.332999999999963,
+        "worst_tile_squeeze_mV": 21.332999999999963,
+        "worst_vdd_drop_share_of_vdd": 0.01778571428571423,
+        "worst_vss_rise_share_of_vdd": 0.015412857142857143,
+        "worst_squeeze_share_of_vdd": 0.030475714285714234,
+        "worst_tile_squeeze_share_of_vdd": 0.030475714285714234,
+        "mean_squeeze_mV": 2.350825976474401,
+        "spearman_squeeze_vs_power": 0.8415516721193103,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k4": {
+       "sta_total_W": 0.0016920917,
+       "g100_total_W": 0.0016920917,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00169,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00169,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00169,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00169,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 8.239999999999913,
+        "worst_vss_rise_mV": 8.998000000000001,
+        "worst_squeeze_mV": 15.402999999999913,
+        "worst_tile_squeeze_mV": 15.402999999999913,
+        "worst_vdd_drop_share_of_vdd": 0.01177142857142845,
+        "worst_vss_rise_share_of_vdd": 0.012854285714285716,
+        "worst_squeeze_share_of_vdd": 0.02200428571428559,
+        "worst_tile_squeeze_share_of_vdd": 0.02200428571428559,
+        "mean_squeeze_mV": 0.8798650969301608,
+        "spearman_squeeze_vs_power": 0.7840876071284685,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 8.239999999999913,
+        "worst_vss_rise_mV": 8.998000000000001,
+        "worst_squeeze_mV": 15.402999999999913,
+        "worst_tile_squeeze_mV": 15.402999999999913,
+        "worst_vdd_drop_share_of_vdd": 0.01177142857142845,
+        "worst_vss_rise_share_of_vdd": 0.012854285714285716,
+        "worst_squeeze_share_of_vdd": 0.02200428571428559,
+        "worst_tile_squeeze_share_of_vdd": 0.02200428571428559,
+        "mean_squeeze_mV": 0.8798650969301608,
+        "spearman_squeeze_vs_power": 0.7840876071284685,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      }
+     }
+    },
+    "k30": {
+     "valid": true,
+     "worst_tile_squeeze_mV": 63.993999999999915,
+     "share_of_vdd": 0.09141999999999988,
+     "density_scaled_worst_mV": 100.47057999999987,
+     "ratio_to_k1": {
+      "k0": 25.314452311537206,
+      "k1": 25.095686274509788,
+      "k2": 25.395134228188432,
+      "k3": 24.377918480411566,
+      "k4": 23.374005305040363
+     },
+     "native_decision": "IR matters",
+     "density_decision": "IR matters",
+     "windows": {
+      "k0": {
+       "sta_total_W": 0.00444693258,
+       "g100_total_W": 0.00444693258,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00445,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00445,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00445,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00445,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 34.400999999999904,
+        "worst_vss_rise_mV": 31.081,
+        "worst_squeeze_mV": 60.779999999999916,
+        "worst_tile_squeeze_mV": 60.779999999999916,
+        "worst_vdd_drop_share_of_vdd": 0.04914428571428558,
+        "worst_vss_rise_share_of_vdd": 0.04440142857142858,
+        "worst_squeeze_share_of_vdd": 0.08682857142857131,
+        "worst_tile_squeeze_share_of_vdd": 0.08682857142857131,
+        "mean_squeeze_mV": 6.241479015533379,
+        "spearman_squeeze_vs_power": 0.8471320839875995,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 34.400999999999904,
+        "worst_vss_rise_mV": 31.081,
+        "worst_squeeze_mV": 60.779999999999916,
+        "worst_tile_squeeze_mV": 60.779999999999916,
+        "worst_vdd_drop_share_of_vdd": 0.04914428571428558,
+        "worst_vss_rise_share_of_vdd": 0.04440142857142858,
+        "worst_squeeze_share_of_vdd": 0.08682857142857131,
+        "worst_tile_squeeze_share_of_vdd": 0.08682857142857131,
+        "mean_squeeze_mV": 6.241479015533379,
+        "spearman_squeeze_vs_power": 0.8471320839875995,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k1": {
+       "sta_total_W": 0.00481579732,
+       "g100_total_W": 0.00481579732,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00482,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00482,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00482,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00482,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 32.4279999999999,
+        "worst_vss_rise_mV": 32.778,
+        "worst_squeeze_mV": 63.993999999999915,
+        "worst_tile_squeeze_mV": 63.993999999999915,
+        "worst_vdd_drop_share_of_vdd": 0.04632571428571415,
+        "worst_vss_rise_share_of_vdd": 0.04682571428571429,
+        "worst_squeeze_share_of_vdd": 0.09141999999999988,
+        "worst_tile_squeeze_share_of_vdd": 0.09141999999999988,
+        "mean_squeeze_mV": 6.81211857043317,
+        "spearman_squeeze_vs_power": 0.8595112834471419,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 32.4279999999999,
+        "worst_vss_rise_mV": 32.778,
+        "worst_squeeze_mV": 63.993999999999915,
+        "worst_tile_squeeze_mV": 63.993999999999915,
+        "worst_vdd_drop_share_of_vdd": 0.04632571428571415,
+        "worst_vss_rise_share_of_vdd": 0.04682571428571429,
+        "worst_squeeze_share_of_vdd": 0.09141999999999988,
+        "worst_tile_squeeze_share_of_vdd": 0.09141999999999988,
+        "mean_squeeze_mV": 6.81211857043317,
+        "spearman_squeeze_vs_power": 0.8595112834471419,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k2": {
+       "sta_total_W": 0.00470176572,
+       "g100_total_W": 0.00470176572,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0047,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0047,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0047,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0047,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 33.38099999999999,
+        "worst_vss_rise_mV": 31.022000000000002,
+        "worst_squeeze_mV": 60.541999999999994,
+        "worst_tile_squeeze_mV": 60.541999999999994,
+        "worst_vdd_drop_share_of_vdd": 0.04768714285714285,
+        "worst_vss_rise_share_of_vdd": 0.04431714285714286,
+        "worst_squeeze_share_of_vdd": 0.08648857142857143,
+        "worst_tile_squeeze_share_of_vdd": 0.08648857142857143,
+        "mean_squeeze_mV": 6.642062256649817,
+        "spearman_squeeze_vs_power": 0.8561997022514723,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 33.38099999999999,
+        "worst_vss_rise_mV": 31.022000000000002,
+        "worst_squeeze_mV": 60.541999999999994,
+        "worst_tile_squeeze_mV": 60.541999999999994,
+        "worst_vdd_drop_share_of_vdd": 0.04768714285714285,
+        "worst_vss_rise_share_of_vdd": 0.04431714285714286,
+        "worst_squeeze_share_of_vdd": 0.08648857142857143,
+        "worst_tile_squeeze_share_of_vdd": 0.08648857142857143,
+        "mean_squeeze_mV": 6.642062256649817,
+        "spearman_squeeze_vs_power": 0.8561997022514723,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k3": {
+       "sta_total_W": 0.00439068396,
+       "g100_total_W": 0.00439068396,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00439,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00439,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00439,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00439,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 36.16299999999995,
+        "worst_vss_rise_mV": 31.464,
+        "worst_squeeze_mV": 61.60299999999995,
+        "worst_tile_squeeze_mV": 61.60299999999995,
+        "worst_vdd_drop_share_of_vdd": 0.0516614285714285,
+        "worst_vss_rise_share_of_vdd": 0.04494857142857143,
+        "worst_squeeze_share_of_vdd": 0.08800428571428565,
+        "worst_tile_squeeze_share_of_vdd": 0.08800428571428565,
+        "mean_squeeze_mV": 6.141135148981472,
+        "spearman_squeeze_vs_power": 0.8447783379987641,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 36.16299999999995,
+        "worst_vss_rise_mV": 31.464,
+        "worst_squeeze_mV": 61.60299999999995,
+        "worst_tile_squeeze_mV": 61.60299999999995,
+        "worst_vdd_drop_share_of_vdd": 0.0516614285714285,
+        "worst_vss_rise_share_of_vdd": 0.04494857142857143,
+        "worst_squeeze_share_of_vdd": 0.08800428571428565,
+        "worst_tile_squeeze_share_of_vdd": 0.08800428571428565,
+        "mean_squeeze_mV": 6.141135148981472,
+        "spearman_squeeze_vs_power": 0.8447783379987641,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "k4": {
+       "sta_total_W": 0.0016920917,
+       "g100_total_W": 0.0016920917,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.00169,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.00169,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.00169,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.00169,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 23.587999999999944,
+        "worst_vss_rise_mV": 26.196,
+        "worst_squeeze_mV": 44.059999999999945,
+        "worst_tile_squeeze_mV": 44.059999999999945,
+        "worst_vdd_drop_share_of_vdd": 0.03369714285714278,
+        "worst_vss_rise_share_of_vdd": 0.03742285714285715,
+        "worst_squeeze_share_of_vdd": 0.06294285714285706,
+        "worst_tile_squeeze_share_of_vdd": 0.06294285714285706,
+        "mean_squeeze_mV": 2.2933206278945426,
+        "spearman_squeeze_vs_power": 0.7922642571866791,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 23.587999999999944,
+        "worst_vss_rise_mV": 26.196,
+        "worst_squeeze_mV": 44.059999999999945,
+        "worst_tile_squeeze_mV": 44.059999999999945,
+        "worst_vdd_drop_share_of_vdd": 0.03369714285714278,
+        "worst_vss_rise_share_of_vdd": 0.03742285714285715,
+        "worst_squeeze_share_of_vdd": 0.06294285714285706,
+        "worst_tile_squeeze_share_of_vdd": 0.06294285714285706,
+        "mean_squeeze_mV": 2.2933206278945426,
+        "spearman_squeeze_vs_power": 0.7922642571866791,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      }
+     }
+    }
+   }
+  },
+  "tpu": {
+   "parity_k1_g97": true,
+   "monotone_and_bounded": true,
+   "factors": {
+    "k1": {
+     "valid": true,
+     "worst_tile_squeeze_mV": 5.019999999999967,
+     "share_of_vdd": 0.007171428571428524,
+     "density_scaled_worst_mV": 16.81699999999989,
+     "ratio_to_k1": {
+      "W1": 1.0,
+      "W2": 1.0,
+      "W3": 1.0
+     },
+     "native_decision": "nominal-VDD maps stand",
+     "density_decision": "nominal-VDD maps stand",
+     "windows": {
+      "W1": {
+       "sta_total_W": 0.0196642932,
+       "g100_total_W": 0.0196642932,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0197,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0197,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0197,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0197,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 2.685999999999966,
+        "worst_vss_rise_mV": 2.612,
+        "worst_squeeze_mV": 5.019999999999967,
+        "worst_tile_squeeze_mV": 5.019999999999967,
+        "worst_vdd_drop_share_of_vdd": 0.003837142857142809,
+        "worst_vss_rise_share_of_vdd": 0.0037314285714285717,
+        "worst_squeeze_share_of_vdd": 0.007171428571428524,
+        "worst_tile_squeeze_share_of_vdd": 0.007171428571428524,
+        "mean_squeeze_mV": 0.9147436935113542,
+        "spearman_squeeze_vs_power": 0.6689806576477765,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 2.685999999999966,
+        "worst_vss_rise_mV": 2.612,
+        "worst_squeeze_mV": 5.019999999999967,
+        "worst_tile_squeeze_mV": 5.019999999999967,
+        "worst_vdd_drop_share_of_vdd": 0.003837142857142809,
+        "worst_vss_rise_share_of_vdd": 0.0037314285714285717,
+        "worst_squeeze_share_of_vdd": 0.007171428571428524,
+        "worst_tile_squeeze_share_of_vdd": 0.007171428571428524,
+        "mean_squeeze_mV": 0.9147436935113542,
+        "spearman_squeeze_vs_power": 0.6689806576477765,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "W2": {
+       "sta_total_W": 0.0175579078,
+       "g100_total_W": 0.0175579078,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0176,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0176,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0176,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0176,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 2.6689999999999214,
+        "worst_vss_rise_mV": 2.555,
+        "worst_squeeze_mV": 4.978999999999921,
+        "worst_tile_squeeze_mV": 4.978999999999921,
+        "worst_vdd_drop_share_of_vdd": 0.0038128571428570307,
+        "worst_vss_rise_share_of_vdd": 0.00365,
+        "worst_squeeze_share_of_vdd": 0.00711285714285703,
+        "worst_tile_squeeze_share_of_vdd": 0.00711285714285703,
+        "mean_squeeze_mV": 0.8090089966690089,
+        "spearman_squeeze_vs_power": 0.6846721365736995,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 2.6689999999999214,
+        "worst_vss_rise_mV": 2.555,
+        "worst_squeeze_mV": 4.978999999999921,
+        "worst_tile_squeeze_mV": 4.978999999999921,
+        "worst_vdd_drop_share_of_vdd": 0.0038128571428570307,
+        "worst_vss_rise_share_of_vdd": 0.00365,
+        "worst_squeeze_share_of_vdd": 0.00711285714285703,
+        "worst_tile_squeeze_share_of_vdd": 0.00711285714285703,
+        "mean_squeeze_mV": 0.8090089966690089,
+        "spearman_squeeze_vs_power": 0.6846721365736995,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "W3": {
+       "sta_total_W": 0.0129024722,
+       "g100_total_W": 0.0129024722,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0129,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0129,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0129,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0129,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 2.5409999999999044,
+        "worst_vss_rise_mV": 2.447,
+        "worst_squeeze_mV": 4.702999999999904,
+        "worst_tile_squeeze_mV": 4.702999999999904,
+        "worst_vdd_drop_share_of_vdd": 0.003629999999999864,
+        "worst_vss_rise_share_of_vdd": 0.003495714285714286,
+        "worst_squeeze_share_of_vdd": 0.006718571428571293,
+        "worst_tile_squeeze_share_of_vdd": 0.006718571428571293,
+        "mean_squeeze_mV": 0.5808185308553138,
+        "spearman_squeeze_vs_power": 0.6845215321532495,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 2.5409999999999044,
+        "worst_vss_rise_mV": 2.447,
+        "worst_squeeze_mV": 4.702999999999904,
+        "worst_tile_squeeze_mV": 4.702999999999904,
+        "worst_vdd_drop_share_of_vdd": 0.003629999999999864,
+        "worst_vss_rise_share_of_vdd": 0.003495714285714286,
+        "worst_squeeze_share_of_vdd": 0.006718571428571293,
+        "worst_tile_squeeze_share_of_vdd": 0.006718571428571293,
+        "mean_squeeze_mV": 0.5808185308553138,
+        "spearman_squeeze_vs_power": 0.6845215321532495,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      }
+     }
+    },
+    "k3": {
+     "valid": true,
+     "worst_tile_squeeze_mV": 13.433999999999923,
+     "share_of_vdd": 0.019191428571428464,
+     "density_scaled_worst_mV": 45.003899999999746,
+     "ratio_to_k1": {
+      "W1": 2.676095617529883,
+      "W2": 2.680658766820689,
+      "W3": 2.704869232404894
+     },
+     "native_decision": "nominal-VDD maps stand",
+     "density_decision": "IR matters",
+     "windows": {
+      "W1": {
+       "sta_total_W": 0.0196642932,
+       "g100_total_W": 0.0196642932,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0197,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0197,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0197,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0197,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 7.305999999999924,
+        "worst_vss_rise_mV": 6.957,
+        "worst_squeeze_mV": 13.433999999999923,
+        "worst_tile_squeeze_mV": 13.433999999999923,
+        "worst_vdd_drop_share_of_vdd": 0.010437142857142749,
+        "worst_vss_rise_share_of_vdd": 0.009938571428571429,
+        "worst_squeeze_share_of_vdd": 0.019191428571428464,
+        "worst_tile_squeeze_share_of_vdd": 0.019191428571428464,
+        "mean_squeeze_mV": 2.070255808403073,
+        "spearman_squeeze_vs_power": 0.7002160378336206,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 7.305999999999924,
+        "worst_vss_rise_mV": 6.957,
+        "worst_squeeze_mV": 13.433999999999923,
+        "worst_tile_squeeze_mV": 13.433999999999923,
+        "worst_vdd_drop_share_of_vdd": 0.010437142857142749,
+        "worst_vss_rise_share_of_vdd": 0.009938571428571429,
+        "worst_squeeze_share_of_vdd": 0.019191428571428464,
+        "worst_tile_squeeze_share_of_vdd": 0.019191428571428464,
+        "mean_squeeze_mV": 2.070255808403073,
+        "spearman_squeeze_vs_power": 0.7002160378336206,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "W2": {
+       "sta_total_W": 0.0175579078,
+       "g100_total_W": 0.0175579078,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0176,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0176,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0176,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0176,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 7.269999999999999,
+        "worst_vss_rise_mV": 6.838,
+        "worst_squeeze_mV": 13.346999999999998,
+        "worst_tile_squeeze_mV": 13.346999999999998,
+        "worst_vdd_drop_share_of_vdd": 0.010385714285714285,
+        "worst_vss_rise_share_of_vdd": 0.00976857142857143,
+        "worst_squeeze_share_of_vdd": 0.019067142857142855,
+        "worst_tile_squeeze_share_of_vdd": 0.019067142857142855,
+        "mean_squeeze_mV": 1.828658427502576,
+        "spearman_squeeze_vs_power": 0.7145104295615718,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 7.269999999999999,
+        "worst_vss_rise_mV": 6.838,
+        "worst_squeeze_mV": 13.346999999999998,
+        "worst_tile_squeeze_mV": 13.346999999999998,
+        "worst_vdd_drop_share_of_vdd": 0.010385714285714285,
+        "worst_vss_rise_share_of_vdd": 0.00976857142857143,
+        "worst_squeeze_share_of_vdd": 0.019067142857142855,
+        "worst_tile_squeeze_share_of_vdd": 0.019067142857142855,
+        "mean_squeeze_mV": 1.828658427502576,
+        "spearman_squeeze_vs_power": 0.7145104295615718,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "W3": {
+       "sta_total_W": 0.0129024722,
+       "g100_total_W": 0.0129024722,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0129,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0129,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0129,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0129,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 6.9789999999999575,
+        "worst_vss_rise_mV": 6.614,
+        "worst_squeeze_mV": 12.720999999999957,
+        "worst_tile_squeeze_mV": 12.720999999999957,
+        "worst_vdd_drop_share_of_vdd": 0.00996999999999994,
+        "worst_vss_rise_share_of_vdd": 0.00944857142857143,
+        "worst_squeeze_share_of_vdd": 0.018172857142857084,
+        "worst_tile_squeeze_share_of_vdd": 0.018172857142857084,
+        "mean_squeeze_mV": 1.308573441666882,
+        "spearman_squeeze_vs_power": 0.7157178506808072,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 6.9789999999999575,
+        "worst_vss_rise_mV": 6.614,
+        "worst_squeeze_mV": 12.720999999999957,
+        "worst_tile_squeeze_mV": 12.720999999999957,
+        "worst_vdd_drop_share_of_vdd": 0.00996999999999994,
+        "worst_vss_rise_share_of_vdd": 0.00944857142857143,
+        "worst_squeeze_share_of_vdd": 0.018172857142857084,
+        "worst_tile_squeeze_share_of_vdd": 0.018172857142857084,
+        "mean_squeeze_mV": 1.308573441666882,
+        "spearman_squeeze_vs_power": 0.7157178506808072,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": false,
+       "scaled_ok": true,
+       "inputs_ok": true
+      }
+     }
+    },
+    "k10": {
+     "valid": true,
+     "worst_tile_squeeze_mV": 41.32999999999995,
+     "share_of_vdd": 0.05904285714285708,
+     "density_scaled_worst_mV": 138.45549999999983,
+     "ratio_to_k1": {
+      "W1": 8.233067729083709,
+      "W2": 8.258485639686805,
+      "W3": 8.3874122900278
+     },
+     "native_decision": "IR matters",
+     "density_decision": "IR matters",
+     "windows": {
+      "W1": {
+       "sta_total_W": 0.0196642932,
+       "g100_total_W": 0.0196642932,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0197,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0197,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0197,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0197,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 22.757999999999946,
+        "worst_vss_rise_mV": 21.336000000000002,
+        "worst_squeeze_mV": 41.32999999999995,
+        "worst_tile_squeeze_mV": 41.32999999999995,
+        "worst_vdd_drop_share_of_vdd": 0.0325114285714285,
+        "worst_vss_rise_share_of_vdd": 0.030480000000000004,
+        "worst_squeeze_share_of_vdd": 0.05904285714285708,
+        "worst_tile_squeeze_share_of_vdd": 0.05904285714285708,
+        "mean_squeeze_mV": 5.513373242432689,
+        "spearman_squeeze_vs_power": 0.7193837894280422,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 22.757999999999946,
+        "worst_vss_rise_mV": 21.336000000000002,
+        "worst_squeeze_mV": 41.32999999999995,
+        "worst_tile_squeeze_mV": 41.32999999999995,
+        "worst_vdd_drop_share_of_vdd": 0.0325114285714285,
+        "worst_vss_rise_share_of_vdd": 0.030480000000000004,
+        "worst_squeeze_share_of_vdd": 0.05904285714285708,
+        "worst_tile_squeeze_share_of_vdd": 0.05904285714285708,
+        "mean_squeeze_mV": 5.513373242432689,
+        "spearman_squeeze_vs_power": 0.7193837894280422,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "W2": {
+       "sta_total_W": 0.0175579078,
+       "g100_total_W": 0.0175579078,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0176,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0176,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0176,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0176,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 22.672999999999945,
+        "worst_vss_rise_mV": 21.049,
+        "worst_squeeze_mV": 41.11899999999995,
+        "worst_tile_squeeze_mV": 41.11899999999995,
+        "worst_vdd_drop_share_of_vdd": 0.03238999999999992,
+        "worst_vss_rise_share_of_vdd": 0.03007,
+        "worst_squeeze_share_of_vdd": 0.0587414285714285,
+        "worst_tile_squeeze_share_of_vdd": 0.0587414285714285,
+        "mean_squeeze_mV": 4.864084217953862,
+        "spearman_squeeze_vs_power": 0.7342855909361673,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 22.672999999999945,
+        "worst_vss_rise_mV": 21.049,
+        "worst_squeeze_mV": 41.11899999999995,
+        "worst_tile_squeeze_mV": 41.11899999999995,
+        "worst_vdd_drop_share_of_vdd": 0.03238999999999992,
+        "worst_vss_rise_share_of_vdd": 0.03007,
+        "worst_squeeze_share_of_vdd": 0.0587414285714285,
+        "worst_tile_squeeze_share_of_vdd": 0.0587414285714285,
+        "mean_squeeze_mV": 4.864084217953862,
+        "spearman_squeeze_vs_power": 0.7342855909361673,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "W3": {
+       "sta_total_W": 0.0129024722,
+       "g100_total_W": 0.0129024722,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0129,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0129,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0129,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0129,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 21.89299999999994,
+        "worst_vss_rise_mV": 20.51,
+        "worst_squeeze_mV": 39.44599999999994,
+        "worst_tile_squeeze_mV": 39.44599999999994,
+        "worst_vdd_drop_share_of_vdd": 0.031275714285714205,
+        "worst_vss_rise_share_of_vdd": 0.029300000000000003,
+        "worst_squeeze_share_of_vdd": 0.05635142857142849,
+        "worst_tile_squeeze_share_of_vdd": 0.05635142857142849,
+        "mean_squeeze_mV": 3.469528302669901,
+        "spearman_squeeze_vs_power": 0.7367982334135762,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 21.89299999999994,
+        "worst_vss_rise_mV": 20.51,
+        "worst_squeeze_mV": 39.44599999999994,
+        "worst_tile_squeeze_mV": 39.44599999999994,
+        "worst_vdd_drop_share_of_vdd": 0.031275714285714205,
+        "worst_vss_rise_share_of_vdd": 0.029300000000000003,
+        "worst_squeeze_share_of_vdd": 0.05635142857142849,
+        "worst_tile_squeeze_share_of_vdd": 0.05635142857142849,
+        "mean_squeeze_mV": 3.469528302669901,
+        "spearman_squeeze_vs_power": 0.7367982334135762,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      }
+     }
+    },
+    "k30": {
+     "valid": true,
+     "worst_tile_squeeze_mV": 118.59,
+     "share_of_vdd": 0.16941428571428574,
+     "density_scaled_worst_mV": 397.2765,
+     "ratio_to_k1": {
+      "W1": 23.623505976095775,
+      "W2": 23.713195420767594,
+      "W3": 24.173718902828462
+     },
+     "native_decision": "IR matters",
+     "density_decision": "IR matters",
+     "windows": {
+      "W1": {
+       "sta_total_W": 0.0196642932,
+       "g100_total_W": 0.0196642932,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0197,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0197,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0197,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0197,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 65.778,
+        "worst_vss_rise_mV": 61.111,
+        "worst_squeeze_mV": 118.59,
+        "worst_tile_squeeze_mV": 118.59,
+        "worst_vdd_drop_share_of_vdd": 0.09396857142857144,
+        "worst_vss_rise_share_of_vdd": 0.08730142857142857,
+        "worst_squeeze_share_of_vdd": 0.16941428571428574,
+        "worst_tile_squeeze_share_of_vdd": 0.16941428571428574,
+        "mean_squeeze_mV": 14.410208822339088,
+        "spearman_squeeze_vs_power": 0.7271475816561715,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 65.778,
+        "worst_vss_rise_mV": 61.111,
+        "worst_squeeze_mV": 118.59,
+        "worst_tile_squeeze_mV": 118.59,
+        "worst_vdd_drop_share_of_vdd": 0.09396857142857144,
+        "worst_vss_rise_share_of_vdd": 0.08730142857142857,
+        "worst_squeeze_share_of_vdd": 0.16941428571428574,
+        "worst_tile_squeeze_share_of_vdd": 0.16941428571428574,
+        "mean_squeeze_mV": 14.410208822339088,
+        "spearman_squeeze_vs_power": 0.7271475816561715,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "W2": {
+       "sta_total_W": 0.0175579078,
+       "g100_total_W": 0.0175579078,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0176,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0176,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0176,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0176,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 65.57199999999996,
+        "worst_vss_rise_mV": 60.419,
+        "worst_squeeze_mV": 118.06799999999997,
+        "worst_tile_squeeze_mV": 118.06799999999997,
+        "worst_vdd_drop_share_of_vdd": 0.09367428571428567,
+        "worst_vss_rise_share_of_vdd": 0.08631285714285715,
+        "worst_squeeze_share_of_vdd": 0.1686685714285714,
+        "worst_tile_squeeze_share_of_vdd": 0.1686685714285714,
+        "mean_squeeze_mV": 12.702333852172336,
+        "spearman_squeeze_vs_power": 0.7429217845414845,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 65.57199999999996,
+        "worst_vss_rise_mV": 60.419,
+        "worst_squeeze_mV": 118.06799999999997,
+        "worst_tile_squeeze_mV": 118.06799999999997,
+        "worst_vdd_drop_share_of_vdd": 0.09367428571428567,
+        "worst_vss_rise_share_of_vdd": 0.08631285714285715,
+        "worst_squeeze_share_of_vdd": 0.1686685714285714,
+        "worst_tile_squeeze_share_of_vdd": 0.1686685714285714,
+        "mean_squeeze_mV": 12.702333852172336,
+        "spearman_squeeze_vs_power": 0.7429217845414845,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      },
+      "W3": {
+       "sta_total_W": 0.0129024722,
+       "g100_total_W": 0.0129024722,
+       "psm": {
+        "VDD FULL": {
+         "total_W": 0.0129,
+         "supply_V": 0.7
+        },
+        "VDD BUMPS": {
+         "total_W": 0.0129,
+         "supply_V": 0.7
+        },
+        "VSS FULL": {
+         "total_W": 0.0129,
+         "supply_V": 0.0
+        },
+        "VSS BUMPS": {
+         "total_W": 0.0129,
+         "supply_V": 0.0
+        }
+       },
+       "FULL": {
+        "worst_vdd_drop_mV": 63.52499999999994,
+        "worst_vss_rise_mV": 59.116,
+        "worst_squeeze_mV": 113.68899999999994,
+        "worst_tile_squeeze_mV": 113.68899999999994,
+        "worst_vdd_drop_share_of_vdd": 0.09074999999999993,
+        "worst_vss_rise_share_of_vdd": 0.08445142857142858,
+        "worst_squeeze_share_of_vdd": 0.16241285714285708,
+        "worst_tile_squeeze_share_of_vdd": 0.16241285714285708,
+        "mean_squeeze_mV": 9.039622098392591,
+        "spearman_squeeze_vs_power": 0.7482933992419842,
+        "covered": true
+       },
+       "BUMPS": {
+        "worst_vdd_drop_mV": 63.52499999999994,
+        "worst_vss_rise_mV": 59.116,
+        "worst_squeeze_mV": 113.68899999999994,
+        "worst_tile_squeeze_mV": 113.68899999999994,
+        "worst_vdd_drop_share_of_vdd": 0.09074999999999993,
+        "worst_vss_rise_share_of_vdd": 0.08445142857142858,
+        "worst_squeeze_share_of_vdd": 0.16241285714285708,
+        "worst_tile_squeeze_share_of_vdd": 0.16241285714285708,
+        "mean_squeeze_mV": 9.039622098392591,
+        "spearman_squeeze_vs_power": 0.7482933992419842,
+        "covered": true
+       },
+       "valid": {
+        "V1_grid": true,
+        "V2_power": true,
+        "V3_psm_power": true,
+        "V4_covered": true,
+        "supply_is_vdd": true
+       },
+       "matters": true,
+       "scaled_ok": true,
+       "inputs_ok": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "valid": true,
+ "threshold_mV": 17.5,
+ "gated_k": 10,
+ "gated_worst_mV": {
+  "ibex": 22.02299999999998,
+  "tpu": 41.32999999999995
+ },
+ "verdict": "FAIL"
+}

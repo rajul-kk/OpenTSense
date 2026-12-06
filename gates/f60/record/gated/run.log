@@ -1,0 +1,34 @@
+ibex k1 k0 done 34 s
+ibex k1 k1 done 57 s
+ibex k1 k2 done 90 s
+ibex k1 k3 done 46 s
+ibex k1 k4 done 42 s
+ibex k3 k0 done 40 s
+ibex k3 k1 done 42 s
+ibex k3 k2 done 42 s
+ibex k3 k3 done 39 s
+ibex k3 k4 done 35 s
+ibex k10 k0 done 41 s
+ibex k10 k1 done 42 s
+ibex k10 k2 done 41 s
+ibex k10 k3 done 40 s
+ibex k10 k4 done 36 s
+ibex k30 k0 done 40 s
+ibex k30 k1 done 41 s
+ibex k30 k2 done 39 s
+ibex k30 k3 done 40 s
+ibex k30 k4 done 36 s
+tpu k1 W1 done 72 s
+tpu k1 W2 done 68 s
+tpu k1 W3 done 59 s
+tpu k3 W1 done 70 s
+tpu k3 W2 done 67 s
+tpu k3 W3 done 59 s
+tpu k10 W1 done 70 s
+tpu k10 W2 done 65 s
+tpu k10 W3 done 60 s
+tpu k30 W1 done 71 s
+tpu k30 W2 done 66 s
+tpu k30 W3 done 59 s
+FAIL {'ibex': 22.02, 'tpu': 41.33} {'ibex': {'k1': 2.55, 'k3': 7.01, 'k10': 22.02, 'k30': 63.99}, 'tpu': {'k1': 5.02, 'k3': 13.43, 'k10': 41.33, 'k30': 118.59}}
+rc=0

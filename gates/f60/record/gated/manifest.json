@@ -1,0 +1,62 @@
+{
+ "time_utc": "2026-11-29T17:59:16+00:00",
+ "host": "Rajul",
+ "python": "3.10.0",
+ "repo": {
+  "commit": "5e73d4e96b0549573e647e1c6eab7e92041bd258",
+  "dirty": true
+ },
+ "image": null,
+ "orfs_image": null,
+ "tools": {
+  "iverilog": null,
+  "verilator": null,
+  "ngspice": null,
+  "3dice_commit": "cat: /opt/3d-ice/COMMIT: No such file or directory",
+  "superlu_mt_commit": "fatal: cannot change to '/opt/3d-ice/superlu_mt-4.0.0': No such file or directory",
+  "pact_commit": "cat: /opt/pact/COMMIT: No such file or directory",
+  "spice_models_checksum": "cat: /opt/spice/CHECKSUM: No such file or directory",
+  "ca_certificates": null
+ },
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "PyYAML": "6.0.3",
+  "pytest": "9.0.2"
+ },
+ "gate": "F60",
+ "inputs_sha256": {
+  "gates/f60/registration.md": "aa5d051c606a8950a5a7e25018aab98f1239977308d3d0597c27987a6fa0b13c",
+  "gates/f60/ir_scaled.tcl": "87eae78cfe90db71903d6c1a0256f0bbb1fc636ae5b9be54c70c97ca7e236bd8",
+  "gates/f60/run.sh": "c1dbb053f992f5fff06680bd47d8ea226ab37b8432edad7c2656bb76f05eea6e",
+  "gates/f60/evaluate.py": "23ecf72aa1fda814b3b9aaa8af4dce998471ea59a3a44d3e13656b3f49f4321d",
+  "gates/g97/evaluate.py": "38922cd02da136d45cede72fcb340c33d8f35af1844d29c5f85ce70a2f28f2e2",
+  "gates/g96/dry/load_routed.tcl": "60fcbc899b7179038891cc8606dc8438d1a972cc1ef5a28329ef784f5526b6c4",
+  "docker/versions.env": "cae55b9418ed66428ea1abcbf47730c556ad914377f5654a20031df940c910d6",
+  "ibex/gates/g96/dry/load_routed.tcl": "60fcbc899b7179038891cc8606dc8438d1a972cc1ef5a28329ef784f5526b6c4",
+  "ibex/opentsense/power/maps.py": "07125132c48c2ef9928aed091ee230f0883c34d4b785618756ad82b77e5d2e4b",
+  "ibex/gates/g100/record/ibex-1400/result.json": "f2988c6171ffc2b3f0cb86be90b0d746c61a382e9ff219398cb3be3f22b2e268",
+  "ibex/gates/g100/record/ibex-1400/maps.npz": "5e4001a12c2f1f72896c343037d32f8d90f6e6a64f6c4537ad335a00ada63be1",
+  "ibex/gates/g100/runs/ibex-1400/power/ibex_loc.csv": "83037296bd59fdeb163088cc7494f2b40cd3d0c5caec19b16a0a83bf70bd0c33",
+  "ibex/layout/6_final.odb": "8ceea97d0b61dda1b9e22051da047d9583c84d0d13467f7289fb949cd90593ef",
+  "ibex/layout/6_final.sdc": "c4628a32ac3498f37574021e95480d0ff463d72c65e7061f4f4a95d86c4346d0",
+  "ibex/layout/6_final.spef": "0ed9f49c46510b09b06dfd5cd2eb69976a37fa6491816e88ca06099d0b51b2f4",
+  "ibex/vcd/k0.vcd": "c9cdc73db3f4f799fd2a75fda1cfd0d9606aa74dbfd5e4aaf202a2d1c7704580",
+  "ibex/vcd/k1.vcd": "aea7d9951a93d85d1ed1ffe70140750ef2c5e9751934ba9582e784afd63b47ae",
+  "ibex/vcd/k2.vcd": "2bec595ddb457f56ee104dd80f020e48fe7722cdd953fba9e307a2e75b6c1819",
+  "ibex/vcd/k3.vcd": "53d05a3281c0e73b1b9001b2b266a585a3aa5af1261a40d7e66f51634eba9cf5",
+  "ibex/vcd/k4.vcd": "2c5c80a508fdd7b7d55dd0e2a2ddbb0e57d84d9a9d786d2171deb8dab1a3bc0a",
+  "tpu/gates/g96/dry/load_routed.tcl": "60fcbc899b7179038891cc8606dc8438d1a972cc1ef5a28329ef784f5526b6c4",
+  "tpu/opentsense/power/maps.py": "07125132c48c2ef9928aed091ee230f0883c34d4b785618756ad82b77e5d2e4b",
+  "tpu/gates/g100/record/tpu-800/result.json": "65a0b28cc3db307467efcc215a221a026f8a8aa13f0e2750f4958bd27c72540e",
+  "tpu/gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "tpu/gates/g100/runs/tpu-800/power/tpu_loc.csv": "594e75f6140f21b1b742b124c8612b04cd4213bf27a370fca19140e641681eab",
+  "tpu/layout/6_final.odb": "8a281bf9d37457b1627f5c36392e4ccd7b90c79704b8100fdea015c642e9b141",
+  "tpu/layout/6_final.sdc": "476f0cba5263988bfb20b4893cd7b9c0df525d67ade6f8a4f51ffe6a3a647085",
+  "tpu/layout/6_final.spef": "2df645dd01af0a6555bd835adf5b94e4a1362807f2ba7d549d9d0f4a20f3a0af",
+  "tpu/vcd/W1.vcd": "ffe5e388c7058be6fcd9d5233430ef9c47bc4b468a33f0d4215a834dba83dbb5",
+  "tpu/vcd/W2.vcd": "83090495edcad40c5c249dd2186a03fc11ed168e3d3f65abff62a5803aa3b4f9",
+  "tpu/vcd/W3.vcd": "f0f2accc6c6939bd793b74fb71b7ee1524c6d2835adfeda687ea6d175cc92fcc"
+ }
+}
