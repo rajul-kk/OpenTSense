@@ -52,5 +52,3 @@
   move; static only; resistance at the tech file's temperature; no feedback into power or timing.
 
 Amendments go below, dated, each with the reason.
-
-- 30 Nov 2026, result (not an amendment): the single gated run gave **FAIL**, valid (`README.md`, `record/gated/`).

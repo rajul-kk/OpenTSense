@@ -60,5 +60,3 @@
 - **Cost.** About 10 min for chips 1-5 (one light slot, 1 GB); the gated run about 20 min.
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
-
-- 30 Nov 2026, result (not an amendment): the single gated run gave **PASS** (`README.md`, `record/gated/`).
