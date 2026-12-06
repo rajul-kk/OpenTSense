@@ -4,14 +4,16 @@
 - **Verdict:** **FAIL**: "IR matters to the power maps at this resistance". With the lower metals and vias 10 times
   as resistive (K_LOW = 10), the worst tile squeeze is 22.02 mV on Ibex and 41.33 mV on the TPU. Both are above
   G97's 17.5 mV threshold (2.5% of VDD). The result is valid: every check holds (`result.json` `valid: true`).
-- **Registration:** [registration.md](registration.md) (queued `#488`, before the single run).
+- **Registration:** [registration.md](registration.md) (queued `#488` before the single run; queue numbers are the commit queue's metadata).
 - **Record:** [record/gated/result.json](record/gated/result.json) (sha256 `7f4bd714…`),
   [record/gated/manifest.json](record/gated/manifest.json), [record/gated/run.log](record/gated/run.log).
 - **Run:** `bash gates/f60/run.sh gates/f60/runs/main ibex "1 3 10 30" "k0 k1 k2 k3 k4"`, then the TPU with
   `"W1 W2 W3"`, then `python gates/f60/evaluate.py gates/f60/runs/main`. One heavy slot (2 GB container); 32
-  PDNSim runs from 01:31 to 01:59, 36-90 s each (`run.log`).
+  PDNSim runs, 01:31 to 01:59 by the run directory's file times; `run.log` gives 34-90 s per run, about 27.5 min
+  in all. Each window's `inputs.sha256` (in the gitignored
+  run directory) was written before its PDNSim run. `manifest.json` hashes `registration.md` as queued in `#488`.
 
-All numbers below come from `record/gated/result.json`. The squeeze is the VDD drop plus the VSS rise in one tile.
+All result numbers below come from `record/gated/result.json`. The squeeze is the VDD drop plus the VSS rise in one tile.
 "Worst" means the worst tile, among tiles holding at least 0.1% of the window's power, over all windows (FULL
 source; G97's rule).
 
@@ -61,7 +63,7 @@ below until K_LOW 10. A real narrow-pitch design would need a denser or backside
 would need IR feedback.
 
 **Prediction check.** I predicted FAIL for Ibex at about 7× G97 (blind check, default activity: 7.55×). It came out
-8.6×. I also predicted both designs would cross at K_LOW 3 at G84's density. That was wrong for Ibex (11.0 mV).
+8.6×. For the TPU I predicted about 35 mV; it came out 41.33 mV (8.2× G97's 5.02 mV). I also predicted both designs would cross at K_LOW 3 at G84's density. That was wrong for Ibex (11.0 mV).
 
 ## Not claimed
 

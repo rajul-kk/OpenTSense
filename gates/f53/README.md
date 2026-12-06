@@ -1,18 +1,22 @@
-# F53: Power-Correlated Dynamic Droop on the Ring-Oscillator Sensor Supply (RQ1) — **PASS**
+# F53: Power-Correlated Dynamic Droop on the Ring-Oscillator Sensor Supply (RQ3) — **PASS**
 
 - **Date:** 30 Nov 2026
 - **Verdict:** **PASS**. Every validity check holds (`result.json` `checks`): G84's case set, chips 31-40, salt
   153, every arm present, 10,000 resamples, every number finite, provenance, exact G106 parity, and the can-fail
   arm fails.
-- **Registration:** [registration.md](registration.md) (queued `#485`, before the single run). `run.py` sha256
+- **Registration:** [registration.md](registration.md) (queued `#485` before the single run; queue numbers and times here come from the commit queue's metadata and the run directory's timestamps). `run.py` sha256
   `8e8d673b…`.
 - **Record:** [record/gated/result.json](record/gated/result.json) (sha256 `1ae44159…`),
   [record/gated/scores.json](record/gated/scores.json), [record/gated/manifest.json](record/gated/manifest.json),
   [record/gated/run.log](record/gated/run.log).
 - **Run:** `python gates/f53/run.py gates/f53/runs/main 31 40` under a light slot (1 GB); `rc=0`, 2 min 47 s (case build included);
-  then `python gates/f53/evaluate.py gates/f53/runs/main`.
+  then `python gates/f53/evaluate.py gates/f53/runs/main`. The registration's "about 20 min" was scaled from the
+  first dry script's slower loop. Dry v2, with the registered runner, also took about 3 min (`dry/run_v2/`).
+- **Provenance:** `record/gated/manifest.json` hashes every input as it was during the run. That includes
+  `registration.md` as queued in `#485`, and the `opentsense` package modules as queued (24 Nov, not yet committed
+  when the run started). `evaluate.py`'s `provenance` check compares these hashes with the files on disk.
 
-All numbers below come from `record/gated/result.json`. Values are given as top / bottom die and are means over the
+Summary numbers below come from `record/gated/result.json`; per-chip ranges from `record/gated/scores.json`. Values are given as top / bottom die and are means over the
 10 unseen chips. "Wins" counts the chips where the field model's RMSE is below the average's, with the 95%
 group-bootstrap interval below 0.
 
@@ -52,8 +56,8 @@ the SS chips and 0.63-0.89 K on the TT and FF chips (`record/gated/scores.json`)
 | Gated, second droop seed (noise floor) | 10 / 10 | 0.622 / 0.562 | +0.49 / +0.41 | 1.18 |
 
 The average's RMSE is 3.21 / 2.98 K in every arm. The second droop seed moves the field RMSE by at most 0.003 K, so
-the droop draw adds very little noise. Droop on the inside sensors in the gated arm: mean 0.69 mV, 90th percentile
-1.18 mV, maximum 1.46 mV (`droop_mV`).
+the droop draw adds very little noise. Total squeeze (static plus droop) on the inside sensors in the gated arm: mean 0.69 mV, 90th
+percentile 1.18 mV, maximum 1.46 mV (`droop_mV`).
 
 ## 3. The sweep (reported, not gated)
 
@@ -66,16 +70,18 @@ Wins and field RMSE per die, with the reader told its inflated noise:
 | 0.05 | 10/10, 0.61/0.56 | 10/10, 0.74/0.70 | 10/10, 1.31/1.25 | 10/9, 2.19/2.12 | 0/0, 3.65/3.47 |
 
 The field model keeps its ranking against the average up to A × η̄ ≈ 0.005. Its RMSE passes 1 K at about
-A × η̄ = 0.002 (A 0.10, η̄ 0.02: 1.07 / 1.04 K). When the reader is told the regulated noise instead, its RMSE is within 0.03 K of these
+A × η̄ = 0.002 (A 0.10, η̄ 0.02: 1.07 / 1.04 K). When the reader is told the regulated noise instead, its RMSE is within 0.035 K of these
 values wherever it still wins on every chip. At A 0.10 / η̄ 0.05 that reader wins on only 6 / 8 chips
 (2.26 / 2.26 K).
 
 ## What it means
 
-A droop that follows local power, at one 50 ns event per 10 µs window and 10% peak, roughly doubles G106's field
-error (0.29 → 0.62 K on the top die). It does not overturn the field model's lead over the average. The error is a
-positive bias (+0.49 K): droop slows the ring, so the sensor reads hot. The sweep shows where this stops: at
-A × η̄ above about 0.002 the field RMSE passes 1 K, and at 0.01 the field model no longer beats the average.
+A droop that follows local power, at one 50 ns event per 10 µs window and 10% peak, on top of G97's static squeeze,
+raises G106's field error from the regulated supply's 0.29 / 0.35 K to 0.62 / 0.56 K (0.46 / 0.44 K with the static
+squeeze alone). It does not overturn the field model's lead over the average. The error is
+mostly a positive bias (+0.49 / +0.42 K, from static squeeze plus droop): a lower supply slows the ring, so the
+sensor reads hot. The sweep shows where this stops: at
+A × η̄ at about 0.002 the field RMSE passes 1 K, and at 0.01 the field model no longer beats the average.
 
 ## Not claimed
 
