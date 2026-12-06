@@ -1,0 +1,153 @@
+{
+ "q": 0.9,
+ "calibration": "gates/g109/runs/gated/s2.npz",
+ "held_out": "gates/f49/runs/gated/s2_real.npz",
+ "exploratory": true,
+ "rows": [
+  {
+   "die": "base",
+   "threshold_from": "pooled",
+   "threshold_K": 3.5231666564941406,
+   "held_out_exceedance": 0.152291052114061,
+   "unseen_program_reference": 0.0955457227138643,
+   "excess": 0.05674532940019669
+  },
+  {
+   "die": "base",
+   "threshold_from": "static_only",
+   "threshold_K": 0.007556915283203125,
+   "held_out_exceedance": 0.4008357915437562,
+   "unseen_program_reference": 0.11105263157894736,
+   "excess": 0.28978315996480886
+  },
+  {
+   "die": "d0",
+   "threshold_from": "pooled",
+   "threshold_K": 0.036632537841796875,
+   "held_out_exceedance": 0.5849852507374632,
+   "unseen_program_reference": 0.0984857423795477,
+   "excess": 0.4864995083579155
+  },
+  {
+   "die": "d0",
+   "threshold_from": "static_only",
+   "threshold_K": 0.0,
+   "held_out_exceedance": 0.7639528023598818,
+   "unseen_program_reference": 0.04491228070175438,
+   "excess": 0.7190405216581275
+  },
+  {
+   "die": "d1",
+   "threshold_from": "pooled",
+   "threshold_K": 0.09555816650390625,
+   "held_out_exceedance": 0.5272173058013766,
+   "unseen_program_reference": 0.09749262536873157,
+   "excess": 0.429724680432645
+  },
+  {
+   "die": "d1",
+   "threshold_from": "static_only",
+   "threshold_K": 0.0,
+   "held_out_exceedance": 0.7698721730580137,
+   "unseen_program_reference": 0.09052631578947369,
+   "excess": 0.67934585726854
+  },
+  {
+   "die": "d2",
+   "threshold_from": "pooled",
+   "threshold_K": 0.1631031036376953,
+   "held_out_exceedance": 0.4468043264503442,
+   "unseen_program_reference": 0.09666666666666668,
+   "excess": 0.3501376597836775
+  },
+  {
+   "die": "d2",
+   "threshold_from": "static_only",
+   "threshold_K": 0.0,
+   "held_out_exceedance": 0.7448770894788594,
+   "unseen_program_reference": 0.09263157894736843,
+   "excess": 0.652245510531491
+  },
+  {
+   "die": "d3",
+   "threshold_from": "pooled",
+   "threshold_K": 0.6605205535888672,
+   "held_out_exceedance": 0.3042871189773844,
+   "unseen_program_reference": 0.1004424778761062,
+   "excess": 0.2038446411012782
+  },
+  {
+   "die": "d3",
+   "threshold_from": "static_only",
+   "threshold_K": 0.04348564147949219,
+   "held_out_exceedance": 0.5215437561455262,
+   "unseen_program_reference": 0.11280701754385965,
+   "excess": 0.40873673860166654
+  },
+  {
+   "die": "d4",
+   "threshold_from": "pooled",
+   "threshold_K": 1.1595897674560547,
+   "held_out_exceedance": 0.26498525073746315,
+   "unseen_program_reference": 0.09769911504424776,
+   "excess": 0.16728613569321538
+  },
+  {
+   "die": "d4",
+   "threshold_from": "static_only",
+   "threshold_K": 0.04747581481933594,
+   "held_out_exceedance": 0.49109144542772853,
+   "unseen_program_reference": 0.12421052631578947,
+   "excess": 0.3668809191119391
+  },
+  {
+   "die": "d5",
+   "threshold_from": "pooled",
+   "threshold_K": 1.3676586151123047,
+   "held_out_exceedance": 0.25867256637168146,
+   "unseen_program_reference": 0.0992723697148476,
+   "excess": 0.15940019665683386
+  },
+  {
+   "die": "d5",
+   "threshold_from": "static_only",
+   "threshold_K": 0.0608978271484375,
+   "held_out_exceedance": 0.43715830875122913,
+   "unseen_program_reference": 0.12350877192982458,
+   "excess": 0.31364953682140456
+  },
+  {
+   "die": "d6",
+   "threshold_from": "pooled",
+   "threshold_K": 2.0247955322265625,
+   "held_out_exceedance": 0.20454277286135694,
+   "unseen_program_reference": 0.10254670599803342,
+   "excess": 0.10199606686332352
+  },
+  {
+   "die": "d6",
+   "threshold_from": "static_only",
+   "threshold_K": 0.08727836608886719,
+   "held_out_exceedance": 0.3614454277286136,
+   "unseen_program_reference": 0.10701754385964911,
+   "excess": 0.2544278838689645
+  },
+  {
+   "die": "d7",
+   "threshold_from": "pooled",
+   "threshold_K": 2.6100234985351562,
+   "held_out_exceedance": 0.17527040314650932,
+   "unseen_program_reference": 0.10608652900688299,
+   "excess": 0.06918387413962633
+  },
+  {
+   "die": "d7",
+   "threshold_from": "static_only",
+   "threshold_K": 0.039989471435546875,
+   "held_out_exceedance": 0.37517207472959674,
+   "unseen_program_reference": 0.11017543859649123,
+   "excess": 0.26499663613310553
+  }
+ ],
+ "wall_s": 6.7
+}
