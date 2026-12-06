@@ -62,3 +62,37 @@ Built by [variants.py](variants.py) from the three frozen gated parents (`runs/g
 - **A4 / L23:** `cva6` is `0/0/60` all `test` (`unseen-design`); `g71_swapped` uses G84's pinned 12/4/4 split and train-only median normalisation; S4 `noise_K` uses zero S4 test cases.
 - **A15:** `u8 == parent.sensors` verified on all three stacks; non-sensor arrays verified byte-identical on `25/25` variants.
 - **A25:** all SHAs, totals, and costs cite `record/amend/{cva6,g71_swapped,variants}.json`.
+
+## Part E: shift test tags from F46 (28 Nov 2026)
+
+Dated amendment (owner, 28 Nov: "build that track"). F46's five built case sets join the benchmark as tagged test
+sets, so a method is reported per test tag (protocol section 3), not as one average. Nothing is rebuilt and no case
+changes: [amend_tags.py](amend_tags.py) re-runs F46's own pre-test checks on each set, checks every test case's tag,
+and writes the index `record/amend/tags.json`. Structure, groups and hashes only; no score computed.
+
+| Benchmark set | Stack | Test tag | Groups / cases | CaseSet SHA-256 prefix | Role |
+| --- | --- | --- | --- | --- | --- |
+| `g71_test` (G109) | g71 | `unseen-workload` | 4 / 80 | `ad8dcd19ded4` | scored |
+| `g71_workload` (F46) | g71 | `unseen-workload` | 5 / 100 | `d0b0f4300f28` | scored |
+| `s2_test` (G109) | S2 | `unseen-workload` | 4 / 80 | `f5e8caf05c9c` | scored |
+| `s2_workload` (F46) | S2 | `unseen-workload` | 5 / 100 | `987199d61d08` | scored |
+| `cva6_k0k2` (Part A) | g71 | `unseen-design` | 3 / 60 | `68fe61519c76` | scored |
+| `g71_ihp` (F46) | g71 | `unseen-design-ihp` | 5 / 100 | `faf64765b7d5` | scored |
+| `g71_cva6` (F46, k3-k4) | g71 | `unseen-design-cva6` | 2 / 40 | `f68054da2b73` | report only (2 groups) |
+| `g71_hotspot` (F46) | g71 | `unseen-hotspot` | 8 / 160 | `32143c03af64` | scored |
+| `s4` (G109) | S4 | `unseen-stack` | 20 / 400 | `78c630bb897e` | scored |
+
+- **Checks (all pass):** F46's `check_pinned` (G109's g71 and S2 sets and the pinned scorer files), then per F46 set
+  `check_test_set`: all test, registered counts, no group shared with G109's train+cal, G109's sensors, R, dies and
+  map shape, sha equal to `f46.CASE_SHA` (copied from `gates/f46/cases/v1/build.json`). The four existing sets are
+  checked against their recorded sha256 (G109 README, `record/amend/cva6.json`). Plus: every test case carries the
+  tag in the table.
+- **What it adds:** `unseen-workload` grows from 4 to 9 programs per seen stack. New tags: an unseen design
+  (IHP), and concentrated hotspots (the block's usual total power, 75% on a small moving rectangle).
+- **Provenance (disclose when reporting):** the F46 sets were built by `gates/f46/build_cases.py`, which first proves
+  it reproduces every key of G109's g71 and S2 sets except `tag`, and were scored once by F46's sealed run (28 Nov). They are test
+  data for new methods; they are not a sealed test for further F46-style margin claims.
+- **Limits:** IHP, cva6 and hotspot tags exist on g71 only. `g71_cva6` (k3-k4) and `cva6_k0k2` cover the same design
+  as two case-set builds from the same G75 FF run (both at corner FF; different kernels, seeds and scripts). They are
+  kept as separate sets, and pooling them is not checked.
+  The `.npz` files stay on D: (gitignored) and are identified by sha.
