@@ -1,0 +1,44 @@
+{
+ "time_utc": "2026-11-29T16:59:24+00:00",
+ "host": "Rajul",
+ "python": "3.10.0",
+ "repo": {
+  "commit": "5e73d4e96b0549573e647e1c6eab7e92041bd258",
+  "dirty": true
+ },
+ "image": null,
+ "orfs_image": null,
+ "tools": {
+  "iverilog": null,
+  "verilator": null,
+  "ngspice": null,
+  "3dice_commit": "cat: /opt/3d-ice/COMMIT: No such file or directory",
+  "superlu_mt_commit": "fatal: cannot change to '/opt/3d-ice/superlu_mt-4.0.0': No such file or directory",
+  "pact_commit": "cat: /opt/pact/COMMIT: No such file or directory",
+  "spice_models_checksum": "cat: /opt/spice/CHECKSUM: No such file or directory",
+  "ca_certificates": null
+ },
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "PyYAML": "6.0.3",
+  "pytest": "9.0.2"
+ },
+ "gate": "F53",
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/f53/evaluate.py": "085d0b89881e7129480c214dc5acde0bb2ff6d5ffb172bab2a59db1deee6629a",
+  "gates/f53/registration.md": null,
+  "gates/f53/run.py": "4c553afad8ab185c1063772ae4732246affcee471129f8cc4c814a499ba25bb9",
+  "gates/g106/dry/derive.json": "6b5d8227257aba7b198c3d0c40bf67f6bf692685ea703f393a0178439ac5fc58",
+  "gates/g106/evaluate.py": "a7740be1698f97c03abedc77c61f415f8e84838293a63f05f33db23de2ee6206",
+  "gates/g106/registration.md": "68d22ebd1ad5cac318c53a07bbf306bbed9b968981cd0ff4669a18d3bc17e53e",
+  "gates/g106/run.py": "469a7ff5fffdf8851c8828b427ce182e720235db360a0dd38ea2852f422228d4",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g72/runs/main/maps.npz": "0af27c81c446377b5923205adf0a9f36210f54af6b9c987455ee105f765653cd",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4",
+  "gates/g97/runs/main/maps.npz": "2e9b448868dbfa129e6b309ebea6c44300f2ec47d1cf2cde76294a1ee0f3ab31",
+  "gates/g97/runs/tpu/maps.npz": "8ea667fcfe80305dfcb60e55c2cf03cf9ef454b2601713ac8e3353c41f5ccf03"
+ }
+}
