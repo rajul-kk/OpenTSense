@@ -1,0 +1,6 @@
+{'t': '2026-11-30T05:45:09', 'job': 'f57-main', 'event': 'start', 'out': 'gates/f57/runs/main_run.log'}
+done 253.0 s; cva6 parity 0.0
+{'t': '2026-11-30T05:49:24', 'job': 'f57-main', 'event': 'run-end', 'rc': '0'}
+rc=0
+FAIL {'1a |ridge_map - field_model| peak < 0.0311 K': (0.2214067881731152, False), '1b ridge_map - bayes_ref pow_rel <= -0.00167': (0.013849322157774888, False), '2 |mlp_3seed - ridge_map| peak < 0.1106 K': (-0.1953395093415266, False), 'top-3 by peak = {field_model, ridge_map, mlp_3seed}': (['field_model', 'mlp_3seed', 'ridge_map'], True), 'field_model peak <= 0.30 K': (0.12209888391617518, True), 'ridge_map peak <= 0.30 K': (0.3435056720892904, False), 'ridge_map pow_rel <= 0.65': (0.3638673508685749, True), "ridge_map pow_rel < average's": (-0.11679218614877052, True)}
+eval rc=0
