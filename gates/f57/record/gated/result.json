@@ -1,0 +1,256 @@
+{
+ "verdict": "FAIL",
+ "valid": true,
+ "checks": {
+  "shapes": true,
+  "evaluator_as_recorded": true,
+  "not_dry_check": true,
+  "inputs_unchanged": true,
+  "case_shas": true,
+  "fit_on_g71_train_only": true,
+  "cva6_parity": true,
+  "schema": true,
+  "all_estimators": true,
+  "finite_temperature_metrics": true,
+  "finite_power_metrics": true,
+  "ctrl_ridge": true,
+  "ctrl_field": true,
+  "not_coincident": true,
+  "power_norm_above_clamp": true
+ },
+ "non_coincidence_K": 0.2732527669785725,
+ "parts": {
+  "1a |ridge_map - field_model| peak < 0.0311 K": {
+   "value": 0.2214067881731152,
+   "ok": false
+  },
+  "1b ridge_map - bayes_ref pow_rel <= -0.00167": {
+   "value": 0.013849322157774888,
+   "ok": false
+  },
+  "2 |mlp_3seed - ridge_map| peak < 0.1106 K": {
+   "value": -0.1953395093415266,
+   "ok": false
+  },
+  "top-3 by peak = {field_model, ridge_map, mlp_3seed}": {
+   "value": [
+    "field_model",
+    "mlp_3seed",
+    "ridge_map"
+   ],
+   "ok": true
+  },
+  "field_model peak <= 0.30 K": {
+   "value": 0.12209888391617518,
+   "ok": true
+  },
+  "ridge_map peak <= 0.30 K": {
+   "value": 0.3435056720892904,
+   "ok": false
+  },
+  "ridge_map pow_rel <= 0.65": {
+   "value": 0.3638673508685749,
+   "ok": true
+  },
+  "ridge_map pow_rel < average's": {
+   "value": -0.11679218614877052,
+   "ok": true
+  }
+ },
+ "active": {
+  "contrasts": {
+   "1a": {
+    "diff": 0.2214067881731152,
+    "ci95": [
+     0.19450571585255005,
+     0.24830786049368037
+    ],
+    "p": 0.0,
+    "groups": 4,
+    "n_boot": 10000,
+    "seed": 0
+   },
+   "1b": {
+    "diff": 0.013849322157774888,
+    "ci95": [
+     0.01357808076994027,
+     0.014173805896294148
+    ],
+    "p": 0.0,
+    "groups": 4,
+    "n_boot": 10000,
+    "seed": 0
+   },
+   "2": {
+    "diff": -0.1953395093415266,
+    "ci95": [
+     -0.22444229140862712,
+     -0.16973069373187116
+    ],
+    "p": 0.0,
+    "groups": 4,
+    "n_boot": 10000,
+    "seed": 0
+   },
+   "ctrl_ridge": {
+    "diff": 1.937144697224288,
+    "ci95": [
+     1.215785228320402,
+     2.517579173775621
+    ],
+    "p": 0.0,
+    "groups": 4,
+    "n_boot": 10000,
+    "seed": 0
+   },
+   "ctrl_field": {
+    "diff": -3.101591149042809,
+    "ci95": [
+     -3.9085153889394153,
+     -2.2279572084699195
+    ],
+    "p": 0.0,
+    "groups": 4,
+    "n_boot": 10000,
+    "seed": 0
+   }
+  },
+  "peak_err_K": {
+   "average": 3.2236900329589844,
+   "field_model": 0.12209888391617518,
+   "bayes_power": 0.7710808456818183,
+   "bayes_lw": 0.7579412767701257,
+   "bayes_ref": 2.277619573624645,
+   "ridge_map": 0.3435056720892904,
+   "ridge_map_a10000": 2.2806503693135785,
+   "mlp_3seed": 0.1481661627477638
+  },
+  "pow_rel": {
+   "average": 0.48065953701734543,
+   "bayes_power": 0.5501584429182086,
+   "bayes_lw": 0.522157462226507,
+   "bayes_ref": 0.3500180287108,
+   "ridge_map": 0.3638673508685749,
+   "ridge_map_a10000": 0.4804528497691196,
+   "mlp_3seed": 0.3964109798002231
+  },
+  "g110_style_verdicts": {
+   "1a": "holds",
+   "1b": "holds",
+   "2": "holds"
+  }
+ },
+ "reported": {
+  "all_five": {
+   "contrasts": {
+    "1a": {
+     "diff": 0.2078610552023072,
+     "ci95": [
+      0.17711279576571926,
+      0.23860931463889515
+     ],
+     "p": 0.0,
+     "groups": 5,
+     "n_boot": 10000,
+     "seed": 0
+    },
+    "1b": {
+     "diff": 0.007672714051272822,
+     "ci95": [
+      -0.004718204744292432,
+      0.014064156543022921
+     ],
+     "p": 0.1116,
+     "groups": 5,
+     "n_boot": 10000,
+     "seed": 0
+    },
+    "2": {
+     "diff": -0.13464904940899797,
+     "ci95": [
+      -0.21182269557673622,
+      -0.01187054296096265
+     ],
+     "p": 0.0174,
+     "groups": 5,
+     "n_boot": 10000,
+     "seed": 0
+    },
+    "ctrl_ridge": {
+     "diff": 2.7201913876959716,
+     "ci95": [
+      1.4710596299674386,
+      4.3944768468815205
+     ],
+     "p": 0.0,
+     "groups": 5,
+     "n_boot": 10000,
+     "seed": 0
+    },
+    "ctrl_field": {
+     "diff": -3.8092094851473575,
+     "ci95": [
+      -5.2708239018682335,
+      -2.5048177888227356
+     ],
+     "p": 0.0,
+     "groups": 5,
+     "n_boot": 10000,
+     "seed": 0
+    }
+   },
+   "peak_err_K": {
+    "average": 3.9368282318115235,
+    "field_model": 0.1276187466641659,
+    "bayes_power": 0.8685710907567227,
+    "bayes_lw": 0.8486321322967854,
+    "bayes_ref": 2.252631992141165,
+    "ridge_map": 0.3354798018664731,
+    "ridge_map_a10000": 3.0556711895624447,
+    "mlp_3seed": 0.20083075245747514
+   },
+   "pow_rel": {
+    "average": 0.6725543439388275,
+    "bayes_power": 0.5799148841822859,
+    "bayes_lw": 0.5517611327279044,
+    "bayes_ref": 0.39273986545978573,
+    "ridge_map": 0.4004125795110586,
+    "ridge_map_a10000": 0.6667970922619049,
+    "mlp_3seed": 0.44668280567399055
+   }
+  },
+  "k4_alone_median": {
+   "average": {
+    "peak_err_K": 6.78938102722168,
+    "pow_rel": 1.4401335716247559
+   },
+   "field_model": {
+    "peak_err_K": 0.14969819765612868
+   },
+   "bayes_power": {
+    "peak_err_K": 1.2585320710563401,
+    "pow_rel": 0.6989406492385952
+   },
+   "bayes_lw": {
+    "peak_err_K": 1.211395554403424,
+    "pow_rel": 0.670175814733494
+   },
+   "bayes_ref": {
+    "peak_err_K": 2.1526816662072434,
+    "pow_rel": 0.5636272124557287
+   },
+   "ridge_map": {
+    "peak_err_K": 0.30337632097520384,
+    "pow_rel": 0.5465934940809932
+   },
+   "ridge_map_a10000": {
+    "peak_err_K": 6.155754470557909,
+    "pow_rel": 1.4121740622330454
+   },
+   "mlp_3seed": {
+    "peak_err_K": 0.41148911129632043,
+    "pow_rel": 0.6477701091690603
+   }
+  }
+ }
+}
