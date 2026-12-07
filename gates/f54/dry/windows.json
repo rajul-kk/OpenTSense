@@ -1,0 +1,37 @@
+{
+ "windows": 419,
+ "programs": [
+  "aha-mont64",
+  "crc32",
+  "depthconv",
+  "edn",
+  "huffbench",
+  "idle",
+  "matmult-int",
+  "md5sum",
+  "nettle-aes",
+  "nettle-sha256",
+  "nsichneu",
+  "picojpeg",
+  "qrduino",
+  "sglib-combined",
+  "slre",
+  "statemate",
+  "tarfind",
+  "ud",
+  "wikisort",
+  "xgboost"
+ ],
+ "map_over_total": [
+  0.9999979771951715,
+  1.0000013022056014
+ ],
+ "unplaced_share": [
+  6.764796207567929e-05,
+  0.028847910419934092
+ ],
+ "total_mW": [
+  1.68378092,
+  7.32870214
+ ]
+}
