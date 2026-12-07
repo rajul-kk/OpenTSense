@@ -1,0 +1,19 @@
+# OpenTSense opentsense:f55-cacti (30 Nov 2026, F55): CACTI 7.0 (HewlettPackard/cacti at CACTI_COMMIT, BSD-3-style
+# HP licence, notice kept in the image) compiled on opentsense:g94a, which already has g++ (Ubuntu's snapshot server
+# returned 503 for 25 min, so no apt step). Owner's OK 30 Nov: "sure use it".
+# Built locally by docker/build_f55.sh; the build context holds `git archive` of the commit, checked by sha256.
+ARG BASE=opentsense:g94a
+FROM ${BASE}
+ARG CACTI_TAR_SHA256
+COPY cacti-1ffd8df.tar /tmp/
+RUN echo "${CACTI_TAR_SHA256}  /tmp/cacti-1ffd8df.tar" | sha256sum -c - && mkdir /opt/cacti && \
+    tar -xf /tmp/cacti-1ffd8df.tar -C /opt/cacti && rm /tmp/cacti-1ffd8df.tar && cd /opt/cacti && \
+    g++ -m64 -Wno-unknown-pragmas -O2 -msse2 -mfpmath=sse -DNTHREADS=1 \
+      area.cc bank.cc mat.cc main.cc Ucache.cc io.cc technology.cc basic_circuit.cc parameter.cc decoder.cc \
+      component.cc uca.cc subarray.cc wire.cc htree2.cc extio.cc extio_technology.cc cacti_interface.cc router.cc \
+      nuca.cc crossbar.cc arbiter.cc powergating.cc TSV.cc memorybus.cc memcad.cc memcad_parameters.cc \
+      -o cacti -lm -pthread && \
+    sed -n '1,30p' cacti_interface.cc > LICENSE.HP && \
+    sha256sum cacti tech_params/*.dat | sha256sum | cut -d' ' -f1 > CHECKSUM
+WORKDIR /opt/cacti
+ENTRYPOINT ["/opt/cacti/cacti"]
