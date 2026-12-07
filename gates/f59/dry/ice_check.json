@@ -1,0 +1,14 @@
+{
+ "top": {
+  "bspdn_max_abs_K": 0.3849999999999909,
+  "bspdn_peak_ice": 72.46100000000001,
+  "bspdn_peak_pact": 72.07999999999998,
+  "frontside_max_abs_K": 0.2340000000000373
+ },
+ "bot": {
+  "bspdn_max_abs_K": 0.4289999999999736,
+  "bspdn_peak_ice": 88.83699999999999,
+  "bspdn_peak_pact": 88.41000000000003,
+  "frontside_max_abs_K": 0.06999999999999318
+ }
+}
