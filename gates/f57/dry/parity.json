@@ -1,0 +1,20 @@
+{
+ "max_abs_diff_vs_g110_cva6": {
+  "average": 0.0,
+  "field_model": 0.0,
+  "bayes_power": 0.0,
+  "bayes_lw": 0.0,
+  "bayes_ref": 0.0,
+  "ridge_map": 0.0,
+  "ridge_map_a10000": 0.0,
+  "mlp": 0.0,
+  "mlp_s1": 0.0,
+  "mlp_s2": 0.0,
+  "mlp_3seed": 0.0
+ },
+ "parity": true,
+ "fit_s": 251.1,
+ "score_cva6_s": 0.2,
+ "g71_ihp_file_sha256": "c1d5f1e6da1394119171d09891fc371126162e9377a884716e3489bf37dc0923",
+ "g71_ihp_scored": false
+}
