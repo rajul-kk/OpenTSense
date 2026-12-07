@@ -1,0 +1,57 @@
+{
+ "vcd": "../../_build/g52/sim/vcd_ic/w2.vcd",
+ "t_first_ps": 1365455,
+ "t_last_ps": 2275455,
+ "clk_rising": {
+  "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": 999,
+  "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": 999,
+  "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": 999,
+  "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": 999,
+  "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[0].gen_data_sram_wbyteenable.data_sram.ram_i": 999,
+  "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[1].gen_data_sram_wbyteenable.data_sram.ram_i": 999,
+  "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[0].dir_sram.ram_i": 999,
+  "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[1].dir_sram.ram_i": 999
+ },
+ "macros": {
+  "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+   "reads": 720,
+   "writes": 0,
+   "x_enable": 0
+  },
+  "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+   "reads": 748,
+   "writes": 0,
+   "x_enable": 0
+  },
+  "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+   "reads": 720,
+   "writes": 0,
+   "x_enable": 0
+  },
+  "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+   "reads": 971,
+   "writes": 0,
+   "x_enable": 0
+  },
+  "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[0].gen_data_sram_wbyteenable.data_sram.ram_i": {
+   "reads": 55,
+   "writes": 33,
+   "x_enable": 0
+  },
+  "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[1].gen_data_sram_wbyteenable.data_sram.ram_i": {
+   "reads": 110,
+   "writes": 60,
+   "x_enable": 0
+  },
+  "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[0].dir_sram.ram_i": {
+   "reads": 165,
+   "writes": 6,
+   "x_enable": 0
+  },
+  "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[1].dir_sram.ram_i": {
+   "reads": 165,
+   "writes": 0,
+   "x_enable": 0
+  }
+ }
+}
