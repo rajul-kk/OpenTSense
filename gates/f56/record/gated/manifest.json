@@ -1,0 +1,39 @@
+{
+ "time_utc": "2026-11-29T23:33:04+00:00",
+ "host": "Rajul",
+ "python": "3.10.0",
+ "repo": {
+  "commit": "5e73d4e96b0549573e647e1c6eab7e92041bd258",
+  "dirty": true
+ },
+ "image": null,
+ "orfs_image": null,
+ "tools": {
+  "iverilog": null,
+  "verilator": null,
+  "ngspice": null,
+  "3dice_commit": "cat: /opt/3d-ice/COMMIT: No such file or directory",
+  "superlu_mt_commit": "fatal: cannot change to '/opt/3d-ice/superlu_mt-4.0.0': No such file or directory",
+  "pact_commit": "cat: /opt/pact/COMMIT: No such file or directory",
+  "spice_models_checksum": "cat: /opt/spice/CHECKSUM: No such file or directory",
+  "ca_certificates": null
+ },
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "PyYAML": "6.0.3",
+  "pytest": "9.0.2"
+ },
+ "gate": "F56",
+ "run_dir": "gates/f56/runs/main",
+ "record_sha256": {
+  "gates/f56/registration.md": "ba90dd1fae6fd2ae889215217e8546b55f61b838471ac98114c0dea6b5b98231",
+  "gates/f56/evaluate.py": "39d656ebc96b4803a700c3852f4018a7bcc87c85bd1f6b70be352ab41ca7d4c4",
+  "gates/f56/run.py": "7c2061ebedcbf81c35a386e9f73b9fc735a9ba96b6b34dcc9c70c89488c9c3de",
+  "gates/f56/record/gated/result.json": "cbbf31aa19eed5654f4ac7f378935428f90a5cf05a775968595f315ac3f004fe",
+  "gates/f56/record/gated/scores.json": "2a6aef78f478b160402ce49375191baa86554aaac0f32c462b4e17bb1b2ed20e",
+  "gates/f56/record/gated/per_case.npz": "a88586d3d5366b618c89bf3ddba34e23aebf51a964e7fb3dbc8be139a207be6c"
+ },
+ "registration_queued": 513
+}
