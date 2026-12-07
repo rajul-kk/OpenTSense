@@ -1,0 +1,2063 @@
+plumbing vs PACT (max |dT| K): {'top': 0.004996597333082775, 'bot': 0.004998536709450718}
+400 cases from 20 programs; solving
+{
+ "sha256": "f5941ad74a0d62f256c052607607be24985eaaa3c43fffe3fa10514a677f6e7c",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "depthconv",
+  "edn",
+  "huffbench",
+  "idle",
+  "matmult-int",
+  "md5sum",
+  "nettle-aes",
+  "nettle-sha256",
+  "nsichneu",
+  "picojpeg",
+  "qrduino",
+  "sglib-combined",
+  "slre",
+  "statemate",
+  "tarfind",
+  "ud",
+  "wikisort",
+  "xgboost"
+ ],
+ "normalisation_median_W": 0.0072934105992500005,
+ "spec": {
+  "name": "v1",
+  "cpu_run_dir": "gates/g81b/runs/main",
+  "tpu_maps_path": "gates/g72/runs/main/maps.npz",
+  "tpu_keys": [
+   "tpu_W1",
+   "tpu_W2",
+   "tpu_W3"
+  ],
+  "split_pin_path": null,
+  "cpu_result_path": "gates/g81b/record/result.json",
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g72/runs/main/maps.npz": "0af27c81c446377b5923205adf0a9f36210f54af6b9c987455ee105f765653cd",
+  "gates/g81b/record/result.json": "19c6a9e13fac915d29fb3c1035eca91a95bba1198d9c74b29cd409cba516751d",
+  "gates/g81b/runs/main/aha-mont64/timeline.csv": "43dbde93369dabd1e5b6ed5ebe890b5c0854d0266eab6634f09dc0b98a3cf108",
+  "gates/g81b/runs/main/crc32/timeline.csv": "571e88a9020c9c2f11aaf8549cfbd5d4e7d0fbf0977a52ffd76a0fc0e4cb047a",
+  "gates/g81b/runs/main/depthconv/timeline.csv": "9c75c97c2a2f65845bae02b22f145809166bbdc1bde4324c76ef21e000fed369",
+  "gates/g81b/runs/main/edn/timeline.csv": "aeb368004c1e00fe5011108bc763565978bee27fec3eaf1b49bf420ad44481ee",
+  "gates/g81b/runs/main/huffbench/timeline.csv": "4751ecd8b85f52c2eca01331584bd25529cc4ee0973182effbf3f72e67c6ebd3",
+  "gates/g81b/runs/main/idle/timeline.csv": "4b8eb027078f4f4e74eeb26ad1c1a5753312066a3d56b8af043ff9fab4ab4b38",
+  "gates/g81b/runs/main/matmult-int/timeline.csv": "4c993c4e778bedc53f9bccecdde0aa9fce159679ca418f6905f591ca196af38a",
+  "gates/g81b/runs/main/md5sum/timeline.csv": "cc4e0b16055e7404cd8ae6fba5fa607d78a73b6c8b6da2d4d5758fbbfc82c03d",
+  "gates/g81b/runs/main/nettle-aes/timeline.csv": "3fbf1d13393b6a48858fd04c336a3f6168f43228e73584fe9b9aa2c7ad2a9029",
+  "gates/g81b/runs/main/nettle-sha256/timeline.csv": "c3d37b6a84712eda29373d1ef7e3067be17151d44c469f875a12605b3c121a24",
+  "gates/g81b/runs/main/nsichneu/timeline.csv": "0d7959fd256a6c7f94fd755fca4e592f5730edee32e832f4ded723d29f128259",
+  "gates/g81b/runs/main/picojpeg/timeline.csv": "9e8fdcec0af9dd2de1a3e78b6ce3d86d9f91e69c3c311e1ad75c8cddad09b116",
+  "gates/g81b/runs/main/qrduino/timeline.csv": "9fe92720152cac825a13a23e3d16307125b1ec7ac6ec46ae7ab00d4e6dcd7ccc",
+  "gates/g81b/runs/main/sglib-combined/timeline.csv": "0327b358febd7605c9f0ce0aa11656fc7fdf20405c5ea6b5a52ebfa09ec3a0b1",
+  "gates/g81b/runs/main/slre/timeline.csv": "8c60cd16559fac709eb70d8113672f0ce82e04ffa46d9770923be26dbb965df3",
+  "gates/g81b/runs/main/statemate/timeline.csv": "5cd8c3291d3a8f34f2718e57c959cc6384dda2558825d5d04a3fd0c192bd8e09",
+  "gates/g81b/runs/main/tarfind/timeline.csv": "6a0c4a467f23ef33a4a0fdfe8a38dbfd8546c8cd6e1fc3f68d7b0df78cca708d",
+  "gates/g81b/runs/main/ud/timeline.csv": "6d347708a92b300cce9ee8ca0a725caf24879422b5f79aed32a25f87477e862b",
+  "gates/g81b/runs/main/wikisort/timeline.csv": "4d1519cd4232ea6e2971cbdfd8b6131cf6dc4d1df3ea9951e04e171664317e31",
+  "gates/g81b/runs/main/xgboost/timeline.csv": "34842a5e394af85ef09ec9b9765265c323e6949fe24952d466ec3adab92a4e67",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 0.004996597333082775,
+  "bot": 0.004998536709450718
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   39.64314464222393,
+   67.43685495544203
+  ],
+  "bot": [
+   26.3732328725569,
+   58.82140163691069
+  ]
+ }
+}
+frontside v1-g71 True
+plumbing vs PACT (max |dT| K): {'top': 0.004996597333082775, 'bot': 0.004998536709450718}
+400 cases from 20 programs; solving
+{
+ "sha256": "ad8dcd19ded4cfa21715552d078bf68519079b5825dc362fb8096f4a246c390f",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 0.004996597333082775,
+  "bot": 0.004998536709450718
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   40.783755811648476,
+   68.08042534456807
+  ],
+  "bot": [
+   25.745750794317598,
+   60.663030536459914
+  ]
+ }
+}
+frontside v2-g71 True
+plumbing vs PACT (max |dT| K): {'d0': 0.004985414001025035, 'd1': 0.004997937461634905, 'd2': 0.004994028557160135, 'd3': 0.0049866694775193565, 'd4': 0.004988872553045809, 'd5': 0.004998635412478691, 'd6': 0.00499178178856674, 'd7': 0.004979743327441, 'base': 0.004994410734740384}
+400 cases from 20 programs; solving
+{
+ "sha256": "f5e8caf05c9c0cf375e88ddeca572b19cccbd85cad7caa1768a4307955e31c32",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "s2",
+  "op_dir": "gates/g109/runs/op-s2",
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "gates/g109/runs/op-s2/meta.json": "c9e752340faab21e530be240b0710499f7a16a54f94398f35b747348e5b8708d",
+  "gates/g109/runs/op-s2/pact.A.npz": "828898931dafce39eefc69ca77338b149515528af69b25587a2819698ef06830",
+  "gates/g109/runs/op-s2/ref.npz": "1331cd0580808d5afd0290a12bf8133fbb92cfc69170257bd1fd313ee81aee25",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4",
+  "gates/g93/stacks.py": "75fe5bdbfd1f08926676d60837f15a8adc503b1dd763b6050b43d7e32d2c9d9a"
+ },
+ "plumbing_max_dT_K": {
+  "d0": 0.004985414001025035,
+  "d1": 0.004997937461634905,
+  "d2": 0.004994028557160135,
+  "d3": 0.0049866694775193565,
+  "d4": 0.004988872553045809,
+  "d5": 0.004998635412478691,
+  "d6": 0.00499178178856674,
+  "d7": 0.004979743327441,
+  "base": 0.004994410734740384
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "d0": [
+   8.246310335518647,
+   18.256704448234167
+  ],
+  "d1": [
+   10.07147096633793,
+   22.364513503957262
+  ],
+  "d2": [
+   11.437488644915582,
+   26.23696694412338
+  ],
+  "d3": [
+   12.654609972290167,
+   29.71607110911059
+  ],
+  "d4": [
+   13.658783132168582,
+   32.985217184368786
+  ],
+  "d5": [
+   14.143607776807059,
+   35.99040746728859
+  ],
+  "d6": [
+   14.402962653116496,
+   39.03315095771626
+  ],
+  "d7": [
+   14.459747369890023,
+   41.861591836235036
+  ],
+  "base": [
+   14.059540444313328,
+   44.406886440403085
+  ]
+ }
+}
+frontside v2-s2 True
+plumbing vs PACT (max |dT| K): {'top': 10.540868185117247, 'bot': 38.12911322798324}
+400 cases from 20 programs; solving
+{
+ "sha256": "d0762ec54be67d6b68532350908297b8ce40d1a39f315145764b8f3d714b87c2",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "depthconv",
+  "edn",
+  "huffbench",
+  "idle",
+  "matmult-int",
+  "md5sum",
+  "nettle-aes",
+  "nettle-sha256",
+  "nsichneu",
+  "picojpeg",
+  "qrduino",
+  "sglib-combined",
+  "slre",
+  "statemate",
+  "tarfind",
+  "ud",
+  "wikisort",
+  "xgboost"
+ ],
+ "normalisation_median_W": 0.0072934105992500005,
+ "spec": {
+  "name": "v1",
+  "cpu_run_dir": "gates/g81b/runs/main",
+  "tpu_maps_path": "gates/g72/runs/main/maps.npz",
+  "tpu_keys": [
+   "tpu_W1",
+   "tpu_W2",
+   "tpu_W3"
+  ],
+  "split_pin_path": null,
+  "cpu_result_path": "gates/g81b/record/result.json",
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g72/runs/main/maps.npz": "0af27c81c446377b5923205adf0a9f36210f54af6b9c987455ee105f765653cd",
+  "gates/g81b/record/result.json": "19c6a9e13fac915d29fb3c1035eca91a95bba1198d9c74b29cd409cba516751d",
+  "gates/g81b/runs/main/aha-mont64/timeline.csv": "43dbde93369dabd1e5b6ed5ebe890b5c0854d0266eab6634f09dc0b98a3cf108",
+  "gates/g81b/runs/main/crc32/timeline.csv": "571e88a9020c9c2f11aaf8549cfbd5d4e7d0fbf0977a52ffd76a0fc0e4cb047a",
+  "gates/g81b/runs/main/depthconv/timeline.csv": "9c75c97c2a2f65845bae02b22f145809166bbdc1bde4324c76ef21e000fed369",
+  "gates/g81b/runs/main/edn/timeline.csv": "aeb368004c1e00fe5011108bc763565978bee27fec3eaf1b49bf420ad44481ee",
+  "gates/g81b/runs/main/huffbench/timeline.csv": "4751ecd8b85f52c2eca01331584bd25529cc4ee0973182effbf3f72e67c6ebd3",
+  "gates/g81b/runs/main/idle/timeline.csv": "4b8eb027078f4f4e74eeb26ad1c1a5753312066a3d56b8af043ff9fab4ab4b38",
+  "gates/g81b/runs/main/matmult-int/timeline.csv": "4c993c4e778bedc53f9bccecdde0aa9fce159679ca418f6905f591ca196af38a",
+  "gates/g81b/runs/main/md5sum/timeline.csv": "cc4e0b16055e7404cd8ae6fba5fa607d78a73b6c8b6da2d4d5758fbbfc82c03d",
+  "gates/g81b/runs/main/nettle-aes/timeline.csv": "3fbf1d13393b6a48858fd04c336a3f6168f43228e73584fe9b9aa2c7ad2a9029",
+  "gates/g81b/runs/main/nettle-sha256/timeline.csv": "c3d37b6a84712eda29373d1ef7e3067be17151d44c469f875a12605b3c121a24",
+  "gates/g81b/runs/main/nsichneu/timeline.csv": "0d7959fd256a6c7f94fd755fca4e592f5730edee32e832f4ded723d29f128259",
+  "gates/g81b/runs/main/picojpeg/timeline.csv": "9e8fdcec0af9dd2de1a3e78b6ce3d86d9f91e69c3c311e1ad75c8cddad09b116",
+  "gates/g81b/runs/main/qrduino/timeline.csv": "9fe92720152cac825a13a23e3d16307125b1ec7ac6ec46ae7ab00d4e6dcd7ccc",
+  "gates/g81b/runs/main/sglib-combined/timeline.csv": "0327b358febd7605c9f0ce0aa11656fc7fdf20405c5ea6b5a52ebfa09ec3a0b1",
+  "gates/g81b/runs/main/slre/timeline.csv": "8c60cd16559fac709eb70d8113672f0ce82e04ffa46d9770923be26dbb965df3",
+  "gates/g81b/runs/main/statemate/timeline.csv": "5cd8c3291d3a8f34f2718e57c959cc6384dda2558825d5d04a3fd0c192bd8e09",
+  "gates/g81b/runs/main/tarfind/timeline.csv": "6a0c4a467f23ef33a4a0fdfe8a38dbfd8546c8cd6e1fc3f68d7b0df78cca708d",
+  "gates/g81b/runs/main/ud/timeline.csv": "6d347708a92b300cce9ee8ca0a725caf24879422b5f79aed32a25f87477e862b",
+  "gates/g81b/runs/main/wikisort/timeline.csv": "4d1519cd4232ea6e2971cbdfd8b6131cf6dc4d1df3ea9951e04e171664317e31",
+  "gates/g81b/runs/main/xgboost/timeline.csv": "34842a5e394af85ef09ec9b9765265c323e6949fe24952d466ec3adab92a4e67",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 10.540868185117247,
+  "bot": 38.12911322798324
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   44.37699620610279,
+   81.3060213623759
+  ],
+  "bot": [
+   43.800673988355896,
+   112.72509068736844
+  ]
+ }
+}
+plumbing vs PACT (max |dT| K): {'top': 10.540868185117247, 'bot': 38.12911322798324}
+400 cases from 20 programs; solving
+{
+ "sha256": "3b1c86e234d85448c23efb421cca565f7f878a499af7738a26dabf148f01e4e7",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 10.540868185117247,
+  "bot": 38.12911322798324
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   44.84278546798584,
+   83.03423926161793
+  ],
+  "bot": [
+   42.36337311557456,
+   122.73055832286857
+  ]
+ }
+}
+plumbing vs PACT (max |dT| K): {'d0': 0.004998360121172496, 'd1': 0.004995667221216138, 'd2': 0.004997092541156434, 'd3': 0.0049874488504393355, 'd4': 0.004996631111296779, 'd5': 0.004992232020235576, 'd6': 0.00498816346252795, 'd7': 0.0049973451719491635, 'base': 0.004981662514580876}
+400 cases from 20 programs; solving
+{
+ "sha256": "794f930393c914c7c43a99a0f549fd04f475570ea45a3e412f2e1e9f3b3a48a3",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "s2",
+  "op_dir": "gates/f59/runs/main/ops/op-s2_bs",
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "gates/f59/runs/main/ops/op-s2_bs/meta.json": "870438f7f034bc43bbb0dd25ec01527fff066a95306f139eead8852ab4eba02b",
+  "gates/f59/runs/main/ops/op-s2_bs/pact.A.npz": "441051c070d4f87e2270827032472588f978d44cf92bb137b69a9088a525f4d6",
+  "gates/f59/runs/main/ops/op-s2_bs/ref.npz": "00b2ed30e374dbcc8f68fef48c87cbbda5d95102e002b63988d423991c4506b4",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "d0": 0.004998360121172496,
+  "d1": 0.004995667221216138,
+  "d2": 0.004997092541156434,
+  "d3": 0.0049874488504393355,
+  "d4": 0.004996631111296779,
+  "d5": 0.004992232020235576,
+  "d6": 0.00498816346252795,
+  "d7": 0.0049973451719491635,
+  "base": 0.004981662514580876
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "d0": [
+   8.268753752557581,
+   18.507953769559656
+  ],
+  "d1": [
+   10.125185763473745,
+   22.795734938509796
+  ],
+  "d2": [
+   11.523790003601702,
+   26.855031076970352
+  ],
+  "d3": [
+   12.781768039989815,
+   30.53138563793629
+  ],
+  "d4": [
+   13.840089992196484,
+   34.01263075906173
+  ],
+  "d5": [
+   14.414108807519664,
+   37.26405452482237
+  ],
+  "d6": [
+   14.815938319379024,
+   40.59404138411324
+  ],
+  "d7": [
+   15.102903967215529,
+   43.84496833112281
+  ],
+  "base": [
+   15.077515912794574,
+   48.31323524070221
+  ]
+ }
+}
+indep chip 31 {'bot8/uniform': {'top': 0.42430480863324205, 'bot': 0.9901374309765043}, 'bot0/uniform': {'top': 0.43944651972022, 'bot': 1.060916117412991}, 'bot4/uniform': {'top': 0.49047627779510306, 'bot': 1.0732749300645152}, 'bot2/uniform': {'top': 0.2839598725803076, 'bot': 1.0002461397152014}, 'bot1/uniform': {'top': 0.43932604142929055, 'bot': 0.9976022829486862}, 'bot4/greedy_a': {'top': 0.38030437942180784, 'bot': 0.4351396062810722}, 'bot2/greedy_a': {'top': 0.38982851415037534, 'bot': 0.5908837289280113}, 'bot1/greedy_a': {'top': 0.42599382706291555, 'bot': 0.9911671094051554}, 'joint12/greedy_a': {'top': 0.2712974831559366, 'bot': 0.3265906910345453}, 'joint16/greedy_a': {'top': 0.1858753456673355, 'bot': 0.2984463100958299}}
+indep chip 32 {'bot8/uniform': {'top': 0.3674095476820995, 'bot': 1.04739150899917}, 'bot0/uniform': {'top': 0.3376342343422402, 'bot': 1.1696060536661925}, 'bot4/uniform': {'top': 0.35926841230499196, 'bot': 1.1475963926030404}, 'bot2/uniform': {'top': 0.35158467704698365, 'bot': 1.2174630471919503}, 'bot1/uniform': {'top': 0.3415158009207907, 'bot': 1.039503184681629}, 'bot4/greedy_a': {'top': 0.2312451982515361, 'bot': 0.37019360110778543}, 'bot2/greedy_a': {'top': 0.26653245873575615, 'bot': 0.5765236559656128}, 'bot1/greedy_a': {'top': 0.324597322133535, 'bot': 1.0392478687544666}, 'joint12/greedy_a': {'top': 0.3898138948044209, 'bot': 0.40754358539728497}, 'joint16/greedy_a': {'top': 0.34781805448110403, 'bot': 0.3483152040197023}}
+indep chip 33 {'bot8/uniform': {'top': 0.20946831619810619, 'bot': 0.9718551384827585}, 'bot0/uniform': {'top': 0.25195583159365015, 'bot': 1.055312848989302}, 'bot4/uniform': {'top': 0.2464907557650356, 'bot': 1.0616483255854117}, 'bot2/uniform': {'top': 0.3873603197667633, 'bot': 1.0897283778798303}, 'bot1/uniform': {'top': 0.23429650672355498, 'bot': 0.9979643093383099}, 'bot4/greedy_a': {'top': 0.1726517117672693, 'bot': 0.3216103483033621}, 'bot2/greedy_a': {'top': 0.1633319306226108, 'bot': 0.5252239746268013}, 'bot1/greedy_a': {'top': 0.22741927128152378, 'bot': 1.0033706389194896}, 'joint12/greedy_a': {'top': 0.21306264234431116, 'bot': 0.2846662590776837}, 'joint16/greedy_a': {'top': 0.2030529741206207, 'bot': 0.27327829678647986}}
+indep chip 34 {'bot8/uniform': {'top': 0.19720276243088095, 'bot': 0.923561237059328}, 'bot0/uniform': {'top': 0.23734263274689368, 'bot': 1.0235267584598984}, 'bot4/uniform': {'top': 0.23765015515644383, 'bot': 1.0492506329018112}, 'bot2/uniform': {'top': 0.22682907977686687, 'bot': 1.020475115090765}, 'bot1/uniform': {'top': 0.21504034510420694, 'bot': 0.951154670991031}, 'bot4/greedy_a': {'top': 0.1719761252373395, 'bot': 0.4693128221066904}, 'bot2/greedy_a': {'top': 0.1580738657494101, 'bot': 0.7046163500799354}, 'bot1/greedy_a': {'top': 0.21969372939880286, 'bot': 1.0094112955834902}, 'joint12/greedy_a': {'top': 0.1823343810813374, 'bot': 0.3337339633613846}, 'joint16/greedy_a': {'top': 0.08176796415833434, 'bot': 0.24758333975900731}}
+indep chip 35 {'bot8/uniform': {'top': 0.20712510416762814, 'bot': 0.9192901391988629}, 'bot0/uniform': {'top': 0.25828443319830596, 'bot': 1.0291584083151837}, 'bot4/uniform': {'top': 0.2959660007715142, 'bot': 1.0508048355361628}, 'bot2/uniform': {'top': 0.22741633171338432, 'bot': 1.037044803440042}, 'bot1/uniform': {'top': 0.24884706090032863, 'bot': 0.939630534356886}, 'bot4/greedy_a': {'top': 0.16898660844822272, 'bot': 0.31873356161375843}, 'bot2/greedy_a': {'top': 0.2093912603598007, 'bot': 0.5534704371168837}, 'bot1/greedy_a': {'top': 0.2442546531032901, 'bot': 0.9549007899663429}, 'joint12/greedy_a': {'top': 0.15792816709022256, 'bot': 0.27373050806698396}, 'joint16/greedy_a': {'top': 0.15526829484108282, 'bot': 0.27258945870374773}}
+indep chip 36 {'bot8/uniform': {'top': 0.6028853262670572, 'bot': 1.0926974370259528}, 'bot0/uniform': {'top': 0.7788145499854368, 'bot': 1.3163371790804068}, 'bot4/uniform': {'top': 0.744845797048119, 'bot': 1.2717351499971894}, 'bot2/uniform': {'top': 0.6539686211627019, 'bot': 1.2656757137025285}, 'bot1/uniform': {'top': 0.7769853568978542, 'bot': 1.2055297708634631}, 'bot4/greedy_a': {'top': 0.7637840061565833, 'bot': 0.6957940260679094}, 'bot2/greedy_a': {'top': 0.7708169376785043, 'bot': 0.8339610819937849}, 'bot1/greedy_a': {'top': 0.7659330642060537, 'bot': 1.0799435064674845}, 'joint12/greedy_a': {'top': 0.17421549463174701, 'bot': 0.28785445317046743}, 'joint16/greedy_a': {'top': 0.12358484663835007, 'bot': 0.2410937637389257}}
+indep chip 37 {'bot8/uniform': {'top': 0.21665707036903237, 'bot': 0.9585895923859069}, 'bot0/uniform': {'top': 0.266239409684863, 'bot': 1.01000118245504}, 'bot4/uniform': {'top': 0.3040545867103549, 'bot': 1.010546001667623}, 'bot2/uniform': {'top': 0.23765328230376337, 'bot': 1.0033313339270722}, 'bot1/uniform': {'top': 0.2485413720919154, 'bot': 0.9543751347454612}, 'bot4/greedy_a': {'top': 0.19722863371272312, 'bot': 0.35141816905569045}, 'bot2/greedy_a': {'top': 0.1900267123519444, 'bot': 0.52822140665232}, 'bot1/greedy_a': {'top': 0.2368657439467473, 'bot': 0.927591576140451}, 'joint12/greedy_a': {'top': 0.22291042886509854, 'bot': 0.33005424769539277}, 'joint16/greedy_a': {'top': 0.1716019131281298, 'bot': 0.27020779014462726}}
+indep chip 38 {'bot8/uniform': {'top': 0.2277437219017153, 'bot': 0.9851300093728572}, 'bot0/uniform': {'top': 0.30576537307725327, 'bot': 1.0325851316112213}, 'bot4/uniform': {'top': 0.24204529512685113, 'bot': 1.0344900666017551}, 'bot2/uniform': {'top': 0.27075100542316816, 'bot': 1.0281610068267546}, 'bot1/uniform': {'top': 0.29753622143055014, 'bot': 1.0072371361520727}, 'bot4/greedy_a': {'top': 0.22034335643774727, 'bot': 0.3692250354850661}, 'bot2/greedy_a': {'top': 0.2586135551383161, 'bot': 0.5847519048714631}, 'bot1/greedy_a': {'top': 0.28485657861599456, 'bot': 0.9827260252915817}, 'joint12/greedy_a': {'top': 0.1426922276278776, 'bot': 0.33643998649077766}, 'joint16/greedy_a': {'top': 0.0746142954353563, 'bot': 0.27185342043124033}}
+indep chip 39 {'bot8/uniform': {'top': 0.4806731980265745, 'bot': 0.9531820481017417}, 'bot0/uniform': {'top': 0.40371354233375345, 'bot': 1.0120311711670542}, 'bot4/uniform': {'top': 0.3039205577859864, 'bot': 1.0204109505011656}, 'bot2/uniform': {'top': 0.36575042999468044, 'bot': 0.9867150888086156}, 'bot1/uniform': {'top': 0.3986116443976204, 'bot': 0.9510420328251015}, 'bot4/greedy_a': {'top': 0.33499869529422743, 'bot': 0.3693027221107439}, 'bot2/greedy_a': {'top': 0.3552522292635778, 'bot': 0.5653491177818197}, 'bot1/greedy_a': {'top': 0.39059971345645733, 'bot': 0.9499548621469788}, 'joint12/greedy_a': {'top': 0.19069027166729824, 'bot': 0.3491506565692238}, 'joint16/greedy_a': {'top': 0.20465871184540396, 'bot': 0.3067925838064932}}
+indep chip 40 {'bot8/uniform': {'top': 0.22087466339930062, 'bot': 1.0229764595173616}, 'bot0/uniform': {'top': 0.2888846259661766, 'bot': 1.093763039678642}, 'bot4/uniform': {'top': 0.4317815771991548, 'bot': 1.114165445183679}, 'bot2/uniform': {'top': 0.23666959229035667, 'bot': 1.0779729393331339}, 'bot1/uniform': {'top': 0.27564781868995925, 'bot': 1.0027651827982318}, 'bot4/greedy_a': {'top': 0.21792805180438687, 'bot': 0.3832967095154717}, 'bot2/greedy_a': {'top': 0.2211022565950238, 'bot': 0.5622593051608381}, 'bot1/greedy_a': {'top': 0.26188730935794574, 'bot': 0.9734568050451162}, 'joint12/greedy_a': {'top': 0.07746010434227643, 'bot': 0.3272326562169896}, 'joint16/greedy_a': {'top': 0.07976891583973639, 'bot': 0.2997993041641728}}
+corr0.8_3mm chip 31 {'bot8/uniform': {'top': 0.5182989543328024, 'bot': 1.00616323649235}, 'bot0/uniform': {'top': 0.2420429134688799, 'bot': 0.9793254175284238}, 'bot4/uniform': {'top': 0.4405494842885814, 'bot': 1.0303348358423021}, 'bot2/uniform': {'top': 0.28394991005910225, 'bot': 0.9732240485889802}, 'bot1/uniform': {'top': 0.22237813145307875, 'bot': 0.9154204144661306}, 'bot4/greedy_a': {'top': 0.16519299218272152, 'bot': 0.3704313751844276}, 'bot2/greedy_a': {'top': 0.16641688860342763, 'bot': 0.5684309365096533}, 'bot1/greedy_a': {'top': 0.2091547844939052, 'bot': 0.9601068293686134}, 'joint12/greedy_a': {'top': 0.12930977606949412, 'bot': 0.3131409331146119}, 'joint16/greedy_a': {'top': 0.08509287500364884, 'bot': 0.29391053026442526}}
+corr0.8_3mm chip 32 {'bot8/uniform': {'top': 0.4677513824375689, 'bot': 1.0781500538106064}, 'bot0/uniform': {'top': 0.30510799495077245, 'bot': 1.0329905362235963}, 'bot4/uniform': {'top': 0.35923122023105675, 'bot': 1.0361817915456113}, 'bot2/uniform': {'top': 0.2598999841783943, 'bot': 1.0366421411465476}, 'bot1/uniform': {'top': 0.2982806126993551, 'bot': 0.9659134042283306}, 'bot4/greedy_a': {'top': 0.24383913690241454, 'bot': 0.45801582452920675}, 'bot2/greedy_a': {'top': 0.2564211864719188, 'bot': 0.6187591228997211}, 'bot1/greedy_a': {'top': 0.2835216473317395, 'bot': 0.9937174231517449}, 'joint12/greedy_a': {'top': 0.0871030698817128, 'bot': 0.47239563441723953}, 'joint16/greedy_a': {'top': 0.07755297751916165, 'bot': 0.4485936467026043}}
+corr0.8_3mm chip 33 {'bot8/uniform': {'top': 0.288660499532724, 'bot': 0.9593586559691207}, 'bot0/uniform': {'top': 0.6720722367348019, 'bot': 1.1688928458783667}, 'bot4/uniform': {'top': 0.40054085341499945, 'bot': 1.0899572053941917}, 'bot2/uniform': {'top': 0.38725705523952864, 'bot': 1.0748960525633948}, 'bot1/uniform': {'top': 0.6728815359287653, 'bot': 1.079476325473081}, 'bot4/greedy_a': {'top': 0.6073043439159367, 'bot': 0.5645792270926939}, 'bot2/greedy_a': {'top': 0.6613810042441168, 'bot': 0.7832034880861879}, 'bot1/greedy_a': {'top': 0.6599678671370814, 'bot': 1.1004373269540089}, 'joint12/greedy_a': {'top': 0.427735122485347, 'bot': 0.424134482073801}, 'joint16/greedy_a': {'top': 0.43819296110652817, 'bot': 0.4248378060051483}}
+corr0.8_3mm chip 34 {'bot8/uniform': {'top': 0.6418594653592377, 'bot': 1.2442758438023076}, 'bot0/uniform': {'top': 0.3926995137724678, 'bot': 1.0641672063294467}, 'bot4/uniform': {'top': 0.33407053857806673, 'bot': 1.0711843282246727}, 'bot2/uniform': {'top': 0.2464128315482496, 'bot': 1.0168609415133285}, 'bot1/uniform': {'top': 0.39121194265075876, 'bot': 1.0508641753710548}, 'bot4/greedy_a': {'top': 0.34379525400354294, 'bot': 0.5166599991453935}, 'bot2/greedy_a': {'top': 0.35542238093277934, 'bot': 0.6726640061486435}, 'bot1/greedy_a': {'top': 0.3703601781359843, 'bot': 0.9930316370784084}, 'joint12/greedy_a': {'top': 0.10191288446300949, 'bot': 0.4737256001048197}, 'joint16/greedy_a': {'top': 0.13900075925107983, 'bot': 0.4999404635054904}}
+corr0.8_3mm chip 35 {'bot8/uniform': {'top': 0.2678495252410434, 'bot': 0.9513781062856453}, 'bot0/uniform': {'top': 0.6248489549166085, 'bot': 1.0851180764890807}, 'bot4/uniform': {'top': 0.49781522487407526, 'bot': 1.0362576890336306}, 'bot2/uniform': {'top': 0.47126939787205263, 'bot': 1.022945925956562}, 'bot1/uniform': {'top': 0.619600879455084, 'bot': 1.0490645630023407}, 'bot4/greedy_a': {'top': 0.5697636185171449, 'bot': 0.5361168376417167}, 'bot2/greedy_a': {'top': 0.6129584321399004, 'bot': 0.7309867072265777}, 'bot1/greedy_a': {'top': 0.6149444766406613, 'bot': 1.033251641642452}, 'joint12/greedy_a': {'top': 0.3167885238726734, 'bot': 0.33285381899710986}, 'joint16/greedy_a': {'top': 0.30853815189051204, 'bot': 0.3264038897130696}}
+corr0.8_3mm chip 36 {'bot8/uniform': {'top': 0.715262343095677, 'bot': 1.116258937607788}, 'bot0/uniform': {'top': 0.7481802069552381, 'bot': 1.2457375039753311}, 'bot4/uniform': {'top': 0.7485957579870213, 'bot': 1.2290672469996733}, 'bot2/uniform': {'top': 0.7501584062193747, 'bot': 1.2370501395089093}, 'bot1/uniform': {'top': 0.7469185847086928, 'bot': 1.1698177907740999}, 'bot4/greedy_a': {'top': 0.7211561602781643, 'bot': 0.6684443966666921}, 'bot2/greedy_a': {'top': 0.7398570933487227, 'bot': 0.8128228624000928}, 'bot1/greedy_a': {'top': 0.7386706335305572, 'bot': 1.0803387256597705}, 'joint12/greedy_a': {'top': 0.16283047744437693, 'bot': 0.3142888583740868}, 'joint16/greedy_a': {'top': 0.17743924889367427, 'bot': 0.2871846235135781}}
+corr0.8_3mm chip 37 {'bot8/uniform': {'top': 0.2173779817328789, 'bot': 0.9388993510384971}, 'bot0/uniform': {'top': 0.23862795090226321, 'bot': 0.9988368192567665}, 'bot4/uniform': {'top': 0.2428880161654133, 'bot': 0.9945910474543981}, 'bot2/uniform': {'top': 0.23540442621489696, 'bot': 0.9914956561966326}, 'bot1/uniform': {'top': 0.2239128760513585, 'bot': 0.9531221202733908}, 'bot4/greedy_a': {'top': 0.14708950140735155, 'bot': 0.3033681147062862}, 'bot2/greedy_a': {'top': 0.1569804601609305, 'bot': 0.5137142058707422}, 'bot1/greedy_a': {'top': 0.2121652623635048, 'bot': 0.9373486365364795}, 'joint12/greedy_a': {'top': 0.09057824545254453, 'bot': 0.2587410903901192}, 'joint16/greedy_a': {'top': 0.0752831150778745, 'bot': 0.23290884253956565}}
+corr0.8_3mm chip 38 {'bot8/uniform': {'top': 0.21787449777857537, 'bot': 0.9427408989071944}, 'bot0/uniform': {'top': 0.38955780661212713, 'bot': 1.0306800280192305}, 'bot4/uniform': {'top': 0.25244035517010577, 'bot': 1.0072738633903884}, 'bot2/uniform': {'top': 0.3034177859156314, 'bot': 1.0127512539321528}, 'bot1/uniform': {'top': 0.3817993960230802, 'bot': 0.9830162977378027}, 'bot4/greedy_a': {'top': 0.3255070334355732, 'bot': 0.3873458452520852}, 'bot2/greedy_a': {'top': 0.3561635431995134, 'bot': 0.5951959696193024}, 'bot1/greedy_a': {'top': 0.3688270649587717, 'bot': 0.9848326037522619}, 'joint12/greedy_a': {'top': 0.2146115442277936, 'bot': 0.298657327743069}, 'joint16/greedy_a': {'top': 0.15926961889750363, 'bot': 0.2708804847335064}}
+corr0.8_3mm chip 39 {'bot8/uniform': {'top': 0.24596016711331953, 'bot': 0.9504645465645031}, 'bot0/uniform': {'top': 0.3355181528790181, 'bot': 1.0333429626588824}, 'bot4/uniform': {'top': 0.2493804082410835, 'bot': 1.0156276788917915}, 'bot2/uniform': {'top': 0.22739205557985637, 'bot': 1.002663502209915}, 'bot1/uniform': {'top': 0.32964303634751707, 'bot': 1.0094880558086454}, 'bot4/greedy_a': {'top': 0.2542566150565164, 'bot': 0.41830002309477105}, 'bot2/greedy_a': {'top': 0.2621385590160922, 'bot': 0.599748193359193}, 'bot1/greedy_a': {'top': 0.3186480382032529, 'bot': 0.9931893400787252}, 'joint12/greedy_a': {'top': 0.17665400429398695, 'bot': 0.35040163035019267}, 'joint16/greedy_a': {'top': 0.17709639501604876, 'bot': 0.3507908262474481}}
+corr0.8_3mm chip 40 {'bot8/uniform': {'top': 0.21501946232745428, 'bot': 0.9550399634553922}, 'bot0/uniform': {'top': 0.4414980972556616, 'bot': 1.067438118127455}, 'bot4/uniform': {'top': 0.32987532031798494, 'bot': 1.0346054960171904}, 'bot2/uniform': {'top': 0.27701796991699645, 'bot': 1.0193488411038114}, 'bot1/uniform': {'top': 0.438573888264017, 'bot': 0.9981848631066819}, 'bot4/greedy_a': {'top': 0.39632532492184214, 'bot': 0.42807054377539805}, 'bot2/greedy_a': {'top': 0.4207769662668262, 'bot': 0.6187534485121717}, 'bot1/greedy_a': {'top': 0.42345556563786874, 'bot': 0.9878109215718294}, 'joint12/greedy_a': {'top': 0.19177919824037645, 'bot': 0.375206460064184}, 'joint16/greedy_a': {'top': 0.173843665285384, 'bot': 0.36703248647759346}}
+done in 93.7 s this run; inputs unchanged: True
+gated done 1059 s
+plumbing vs PACT (max |dT| K): {'top': 10.594736308639767, 'bot': 38.54254265633922}
+400 cases from 20 programs; solving
+{
+ "sha256": "9dc2e5b7cd86363a0267342a351ac6704b46df0375956b105432fb3f9bc9c456",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "depthconv",
+  "edn",
+  "huffbench",
+  "idle",
+  "matmult-int",
+  "md5sum",
+  "nettle-aes",
+  "nettle-sha256",
+  "nsichneu",
+  "picojpeg",
+  "qrduino",
+  "sglib-combined",
+  "slre",
+  "statemate",
+  "tarfind",
+  "ud",
+  "wikisort",
+  "xgboost"
+ ],
+ "normalisation_median_W": 0.0072934105992500005,
+ "spec": {
+  "name": "v1",
+  "cpu_run_dir": "gates/g81b/runs/main",
+  "tpu_maps_path": "gates/g72/runs/main/maps.npz",
+  "tpu_keys": [
+   "tpu_W1",
+   "tpu_W2",
+   "tpu_W3"
+  ],
+  "split_pin_path": null,
+  "cpu_result_path": "gates/g81b/record/result.json",
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g72/runs/main/maps.npz": "0af27c81c446377b5923205adf0a9f36210f54af6b9c987455ee105f765653cd",
+  "gates/g81b/record/result.json": "19c6a9e13fac915d29fb3c1035eca91a95bba1198d9c74b29cd409cba516751d",
+  "gates/g81b/runs/main/aha-mont64/timeline.csv": "43dbde93369dabd1e5b6ed5ebe890b5c0854d0266eab6634f09dc0b98a3cf108",
+  "gates/g81b/runs/main/crc32/timeline.csv": "571e88a9020c9c2f11aaf8549cfbd5d4e7d0fbf0977a52ffd76a0fc0e4cb047a",
+  "gates/g81b/runs/main/depthconv/timeline.csv": "9c75c97c2a2f65845bae02b22f145809166bbdc1bde4324c76ef21e000fed369",
+  "gates/g81b/runs/main/edn/timeline.csv": "aeb368004c1e00fe5011108bc763565978bee27fec3eaf1b49bf420ad44481ee",
+  "gates/g81b/runs/main/huffbench/timeline.csv": "4751ecd8b85f52c2eca01331584bd25529cc4ee0973182effbf3f72e67c6ebd3",
+  "gates/g81b/runs/main/idle/timeline.csv": "4b8eb027078f4f4e74eeb26ad1c1a5753312066a3d56b8af043ff9fab4ab4b38",
+  "gates/g81b/runs/main/matmult-int/timeline.csv": "4c993c4e778bedc53f9bccecdde0aa9fce159679ca418f6905f591ca196af38a",
+  "gates/g81b/runs/main/md5sum/timeline.csv": "cc4e0b16055e7404cd8ae6fba5fa607d78a73b6c8b6da2d4d5758fbbfc82c03d",
+  "gates/g81b/runs/main/nettle-aes/timeline.csv": "3fbf1d13393b6a48858fd04c336a3f6168f43228e73584fe9b9aa2c7ad2a9029",
+  "gates/g81b/runs/main/nettle-sha256/timeline.csv": "c3d37b6a84712eda29373d1ef7e3067be17151d44c469f875a12605b3c121a24",
+  "gates/g81b/runs/main/nsichneu/timeline.csv": "0d7959fd256a6c7f94fd755fca4e592f5730edee32e832f4ded723d29f128259",
+  "gates/g81b/runs/main/picojpeg/timeline.csv": "9e8fdcec0af9dd2de1a3e78b6ce3d86d9f91e69c3c311e1ad75c8cddad09b116",
+  "gates/g81b/runs/main/qrduino/timeline.csv": "9fe92720152cac825a13a23e3d16307125b1ec7ac6ec46ae7ab00d4e6dcd7ccc",
+  "gates/g81b/runs/main/sglib-combined/timeline.csv": "0327b358febd7605c9f0ce0aa11656fc7fdf20405c5ea6b5a52ebfa09ec3a0b1",
+  "gates/g81b/runs/main/slre/timeline.csv": "8c60cd16559fac709eb70d8113672f0ce82e04ffa46d9770923be26dbb965df3",
+  "gates/g81b/runs/main/statemate/timeline.csv": "5cd8c3291d3a8f34f2718e57c959cc6384dda2558825d5d04a3fd0c192bd8e09",
+  "gates/g81b/runs/main/tarfind/timeline.csv": "6a0c4a467f23ef33a4a0fdfe8a38dbfd8546c8cd6e1fc3f68d7b0df78cca708d",
+  "gates/g81b/runs/main/ud/timeline.csv": "6d347708a92b300cce9ee8ca0a725caf24879422b5f79aed32a25f87477e862b",
+  "gates/g81b/runs/main/wikisort/timeline.csv": "4d1519cd4232ea6e2971cbdfd8b6131cf6dc4d1df3ea9951e04e171664317e31",
+  "gates/g81b/runs/main/xgboost/timeline.csv": "34842a5e394af85ef09ec9b9765265c323e6949fe24952d466ec3adab92a4e67",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 10.594736308639767,
+  "bot": 38.54254265633922
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   44.4063009413004,
+   81.38008130465599
+  ],
+  "bot": [
+   44.035041397507214,
+   113.20426810055723
+  ]
+ }
+}
+plumbing vs PACT (max |dT| K): {'top': 10.594736308639767, 'bot': 38.54254265633922}
+400 cases from 20 programs; solving
+{
+ "sha256": "f77b815cf8eb91fd1f96028d99d641235803c05f7b71baa95b3bb7eefaa436c1",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 10.594736308639767,
+  "bot": 38.54254265633922
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   44.87269791827739,
+   83.13045759920239
+  ],
+  "bot": [
+   42.58580899544983,
+   123.24651571295549
+  ]
+ }
+}
+plumbing vs PACT (max |dT| K): {'d0': 0.004998954325150962, 'd1': 0.004997746272618286, 'd2': 0.004995262913904952, 'd3': 0.004991325427830873, 'd4': 0.004982438357796326, 'd5': 0.004999872377418058, 'd6': 0.004996355355906701, 'd7': 0.004998517592285978, 'base': 0.004983411038661956}
+400 cases from 20 programs; solving
+{
+ "sha256": "5959daa71e6227bbd35f85b7b256f77c61541e2f063170d7d1e14517520ca81f",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "s2",
+  "op_dir": "gates/f59/runs/main/ops/op-s2_bs_k_bspdn3",
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "gates/f59/runs/main/ops/op-s2_bs_k_bspdn3/meta.json": "0601ea9ba8a928e456ca5170acacf1bee6575de1e4ec8195f94f0e36456bd0b5",
+  "gates/f59/runs/main/ops/op-s2_bs_k_bspdn3/pact.A.npz": "60d3b369bf9f10d50c83c338e29168b5404989257c8d8d8f7861a94f06d5f7a8",
+  "gates/f59/runs/main/ops/op-s2_bs_k_bspdn3/ref.npz": "e2034317fe0d88402ee2fdb118efb01bc601ea8ee4e7e5f2b5f2626a3bdba5ea",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "d0": 0.004998954325150962,
+  "d1": 0.004997746272618286,
+  "d2": 0.004995262913904952,
+  "d3": 0.004991325427830873,
+  "d4": 0.004982438357796326,
+  "d5": 0.004999872377418058,
+  "d6": 0.004996355355906701,
+  "d7": 0.004998517592285978,
+  "base": 0.004983411038661956
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "d0": [
+   8.268871282077761,
+   18.509035767930097
+  ],
+  "d1": [
+   10.12547378753845,
+   22.79759294491164
+  ],
+  "d2": [
+   11.524265121403797,
+   26.857694878001467
+  ],
+  "d3": [
+   12.782485646221648,
+   30.53490245394005
+  ],
+  "d4": [
+   13.841139400254843,
+   34.01707385018698
+  ],
+  "d5": [
+   14.415919918490511,
+   37.26970854541971
+  ],
+  "d6": [
+   14.818812473059914,
+   40.60089772628511
+  ],
+  "d7": [
+   15.107532424502226,
+   43.85906298091096
+  ],
+  "base": [
+   15.085945367535974,
+   48.32722003008247
+  ]
+ }
+}
+indep chip 31 {'bot8/uniform': {'top': 0.4625393625852065, 'bot': 1.0547989597712046}, 'bot0/uniform': {'top': 0.4272633591768611, 'bot': 1.0969544871866113}, 'bot4/uniform': {'top': 0.5181196856268196, 'bot': 1.1009477639943863}, 'bot2/uniform': {'top': 0.2818475233680101, 'bot': 1.053419886661761}, 'bot1/uniform': {'top': 0.42433015066473667, 'bot': 1.019943468176141}, 'bot4/greedy_a': {'top': 0.41904153259145416, 'bot': 0.5459104920712807}, 'bot2/greedy_a': {'top': 0.37569586149504997, 'bot': 0.6259193855087395}, 'bot1/greedy_a': {'top': 0.40729870685371417, 'bot': 1.0219726631633912}, 'joint12/greedy_a': {'top': 0.09314028448930667, 'bot': 0.30106669583620504}, 'joint16/greedy_a': {'top': 0.09536974566947226, 'bot': 0.2321096938033031}}
+indep chip 32 {'bot8/uniform': {'top': 0.4216533100995612, 'bot': 1.1377446745558077}, 'bot0/uniform': {'top': 0.3613790140575254, 'bot': 1.2154862595221798}, 'bot4/uniform': {'top': 0.29225928541887514, 'bot': 1.183713407740576}, 'bot2/uniform': {'top': 0.40585573663570007, 'bot': 1.251554060313469}, 'bot1/uniform': {'top': 0.36693248055987504, 'bot': 1.086412722699028}, 'bot4/greedy_a': {'top': 0.29075264495734415, 'bot': 0.40126979616333147}, 'bot2/greedy_a': {'top': 0.292358898133563, 'bot': 0.5448391211474803}, 'bot1/greedy_a': {'top': 0.34737202027037606, 'bot': 1.0393158841170325}, 'joint12/greedy_a': {'top': 0.5057733258657238, 'bot': 0.4589098702009864}, 'joint16/greedy_a': {'top': 0.5184340106850922, 'bot': 0.4629746239032273}}
+indep chip 33 {'bot8/uniform': {'top': 0.21896744182391134, 'bot': 0.976498809688718}, 'bot0/uniform': {'top': 0.26859657931989206, 'bot': 1.0534364825903275}, 'bot4/uniform': {'top': 0.25915160352889255, 'bot': 1.0849468186635125}, 'bot2/uniform': {'top': 0.4751479245266744, 'bot': 1.1167185984673365}, 'bot1/uniform': {'top': 0.24527979384816465, 'bot': 1.0070530624756335}, 'bot4/greedy_a': {'top': 0.2216644207641572, 'bot': 0.4287071928965448}, 'bot2/greedy_a': {'top': 0.17827343425218406, 'bot': 0.5356903066371734}, 'bot1/greedy_a': {'top': 0.2329584126930232, 'bot': 0.9985881552412377}, 'joint12/greedy_a': {'top': 0.13767442728130863, 'bot': 0.2726229708734587}, 'joint16/greedy_a': {'top': 0.11388731919080161, 'bot': 0.262807519724705}}
+indep chip 34 {'bot8/uniform': {'top': 0.19873911084698503, 'bot': 0.9266319753431124}, 'bot0/uniform': {'top': 0.2403794930257449, 'bot': 1.0193481580581025}, 'bot4/uniform': {'top': 0.22880541426634876, 'bot': 1.0395779331118375}, 'bot2/uniform': {'top': 0.2197030113100772, 'bot': 1.014873759965035}, 'bot1/uniform': {'top': 0.22035961070678356, 'bot': 0.9488293236822543}, 'bot4/greedy_a': {'top': 0.1685653880592397, 'bot': 0.5042128422437874}, 'bot2/greedy_a': {'top': 0.1776945613182304, 'bot': 0.7056148386911174}, 'bot1/greedy_a': {'top': 0.21460537879859756, 'bot': 0.933602885367579}, 'joint12/greedy_a': {'top': 0.09794363436005676, 'bot': 0.3053840648941646}, 'joint16/greedy_a': {'top': 0.12283601310832354, 'bot': 0.2817596131188835}}
+indep chip 35 {'bot8/uniform': {'top': 0.2342185169455084, 'bot': 0.9420187654426483}, 'bot0/uniform': {'top': 0.24382894793016888, 'bot': 1.0703745689765671}, 'bot4/uniform': {'top': 0.2726915756616257, 'bot': 1.1219606971385039}, 'bot2/uniform': {'top': 0.23445938660267135, 'bot': 1.0841761034181374}, 'bot1/uniform': {'top': 0.23268469400574726, 'bot': 0.9628042555292244}, 'bot4/greedy_a': {'top': 0.16321428744848315, 'bot': 0.4345264653502916}, 'bot2/greedy_a': {'top': 0.1631054444952768, 'bot': 0.5937911758617804}, 'bot1/greedy_a': {'top': 0.2150546751127279, 'bot': 1.0059053422583446}, 'joint12/greedy_a': {'top': 0.251906157353638, 'bot': 0.32140402672982415}, 'joint16/greedy_a': {'top': 0.19545372479047127, 'bot': 0.28935258606528813}}
+indep chip 36 {'bot8/uniform': {'top': 0.68436809168935, 'bot': 1.155160550310711}, 'bot0/uniform': {'top': 0.839946946522817, 'bot': 1.3678774835241188}, 'bot4/uniform': {'top': 0.7433943459571285, 'bot': 1.28176542034041}, 'bot2/uniform': {'top': 0.625217570472327, 'bot': 1.2865927638186552}, 'bot1/uniform': {'top': 0.8404124505647307, 'bot': 1.2409395618823105}, 'bot4/greedy_a': {'top': 0.8232993924627536, 'bot': 0.7610133705827475}, 'bot2/greedy_a': {'top': 0.8319484603744749, 'bot': 0.8560842066821013}, 'bot1/greedy_a': {'top': 0.8283824533151146, 'bot': 1.097874066196465}, 'joint12/greedy_a': {'top': 0.07690978975347011, 'bot': 0.2464770248326179}, 'joint16/greedy_a': {'top': 0.0922033079143186, 'bot': 0.2329022062413263}}
+indep chip 37 {'bot8/uniform': {'top': 0.23199614718077635, 'bot': 1.0295079937717488}, 'bot0/uniform': {'top': 0.3133218493852349, 'bot': 1.0723401265570933}, 'bot4/uniform': {'top': 0.36187280882774586, 'bot': 1.0581903291440298}, 'bot2/uniform': {'top': 0.24185306182068333, 'bot': 1.0540126910870764}, 'bot1/uniform': {'top': 0.3027333125247825, 'bot': 0.9943096430961468}, 'bot4/greedy_a': {'top': 0.24190005593136432, 'bot': 0.4195494613334254}, 'bot2/greedy_a': {'top': 0.25230791874440234, 'bot': 0.5505813590606257}, 'bot1/greedy_a': {'top': 0.28641673703283355, 'bot': 0.932079852892571}, 'joint12/greedy_a': {'top': 0.24807424468825426, 'bot': 0.29737127989405365}, 'joint16/greedy_a': {'top': 0.1095970000473978, 'bot': 0.2428818656106258}}
+indep chip 38 {'bot8/uniform': {'top': 0.23010343652240908, 'bot': 1.0414917755812918}, 'bot0/uniform': {'top': 0.2708306656613618, 'bot': 1.0127271434603753}, 'bot4/uniform': {'top': 0.2265237683194063, 'bot': 1.0021514345848699}, 'bot2/uniform': {'top': 0.22857511302811379, 'bot': 1.004200873033556}, 'bot1/uniform': {'top': 0.2614039091070606, 'bot': 1.0183669784497489}, 'bot4/greedy_a': {'top': 0.1764376296751536, 'bot': 0.3548028928157969}, 'bot2/greedy_a': {'top': 0.21300293707163612, 'bot': 0.5391270837758692}, 'bot1/greedy_a': {'top': 0.24322057237341632, 'bot': 0.9607663936162223}, 'joint12/greedy_a': {'top': 0.11223592973696332, 'bot': 0.28667396573574655}, 'joint16/greedy_a': {'top': 0.14589599290214195, 'bot': 0.28405822845396705}}
+indep chip 39 {'bot8/uniform': {'top': 0.41728406589614425, 'bot': 0.9274596593189767}, 'bot0/uniform': {'top': 0.35149384940334594, 'bot': 1.0009640151703296}, 'bot4/uniform': {'top': 0.27157340569496247, 'bot': 0.9990766359389085}, 'bot2/uniform': {'top': 0.30538681860286065, 'bot': 0.9922694654521992}, 'bot1/uniform': {'top': 0.3426800993132647, 'bot': 0.9212047763580389}, 'bot4/greedy_a': {'top': 0.2713342221440653, 'bot': 0.41629249636633625}, 'bot2/greedy_a': {'top': 0.30553762279329194, 'bot': 0.6026480529624914}, 'bot1/greedy_a': {'top': 0.33119079467339996, 'bot': 0.9116239735196334}, 'joint12/greedy_a': {'top': 0.0941160987654391, 'bot': 0.30651681790146224}, 'joint16/greedy_a': {'top': 0.13275535958813744, 'bot': 0.3052873602053497}}
+indep chip 40 {'bot8/uniform': {'top': 0.2148744087815955, 'bot': 0.9885239706035989}, 'bot0/uniform': {'top': 0.3138061474322301, 'bot': 1.0969448791214877}, 'bot4/uniform': {'top': 0.4585421257909316, 'bot': 1.1201026274275674}, 'bot2/uniform': {'top': 0.23733444194837372, 'bot': 1.083593135078753}, 'bot1/uniform': {'top': 0.29964166577103474, 'bot': 1.0067711906709536}, 'bot4/greedy_a': {'top': 0.22197274596709504, 'bot': 0.3819161692879117}, 'bot2/greedy_a': {'top': 0.23817866121281078, 'bot': 0.5174600613069822}, 'bot1/greedy_a': {'top': 0.2787980700489339, 'bot': 0.9406000825446079}, 'joint12/greedy_a': {'top': 0.10893349987048892, 'bot': 0.2494262496679474}, 'joint16/greedy_a': {'top': 0.11053225689199736, 'bot': 0.23095599060745534}}
+corr0.8_3mm chip 31 {'bot8/uniform': {'top': 0.5696707437363965, 'bot': 1.0907602961832525}, 'bot0/uniform': {'top': 0.2436280495427418, 'bot': 1.0250915049678269}, 'bot4/uniform': {'top': 0.468494799712722, 'bot': 1.0655793691547606}, 'bot2/uniform': {'top': 0.2780440077363524, 'bot': 1.025639358936026}, 'bot1/uniform': {'top': 0.22764109917846648, 'bot': 0.9531422900353164}, 'bot4/greedy_a': {'top': 0.18640523826756594, 'bot': 0.49122402805074794}, 'bot2/greedy_a': {'top': 0.15673893205863332, 'bot': 0.620680794059987}, 'bot1/greedy_a': {'top': 0.2056566933101051, 'bot': 0.9953175307202924}, 'joint12/greedy_a': {'top': 0.0932888771975918, 'bot': 0.33682503397555363}, 'joint16/greedy_a': {'top': 0.0885877234486091, 'bot': 0.31327052825145635}}
+corr0.8_3mm chip 32 {'bot8/uniform': {'top': 0.515370604455633, 'bot': 1.1513468631919648}, 'bot0/uniform': {'top': 0.3006289737960232, 'bot': 1.0508205293202877}, 'bot4/uniform': {'top': 0.2911514298045096, 'bot': 1.0438735496573202}, 'bot2/uniform': {'top': 0.30492017175719754, 'bot': 1.0476360306249732}, 'bot1/uniform': {'top': 0.28993823093478144, 'bot': 0.9738402540106496}, 'bot4/greedy_a': {'top': 0.21287188577673083, 'bot': 0.4911903943598362}, 'bot2/greedy_a': {'top': 0.24232173784331845, 'bot': 0.6332140958479102}, 'bot1/greedy_a': {'top': 0.27479929727991026, 'bot': 1.0188328531923299}, 'joint12/greedy_a': {'top': 0.12660836580909401, 'bot': 0.41619026124725256}, 'joint16/greedy_a': {'top': 0.11621368966400775, 'bot': 0.4205768625285485}}
+corr0.8_3mm chip 33 {'bot8/uniform': {'top': 0.24839400165354406, 'bot': 0.9615703196755223}, 'bot0/uniform': {'top': 0.6327646640162459, 'bot': 1.1526520612516973}, 'bot4/uniform': {'top': 0.3783518750046684, 'bot': 1.1027643101691413}, 'bot2/uniform': {'top': 0.30154687773057826, 'bot': 1.0615382856396316}, 'bot1/uniform': {'top': 0.6341018446532096, 'bot': 1.0840603028539935}, 'bot4/greedy_a': {'top': 0.5616705407911362, 'bot': 0.593645048923543}, 'bot2/greedy_a': {'top': 0.6140118791398286, 'bot': 0.7635266046900542}, 'bot1/greedy_a': {'top': 0.619504947620294, 'bot': 1.08769848346262}, 'joint12/greedy_a': {'top': 0.31656919031930564, 'bot': 0.37450059053050727}, 'joint16/greedy_a': {'top': 0.38112323746875676, 'bot': 0.41400922169518856}}
+corr0.8_3mm chip 34 {'bot8/uniform': {'top': 0.648488296858688, 'bot': 1.252866017378082}, 'bot0/uniform': {'top': 0.39438990802955554, 'bot': 1.066917174892184}, 'bot4/uniform': {'top': 0.3980455446173436, 'bot': 1.0949047362686217}, 'bot2/uniform': {'top': 0.253391545833577, 'bot': 1.0253052399441567}, 'bot1/uniform': {'top': 0.3957141172821992, 'bot': 1.042972952260631}, 'bot4/greedy_a': {'top': 0.32672027166075196, 'bot': 0.6747037549287804}, 'bot2/greedy_a': {'top': 0.3520716906894038, 'bot': 0.7921060743953529}, 'bot1/greedy_a': {'top': 0.3732224973953176, 'bot': 1.007794834176602}, 'joint12/greedy_a': {'top': 0.18030531585319937, 'bot': 0.5238622821672212}, 'joint16/greedy_a': {'top': 0.12366148498334742, 'bot': 0.5337592937986504}}
+corr0.8_3mm chip 35 {'bot8/uniform': {'top': 0.23882113007619954, 'bot': 0.9763144191139259}, 'bot0/uniform': {'top': 0.5709615519049187, 'bot': 1.0939292000572096}, 'bot4/uniform': {'top': 0.44308750131146535, 'bot': 1.098755583675458}, 'bot2/uniform': {'top': 0.39554532808997134, 'bot': 1.0373786586430835}, 'bot1/uniform': {'top': 0.5650798538081643, 'bot': 1.0495098565933472}, 'bot4/greedy_a': {'top': 0.5122979327498173, 'bot': 0.5665210625582627}, 'bot2/greedy_a': {'top': 0.5484634007737549, 'bot': 0.7126484587827929}, 'bot1/greedy_a': {'top': 0.5569314880586931, 'bot': 1.0455408273945876}, 'joint12/greedy_a': {'top': 0.37033430965332603, 'bot': 0.37405934453040546}, 'joint16/greedy_a': {'top': 0.3457651349099158, 'bot': 0.3645258718138825}}
+corr0.8_3mm chip 36 {'bot8/uniform': {'top': 0.7953780422107268, 'bot': 1.1879406265785548}, 'bot0/uniform': {'top': 0.8106631351875323, 'bot': 1.2922167180073576}, 'bot4/uniform': {'top': 0.7388397944864027, 'bot': 1.2359599761838884}, 'bot2/uniform': {'top': 0.7303515702800768, 'bot': 1.2549398980285695}, 'bot1/uniform': {'top': 0.8105665107599102, 'bot': 1.1991127232772794}, 'bot4/greedy_a': {'top': 0.7874067437051575, 'bot': 0.7391906435995133}, 'bot2/greedy_a': {'top': 0.8008006382977769, 'bot': 0.8367108604128597}, 'bot1/greedy_a': {'top': 0.8010602178888917, 'bot': 1.0917983253690644}, 'joint12/greedy_a': {'top': 0.22291041366223036, 'bot': 0.3211337075172644}, 'joint16/greedy_a': {'top': 0.19159087793115945, 'bot': 0.29168467320502756}}
+corr0.8_3mm chip 37 {'bot8/uniform': {'top': 0.2289064540607001, 'bot': 1.0094184959301624}, 'bot0/uniform': {'top': 0.26931815412599436, 'bot': 1.0361861743150764}, 'bot4/uniform': {'top': 0.2720975027887089, 'bot': 1.0165312283234107}, 'bot2/uniform': {'top': 0.2406518518112866, 'bot': 1.0283243929970347}, 'bot1/uniform': {'top': 0.2556051828746698, 'bot': 0.9935726481688489}, 'bot4/greedy_a': {'top': 0.17908720319818416, 'bot': 0.38214930199514957}, 'bot2/greedy_a': {'top': 0.1871515733982756, 'bot': 0.5256332076360758}, 'bot1/greedy_a': {'top': 0.23687078182350213, 'bot': 0.9374042162258693}, 'joint12/greedy_a': {'top': 0.17296292382793366, 'bot': 0.26736850130815915}, 'joint16/greedy_a': {'top': 0.11021794251350006, 'bot': 0.2370617355145762}}
+corr0.8_3mm chip 38 {'bot8/uniform': {'top': 0.21841619040098875, 'bot': 0.9549847631718436}, 'bot0/uniform': {'top': 0.3389550653375786, 'bot': 1.00276086454646}, 'bot4/uniform': {'top': 0.22687148568224713, 'bot': 0.9846727624728987}, 'bot2/uniform': {'top': 0.24114441599604386, 'bot': 0.9905213424635011}, 'bot1/uniform': {'top': 0.33322377267740766, 'bot': 0.9544031247215224}, 'bot4/greedy_a': {'top': 0.265342979900622, 'bot': 0.43394718717204117}, 'bot2/greedy_a': {'top': 0.2982843388948496, 'bot': 0.5890615142212399}, 'bot1/greedy_a': {'top': 0.31879138835332693, 'bot': 0.9559888120515283}, 'joint12/greedy_a': {'top': 0.19252097482442243, 'bot': 0.2907954753757479}, 'joint16/greedy_a': {'top': 0.21134205099730102, 'bot': 0.28111957692467376}}
+corr0.8_3mm chip 39 {'bot8/uniform': {'top': 0.27564519255372527, 'bot': 0.9528579266675673}, 'bot0/uniform': {'top': 0.2786183741492583, 'bot': 1.0159772009666443}, 'bot4/uniform': {'top': 0.2540458650161868, 'bot': 1.0029235370306953}, 'bot2/uniform': {'top': 0.23295169031036506, 'bot': 1.014852964991712}, 'bot1/uniform': {'top': 0.2694781919323352, 'bot': 0.9761645640764014}, 'bot4/greedy_a': {'top': 0.1960696205019773, 'bot': 0.42376845485600084}, 'bot2/greedy_a': {'top': 0.2118698674033437, 'bot': 0.6018370362384472}, 'bot1/greedy_a': {'top': 0.25804537737192673, 'bot': 0.9656879788247668}, 'joint12/greedy_a': {'top': 0.10016825365378554, 'bot': 0.31928917518792477}, 'joint16/greedy_a': {'top': 0.12925819715173553, 'bot': 0.31063642111595297}}
+corr0.8_3mm chip 40 {'bot8/uniform': {'top': 0.2176268415749358, 'bot': 0.9412194228791981}, 'bot0/uniform': {'top': 0.46986997460170987, 'bot': 1.0823089148966183}, 'bot4/uniform': {'top': 0.3492724099368701, 'bot': 1.0449420272841894}, 'bot2/uniform': {'top': 0.2762047714979481, 'bot': 1.0273548176072282}, 'bot1/uniform': {'top': 0.4672391887505779, 'bot': 1.0066284282114415}, 'bot4/greedy_a': {'top': 0.4019051680613747, 'bot': 0.49552126944293756}, 'bot2/greedy_a': {'top': 0.4395931339914678, 'bot': 0.6593846212506095}, 'bot1/greedy_a': {'top': 0.44913541459427053, 'bot': 1.0046887087679532}, 'joint12/greedy_a': {'top': 0.17005976184460428, 'bot': 0.3144063452411971}, 'joint16/greedy_a': {'top': 0.15662022416518645, 'bot': 0.32740174421769386}}
+done in 72.5 s this run; inputs unchanged: True
+k3 done 1610 s
+plumbing vs PACT (max |dT| K): {'top': 10.39132236833342, 'bot': 37.14153112030078}
+400 cases from 20 programs; solving
+{
+ "sha256": "34272669851e8ae4ffba3635781c430afca7d2cc769a7dd78acf1bb194fee6b9",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "depthconv",
+  "edn",
+  "huffbench",
+  "idle",
+  "matmult-int",
+  "md5sum",
+  "nettle-aes",
+  "nettle-sha256",
+  "nsichneu",
+  "picojpeg",
+  "qrduino",
+  "sglib-combined",
+  "slre",
+  "statemate",
+  "tarfind",
+  "ud",
+  "wikisort",
+  "xgboost"
+ ],
+ "normalisation_median_W": 0.0072934105992500005,
+ "spec": {
+  "name": "v1",
+  "cpu_run_dir": "gates/g81b/runs/main",
+  "tpu_maps_path": "gates/g72/runs/main/maps.npz",
+  "tpu_keys": [
+   "tpu_W1",
+   "tpu_W2",
+   "tpu_W3"
+  ],
+  "split_pin_path": null,
+  "cpu_result_path": "gates/g81b/record/result.json",
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g72/runs/main/maps.npz": "0af27c81c446377b5923205adf0a9f36210f54af6b9c987455ee105f765653cd",
+  "gates/g81b/record/result.json": "19c6a9e13fac915d29fb3c1035eca91a95bba1198d9c74b29cd409cba516751d",
+  "gates/g81b/runs/main/aha-mont64/timeline.csv": "43dbde93369dabd1e5b6ed5ebe890b5c0854d0266eab6634f09dc0b98a3cf108",
+  "gates/g81b/runs/main/crc32/timeline.csv": "571e88a9020c9c2f11aaf8549cfbd5d4e7d0fbf0977a52ffd76a0fc0e4cb047a",
+  "gates/g81b/runs/main/depthconv/timeline.csv": "9c75c97c2a2f65845bae02b22f145809166bbdc1bde4324c76ef21e000fed369",
+  "gates/g81b/runs/main/edn/timeline.csv": "aeb368004c1e00fe5011108bc763565978bee27fec3eaf1b49bf420ad44481ee",
+  "gates/g81b/runs/main/huffbench/timeline.csv": "4751ecd8b85f52c2eca01331584bd25529cc4ee0973182effbf3f72e67c6ebd3",
+  "gates/g81b/runs/main/idle/timeline.csv": "4b8eb027078f4f4e74eeb26ad1c1a5753312066a3d56b8af043ff9fab4ab4b38",
+  "gates/g81b/runs/main/matmult-int/timeline.csv": "4c993c4e778bedc53f9bccecdde0aa9fce159679ca418f6905f591ca196af38a",
+  "gates/g81b/runs/main/md5sum/timeline.csv": "cc4e0b16055e7404cd8ae6fba5fa607d78a73b6c8b6da2d4d5758fbbfc82c03d",
+  "gates/g81b/runs/main/nettle-aes/timeline.csv": "3fbf1d13393b6a48858fd04c336a3f6168f43228e73584fe9b9aa2c7ad2a9029",
+  "gates/g81b/runs/main/nettle-sha256/timeline.csv": "c3d37b6a84712eda29373d1ef7e3067be17151d44c469f875a12605b3c121a24",
+  "gates/g81b/runs/main/nsichneu/timeline.csv": "0d7959fd256a6c7f94fd755fca4e592f5730edee32e832f4ded723d29f128259",
+  "gates/g81b/runs/main/picojpeg/timeline.csv": "9e8fdcec0af9dd2de1a3e78b6ce3d86d9f91e69c3c311e1ad75c8cddad09b116",
+  "gates/g81b/runs/main/qrduino/timeline.csv": "9fe92720152cac825a13a23e3d16307125b1ec7ac6ec46ae7ab00d4e6dcd7ccc",
+  "gates/g81b/runs/main/sglib-combined/timeline.csv": "0327b358febd7605c9f0ce0aa11656fc7fdf20405c5ea6b5a52ebfa09ec3a0b1",
+  "gates/g81b/runs/main/slre/timeline.csv": "8c60cd16559fac709eb70d8113672f0ce82e04ffa46d9770923be26dbb965df3",
+  "gates/g81b/runs/main/statemate/timeline.csv": "5cd8c3291d3a8f34f2718e57c959cc6384dda2558825d5d04a3fd0c192bd8e09",
+  "gates/g81b/runs/main/tarfind/timeline.csv": "6a0c4a467f23ef33a4a0fdfe8a38dbfd8546c8cd6e1fc3f68d7b0df78cca708d",
+  "gates/g81b/runs/main/ud/timeline.csv": "6d347708a92b300cce9ee8ca0a725caf24879422b5f79aed32a25f87477e862b",
+  "gates/g81b/runs/main/wikisort/timeline.csv": "4d1519cd4232ea6e2971cbdfd8b6131cf6dc4d1df3ea9951e04e171664317e31",
+  "gates/g81b/runs/main/xgboost/timeline.csv": "34842a5e394af85ef09ec9b9765265c323e6949fe24952d466ec3adab92a4e67",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 10.39132236833342,
+  "bot": 37.14153112030078
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   44.296488273617186,
+   81.09571787645433
+  ],
+  "bot": [
+   43.200215501922415,
+   111.40896173762204
+  ]
+ }
+}
+plumbing vs PACT (max |dT| K): {'top': 10.39132236833342, 'bot': 37.14153112030078}
+400 cases from 20 programs; solving
+{
+ "sha256": "17dfcab769f795dc4d63019da4873567b25852698b916ace03606c7274e2439d",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 10.39132236833342,
+  "bot": 37.14153112030078
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   44.76121469982233,
+   82.76497590277762
+  ],
+  "bot": [
+   41.82504057097581,
+   121.28993809667708
+  ]
+ }
+}
+plumbing vs PACT (max |dT| K): {'d0': 0.004998642098890116, 'd1': 0.004995450678384472, 'd2': 0.004995138357095641, 'd3': 0.004997961266621331, 'd4': 0.004998906118519386, 'd5': 0.00499586095193294, 'd6': 0.004995748540597589, 'd7': 0.0049990847309207, 'base': 0.004999039246072812}
+400 cases from 20 programs; solving
+{
+ "sha256": "6fb1a303a905bcfe787fda3ff89279dd9470ca61e6b989ec1c17ac3b4fc3cbc9",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "s2",
+  "op_dir": "gates/f59/runs/main/ops/op-s2_bs_k_bspdn30",
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "gates/f59/runs/main/ops/op-s2_bs_k_bspdn30/meta.json": "5a01c79c14860ddf3d0c9db252ff6070eedbd1e7d7bc7504aa41dcffebd13991",
+  "gates/f59/runs/main/ops/op-s2_bs_k_bspdn30/pact.A.npz": "ea8e95fb5a98348e5c131034512f32943230235cd48761bdb5fb7f9107416746",
+  "gates/f59/runs/main/ops/op-s2_bs_k_bspdn30/ref.npz": "dc4f79a5afe4976d8275609214b4a833d73de9e0c0a8d3e612b847c8fef62ec6",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "d0": 0.004998642098890116,
+  "d1": 0.004995450678384472,
+  "d2": 0.004995138357095641,
+  "d3": 0.004997961266621331,
+  "d4": 0.004998906118519386,
+  "d5": 0.00499586095193294,
+  "d6": 0.004995748540597589,
+  "d7": 0.0049990847309207,
+  "base": 0.004999039246072812
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "d0": [
+   8.26842104601501,
+   18.504871109951758
+  ],
+  "d1": [
+   10.124370677863814,
+   22.79044170786275
+  ],
+  "d2": [
+   11.522446261264102,
+   26.847442763623018
+  ],
+  "d3": [
+   12.779739578951544,
+   30.521368669313986
+  ],
+  "d4": [
+   13.837125117894535,
+   33.9999787914371
+  ],
+  "d5": [
+   14.409015467932768,
+   37.24795672460594
+  ],
+  "d6": [
+   14.807862600371557,
+   40.57452484649621
+  ],
+  "d7": [
+   15.089907844863548,
+   43.805031741828046
+  ],
+  "base": [
+   15.053856567625884,
+   48.27339456289311
+  ]
+ }
+}
+indep chip 31 {'bot8/uniform': {'top': 0.46632280194162923, 'bot': 1.0010029403289156}, 'bot0/uniform': {'top': 0.42913345922398494, 'bot': 1.0486808155309095}, 'bot4/uniform': {'top': 0.517435256615201, 'bot': 1.0587264073558047}, 'bot2/uniform': {'top': 0.2781139051605516, 'bot': 0.9940257276684377}, 'bot1/uniform': {'top': 0.4271799653391448, 'bot': 0.9659976692889888}, 'bot4/greedy_a': {'top': 0.3748762423690668, 'bot': 0.43683359643774894}, 'bot2/greedy_a': {'top': 0.37364553082639695, 'bot': 0.5599665087575585}, 'bot1/greedy_a': {'top': 0.4139906731347045, 'bot': 0.981679556004273}, 'joint12/greedy_a': {'top': 0.078381848317746, 'bot': 0.26903320926824165}, 'joint16/greedy_a': {'top': 0.07760084633403909, 'bot': 0.2926445821472201}}
+indep chip 32 {'bot8/uniform': {'top': 0.41525102754762855, 'bot': 1.0831052694071261}, 'bot0/uniform': {'top': 0.3545020694139177, 'bot': 1.1487900393044688}, 'bot4/uniform': {'top': 0.28709896936123624, 'bot': 1.1164374559493302}, 'bot2/uniform': {'top': 0.40618039155978436, 'bot': 1.1949142995689908}, 'bot1/uniform': {'top': 0.36237095131525415, 'bot': 1.0309533954918684}, 'bot4/greedy_a': {'top': 0.2562924859877881, 'bot': 0.35440569532895494}, 'bot2/greedy_a': {'top': 0.2863356380033661, 'bot': 0.5248088521376999}, 'bot1/greedy_a': {'top': 0.3474130922256408, 'bot': 0.9913285930344429}, 'joint12/greedy_a': {'top': 0.4024062872997509, 'bot': 0.4019383497023665}, 'joint16/greedy_a': {'top': 0.24935994513172421, 'bot': 0.32818519206949837}}
+indep chip 33 {'bot8/uniform': {'top': 0.21512641324685394, 'bot': 0.9285042876484786}, 'bot0/uniform': {'top': 0.26149231609030343, 'bot': 0.9997518262777344}, 'bot4/uniform': {'top': 0.25696726243000356, 'bot': 1.0251145841337461}, 'bot2/uniform': {'top': 0.4755336120925589, 'bot': 1.0633784334859608}, 'bot1/uniform': {'top': 0.24513683171815115, 'bot': 0.9592934402310549}, 'bot4/greedy_a': {'top': 0.18034877878182964, 'bot': 0.3230567166775842}, 'bot2/greedy_a': {'top': 0.17448492352186146, 'bot': 0.49513461117768454}, 'bot1/greedy_a': {'top': 0.23437814460653952, 'bot': 0.9618587253925706}, 'joint12/greedy_a': {'top': 0.08924682889903585, 'bot': 0.2485249335299275}, 'joint16/greedy_a': {'top': 0.08441459319570375, 'bot': 0.2368435674915234}}
+indep chip 34 {'bot8/uniform': {'top': 0.19749856206459787, 'bot': 0.8913871505009879}, 'bot0/uniform': {'top': 0.23378645228251813, 'bot': 0.9589189197889504}, 'bot4/uniform': {'top': 0.2269016485454764, 'bot': 0.9738728657167008}, 'bot2/uniform': {'top': 0.21718194873861102, 'bot': 0.9488511947492397}, 'bot1/uniform': {'top': 0.21761859972081177, 'bot': 0.9102519837999634}, 'bot4/greedy_a': {'top': 0.1517256184576742, 'bot': 0.41113390062952815}, 'bot2/greedy_a': {'top': 0.15940034251978405, 'bot': 0.6231303739847942}, 'bot1/greedy_a': {'top': 0.21580882198406132, 'bot': 0.9180134398823737}, 'joint12/greedy_a': {'top': 0.14601012787715922, 'bot': 0.3202496660073906}, 'joint16/greedy_a': {'top': 0.09170889288909691, 'bot': 0.25591349578321515}}
+indep chip 35 {'bot8/uniform': {'top': 0.23308516442890195, 'bot': 0.8954237982686711}, 'bot0/uniform': {'top': 0.23759543227498114, 'bot': 1.0084326057073099}, 'bot4/uniform': {'top': 0.2699650894354776, 'bot': 1.059272645348872}, 'bot2/uniform': {'top': 0.23236838806565083, 'bot': 1.0286294260152593}, 'bot1/uniform': {'top': 0.22679395207631206, 'bot': 0.9109669158202289}, 'bot4/greedy_a': {'top': 0.1626887366495631, 'bot': 0.33803705163698605}, 'bot2/greedy_a': {'top': 0.16213873751108668, 'bot': 0.5379050734841316}, 'bot1/greedy_a': {'top': 0.21194523202042703, 'bot': 0.9513833661567456}, 'joint12/greedy_a': {'top': 0.13502445448777303, 'bot': 0.30052221159679815}, 'joint16/greedy_a': {'top': 0.15387923649635554, 'bot': 0.2793461162129599}}
+indep chip 36 {'bot8/uniform': {'top': 0.6853949581069239, 'bot': 1.1147150870171767}, 'bot0/uniform': {'top': 0.8320970012806054, 'bot': 1.315732625697268}, 'bot4/uniform': {'top': 0.7342089617373588, 'bot': 1.23032560025622}, 'bot2/uniform': {'top': 0.6208511689105438, 'bot': 1.2120513594142677}, 'bot1/uniform': {'top': 0.8323621849665205, 'bot': 1.1986995279932704}, 'bot4/greedy_a': {'top': 0.82931242053132, 'bot': 0.766192001493219}, 'bot2/greedy_a': {'top': 0.826272602877401, 'bot': 0.8663130251939812}, 'bot1/greedy_a': {'top': 0.818282758426104, 'bot': 1.0752233288435913}, 'joint12/greedy_a': {'top': 0.08840112748216486, 'bot': 0.26824260485521084}, 'joint16/greedy_a': {'top': 0.07106509838071012, 'bot': 0.2358561453685435}}
+indep chip 37 {'bot8/uniform': {'top': 0.22732267564552416, 'bot': 0.9801134308135486}, 'bot0/uniform': {'top': 0.30615908660047814, 'bot': 1.0142678082992713}, 'bot4/uniform': {'top': 0.3613032418388122, 'bot': 1.002869486729311}, 'bot2/uniform': {'top': 0.23657257125818976, 'bot': 0.9895749267357034}, 'bot1/uniform': {'top': 0.2965867679695373, 'bot': 0.9477492451488172}, 'bot4/greedy_a': {'top': 0.25968921648894727, 'bot': 0.3671931486699078}, 'bot2/greedy_a': {'top': 0.2531486345275831, 'bot': 0.5180051157903454}, 'bot1/greedy_a': {'top': 0.28526956023189254, 'bot': 0.9063060420675708}, 'joint12/greedy_a': {'top': 0.13235898589337305, 'bot': 0.24888286758688305}, 'joint16/greedy_a': {'top': 0.11430821962929572, 'bot': 0.2245973652997544}}
+indep chip 38 {'bot8/uniform': {'top': 0.22642212104836268, 'bot': 0.9881868647595641}, 'bot0/uniform': {'top': 0.2597719910121214, 'bot': 0.9548433112884295}, 'bot4/uniform': {'top': 0.22340528947090055, 'bot': 0.9470026495608721}, 'bot2/uniform': {'top': 0.2239043111596708, 'bot': 0.9525998158354652}, 'bot1/uniform': {'top': 0.25625029329466575, 'bot': 0.9675832609956769}, 'bot4/greedy_a': {'top': 0.16625293714089012, 'bot': 0.3183394397556606}, 'bot2/greedy_a': {'top': 0.21046632734121046, 'bot': 0.5186961026824669}, 'bot1/greedy_a': {'top': 0.2367991894157608, 'bot': 0.9187764716263044}, 'joint12/greedy_a': {'top': 0.09340787101902603, 'bot': 0.30750601246616827}, 'joint16/greedy_a': {'top': 0.08344166514558529, 'bot': 0.2915778111570966}}
+indep chip 39 {'bot8/uniform': {'top': 0.4175991536240936, 'bot': 0.883211887223748}, 'bot0/uniform': {'top': 0.3502142981901969, 'bot': 0.9543642440620812}, 'bot4/uniform': {'top': 0.27111070414950555, 'bot': 0.9472383953738805}, 'bot2/uniform': {'top': 0.30935512479753996, 'bot': 0.9426305966589579}, 'bot1/uniform': {'top': 0.3446783791160034, 'bot': 0.877888387247009}, 'bot4/greedy_a': {'top': 0.26723363576844017, 'bot': 0.35848769416818527}, 'bot2/greedy_a': {'top': 0.3013322417853683, 'bot': 0.5504669509961289}, 'bot1/greedy_a': {'top': 0.3373800166173089, 'bot': 0.8885078358681152}, 'joint12/greedy_a': {'top': 0.16120728819854646, 'bot': 0.28099585544774797}, 'joint16/greedy_a': {'top': 0.120935506887582, 'bot': 0.2882631592741817}}
+indep chip 40 {'bot8/uniform': {'top': 0.21568725580314427, 'bot': 0.9427778545122556}, 'bot0/uniform': {'top': 0.3075374512752122, 'bot': 1.0373552639826125}, 'bot4/uniform': {'top': 0.4499400723956335, 'bot': 1.061878268303185}, 'bot2/uniform': {'top': 0.2304849407362623, 'bot': 1.0121053122495247}, 'bot1/uniform': {'top': 0.2948955528894404, 'bot': 0.9546087387444807}, 'bot4/greedy_a': {'top': 0.22400974887175834, 'bot': 0.3363039143808988}, 'bot2/greedy_a': {'top': 0.24480138987434663, 'bot': 0.5124293020616736}, 'bot1/greedy_a': {'top': 0.27690503184280624, 'bot': 0.9105479123085596}, 'joint12/greedy_a': {'top': 0.10236152664564836, 'bot': 0.26308228540438106}, 'joint16/greedy_a': {'top': 0.14376571360179863, 'bot': 0.2712678549860568}}
+corr0.8_3mm chip 31 {'bot8/uniform': {'top': 0.5663837305153077, 'bot': 1.050286004104894}, 'bot0/uniform': {'top': 0.23599651753980078, 'bot': 0.9663802956764674}, 'bot4/uniform': {'top': 0.4667611488708679, 'bot': 1.0140989904823283}, 'bot2/uniform': {'top': 0.2778772896803672, 'bot': 0.971690474451034}, 'bot1/uniform': {'top': 0.22560629456257122, 'bot': 0.9062289579970149}, 'bot4/greedy_a': {'top': 0.15889353007249593, 'bot': 0.3852553854031481}, 'bot2/greedy_a': {'top': 0.15632584506927272, 'bot': 0.5668408098275346}, 'bot1/greedy_a': {'top': 0.21035909201298425, 'bot': 0.9593773553418073}, 'joint12/greedy_a': {'top': 0.08026446002103807, 'bot': 0.29877337801109827}, 'joint16/greedy_a': {'top': 0.0799287015533075, 'bot': 0.29696556261818774}}
+corr0.8_3mm chip 32 {'bot8/uniform': {'top': 0.523132261467534, 'bot': 1.1042888402595452}, 'bot0/uniform': {'top': 0.29170342109314545, 'bot': 0.9960221609574482}, 'bot4/uniform': {'top': 0.2837237773265767, 'bot': 0.992828330559048}, 'bot2/uniform': {'top': 0.3028807225914078, 'bot': 1.0063727088554766}, 'bot1/uniform': {'top': 0.28312343670366746, 'bot': 0.9252121822675909}, 'bot4/greedy_a': {'top': 0.21933006588543336, 'bot': 0.41074691042093414}, 'bot2/greedy_a': {'top': 0.23746250378604108, 'bot': 0.584008931609949}, 'bot1/greedy_a': {'top': 0.2696427863257289, 'bot': 0.9710837226999468}, 'joint12/greedy_a': {'top': 0.09707435012468929, 'bot': 0.4613052268955565}, 'joint16/greedy_a': {'top': 0.08020098507983915, 'bot': 0.47317736593842225}}
+corr0.8_3mm chip 33 {'bot8/uniform': {'top': 0.24297068739394087, 'bot': 0.9232452596227985}, 'bot0/uniform': {'top': 0.6331005413751133, 'bot': 1.1079337132866653}, 'bot4/uniform': {'top': 0.3778418197951954, 'bot': 1.0508318049467715}, 'bot2/uniform': {'top': 0.2993385594588734, 'bot': 0.9964299565834926}, 'bot1/uniform': {'top': 0.633730064261852, 'bot': 1.04172121964884}, 'bot4/greedy_a': {'top': 0.5794405043201207, 'bot': 0.5420520445492701}, 'bot2/greedy_a': {'top': 0.6193732445508948, 'bot': 0.7302373589530314}, 'bot1/greedy_a': {'top': 0.6187904665085812, 'bot': 1.0518120860744262}, 'joint12/greedy_a': {'top': 0.3302582279924303, 'bot': 0.37587249948736523}, 'joint16/greedy_a': {'top': 0.3416414793148518, 'bot': 0.360677395686712}}
+corr0.8_3mm chip 34 {'bot8/uniform': {'top': 0.650499789736563, 'bot': 1.228667903014077}, 'bot0/uniform': {'top': 0.3962960541904811, 'bot': 1.0069940638309867}, 'bot4/uniform': {'top': 0.39228154713024016, 'bot': 1.0249888087946746}, 'bot2/uniform': {'top': 0.25002066919044985, 'bot': 0.9506687520973087}, 'bot1/uniform': {'top': 0.3956152223071795, 'bot': 1.01156091062265}, 'bot4/greedy_a': {'top': 0.32961216612455896, 'bot': 0.5428918603176336}, 'bot2/greedy_a': {'top': 0.35568125620289115, 'bot': 0.6958800943263579}, 'bot1/greedy_a': {'top': 0.37602929570142113, 'bot': 0.9729612965534435}, 'joint12/greedy_a': {'top': 0.19525501781646315, 'bot': 0.4656189729832879}, 'joint16/greedy_a': {'top': 0.18684764804555087, 'bot': 0.5145701271254184}}
+corr0.8_3mm chip 35 {'bot8/uniform': {'top': 0.2352625002588236, 'bot': 0.9266965074550166}, 'bot0/uniform': {'top': 0.56082170480697, 'bot': 1.0485205321126132}, 'bot4/uniform': {'top': 0.4405425502884554, 'bot': 1.04749072014337}, 'bot2/uniform': {'top': 0.39061074265763224, 'bot': 0.9887339969576971}, 'bot1/uniform': {'top': 0.5574649364229471, 'bot': 1.0027066933542774}, 'bot4/greedy_a': {'top': 0.5008245646304095, 'bot': 0.4837631259010206}, 'bot2/greedy_a': {'top': 0.5440093658939253, 'bot': 0.6702849145320255}, 'bot1/greedy_a': {'top': 0.5508377147528106, 'bot': 0.9994143018212018}, 'joint12/greedy_a': {'top': 0.261406136708553, 'bot': 0.3071736841465109}, 'joint16/greedy_a': {'top': 0.24929833625920866, 'bot': 0.2794949288066769}}
+corr0.8_3mm chip 36 {'bot8/uniform': {'top': 0.8010770654450113, 'bot': 1.1460736993520744}, 'bot0/uniform': {'top': 0.8162801404140074, 'bot': 1.250260119158937}, 'bot4/uniform': {'top': 0.74013082236223, 'bot': 1.190746020606693}, 'bot2/uniform': {'top': 0.7210714115426764, 'bot': 1.2054232764793655}, 'bot1/uniform': {'top': 0.8154770695297792, 'bot': 1.1575264768085505}, 'bot4/greedy_a': {'top': 0.7945068100891614, 'bot': 0.7385238722819631}, 'bot2/greedy_a': {'top': 0.8127070087242562, 'bot': 0.8488923568767862}, 'bot1/greedy_a': {'top': 0.8063373899320587, 'bot': 1.0714695118197568}, 'joint12/greedy_a': {'top': 0.23238385677204126, 'bot': 0.32071758598035044}, 'joint16/greedy_a': {'top': 0.22486941135510236, 'bot': 0.2872756879185511}}
+corr0.8_3mm chip 37 {'bot8/uniform': {'top': 0.23013831705031212, 'bot': 0.9629505742019635}, 'bot0/uniform': {'top': 0.26775511758858855, 'bot': 0.9828845922301354}, 'bot4/uniform': {'top': 0.27067169556032644, 'bot': 0.965087501741931}, 'bot2/uniform': {'top': 0.23523593055976413, 'bot': 0.9709302345378351}, 'bot1/uniform': {'top': 0.25644329424831247, 'bot': 0.9436855191258232}, 'bot4/greedy_a': {'top': 0.1941226776804118, 'bot': 0.32171448035333733}, 'bot2/greedy_a': {'top': 0.20352796208833618, 'bot': 0.4984757947526818}, 'bot1/greedy_a': {'top': 0.24179750038349673, 'bot': 0.9127862164727403}, 'joint12/greedy_a': {'top': 0.11797182159834609, 'bot': 0.24308514863409197}, 'joint16/greedy_a': {'top': 0.1041050650975077, 'bot': 0.21579634337566528}}
+corr0.8_3mm chip 38 {'bot8/uniform': {'top': 0.21872451828775127, 'bot': 0.9091415661375257}, 'bot0/uniform': {'top': 0.33820451402922114, 'bot': 0.9475028941933299}, 'bot4/uniform': {'top': 0.22434161262833346, 'bot': 0.9262593201900728}, 'bot2/uniform': {'top': 0.2375122242743346, 'bot': 0.9366720669105841}, 'bot1/uniform': {'top': 0.32958150352378013, 'bot': 0.9114668351826878}, 'bot4/greedy_a': {'top': 0.2513407671909581, 'bot': 0.35436706319962297}, 'bot2/greedy_a': {'top': 0.3010414609063537, 'bot': 0.5544742615947496}, 'bot1/greedy_a': {'top': 0.3121589025950792, 'bot': 0.9231233414204099}, 'joint12/greedy_a': {'top': 0.1665345784616088, 'bot': 0.26694617336187665}, 'joint16/greedy_a': {'top': 0.17186139087433622, 'bot': 0.24745635320049275}}
+corr0.8_3mm chip 39 {'bot8/uniform': {'top': 0.26929618231654107, 'bot': 0.9111773576314435}, 'bot0/uniform': {'top': 0.27326922693451283, 'bot': 0.9680393037802348}, 'bot4/uniform': {'top': 0.24575150815670208, 'bot': 0.9459913565849555}, 'bot2/uniform': {'top': 0.22589923486192193, 'bot': 0.9574405656816593}, 'bot1/uniform': {'top': 0.2653260954611917, 'bot': 0.9324519249150144}, 'bot4/greedy_a': {'top': 0.17993293753887823, 'bot': 0.41486521517871017}, 'bot2/greedy_a': {'top': 0.2058812383111002, 'bot': 0.5961983344381088}, 'bot1/greedy_a': {'top': 0.2588665977045654, 'bot': 0.939810642008641}, 'joint12/greedy_a': {'top': 0.14891354048502933, 'bot': 0.298034622669374}, 'joint16/greedy_a': {'top': 0.1404133883792297, 'bot': 0.2859255525200466}}
+corr0.8_3mm chip 40 {'bot8/uniform': {'top': 0.21392741094719123, 'bot': 0.8936547595649826}, 'bot0/uniform': {'top': 0.4755768840740286, 'bot': 1.0336212561939244}, 'bot4/uniform': {'top': 0.35002904412193203, 'bot': 0.993369261669157}, 'bot2/uniform': {'top': 0.27210897944926266, 'bot': 0.9707224949668367}, 'bot1/uniform': {'top': 0.4741775039319966, 'bot': 0.9604130002104744}, 'bot4/greedy_a': {'top': 0.41554885608798126, 'bot': 0.4307946825112124}, 'bot2/greedy_a': {'top': 0.45542391177974034, 'bot': 0.6292261072740353}, 'bot1/greedy_a': {'top': 0.46003716871256256, 'bot': 0.9662750176200715}, 'joint12/greedy_a': {'top': 0.19398753901508198, 'bot': 0.33843886140294693}, 'joint16/greedy_a': {'top': 0.15084608896444274, 'bot': 0.32852807034693327}}
+done in 73.0 s this run; inputs unchanged: True
+k30 done 2174 s
+plumbing vs PACT (max |dT| K): {'top': 2.569311002004227, 'bot': 9.716133246113934}
+400 cases from 20 programs; solving
+{
+ "sha256": "6cbcd7bd64a1547ee6e00d7a924355b09f82f688ccfec6c7291b99427a12def3",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "depthconv",
+  "edn",
+  "huffbench",
+  "idle",
+  "matmult-int",
+  "md5sum",
+  "nettle-aes",
+  "nettle-sha256",
+  "nsichneu",
+  "picojpeg",
+  "qrduino",
+  "sglib-combined",
+  "slre",
+  "statemate",
+  "tarfind",
+  "ud",
+  "wikisort",
+  "xgboost"
+ ],
+ "normalisation_median_W": 0.0072934105992500005,
+ "spec": {
+  "name": "v1",
+  "cpu_run_dir": "gates/g81b/runs/main",
+  "tpu_maps_path": "gates/g72/runs/main/maps.npz",
+  "tpu_keys": [
+   "tpu_W1",
+   "tpu_W2",
+   "tpu_W3"
+  ],
+  "split_pin_path": null,
+  "cpu_result_path": "gates/g81b/record/result.json",
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g72/runs/main/maps.npz": "0af27c81c446377b5923205adf0a9f36210f54af6b9c987455ee105f765653cd",
+  "gates/g81b/record/result.json": "19c6a9e13fac915d29fb3c1035eca91a95bba1198d9c74b29cd409cba516751d",
+  "gates/g81b/runs/main/aha-mont64/timeline.csv": "43dbde93369dabd1e5b6ed5ebe890b5c0854d0266eab6634f09dc0b98a3cf108",
+  "gates/g81b/runs/main/crc32/timeline.csv": "571e88a9020c9c2f11aaf8549cfbd5d4e7d0fbf0977a52ffd76a0fc0e4cb047a",
+  "gates/g81b/runs/main/depthconv/timeline.csv": "9c75c97c2a2f65845bae02b22f145809166bbdc1bde4324c76ef21e000fed369",
+  "gates/g81b/runs/main/edn/timeline.csv": "aeb368004c1e00fe5011108bc763565978bee27fec3eaf1b49bf420ad44481ee",
+  "gates/g81b/runs/main/huffbench/timeline.csv": "4751ecd8b85f52c2eca01331584bd25529cc4ee0973182effbf3f72e67c6ebd3",
+  "gates/g81b/runs/main/idle/timeline.csv": "4b8eb027078f4f4e74eeb26ad1c1a5753312066a3d56b8af043ff9fab4ab4b38",
+  "gates/g81b/runs/main/matmult-int/timeline.csv": "4c993c4e778bedc53f9bccecdde0aa9fce159679ca418f6905f591ca196af38a",
+  "gates/g81b/runs/main/md5sum/timeline.csv": "cc4e0b16055e7404cd8ae6fba5fa607d78a73b6c8b6da2d4d5758fbbfc82c03d",
+  "gates/g81b/runs/main/nettle-aes/timeline.csv": "3fbf1d13393b6a48858fd04c336a3f6168f43228e73584fe9b9aa2c7ad2a9029",
+  "gates/g81b/runs/main/nettle-sha256/timeline.csv": "c3d37b6a84712eda29373d1ef7e3067be17151d44c469f875a12605b3c121a24",
+  "gates/g81b/runs/main/nsichneu/timeline.csv": "0d7959fd256a6c7f94fd755fca4e592f5730edee32e832f4ded723d29f128259",
+  "gates/g81b/runs/main/picojpeg/timeline.csv": "9e8fdcec0af9dd2de1a3e78b6ce3d86d9f91e69c3c311e1ad75c8cddad09b116",
+  "gates/g81b/runs/main/qrduino/timeline.csv": "9fe92720152cac825a13a23e3d16307125b1ec7ac6ec46ae7ab00d4e6dcd7ccc",
+  "gates/g81b/runs/main/sglib-combined/timeline.csv": "0327b358febd7605c9f0ce0aa11656fc7fdf20405c5ea6b5a52ebfa09ec3a0b1",
+  "gates/g81b/runs/main/slre/timeline.csv": "8c60cd16559fac709eb70d8113672f0ce82e04ffa46d9770923be26dbb965df3",
+  "gates/g81b/runs/main/statemate/timeline.csv": "5cd8c3291d3a8f34f2718e57c959cc6384dda2558825d5d04a3fd0c192bd8e09",
+  "gates/g81b/runs/main/tarfind/timeline.csv": "6a0c4a467f23ef33a4a0fdfe8a38dbfd8546c8cd6e1fc3f68d7b0df78cca708d",
+  "gates/g81b/runs/main/ud/timeline.csv": "6d347708a92b300cce9ee8ca0a725caf24879422b5f79aed32a25f87477e862b",
+  "gates/g81b/runs/main/wikisort/timeline.csv": "4d1519cd4232ea6e2971cbdfd8b6131cf6dc4d1df3ea9951e04e171664317e31",
+  "gates/g81b/runs/main/xgboost/timeline.csv": "34842a5e394af85ef09ec9b9765265c323e6949fe24952d466ec3adab92a4e67",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 2.569311002004227,
+  "bot": 9.716133246113934
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   40.96669720736319,
+   70.60888761107779
+  ],
+  "bot": [
+   30.113896047094073,
+   71.78209297346889
+  ]
+ }
+}
+plumbing vs PACT (max |dT| K): {'top': 2.569311002004227, 'bot': 9.716133246113934}
+400 cases from 20 programs; solving
+{
+ "sha256": "3e1aafb06ad5aa6f6b12e3449938f8f3c2c1f03fb0a59c5dbd12e48b2b75a5ca",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "g71",
+  "op_dir": null,
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "configs/stacks/g71_3d.yaml": "2ec9d132844bcb400620afe20913fd5aaa66d2d48f767fcfbe9d8ba79330ee45",
+  "gates/g100/record/tpu-800/maps.npz": "a5874e21557a6fdbf079a1200de9bf20af3990cfb13f5815912364cef28d24d0",
+  "gates/g71/inputs/maps.npz": "8979074660cf9a9a6bb5d966857c0c3f8780bd9f91f59b3c4aa894d8280f7644",
+  "gates/g71/runs/main/3d/operator/pact.A.npz": "4c2f7a2218ee737c342b1e2c415964f8d48cc6db782512a878c7136b131f7ef8",
+  "gates/g71/runs/main/3d_fields.npz": "ded1f8b97c59590c94a8166fbc3ad2a6981310e66ea5f85a6851ed5d01be1d80",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "top": 2.569311002004227,
+  "bot": 9.716133246113934
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "top": [
+   41.73634051127024,
+   71.29370972467605
+  ],
+  "bot": [
+   29.269565410687477,
+   74.84112168372756
+  ]
+ }
+}
+plumbing vs PACT (max |dT| K): {'d0': 0.00499931425564526, 'd1': 0.004998841885699434, 'd2': 0.004993971396526575, 'd3': 0.004996494944585095, 'd4': 0.004986511688507278, 'd5': 0.00499969059010219, 'd6': 0.004996259527882074, 'd7': 0.004990342442038553, 'base': 0.004997440653786711}
+400 cases from 20 programs; solving
+{
+ "sha256": "4ac052655d82163a8c9a382280e177c6325d16d2b1ae579fa0a50b06aa955957",
+ "cases": 400,
+ "split": {
+  "train": 240,
+  "cal": 80,
+  "test": 80
+ },
+ "programs_by_split": {
+  "train": [
+   "aha-mont64",
+   "crc32",
+   "edn",
+   "huffbench",
+   "idle",
+   "nettle-aes",
+   "nettle-sha256",
+   "picojpeg",
+   "sglib-combined",
+   "statemate",
+   "tarfind",
+   "ud"
+  ],
+  "cal": [
+   "depthconv",
+   "slre",
+   "wikisort",
+   "xgboost"
+  ],
+  "test": [
+   "matmult-int",
+   "md5sum",
+   "nsichneu",
+   "qrduino"
+  ]
+ },
+ "normalisation_programs": [
+  "aha-mont64",
+  "crc32",
+  "edn",
+  "huffbench",
+  "idle",
+  "nettle-aes",
+  "nettle-sha256",
+  "picojpeg",
+  "sglib-combined",
+  "statemate",
+  "tarfind",
+  "ud"
+ ],
+ "normalisation_median_W": 0.006195125295000001,
+ "spec": {
+  "name": "v2",
+  "cpu_run_dir": "gates/g81b/runs/g109-ibex-tt",
+  "tpu_maps_path": "gates/g100/record/tpu-800/maps.npz",
+  "tpu_keys": [
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "split_pin_path": "gates/g84/dry/cases.json",
+  "cpu_result_path": null,
+  "stack": "s2",
+  "op_dir": "gates/f59/runs/main/ops/op-s2_bs_carrier_um50",
+  "cpu_scale": 1.0,
+  "dram_dir": null
+ },
+ "inputs_sha256": {
+  "gates/f59/runs/main/ops/op-s2_bs_carrier_um50/meta.json": "efbf7662dfab9c4caa65c233acdd3086f2f26857d50475ab3ddd26b36807dc69",
+  "gates/f59/runs/main/ops/op-s2_bs_carrier_um50/pact.A.npz": "4342b65446828dd28d2b96c97e4eac1d370192d90c0f0a6e3a3fb9a26a0668b1",
+  "gates/f59/runs/main/ops/op-s2_bs_carrier_um50/ref.npz": "ad571dbebd76a939970ad17c3ad2eba6296d2e3e142d5ca0f1e103cbfb79905d",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4"
+ },
+ "plumbing_max_dT_K": {
+  "d0": 0.00499931425564526,
+  "d1": 0.004998841885699434,
+  "d2": 0.004993971396526575,
+  "d3": 0.004996494944585095,
+  "d4": 0.004986511688507278,
+  "d5": 0.00499969059010219,
+  "d6": 0.004996259527882074,
+  "d7": 0.004990342442038553,
+  "base": 0.004997440653786711
+ },
+ "seed": 84,
+ "noise_K": 0.1,
+ "sensors_per_die": 8,
+ "bins_per_die": 100,
+ "peak_rise_K": {
+  "d0": [
+   8.24875615524031,
+   18.288178782089684
+  ],
+  "d1": [
+   10.0771598604268,
+   22.418435778250117
+  ],
+  "d2": [
+   11.446432274751775,
+   26.314178324664777
+  ],
+  "d3": [
+   12.667514082873721,
+   29.81782179831581
+  ],
+  "d4": [
+   13.67677165523372,
+   33.113230293519244
+  ],
+  "d5": [
+   14.167774176545715,
+   36.147002885015326
+  ],
+  "d6": [
+   14.438391244928338,
+   39.224564854080256
+  ],
+  "d7": [
+   14.512860890478235,
+   42.08841420377812
+  ],
+  "base": [
+   14.13746905490267,
+   46.043174948444026
+  ]
+ }
+}
+indep chip 31 {'bot8/uniform': {'top': 0.31304652189830384, 'bot': 0.39747561009688664}, 'bot0/uniform': {'top': 0.39783601655609147, 'bot': 0.5736001411393428}, 'bot4/uniform': {'top': 0.4862853057521102, 'bot': 0.7005695751549021}, 'bot2/uniform': {'top': 0.22640444833749712, 'bot': 0.42651974345096055}, 'bot1/uniform': {'top': 0.3531262323069095, 'bot': 0.4023118837603844}, 'bot4/greedy_a': {'top': 0.43428188944527835, 'bot': 0.3810335243595316}, 'bot2/greedy_a': {'top': 0.38057811680599524, 'bot': 0.4690492206213109}, 'bot1/greedy_a': {'top': 0.38344099348446475, 'bot': 0.5052021349085577}, 'joint12/greedy_a': {'top': 0.11623102894909752, 'bot': 0.207970296285517}, 'joint16/greedy_a': {'top': 0.09094177726185743, 'bot': 0.16165988358599442}}
+indep chip 32 {'bot8/uniform': {'top': 0.424711410269236, 'bot': 0.5173579326424618}, 'bot0/uniform': {'top': 0.3488895067814449, 'bot': 0.44083611198289274}, 'bot4/uniform': {'top': 0.30917211615795437, 'bot': 0.440440264814711}, 'bot2/uniform': {'top': 0.4035718141439715, 'bot': 0.48170592633427467}, 'bot1/uniform': {'top': 0.34055483039095086, 'bot': 0.5091720677678859}, 'bot4/greedy_a': {'top': 0.44619109204378515, 'bot': 0.33151126278703746}, 'bot2/greedy_a': {'top': 0.35802605119845016, 'bot': 0.3025338619272062}, 'bot1/greedy_a': {'top': 0.3627103499303126, 'bot': 0.4107195263396989}, 'joint12/greedy_a': {'top': 0.3039220730627026, 'bot': 0.24520922011637214}, 'joint16/greedy_a': {'top': 0.26572121264010895, 'bot': 0.2621727223780841}}
+indep chip 33 {'bot8/uniform': {'top': 0.13626626442092937, 'bot': 0.4135130778271263}, 'bot0/uniform': {'top': 0.19740035352187188, 'bot': 0.47820218821133204}, 'bot4/uniform': {'top': 0.17179042259346533, 'bot': 0.4204108182680143}, 'bot2/uniform': {'top': 0.37103070971829893, 'bot': 0.9254444992784302}, 'bot1/uniform': {'top': 0.2019452053995472, 'bot': 0.48339447017911086}, 'bot4/greedy_a': {'top': 0.17673259520907977, 'bot': 0.18875415164421425}, 'bot2/greedy_a': {'top': 0.18434462373727298, 'bot': 0.37880712387089177}, 'bot1/greedy_a': {'top': 0.19558478289684217, 'bot': 0.4447754548530051}, 'joint12/greedy_a': {'top': 0.1152247895011305, 'bot': 0.16650256398367136}, 'joint16/greedy_a': {'top': 0.07651185894753741, 'bot': 0.19125846184538053}}
+indep chip 34 {'bot8/uniform': {'top': 0.12877011908694766, 'bot': 0.46943605588826487}, 'bot0/uniform': {'top': 0.13462861754672717, 'bot': 0.4322543195610504}, 'bot4/uniform': {'top': 0.16559204899691063, 'bot': 0.5305195785019196}, 'bot2/uniform': {'top': 0.14194286902201347, 'bot': 0.47239567048871023}, 'bot1/uniform': {'top': 0.14719196984592073, 'bot': 0.53012804695883}, 'bot4/greedy_a': {'top': 0.11662208046470204, 'bot': 0.2765888673929025}, 'bot2/greedy_a': {'top': 0.13481572622439317, 'bot': 0.2992330801111623}, 'bot1/greedy_a': {'top': 0.15527593636296944, 'bot': 0.4857583173141956}, 'joint12/greedy_a': {'top': 0.1370565826402005, 'bot': 0.260421611869736}, 'joint16/greedy_a': {'top': 0.06755807954778621, 'bot': 0.18248787023214125}}
+indep chip 35 {'bot8/uniform': {'top': 0.16987963707851367, 'bot': 0.3114933445399205}, 'bot0/uniform': {'top': 0.17345822234773664, 'bot': 0.5075680868592043}, 'bot4/uniform': {'top': 0.21560327944213956, 'bot': 0.6011341091542287}, 'bot2/uniform': {'top': 0.17832472460274149, 'bot': 0.38885384316240945}, 'bot1/uniform': {'top': 0.1539806007979768, 'bot': 0.3416872715334732}, 'bot4/greedy_a': {'top': 0.13293738445168501, 'bot': 0.27647272741053636}, 'bot2/greedy_a': {'top': 0.13826355683333375, 'bot': 0.3293931940236685}, 'bot1/greedy_a': {'top': 0.15136081620854355, 'bot': 0.37866484744052886}, 'joint12/greedy_a': {'top': 0.12440039462728904, 'bot': 0.182061824224292}, 'joint16/greedy_a': {'top': 0.06395631914807952, 'bot': 0.13157324351020877}}
+indep chip 36 {'bot8/uniform': {'top': 0.6257112933011455, 'bot': 0.6879489146228415}, 'bot0/uniform': {'top': 0.7526444638130727, 'bot': 0.7841147729643727}, 'bot4/uniform': {'top': 0.6578471023284445, 'bot': 0.6089020228269877}, 'bot2/uniform': {'top': 0.551051493038075, 'bot': 0.49506634306467767}, 'bot1/uniform': {'top': 0.7592568929869202, 'bot': 0.8274722838534302}, 'bot4/greedy_a': {'top': 0.6536938954093894, 'bot': 0.5447282592696083}, 'bot2/greedy_a': {'top': 0.7140221035564235, 'bot': 0.5999027927687508}, 'bot1/greedy_a': {'top': 0.7127253654135799, 'bot': 0.605893994453211}, 'joint12/greedy_a': {'top': 0.14559943019372917, 'bot': 0.28241881569836735}, 'joint16/greedy_a': {'top': 0.1468097195177972, 'bot': 0.24523772195059054}}
+indep chip 37 {'bot8/uniform': {'top': 0.1463540846939618, 'bot': 0.3773546346955482}, 'bot0/uniform': {'top': 0.21152111040664565, 'bot': 0.37992288873135904}, 'bot4/uniform': {'top': 0.27075566726761535, 'bot': 0.38972826870872823}, 'bot2/uniform': {'top': 0.16223737732078727, 'bot': 0.43666596354120496}, 'bot1/uniform': {'top': 0.22638842996821906, 'bot': 0.38909788239150944}, 'bot4/greedy_a': {'top': 0.1742904620990235, 'bot': 0.1941462180014579}, 'bot2/greedy_a': {'top': 0.210976637067968, 'bot': 0.2608614814114787}, 'bot1/greedy_a': {'top': 0.2271494153462421, 'bot': 0.38279418155154793}, 'joint12/greedy_a': {'top': 0.1055834725256268, 'bot': 0.16219010358579464}, 'joint16/greedy_a': {'top': 0.12073553513655405, 'bot': 0.1904048509303138}}
+indep chip 38 {'bot8/uniform': {'top': 0.1964010606660928, 'bot': 0.5493934399193825}, 'bot0/uniform': {'top': 0.29519301966745154, 'bot': 0.5901020070114346}, 'bot4/uniform': {'top': 0.16577652438296986, 'bot': 0.4024419997343085}, 'bot2/uniform': {'top': 0.16855939957927063, 'bot': 0.37450371633729596}, 'bot1/uniform': {'top': 0.2958159617211546, 'bot': 0.6050627667617783}, 'bot4/greedy_a': {'top': 0.2167351240182828, 'bot': 0.2591480597774031}, 'bot2/greedy_a': {'top': 0.22092362058506287, 'bot': 0.3379090010416334}, 'bot1/greedy_a': {'top': 0.22483715218535183, 'bot': 0.3722226762466275}, 'joint12/greedy_a': {'top': 0.15914644343021, 'bot': 0.22944566736202127}, 'joint16/greedy_a': {'top': 0.142150134835572, 'bot': 0.174119894792108}}
+indep chip 39 {'bot8/uniform': {'top': 0.32955594191183724, 'bot': 0.3431897566954383}, 'bot0/uniform': {'top': 0.35948410287787885, 'bot': 0.5728756303142754}, 'bot4/uniform': {'top': 0.26585444414067216, 'bot': 0.434978150130551}, 'bot2/uniform': {'top': 0.29729123498649046, 'bot': 0.39308926968937746}, 'bot1/uniform': {'top': 0.311813928499714, 'bot': 0.3567262874771989}, 'bot4/greedy_a': {'top': 0.29384197586458566, 'bot': 0.24781729048022091}, 'bot2/greedy_a': {'top': 0.2918628212555742, 'bot': 0.26619515629035084}, 'bot1/greedy_a': {'top': 0.2959595900380014, 'bot': 0.3547283557491328}, 'joint12/greedy_a': {'top': 0.20113493321323514, 'bot': 0.24271669653141656}, 'joint16/greedy_a': {'top': 0.11576403074957953, 'bot': 0.23869231830221288}}
+indep chip 40 {'bot8/uniform': {'top': 0.1323138831224367, 'bot': 0.38737924716682315}, 'bot0/uniform': {'top': 0.2629017791775601, 'bot': 0.424279340909453}, 'bot4/uniform': {'top': 0.4327994746623234, 'bot': 0.6305144660182582}, 'bot2/uniform': {'top': 0.1759081683501859, 'bot': 0.4542511101010139}, 'bot1/uniform': {'top': 0.2506939045653704, 'bot': 0.3834574718822135}, 'bot4/greedy_a': {'top': 0.24075462637977801, 'bot': 0.283571986295833}, 'bot2/greedy_a': {'top': 0.25280510737992545, 'bot': 0.3338439990819667}, 'bot1/greedy_a': {'top': 0.2622842371189801, 'bot': 0.4135442877514136}, 'joint12/greedy_a': {'top': 0.20785767615892708, 'bot': 0.20308384476872465}, 'joint16/greedy_a': {'top': 0.19582993242079064, 'bot': 0.19903757964955113}}
+corr0.8_3mm chip 31 {'bot8/uniform': {'top': 0.40881362542272515, 'bot': 0.5727212794051002}, 'bot0/uniform': {'top': 0.15728833341953627, 'bot': 0.37329471626383637}, 'bot4/uniform': {'top': 0.42720926327146364, 'bot': 0.8575793625497135}, 'bot2/uniform': {'top': 0.19047960731455285, 'bot': 0.4379050168363687}, 'bot1/uniform': {'top': 0.16401461056936834, 'bot': 0.3865743821525309}, 'bot4/greedy_a': {'top': 0.2116388015251196, 'bot': 0.40931188851199307}, 'bot2/greedy_a': {'top': 0.16799292228486568, 'bot': 0.4433363785160607}, 'bot1/greedy_a': {'top': 0.1780352156779682, 'bot': 0.47093871852590313}, 'joint12/greedy_a': {'top': 0.09170116078874768, 'bot': 0.33835763776268857}, 'joint16/greedy_a': {'top': 0.07944480247607472, 'bot': 0.2749172263501106}}
+corr0.8_3mm chip 32 {'bot8/uniform': {'top': 0.5142554242478035, 'bot': 0.7074733813160713}, 'bot0/uniform': {'top': 0.19926681480695885, 'bot': 0.5034428809607869}, 'bot4/uniform': {'top': 0.31094181112513486, 'bot': 0.6005182344094302}, 'bot2/uniform': {'top': 0.26679380849293977, 'bot': 0.7920607538947357}, 'bot1/uniform': {'top': 0.1510626604112717, 'bot': 0.34423182721462897}, 'bot4/greedy_a': {'top': 0.16480456289271456, 'bot': 0.49697186672236987}, 'bot2/greedy_a': {'top': 0.13393904746195567, 'bot': 0.4040346256508994}, 'bot1/greedy_a': {'top': 0.14681069774610594, 'bot': 0.4313933753555512}, 'joint12/greedy_a': {'top': 0.1228644828200376, 'bot': 0.4684843204872089}, 'joint16/greedy_a': {'top': 0.11120557153665159, 'bot': 0.48753111882120864}}
+corr0.8_3mm chip 33 {'bot8/uniform': {'top': 0.22781811703237093, 'bot': 0.45143021080776}, 'bot0/uniform': {'top': 0.6291340320525263, 'bot': 0.8143707355842056}, 'bot4/uniform': {'top': 0.32117258346045163, 'bot': 0.4125829630041068}, 'bot2/uniform': {'top': 0.32117807723089753, 'bot': 0.5639030164339311}, 'bot1/uniform': {'top': 0.5386594770947866, 'bot': 0.4720285019325105}, 'bot4/greedy_a': {'top': 0.47532169869702817, 'bot': 0.328692838126852}, 'bot2/greedy_a': {'top': 0.5243726126973267, 'bot': 0.402472464318649}, 'bot1/greedy_a': {'top': 0.5324677058511396, 'bot': 0.47338281338406435}, 'joint12/greedy_a': {'top': 0.2693909675617134, 'bot': 0.23697670581723046}, 'joint16/greedy_a': {'top': 0.30624192921998894, 'bot': 0.2333557279772169}}
+corr0.8_3mm chip 34 {'bot8/uniform': {'top': 0.5747936619169305, 'bot': 1.1093855498925345}, 'bot0/uniform': {'top': 0.31158501093884333, 'bot': 0.4438994988607249}, 'bot4/uniform': {'top': 0.40546841677592294, 'bot': 1.1853738758039234}, 'bot2/uniform': {'top': 0.20555783033714467, 'bot': 0.9567209158497101}, 'bot1/uniform': {'top': 0.23807954109452212, 'bot': 0.6514778778228385}, 'bot4/greedy_a': {'top': 0.16059707765001574, 'bot': 0.5111025898801096}, 'bot2/greedy_a': {'top': 0.24521096441675058, 'bot': 0.4460378624193952}, 'bot1/greedy_a': {'top': 0.25447579334640613, 'bot': 0.4455039505741597}, 'joint12/greedy_a': {'top': 0.13804025631798506, 'bot': 0.5075331448406176}, 'joint16/greedy_a': {'top': 0.11528388048243708, 'bot': 0.5272444005188348}}
+corr0.8_3mm chip 35 {'bot8/uniform': {'top': 0.1650049023166572, 'bot': 0.3652728509375184}, 'bot0/uniform': {'top': 0.5614178895555, 'bot': 0.8401175699278169}, 'bot4/uniform': {'top': 0.4031165228299607, 'bot': 0.5677494657682352}, 'bot2/uniform': {'top': 0.34058266870765563, 'bot': 0.40468044578039103}, 'bot1/uniform': {'top': 0.47594401764408734, 'bot': 0.4466331203858506}, 'bot4/greedy_a': {'top': 0.382635953080514, 'bot': 0.2974075250946595}, 'bot2/greedy_a': {'top': 0.45020751558718725, 'bot': 0.35285165071174457}, 'bot1/greedy_a': {'top': 0.4579356850964943, 'bot': 0.42920685230664585}, 'joint12/greedy_a': {'top': 0.2770503016652298, 'bot': 0.2369155812060084}, 'joint16/greedy_a': {'top': 0.25176593142685405, 'bot': 0.2093563118045514}}
+corr0.8_3mm chip 36 {'bot8/uniform': {'top': 0.7242025715541003, 'bot': 0.734368539916394}, 'bot0/uniform': {'top': 0.737998343801169, 'bot': 0.8514706273490209}, 'bot4/uniform': {'top': 0.6635798637042252, 'bot': 0.7053794133193677}, 'bot2/uniform': {'top': 0.6286645555044266, 'bot': 0.6015552058332373}, 'bot1/uniform': {'top': 0.7157004071752074, 'bot': 0.7490702132188214}, 'bot4/greedy_a': {'top': 0.677131984615465, 'bot': 0.5875940062728943}, 'bot2/greedy_a': {'top': 0.6889592541829161, 'bot': 0.5954475732826168}, 'bot1/greedy_a': {'top': 0.6914545836086342, 'bot': 0.6411501027000405}, 'joint12/greedy_a': {'top': 0.18909150939664196, 'bot': 0.25695494202873254}, 'joint16/greedy_a': {'top': 0.19349160843423013, 'bot': 0.24924846955427}}
+corr0.8_3mm chip 37 {'bot8/uniform': {'top': 0.14809119371905322, 'bot': 0.3527672738084413}, 'bot0/uniform': {'top': 0.16233520098885038, 'bot': 0.3721100640191506}, 'bot4/uniform': {'top': 0.16979862061711687, 'bot': 0.35308980294248876}, 'bot2/uniform': {'top': 0.15501941917349504, 'bot': 0.3679411421128982}, 'bot1/uniform': {'top': 0.17339095922945047, 'bot': 0.3661178517608713}, 'bot4/greedy_a': {'top': 0.15113277920164725, 'bot': 0.19107793082027164}, 'bot2/greedy_a': {'top': 0.15549258214041645, 'bot': 0.24166963792067622}, 'bot1/greedy_a': {'top': 0.17518670050614138, 'bot': 0.36166533843609955}, 'joint12/greedy_a': {'top': 0.11280303865118843, 'bot': 0.1630705784821732}, 'joint16/greedy_a': {'top': 0.11014533031154623, 'bot': 0.1521317942287594}}
+corr0.8_3mm chip 38 {'bot8/uniform': {'top': 0.14097827725034012, 'bot': 0.3333886682452377}, 'bot0/uniform': {'top': 0.40285773885310266, 'bot': 0.634039484275735}, 'bot4/uniform': {'top': 0.18926778734783334, 'bot': 0.38278444861483163}, 'bot2/uniform': {'top': 0.22828919660408403, 'bot': 0.4234481302364047}, 'bot1/uniform': {'top': 0.36419408431985356, 'bot': 0.4448661590036952}, 'bot4/greedy_a': {'top': 0.3013709404582097, 'bot': 0.2736830383750158}, 'bot2/greedy_a': {'top': 0.32381251410713746, 'bot': 0.3329236144577267}, 'bot1/greedy_a': {'top': 0.33017052732156893, 'bot': 0.39455095939505014}, 'joint12/greedy_a': {'top': 0.1976192427750723, 'bot': 0.23625005852902475}, 'joint16/greedy_a': {'top': 0.19378510117017367, 'bot': 0.19578309665022575}}
+corr0.8_3mm chip 39 {'bot8/uniform': {'top': 0.2451408427721346, 'bot': 0.5191442637289309}, 'bot0/uniform': {'top': 0.26407393485086333, 'bot': 0.46600232755903775}, 'bot4/uniform': {'top': 0.1544975199960369, 'bot': 0.45616134198455704}, 'bot2/uniform': {'top': 0.1485261460458729, 'bot': 0.525218690604282}, 'bot1/uniform': {'top': 0.21865620844212463, 'bot': 0.403811063781185}, 'bot4/greedy_a': {'top': 0.1381514832971905, 'bot': 0.3438166090751166}, 'bot2/greedy_a': {'top': 0.2015014766879345, 'bot': 0.3115116672821827}, 'bot1/greedy_a': {'top': 0.2128604905015225, 'bot': 0.4262210418823512}, 'joint12/greedy_a': {'top': 0.1317264632109021, 'bot': 0.2915102541610118}, 'joint16/greedy_a': {'top': 0.09793757204831749, 'bot': 0.31274898474571267}}
+corr0.8_3mm chip 40 {'bot8/uniform': {'top': 0.14908612206333322, 'bot': 0.4869761846721353}, 'bot0/uniform': {'top': 0.4950763163151845, 'bot': 0.6559083791060872}, 'bot4/uniform': {'top': 0.322590034034385, 'bot': 0.38347442164918333}, 'bot2/uniform': {'top': 0.2825706715294227, 'bot': 0.4318435007256478}, 'bot1/uniform': {'top': 0.42375407876897536, 'bot': 0.4230689010124057}, 'bot4/greedy_a': {'top': 0.35074308016378886, 'bot': 0.28319662578284155}, 'bot2/greedy_a': {'top': 0.4169469752803581, 'bot': 0.34831247862129444}, 'bot1/greedy_a': {'top': 0.4244043259291722, 'bot': 0.42365246565526765}, 'joint12/greedy_a': {'top': 0.09464194565490365, 'bot': 0.25851800709280515}, 'joint16/greedy_a': {'top': 0.09959885384134332, 'bot': 0.25754986925562523}}
+done in 68.4 s this run; inputs unchanged: True
+carrier50 done 2701 s
+rc=0
