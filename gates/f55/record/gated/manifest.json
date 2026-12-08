@@ -1,0 +1,39 @@
+{
+ "time_utc": "2026-11-30T17:56:43+00:00",
+ "host": "Rajul",
+ "python": "3.10.0",
+ "repo": {
+  "commit": "3b825c425790cb5c0988b441582a27fca31b13e4",
+  "dirty": true
+ },
+ "image": null,
+ "orfs_image": null,
+ "tools": {
+  "iverilog": null,
+  "verilator": null,
+  "ngspice": null,
+  "3dice_commit": "cat: /opt/3d-ice/COMMIT: No such file or directory",
+  "superlu_mt_commit": "fatal: cannot change to '/opt/3d-ice/superlu_mt-4.0.0': No such file or directory",
+  "pact_commit": "cat: /opt/pact/COMMIT: No such file or directory",
+  "spice_models_checksum": "cat: /opt/spice/CHECKSUM: No such file or directory",
+  "ca_certificates": null
+ },
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "PyYAML": "6.0.3",
+  "pytest": "9.0.2"
+ },
+ "gate": "F55",
+ "run": "gates/f55/runs/main",
+ "builds_sha256": {
+  "cva6_g75.npz": "db81a7a08a985da39f94b816b86611d274aca4b61baf9ef5981e315f824ce579",
+  "cva6_itrs-hpx0.25.npz": "10ca273b04928585379e3fd0ea3d9c4fb48a996885cdaf18c86b27a6cd681862",
+  "cva6_itrs-hpx0.5.npz": "6b7582de9ba13d82a3cb2342d4a5e32c663737bf96c4296f0d49b92aa3d44a1d",
+  "cva6_itrs-hpx1.0.npz": "90f6978d9f3ef875b14335fffb5de2fc132795fc7cc01905f3c4f29cb2ff3279",
+  "cva6_itrs-lopx1.0.npz": "adfbb2f9dd2081396dbee72d61b5f9115f1c4312f0612a7ee6f0af81f76f46bd",
+  "cva6_itrs-lstpx1.0.npz": "2ce1e85143a84b04bba5ee33fbbaa4a895fe01a9d6971e0f00d83f1daf3e52c7"
+ },
+ "note": "build/ npz (36 MB) kept local; case-set sha256 in scores.json builds"
+}
