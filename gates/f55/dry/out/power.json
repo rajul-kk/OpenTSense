@@ -1,0 +1,940 @@
+{
+ "period_s": 9.1e-10,
+ "scales": [
+  0.25,
+  0.5,
+  1.0
+ ],
+ "windows": {
+  "k0": {
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 716,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308772991,
+    "itrs-hp": {
+     "dyn_W": 0.0015264648384648387,
+     "leak_W": 0.00071990833,
+     "total_W": 0.0022463731684648387
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0017312961752961756,
+     "leak_W": 1.016496e-06,
+     "total_W": 0.0017323126712961755
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0010065301785301788,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.0019825019685301786
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 716,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308772991,
+    "itrs-hp": {
+     "dyn_W": 0.00010500845020845023,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00020126050320845023
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0001128868208868209,
+     "leak_W": 1.720904e-07,
+     "total_W": 0.0001130589112868209
+    },
+    "itrs-lop": {
+     "dyn_W": 6.784038764038764e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00020062956564038766
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 716,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308772991,
+    "itrs-hp": {
+     "dyn_W": 0.0015264648384648387,
+     "leak_W": 0.00071990833,
+     "total_W": 0.0022463731684648387
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0017312961752961756,
+     "leak_W": 1.016496e-06,
+     "total_W": 0.0017323126712961755
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0010065301785301788,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.0019825019685301786
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 999,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.00014651318681318685,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00024276523981318687
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.00015750549450549453,
+     "leak_W": 1.720904e-07,
+     "total_W": 0.00015767758490549454
+    },
+    "itrs-lop": {
+     "dyn_W": 9.46543956043956e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00022744357360439561
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[0].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 104,
+    "writes": 8,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308735832,
+    "itrs-hp": {
+     "dyn_W": 4.720398640398641e-05,
+     "leak_W": 0.00031838877,
+     "total_W": 0.0003655927564039864
+    },
+    "itrs-lstp": {
+     "dyn_W": 5.03945175945176e-05,
+     "leak_W": 5.13275e-07,
+     "total_W": 5.09077925945176e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 3.0776930776930775e-05,
+     "leak_W": 0.00044019668,
+     "total_W": 0.0004709736107769308
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[1].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 209,
+    "writes": 8,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308814412,
+    "itrs-hp": {
+     "dyn_W": 8.813226083226085e-05,
+     "leak_W": 0.00031838877,
+     "total_W": 0.0004065210308322608
+    },
+    "itrs-lstp": {
+     "dyn_W": 9.430315700315701e-05,
+     "leak_W": 5.13275e-07,
+     "total_W": 9.481643200315701e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 5.793435743435744e-05,
+     "leak_W": 0.00044019668,
+     "total_W": 0.0004981310374343574
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[0].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 209,
+    "writes": 8,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030886298,
+    "itrs-hp": {
+     "dyn_W": 3.267027797027798e-05,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.000128922330970278
+    },
+    "itrs-lstp": {
+     "dyn_W": 3.505867405867406e-05,
+     "leak_W": 1.720904e-07,
+     "total_W": 3.5230764458674056e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 2.0983875633875635e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00015377305363387564
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[1].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 209,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308828685,
+    "itrs-hp": {
+     "dyn_W": 3.0651907951907955e-05,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00012690396095190796
+    },
+    "itrs-lstp": {
+     "dyn_W": 3.295159995159995e-05,
+     "leak_W": 1.720904e-07,
+     "total_W": 3.312369035159995e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 1.9802571252571255e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00015259174925257127
+    }
+   }
+  },
+  "k1": {
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 639,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308777275,
+    "itrs-hp": {
+     "dyn_W": 0.0013623059103059104,
+     "leak_W": 0.00071990833,
+     "total_W": 0.0020822142403059104
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0015451092961092964,
+     "leak_W": 1.016496e-06,
+     "total_W": 0.0015461257921092963
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0008982860112860115,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.0018742578012860113
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 639,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308777275,
+    "itrs-hp": {
+     "dyn_W": 9.371564201564203e-05,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00018996769501564202
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.00010074675774675776,
+     "leak_W": 1.720904e-07,
+     "total_W": 0.00010091884814675775
+    },
+    "itrs-lop": {
+     "dyn_W": 6.05447034947035e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00019333388149470353
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 639,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308777275,
+    "itrs-hp": {
+     "dyn_W": 0.0013623059103059104,
+     "leak_W": 0.00071990833,
+     "total_W": 0.0020822142403059104
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0015451092961092964,
+     "leak_W": 1.016496e-06,
+     "total_W": 0.0015461257921092963
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0008982860112860115,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.0018742578012860113
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 999,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.00014651318681318685,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00024276523981318687
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.00015750549450549453,
+     "leak_W": 1.720904e-07,
+     "total_W": 0.00015767758490549454
+    },
+    "itrs-lop": {
+     "dyn_W": 9.46543956043956e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00022744357360439561
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[0].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 6,
+    "writes": 6,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308530126,
+    "itrs-hp": {
+     "dyn_W": 7.337887337887339e-06,
+     "leak_W": 0.00031838877,
+     "total_W": 0.00032572665733788733
+    },
+    "itrs-lstp": {
+     "dyn_W": 7.687106887106889e-06,
+     "leak_W": 5.13275e-07,
+     "total_W": 8.200381887106889e-06
+    },
+    "itrs-lop": {
+     "dyn_W": 4.460462660462662e-06,
+     "leak_W": 0.00044019668,
+     "total_W": 0.00044465714266046265
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[1].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 12,
+    "writes": 6,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308547262,
+    "itrs-hp": {
+     "dyn_W": 9.676645876645878e-06,
+     "leak_W": 0.00031838877,
+     "total_W": 0.00032806541587664583
+    },
+    "itrs-lstp": {
+     "dyn_W": 1.0196171996171996e-05,
+     "leak_W": 5.13275e-07,
+     "total_W": 1.0709446996171997e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 6.012315612315613e-06,
+     "leak_W": 0.00044019668,
+     "total_W": 0.0004462089956123156
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[0].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 12,
+    "writes": 6,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308564398,
+    "itrs-hp": {
+     "dyn_W": 3.273695673695674e-06,
+     "leak_W": 9.6252053e-05,
+     "total_W": 9.952574867369568e-05
+    },
+    "itrs-lstp": {
+     "dyn_W": 3.4722634722634724e-06,
+     "leak_W": 1.720904e-07,
+     "total_W": 3.6443538722634723e-06
+    },
+    "itrs-lop": {
+     "dyn_W": 2.0229680229680233e-06,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00013481214602296805
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[1].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 12,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308530126,
+    "itrs-hp": {
+     "dyn_W": 1.75991815991816e-06,
+     "leak_W": 9.6252053e-05,
+     "total_W": 9.801197115991817e-05
+    },
+    "itrs-lstp": {
+     "dyn_W": 1.891957891957892e-06,
+     "leak_W": 1.720904e-07,
+     "total_W": 2.064048291957892e-06
+    },
+    "itrs-lop": {
+     "dyn_W": 1.1369897369897372e-06,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00013392616773698975
+    }
+   }
+  },
+  "k2": {
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 720,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308727263,
+    "itrs-hp": {
+     "dyn_W": 0.0015349925749925753,
+     "leak_W": 0.00071990833,
+     "total_W": 0.0022549009049925755
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0017409682209682212,
+     "leak_W": 1.016496e-06,
+     "total_W": 0.0017419847169682211
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0010121532521532523,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.001988125042153252
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 748,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308707263,
+    "itrs-hp": {
+     "dyn_W": 0.00010970156530156531,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00020595361830156531
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.00011793204193204194,
+     "leak_W": 1.720904e-07,
+     "total_W": 0.00011810413233204194
+    },
+    "itrs-lop": {
+     "dyn_W": 7.087236027236027e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00020366153827236028
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 720,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308727263,
+    "itrs-hp": {
+     "dyn_W": 0.0015349925749925753,
+     "leak_W": 0.00071990833,
+     "total_W": 0.0022549009049925755
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0017409682209682212,
+     "leak_W": 1.016496e-06,
+     "total_W": 0.0017419847169682211
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0010121532521532523,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.001988125042153252
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 971,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030851583,
+    "itrs-hp": {
+     "dyn_W": 0.00014240671110671112,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.0002386587641067111
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0001530909260909261,
+     "leak_W": 1.720904e-07,
+     "total_W": 0.0001532630164909261
+    },
+    "itrs-lop": {
+     "dyn_W": 9.200141955141955e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00022479059755141958
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[0].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 55,
+    "writes": 33,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308827264,
+    "itrs-hp": {
+     "dyn_W": 4.893382833382834e-05,
+     "leak_W": 0.00031838877,
+     "total_W": 0.00036732259833382834
+    },
+    "itrs-lstp": {
+     "dyn_W": 5.147899327899329e-05,
+     "leak_W": 5.13275e-07,
+     "total_W": 5.1992268278993286e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 3.022267212267213e-05,
+     "leak_W": 0.00044019668,
+     "total_W": 0.00047041935212267214
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[1].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 110,
+    "writes": 60,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00309132971,
+    "itrs-hp": {
+     "dyn_W": 9.286852786852788e-05,
+     "leak_W": 0.00031838877,
+     "total_W": 0.00041125729786852785
+    },
+    "itrs-lstp": {
+     "dyn_W": 9.777994477994479e-05,
+     "leak_W": 5.13275e-07,
+     "total_W": 9.829321977994479e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 5.753673453673454e-05,
+     "leak_W": 0.00044019668,
+     "total_W": 0.0004977334145367346
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[0].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 165,
+    "writes": 6,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00309001561,
+    "itrs-hp": {
+     "dyn_W": 2.5712652212652216e-05,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00012196470521265222
+    },
+    "itrs-lstp": {
+     "dyn_W": 2.7594726594726596e-05,
+     "leak_W": 1.720904e-07,
+     "total_W": 2.7766816994726596e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 1.651958716958717e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00014930876516958718
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[1].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 165,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308967265,
+    "itrs-hp": {
+     "dyn_W": 2.4198874698874703e-05,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00012045092769887471
+    },
+    "itrs-lstp": {
+     "dyn_W": 2.6014421014421014e-05,
+     "leak_W": 1.720904e-07,
+     "total_W": 2.6186511414421014e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 1.5633608883608884e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.0001484227868836089
+    }
+   }
+  },
+  "k3": {
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 572,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308904401,
+    "itrs-hp": {
+     "dyn_W": 0.0012194663234663236,
+     "leak_W": 0.00071990833,
+     "total_W": 0.0019393746534663236
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0013831025311025313,
+     "leak_W": 1.016496e-06,
+     "total_W": 0.0013841190271025312
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0008040995280995283,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.0017800713180995283
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 572,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308904401,
+    "itrs-hp": {
+     "dyn_W": 8.38894322894323e-05,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00018014148528943232
+    },
+    "itrs-lstp": {
+     "dyn_W": 9.01833261833262e-05,
+     "leak_W": 1.720904e-07,
+     "total_W": 9.03554165833262e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 5.41965107965108e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00018698568879651082
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 572,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00308904401,
+    "itrs-hp": {
+     "dyn_W": 0.0012194663234663236,
+     "leak_W": 0.00071990833,
+     "total_W": 0.0019393746534663236
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0013831025311025313,
+     "leak_W": 1.016496e-06,
+     "total_W": 0.0013841190271025312
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0008040995280995283,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.0017800713180995283
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 999,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.00014651318681318685,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00024276523981318687
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.00015750549450549453,
+     "leak_W": 1.720904e-07,
+     "total_W": 0.00015767758490549454
+    },
+    "itrs-lop": {
+     "dyn_W": 9.46543956043956e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00022744357360439561
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[0].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 0,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.0,
+     "leak_W": 0.00031838877,
+     "total_W": 0.00031838877
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0,
+     "leak_W": 5.13275e-07,
+     "total_W": 5.13275e-07
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0,
+     "leak_W": 0.00044019668,
+     "total_W": 0.00044019668
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[1].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 142,
+    "writes": 142,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00309310132,
+    "itrs-hp": {
+     "dyn_W": 0.0001736633336633337,
+     "leak_W": 0.00031838877,
+     "total_W": 0.0004920521036633337
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.00018192819632819636,
+     "leak_W": 5.13275e-07,
+     "total_W": 0.00018244147132819637
+    },
+    "itrs-lop": {
+     "dyn_W": 0.00010556428296428298,
+     "leak_W": 0.00044019668,
+     "total_W": 0.000545760962964283
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[0].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 285,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00309310132,
+    "itrs-hp": {
+     "dyn_W": 4.179805629805631e-05,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.0001380501092980563
+    },
+    "itrs-lstp": {
+     "dyn_W": 4.493399993399994e-05,
+     "leak_W": 1.720904e-07,
+     "total_W": 4.5106090333999936e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 2.7003506253506254e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00015979268425350628
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[1].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 285,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.00309310132,
+    "itrs-hp": {
+     "dyn_W": 4.179805629805631e-05,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.0001380501092980563
+    },
+    "itrs-lstp": {
+     "dyn_W": 4.493399993399994e-05,
+     "leak_W": 1.720904e-07,
+     "total_W": 4.5106090333999936e-05
+    },
+    "itrs-lop": {
+     "dyn_W": 2.7003506253506254e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00015979268425350628
+    }
+   }
+  },
+  "k4": {
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 0,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.0,
+     "leak_W": 0.00071990833,
+     "total_W": 0.00071990833
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0,
+     "leak_W": 1.016496e-06,
+     "total_W": 1.016496e-06
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.0009759717899999999
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[0].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 999,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.00014651318681318685,
+     "leak_W": 9.6252053e-05,
+     "total_W": 0.00024276523981318687
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.00015750549450549453,
+     "leak_W": 1.720904e-07,
+     "total_W": 0.00015767758490549454
+    },
+    "itrs-lop": {
+     "dyn_W": 9.46543956043956e-05,
+     "leak_W": 0.000132789178,
+     "total_W": 0.00022744357360439561
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].data_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x256",
+    "reads": 0,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.0,
+     "leak_W": 0.00071990833,
+     "total_W": 0.00071990833
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0,
+     "leak_W": 1.016496e-06,
+     "total_W": 1.016496e-06
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0,
+     "leak_W": 0.0009759717899999999,
+     "total_W": 0.0009759717899999999
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_cva6_icache.gen_sram[1].tag_sram.gen_techno_cut.genblk1.i_tc_sram_wrapper": {
+    "macro": "fakeram7_64x25",
+    "reads": 0,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.0,
+     "leak_W": 9.6252053e-05,
+     "total_W": 9.6252053e-05
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0,
+     "leak_W": 1.720904e-07,
+     "total_W": 1.720904e-07
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0,
+     "leak_W": 0.000132789178,
+     "total_W": 0.000132789178
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[0].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 0,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.0,
+     "leak_W": 0.00031838877,
+     "total_W": 0.00031838877
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0,
+     "leak_W": 5.13275e-07,
+     "total_W": 5.13275e-07
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0,
+     "leak_W": 0.00044019668,
+     "total_W": 0.00044019668
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_data_sram_row[0].gen_data_sram_col[1].gen_data_sram_wbyteenable.data_sram.ram_i": {
+    "macro": "fakeram7_128x64",
+    "reads": 0,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.0,
+     "leak_W": 0.00031838877,
+     "total_W": 0.00031838877
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0,
+     "leak_W": 5.13275e-07,
+     "total_W": 5.13275e-07
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0,
+     "leak_W": 0.00044019668,
+     "total_W": 0.00044019668
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[0].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 0,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.0,
+     "leak_W": 9.6252053e-05,
+     "total_W": 9.6252053e-05
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0,
+     "leak_W": 1.720904e-07,
+     "total_W": 1.720904e-07
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0,
+     "leak_W": 0.000132789178,
+     "total_W": 0.000132789178
+    }
+   },
+   "gen_cache_hpd.i_cache_subsystem.i_dcache.i_hpdcache.hpdcache_ctrl_i.hpdcache_memctrl_i.gen_dir_sram[1].dir_sram.ram_i": {
+    "macro": "fakeram7_64x28",
+    "reads": 0,
+    "writes": 0,
+    "x_enable": 0,
+    "cycles": 999,
+    "g75_W": 0.0030849583,
+    "itrs-hp": {
+     "dyn_W": 0.0,
+     "leak_W": 9.6252053e-05,
+     "total_W": 9.6252053e-05
+    },
+    "itrs-lstp": {
+     "dyn_W": 0.0,
+     "leak_W": 1.720904e-07,
+     "total_W": 1.720904e-07
+    },
+    "itrs-lop": {
+     "dyn_W": 0.0,
+     "leak_W": 0.000132789178,
+     "total_W": 0.000132789178
+    }
+   }
+  }
+ }
+}
