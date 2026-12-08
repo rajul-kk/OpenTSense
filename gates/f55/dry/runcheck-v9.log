@@ -1,0 +1,9 @@
+g75 {"sha256": "68fe61519c762dd94999b05df0959ef80cfea792599d9fec4a0b1e2557783e39", "cases": 60, "all_test_unseen": true, "groups": ["cva6_k0", "cva6_k1", "cva6_k2"], "peak_rise_K": {"top": [42.990017505712466, 67.24816911063265], "bot": [35.77187148873254, 55.135222712323085]}}
+itrs-hpx1.0 {"sha256": "2ad972abb20d04f91d1323a823c53641b65f6e9f8ab174fd921cfb44dd2331b8", "cases": 60, "all_test_unseen": true, "groups": ["cva6_k0", "cva6_k1", "cva6_k2"], "peak_rise_K": {"top": [43.04963656403044, 67.31505621076349], "bot": [37.05212396955669, 56.67212721765326]}}
+itrs-hpx0.5 {"sha256": "c357bce8428eefefb94e4306255f7692df875a767a27caa1f1d7da19e91583f2", "cases": 60, "all_test_unseen": true, "groups": ["cva6_k0", "cva6_k1", "cva6_k2"], "peak_rise_K": {"top": [43.10111763232287, 67.37407217652708], "bot": [37.286964679536936, 56.93454194995835]}}
+itrs-hpx0.25 {"sha256": "840ccde46b364967a09b0454806f51bee5902ba4fd5db5bec722fb4313d0dbb9", "cases": 60, "all_test_unseen": true, "groups": ["cva6_k0", "cva6_k1", "cva6_k2"], "peak_rise_K": {"top": [43.12869052014167, 67.40568038249368], "bot": [37.41802267036623, 57.075087966618355]}}
+itrs-lstpx1.0 {"sha256": "732349d200c68cf132129f0d2b6b4ac9b5e5554710832ed9d0f62a87e3025fc1", "cases": 60, "all_test_unseen": true, "groups": ["cva6_k0", "cva6_k1", "cva6_k2"], "peak_rise_K": {"top": [43.076340154649216, 67.3455086837823], "bot": [37.21811653952237, 56.86300843568999]}}
+itrs-lopx1.0 {"sha256": "020903d6b7b0800dcc0422844f729733524e273f5de8e47e0b2faa44abce2b09", "cases": 60, "all_test_unseen": true, "groups": ["cva6_k0", "cva6_k1", "cva6_k2"], "peak_rise_K": {"top": [43.05899896101355, 67.32591251410683], "bot": [37.06532155271965, 56.68791919615865]}}
+g75 scored 373.7 s
+done  377.2 s
+rc=0
