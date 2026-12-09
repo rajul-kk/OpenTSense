@@ -1,0 +1,1643 @@
+{
+ "mode": "gated",
+ "programs": [
+  "bs",
+  "cover",
+  "newlib-log",
+  "qsort",
+  "qurt"
+ ],
+ "seed": 5152,
+ "checks": {
+  "pinned_at_start": true,
+  "trcal_banks_equal_banks_v3": true,
+  "plumbing_K": true,
+  "norm_is_g84_train": true,
+  "recipe_reproduces_g109_s2": true,
+  "recipe_reproduces_f49_s2_real": true,
+  "real_maps_complete": true,
+  "seeded_test_set": true,
+  "real_test_set": true,
+  "paired_noise_streams": true,
+  "pinned_at_end": true
+ },
+ "pins_sha256": "0cfc1f3c527e8b5c26e0f6b5be42b9be332f21141d918c776376c394237a4d7a",
+ "plumbing_K": {
+  "d0": 0.004985414001025035,
+  "d1": 0.004997937461634905,
+  "d2": 0.004994028557160135,
+  "d3": 0.0049866694775193565,
+  "d4": 0.004988872553045809,
+  "d5": 0.004998635412478691,
+  "d6": 0.00499178178856674,
+  "d7": 0.004979743327441,
+  "base": 0.004994410734740384
+ },
+ "image_id": "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98",
+ "dram": {
+  "bs": {
+   "windows": 776,
+   "window_s": 1.4e-06,
+   "txn": 9,
+   "backlog_energy_share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cycles": 775379
+  },
+  "cover": {
+   "windows": 980,
+   "window_s": 1.4e-06,
+   "txn": 7,
+   "backlog_energy_share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cycles": 979023
+  },
+  "newlib-log": {
+   "windows": 637,
+   "window_s": 1.4e-06,
+   "txn": 9,
+   "backlog_energy_share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cycles": 636471
+  },
+  "qsort": {
+   "windows": 617,
+   "window_s": 1.4e-06,
+   "txn": 30,
+   "backlog_energy_share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cycles": 616952
+  },
+  "qurt": {
+   "windows": 991,
+   "window_s": 1.4e-06,
+   "txn": 30284,
+   "backlog_energy_share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cycles": 990446
+  }
+ },
+ "seeded_sha256": "45a7a8e2bdfecb24d7db06df99b86768cdb933504cdeda6ae31f17ccbbd76075",
+ "real_sha256": "33331c8e8cd43c5f5a6a03c528d7cb6edf976e163039a0db97cbeb012a2e6b0d",
+ "arms": {
+  "refit": {
+   "d0": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.5408790890600272,
+      0.5700286561195469,
+      0.5119161465294795
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.6566666666666666,
+     "per_seed": [
+      0.6599999999999999,
+      0.65,
+      0.6599999999999999
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.7833333333333333,
+      "cover": 0.9499999999999998,
+      "newlib-log": 0.75,
+      "qsort": 0.8000000000000002,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.1624386679526033,
+      0.15709590838030785,
+      0.15769636874530235
+     ]
+    },
+    "median_err_K": 0.12691385463674365
+   },
+   "d1": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.8181736641160562,
+      0.9849756133885919,
+      0.8823744826922528
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.6533333333333333,
+     "per_seed": [
+      0.66,
+      0.66,
+      0.6399999999999999
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.8833333333333333,
+      "cover": 0.9499999999999998,
+      "newlib-log": 0.5333333333333333,
+      "qsort": 0.9,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.26261475717611127,
+      0.2612538468219405,
+      0.2592693603487568
+     ]
+    },
+    "median_err_K": 0.22728521578235394
+   },
+   "d2": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      1.0353211559802133,
+      1.1986793280707246,
+      1.037809871499519
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.62,
+     "per_seed": [
+      0.62,
+      0.62,
+      0.62
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.8000000000000002,
+      "cover": 0.9499999999999998,
+      "newlib-log": 0.5,
+      "qsort": 0.85,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.3137606970521283,
+      0.315109404510558,
+      0.31925605877538743
+     ]
+    },
+    "median_err_K": 0.27361841540981047
+   },
+   "d3": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      1.210688878545355,
+      1.4702114798478298,
+      1.206903070807499
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.6066666666666667,
+     "per_seed": [
+      0.61,
+      0.62,
+      0.5900000000000001
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.9500000000000001,
+      "cover": 0.9499999999999998,
+      "newlib-log": 0.4000000000000001,
+      "qsort": 0.7333333333333334,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.35527983345268055,
+      0.35986096417440905,
+      0.3456228932351344
+     ]
+    },
+    "median_err_K": 0.3229150051378529
+   },
+   "d4": {
+    "dwr_pool": {
+     "group_mean": 0.98,
+     "per_seed": [
+      0.97,
+      1.0,
+      0.97
+     ],
+     "group_min": 0.9,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 0.9
+     },
+     "half_width_K": [
+      1.1182044775486304,
+      1.3911362334069803,
+      1.131963664236281
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.5666666666666668,
+     "per_seed": [
+      0.5900000000000001,
+      0.54,
+      0.57
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.8333333333333334,
+      "cover": 1.0,
+      "newlib-log": 0.31666666666666665,
+      "qsort": 0.6833333333333332,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.40377058202313876,
+      0.36793202637095845,
+      0.3836707956839085
+     ]
+    },
+    "median_err_K": 0.3511491587239153
+   },
+   "d5": {
+    "dwr_pool": {
+     "group_mean": 0.9433333333333334,
+     "per_seed": [
+      0.86,
+      1.0,
+      0.97
+     ],
+     "group_min": 0.7166666666666667,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 0.7166666666666667
+     },
+     "half_width_K": [
+      1.2550956052403066,
+      1.6565482920951524,
+      1.384032264501272
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.5466666666666667,
+     "per_seed": [
+      0.56,
+      0.52,
+      0.56
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.8000000000000002,
+      "cover": 1.0,
+      "newlib-log": 0.06666666666666667,
+      "qsort": 0.8666666666666667,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.44982371515160935,
+      0.4256009636236513,
+      0.44562740537188716
+     ]
+    },
+    "median_err_K": 0.414689713757431
+   },
+   "d6": {
+    "dwr_pool": {
+     "group_mean": 0.9433333333333334,
+     "per_seed": [
+      0.86,
+      1.0,
+      0.97
+     ],
+     "group_min": 0.7166666666666667,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 0.7166666666666667
+     },
+     "half_width_K": [
+      1.3532516388580333,
+      1.8149404625035146,
+      1.448258977549564
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.5333333333333333,
+     "per_seed": [
+      0.53,
+      0.53,
+      0.54
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.85,
+      "cover": 1.0,
+      "newlib-log": 0.0,
+      "qsort": 0.8166666666666668,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.4992236257832374,
+      0.4936678301361219,
+      0.5079904648573184
+     ]
+    },
+    "median_err_K": 0.4475464989682152
+   },
+   "d7": {
+    "dwr_pool": {
+     "group_mean": 0.8933333333333332,
+     "per_seed": [
+      0.8400000000000001,
+      0.97,
+      0.8699999999999999
+     ],
+     "group_min": 0.4666666666666666,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 0.4666666666666666
+     },
+     "half_width_K": [
+      1.5316842457363506,
+      1.749419529724186,
+      1.6082826955342924
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.5666666666666667,
+     "per_seed": [
+      0.5700000000000001,
+      0.5599999999999999,
+      0.5700000000000001
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.9499999999999998,
+      "cover": 1.0,
+      "newlib-log": 0.0,
+      "qsort": 0.8833333333333333,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.588786260091652,
+      0.5834032589355616,
+      0.5952213216326001
+     ]
+    },
+    "median_err_K": 0.5140755335975555
+   },
+   "base": {
+    "dwr_pool": {
+     "group_mean": 0.9400000000000001,
+     "per_seed": [
+      0.8400000000000001,
+      1.0,
+      0.9800000000000001
+     ],
+     "group_min": 0.7000000000000001,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 0.7000000000000001
+     },
+     "half_width_K": [
+      1.4214300814962257,
+      1.738288758383593,
+      1.6462288589599154
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.5599999999999999,
+     "per_seed": [
+      0.5599999999999999,
+      0.5599999999999999,
+      0.5599999999999999
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.9499999999999998,
+      "cover": 1.0,
+      "newlib-log": 0.0,
+      "qsort": 0.85,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.6708261389257828,
+      0.6808525762947752,
+      0.6810981787039907
+     ]
+    },
+    "median_err_K": 0.6269302079661685
+   }
+  },
+  "frozen": {
+   "d0": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.12627644884192968,
+      0.1271357214476847,
+      0.12973890762462226
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.06199308612159804,
+      0.06207034281094437,
+      0.06066667194164488
+     ]
+    },
+    "median_err_K": 0.6001550235149278
+   },
+   "d1": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.19272094052874067,
+      0.19319875841462064,
+      0.1809403221741377
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.09959602844220683,
+      0.09741987267724994,
+      0.09768194159792998
+     ]
+    },
+    "median_err_K": 1.1953890758935426
+   },
+   "d2": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.25108490042650544,
+      0.2609245773140998,
+      0.262835387358475
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.1402583997580784,
+      0.1331434416820727,
+      0.1377837420651602
+     ]
+    },
+    "median_err_K": 1.6274866712660572
+   },
+   "d3": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.3262199568770541,
+      0.31554443590768955,
+      0.3240328560950658
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.18154496103894857,
+      0.16625930347272444,
+      0.17509877165287335
+     ]
+    },
+    "median_err_K": 1.9307746625568978
+   },
+   "d4": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.4536173311719196,
+      0.4293733294955011,
+      0.4556921633668516
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.22023175406210882,
+      0.20310480843136247,
+      0.21245807262955196
+     ]
+    },
+    "median_err_K": 2.135161359454335
+   },
+   "d5": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.5144926652616384,
+      0.5166311405118691,
+      0.5507767422409486
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.2631632104516619,
+      0.24201524575276068,
+      0.2472068854465057
+     ]
+    },
+    "median_err_K": 2.228374740104643
+   },
+   "d6": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.6508597203598896,
+      0.6542947750639243,
+      0.6988915071768815
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.3133968059058958,
+      0.27311124235043494,
+      0.2897264847915615
+     ]
+    },
+    "median_err_K": 2.3330622444701756
+   },
+   "d7": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.8258413060553025,
+      0.8323688989533267,
+      0.8958482218942798
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.3760225442599179,
+      0.3228868800141491,
+      0.35433613184943624
+     ]
+    },
+    "median_err_K": 2.778409974859528
+   },
+   "base": {
+    "dwr_pool": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.965538521210469,
+      1.0004809397055254,
+      1.1371100589988714
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.0,
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.0,
+      "cover": 0.0,
+      "newlib-log": 0.0,
+      "qsort": 0.0,
+      "qurt": 0.0
+     },
+     "half_width_K": [
+      0.452840730131264,
+      0.37178661309155814,
+      0.4085311431162033
+     ]
+    },
+    "median_err_K": 3.3310958804108264
+   }
+  },
+  "seeded": {
+   "d0": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.12627644884192968,
+      0.1271357214476847,
+      0.12973890762462226
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.37000000000000005,
+     "per_seed": [
+      0.38,
+      0.38,
+      0.35000000000000003
+     ],
+     "group_min": 0.3,
+     "per_program": {
+      "bs": 0.3,
+      "cover": 0.48333333333333334,
+      "newlib-log": 0.3,
+      "qsort": 0.43333333333333335,
+      "qurt": 0.3333333333333333
+     },
+     "half_width_K": [
+      0.06199308612159804,
+      0.06207034281094437,
+      0.06066667194164488
+     ]
+    },
+    "median_err_K": 0.06617510038408092
+   },
+   "d1": {
+    "dwr_pool": {
+     "group_mean": 0.9899999999999999,
+     "per_seed": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "group_min": 0.9499999999999998,
+     "per_program": {
+      "bs": 0.9499999999999998,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.19272094052874067,
+      0.19319875841462064,
+      0.1809403221741377
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.28333333333333327,
+     "per_seed": [
+      0.29,
+      0.27999999999999997,
+      0.27999999999999997
+     ],
+     "group_min": 0.15,
+     "per_program": {
+      "bs": 0.3499999999999999,
+      "cover": 0.3499999999999999,
+      "newlib-log": 0.15,
+      "qsort": 0.4166666666666667,
+      "qurt": 0.15
+     },
+     "half_width_K": [
+      0.09959602844220683,
+      0.09741987267724994,
+      0.09768194159792998
+     ]
+    },
+    "median_err_K": 0.11260431153233164
+   },
+   "d2": {
+    "dwr_pool": {
+     "group_mean": 0.9966666666666667,
+     "per_seed": [
+      0.99,
+      1.0,
+      1.0
+     ],
+     "group_min": 0.9833333333333334,
+     "per_program": {
+      "bs": 0.9833333333333334,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.25108490042650544,
+      0.2609245773140998,
+      0.262835387358475
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.27,
+     "per_seed": [
+      0.32,
+      0.22000000000000003,
+      0.27
+     ],
+     "group_min": 0.10000000000000002,
+     "per_program": {
+      "bs": 0.30000000000000004,
+      "cover": 0.43333333333333335,
+      "newlib-log": 0.10000000000000002,
+      "qsort": 0.4000000000000001,
+      "qurt": 0.11666666666666665
+     },
+     "half_width_K": [
+      0.1402583997580784,
+      0.1331434416820727,
+      0.1377837420651602
+     ]
+    },
+    "median_err_K": 0.15646864659736615
+   },
+   "d3": {
+    "dwr_pool": {
+     "group_mean": 0.9866666666666667,
+     "per_seed": [
+      0.99,
+      0.9800000000000001,
+      0.99
+     ],
+     "group_min": 0.9333333333333332,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 0.9333333333333332,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.3262199568770541,
+      0.31554443590768955,
+      0.3240328560950658
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.27,
+     "per_seed": [
+      0.30999999999999994,
+      0.22000000000000003,
+      0.28
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.2833333333333334,
+      "cover": 0.5166666666666667,
+      "newlib-log": 0.0,
+      "qsort": 0.43333333333333335,
+      "qurt": 0.11666666666666665
+     },
+     "half_width_K": [
+      0.18154496103894857,
+      0.16625930347272444,
+      0.17509877165287335
+     ]
+    },
+    "median_err_K": 0.20152047186549282
+   },
+   "d4": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.4536173311719196,
+      0.4293733294955011,
+      0.4556921633668516
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.28333333333333327,
+     "per_seed": [
+      0.32999999999999996,
+      0.22999999999999998,
+      0.29
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.3333333333333333,
+      "cover": 0.4666666666666666,
+      "newlib-log": 0.0,
+      "qsort": 0.4666666666666666,
+      "qurt": 0.15000000000000002
+     },
+     "half_width_K": [
+      0.22023175406210882,
+      0.20310480843136247,
+      0.21245807262955196
+     ]
+    },
+    "median_err_K": 0.24251909405726835
+   },
+   "d5": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.5144926652616384,
+      0.5166311405118691,
+      0.5507767422409486
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.22,
+     "per_seed": [
+      0.25,
+      0.2,
+      0.21000000000000002
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.20000000000000004,
+      "cover": 0.45,
+      "newlib-log": 0.0,
+      "qsort": 0.3499999999999999,
+      "qurt": 0.10000000000000002
+     },
+     "half_width_K": [
+      0.2631632104516619,
+      0.24201524575276068,
+      0.2472068854465057
+     ]
+    },
+    "median_err_K": 0.29877130969828336
+   },
+   "d6": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.6508597203598896,
+      0.6542947750639243,
+      0.6988915071768815
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.19666666666666668,
+     "per_seed": [
+      0.27,
+      0.11000000000000001,
+      0.21000000000000002
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.20000000000000004,
+      "cover": 0.4166666666666667,
+      "newlib-log": 0.0,
+      "qsort": 0.2833333333333334,
+      "qurt": 0.08333333333333333
+     },
+     "half_width_K": [
+      0.3133968059058958,
+      0.27311124235043494,
+      0.2897264847915615
+     ]
+    },
+    "median_err_K": 0.36737512835209785
+   },
+   "d7": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.8258413060553025,
+      0.8323688989533267,
+      0.8958482218942798
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.19999999999999998,
+     "per_seed": [
+      0.27999999999999997,
+      0.13,
+      0.19
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.20000000000000004,
+      "cover": 0.4666666666666666,
+      "newlib-log": 0.0,
+      "qsort": 0.2833333333333333,
+      "qurt": 0.05000000000000001
+     },
+     "half_width_K": [
+      0.3760225442599179,
+      0.3228868800141491,
+      0.35433613184943624
+     ]
+    },
+    "median_err_K": 0.43039886073518474
+   },
+   "base": {
+    "dwr_pool": {
+     "group_mean": 1.0,
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "group_min": 1.0,
+     "per_program": {
+      "bs": 1.0,
+      "cover": 1.0,
+      "newlib-log": 1.0,
+      "qsort": 1.0,
+      "qurt": 1.0
+     },
+     "half_width_K": [
+      0.965538521210469,
+      1.0004809397055254,
+      1.1371100589988714
+     ]
+    },
+    "ctrl_median": {
+     "group_mean": 0.20000000000000004,
+     "per_seed": [
+      0.33,
+      0.09,
+      0.18
+     ],
+     "group_min": 0.0,
+     "per_program": {
+      "bs": 0.25,
+      "cover": 0.4166666666666667,
+      "newlib-log": 0.0,
+      "qsort": 0.31666666666666665,
+      "qurt": 0.016666666666666666
+     },
+     "half_width_K": [
+      0.452840730131264,
+      0.37178661309155814,
+      0.4085311431162033
+     ]
+    },
+    "median_err_K": 0.5230350425597194
+   }
+  }
+ },
+ "power_tags": {
+  "train_cal_range_W": [
+   1.4422963083343348,
+   2.909544480111799
+  ],
+  "programs": {
+   "bs": {
+    "dram_die_W_mean": 1.4411789237929042,
+    "dram_die_W_seg_max": 1.463191831484437,
+    "base_W_mean": 7.688826232333668,
+    "dram_power_range": "below"
+   },
+   "cover": {
+    "dram_die_W_mean": 1.4405455120751867,
+    "dram_die_W_seg_max": 1.4563376241130754,
+    "base_W_mean": 8.294757111230865,
+    "dram_power_range": "below"
+   },
+   "newlib-log": {
+    "dram_die_W_mean": 1.4414609866187675,
+    "dram_die_W_seg_max": 1.466125892184209,
+    "base_W_mean": 7.27157644444087,
+    "dram_power_range": "below"
+   },
+   "qsort": {
+    "dram_die_W_mean": 1.4452683031675406,
+    "dram_die_W_seg_max": 1.5226187215885147,
+    "base_W_mean": 8.024644837561208,
+    "dram_power_range": "within"
+   },
+   "qurt": {
+    "dram_die_W_mean": 3.6579267865396106,
+    "dram_die_W_seg_max": 3.728435289740446,
+    "base_W_mean": 7.733456014252442,
+    "dram_power_range": "above"
+   }
+  }
+ },
+ "pins_changed_at_end": [],
+ "verdict": "PASS",
+ "inputs_sha256": {
+  "gates/f51/run.py": "78744ce922d34d41de8cd5131f975febec942c1a4c2ceef3d1c425594759674f",
+  "gates/f49/runs/gated/s2_real.npz": "5369cdf6519b7e2f8e53aecbd831b6094f45fe2a57d9b212a0ac51de93fd9375",
+  "gates/g109/runs/gated/s2.npz": "909a042db8c04be8f4f06e224df5d6441534ee85913614dfc258d6140c73d50e",
+  "gates/g84/dry/cases.json": "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add",
+  "gates/g81e/runs/step1-main/sim/obj/simv": "c0cc1c74b2dda8e2d76552664262cdd096d5ebc9328316acedf8529acacd7b82",
+  "gates/g93/stacks.py": "75fe5bdbfd1f08926676d60837f15a8adc503b1dd763b6050b43d7e32d2c9d9a",
+  "gates/g109/runs/op-s2/meta.json": "c9e752340faab21e530be240b0710499f7a16a54f94398f35b747348e5b8708d",
+  "gates/g109/runs/op-s2/pact.A.npz": "828898931dafce39eefc69ca77338b149515528af69b25587a2819698ef06830",
+  "gates/g109/runs/op-s2/ref.npz": "1331cd0580808d5afd0290a12bf8133fbb92cfc69170257bd1fd313ee81aee25",
+  "gates/g81b/runs/g109-ibex-tt/result.json": "4f1978cb6de4679441b7ff2a03735a7cd0a3289620a19d0c7d2e267aee12949c",
+  "gates/g81b/runs/g109-ibex-tt/aha-mont64/timeline.csv": "e633579a0535b058becf3b05efae7e4b9d93ef1eb794d064da0a7c35402bfc1c",
+  "gates/g81b/runs/g109-ibex-tt/crc32/timeline.csv": "3479098fcc50dc2684d4ac65e3fd51445f335a8eaf00c2b552d7fb3554bae43c",
+  "gates/g81b/runs/g109-ibex-tt/depthconv/timeline.csv": "be40bc0f43cac9430f600b9960324476c19825d7417aaf6bb3edbbc97005c8e4",
+  "gates/g81b/runs/g109-ibex-tt/edn/timeline.csv": "89e096a1807eb4ae18266ef55acb00f74f5ee4f0947aa4b047ca14077484e665",
+  "gates/g81b/runs/g109-ibex-tt/huffbench/timeline.csv": "01a6d163b4274d3bce6fdf5299cf15a9de5ac98a156270adc9a4dd79909b0d31",
+  "gates/g81b/runs/g109-ibex-tt/idle/timeline.csv": "be4b20d59055476909ab9d749b713edd282fbc480f62aa4ed9980a6906a78de9",
+  "gates/g81b/runs/g109-ibex-tt/matmult-int/timeline.csv": "d5c78c661dd7ef69a0aabe315d803a03ed04feec9d2aec52debe5b4a7fb8d642",
+  "gates/g81b/runs/g109-ibex-tt/md5sum/timeline.csv": "379a577e7cd0504d8a135b3e81183fa58e03d6b5ee766e807a03b856012e4ee2",
+  "gates/g81b/runs/g109-ibex-tt/nettle-aes/timeline.csv": "00019047baea3e42ebf1c9c5cf234b3d213b291eebfc0451a51fdd0feba94f00",
+  "gates/g81b/runs/g109-ibex-tt/nettle-sha256/timeline.csv": "618ef4a4528d27e7d5bc06e9cc01ec1df24fb3aaa813a705f04fc7bb8c8c318e",
+  "gates/g81b/runs/g109-ibex-tt/nsichneu/timeline.csv": "34c1277cdb52b65037c29a1f827fb70b7f9727e9b046030b1714a7ec7a77ccbb",
+  "gates/g81b/runs/g109-ibex-tt/picojpeg/timeline.csv": "7d8e79c2da3637bcee19df575d8272727f58914199dd330614789dee1e61fab3",
+  "gates/g81b/runs/g109-ibex-tt/qrduino/timeline.csv": "560a5771b31b6687bacb2feb2001b8ca3e740ae4b21a03633cc72379f6c6cce3",
+  "gates/g81b/runs/g109-ibex-tt/sglib-combined/timeline.csv": "0a80cc79ee7070cfe50f1552ae8bb511f704b86ad4bce0d7422cea916b43fe6e",
+  "gates/g81b/runs/g109-ibex-tt/slre/timeline.csv": "d6c5dab3e2f80a05beca8b1fd216f83872271594d94c56553a4c4e3b9b810477",
+  "gates/g81b/runs/g109-ibex-tt/statemate/timeline.csv": "b4b4b233b89a0ad60a1722b558f7d8ca9d0a7a4e9d229957c0494cfd93ab4e79",
+  "gates/g81b/runs/g109-ibex-tt/tarfind/timeline.csv": "caea989d5af39b7f3a7201617650514ae1401c886ac70d3f07705c0cc784157f",
+  "gates/g81b/runs/g109-ibex-tt/ud/timeline.csv": "0517a43d6477ce6603792eab7a4545a7169bd4b44312109fbd68a6af726399be",
+  "gates/g81b/runs/g109-ibex-tt/wikisort/timeline.csv": "16313dd7a7f32a3716e934b43fed764bc34108429c6fc05a26b6e062f642d78a",
+  "gates/g81b/runs/g109-ibex-tt/xgboost/timeline.csv": "42eb4d424974defc61836dac3df0173ba030da2e3b1f013172d45c296d94d061",
+  "gates/f49/runs/gated/banks/aha-mont64.npz": "cc2e17d568eba51b2a0dd1d627a5932ac26ba15698018fe0354071827e6dee94",
+  "gates/f49/runs/gated/banks/aha-mont64.json": "6cb7f1cfca44efe82301e7440099c0c2b227e750c0871bce75b2c4338be671b2",
+  "gates/f49/runs/gated/banks/crc32.npz": "541f228906dbd4bdb2bd09af1fcd374fec7bd260a2a0990624644eae7a2909e9",
+  "gates/f49/runs/gated/banks/crc32.json": "15dc62727ce14b989ddae15f390dc8b0f473df2e84c52c562fa7b024a200a6a7",
+  "gates/f49/runs/gated/banks/depthconv.npz": "0125d6db637cc00af53245f08e678f641cb64237619facd720d56e0db071cc4b",
+  "gates/f49/runs/gated/banks/depthconv.json": "01aee1e4556d9b4246b61c7377fc7e00ce0bbee923711f57bf0646a710125b6c",
+  "gates/f49/runs/gated/banks/edn.npz": "b52ed7457b8146d4ecbcc10d76708ea1a1f3e4c0451643f39eb3db5e8adceaa6",
+  "gates/f49/runs/gated/banks/edn.json": "8d917593e890838a3f26556702d916e1c6a755fc8152f6a789cac58bf451b63e",
+  "gates/f49/runs/gated/banks/huffbench.npz": "bb56f44c44fb2f06b11162eb4c274ed9e8e85cc558b21a404e8296c5809b4a4a",
+  "gates/f49/runs/gated/banks/huffbench.json": "fbc01f17d6d988a322d16303a9e4a676eae291621a7ff6d9d12712a0fd5fc6e8",
+  "gates/f49/runs/gated/banks/idle.npz": "50e304f9af74478349a0954499f4b58a635db6076f3a20938337ef6c1aefef40",
+  "gates/f49/runs/gated/banks/idle.json": "adbfaea9c3683916700e5278cb1438812299a8a99db098bd3cede5395ebf4882",
+  "gates/f49/runs/gated/banks/matmult-int.npz": "cfc6e84cc60a2c7c4123b79fd1b2861c941f062aea811a22f797df987d8e13e8",
+  "gates/f49/runs/gated/banks/matmult-int.json": "fa284d87c35d965e3ea186b0e49ab767e8fdcb59a2acd3d915da6dafbe71d40a",
+  "gates/f49/runs/gated/banks/md5sum.npz": "237dd8a2f064a4317565c95583909d32b48e512e1a1b20566670c1fe207883a4",
+  "gates/f49/runs/gated/banks/md5sum.json": "4af06e8502c0d22a996a0482c5b0d1ffc3afed370b5a28f110b536105cdd5509",
+  "gates/f49/runs/gated/banks/nettle-aes.npz": "511ff25dab32f10c1a8804f6d0e634388274a397c0db08aac22ef98097c32021",
+  "gates/f49/runs/gated/banks/nettle-aes.json": "6b37e957ef27a318d513454bca26734406da55282808ee8c2f36d4c6f9c88ed4",
+  "gates/f49/runs/gated/banks/nettle-sha256.npz": "b16f6c652263e0bba15a0908747c4ff8ec54a115a99822946f21ef56e1f6cd6c",
+  "gates/f49/runs/gated/banks/nettle-sha256.json": "785fa16f208475ee986c933606ab5ee69d7b3edc50e15d37747a558242142e43",
+  "gates/f49/runs/gated/banks/nsichneu.npz": "8a9d4cc73acefaecee23dc59800d081da3d31ef838b49a4b99c4660bac91a519",
+  "gates/f49/runs/gated/banks/nsichneu.json": "07d64b19a067e33dd0225c1f9066c44a000ed1faec2bb2827e8fa402164d34b5",
+  "gates/f49/runs/gated/banks/picojpeg.npz": "8d986390575eb26474d5d0c6bbddee140bbbbcc2b588a557bd6e0267f1846869",
+  "gates/f49/runs/gated/banks/picojpeg.json": "c640d9d5e1c7b2a151514d967f37a8e2950980b44aada805299538693ec525a1",
+  "gates/f49/runs/gated/banks/qrduino.npz": "dead2af2cbe2b850eb71584e573a9cdfa5542ddb8ed61021971f8930d5aeec91",
+  "gates/f49/runs/gated/banks/qrduino.json": "4ba2482d8397543dfa3db2cecf808f250dcd8c48999252e14726ef47865f9a80",
+  "gates/f49/runs/gated/banks/sglib-combined.npz": "683bb60b66cd6bc25917186495957e9a1af94f8fd53ca4f1e3b50a4ada6eb781",
+  "gates/f49/runs/gated/banks/sglib-combined.json": "7b74be0c6e539a221896d0d7b0f4b523dd399062f0ade37c2e262ce94149745c",
+  "gates/f49/runs/gated/banks/slre.npz": "0409f23710676dacb62cea5b880085ad31119bcc9e8c2933d465ea2736ccc410",
+  "gates/f49/runs/gated/banks/slre.json": "fa68ca4e60b6196b5121bac3717377c34979239374f000588fd93fd409a5bb17",
+  "gates/f49/runs/gated/banks/statemate.npz": "2a5ee009c3fe9944577fc6b0106275fcca775ce492303dfe6ef2fe2caee6e5a0",
+  "gates/f49/runs/gated/banks/statemate.json": "90b78ce7951e28642204feb6485d0e3b773e244a7c29dce51f4735a080d146ee",
+  "gates/f49/runs/gated/banks/tarfind.npz": "c912d293c00917f6d37db3179c355df0b36855d6d3845407a2281beac36e667b",
+  "gates/f49/runs/gated/banks/tarfind.json": "bfc7db4ea91069af26b71f2a28b7dc293e53cb10957b852b6c942340a2d19f97",
+  "gates/f49/runs/gated/banks/ud.npz": "781507f1724608240193e77c4b44cf044c45f8d6edca92e828d03a50b6e07715",
+  "gates/f49/runs/gated/banks/ud.json": "3437de033b8e58fc48c211d247204bc28b4de41827e05deda44e79c9ed144538",
+  "gates/f49/runs/gated/banks/wikisort.npz": "c52d386d5dc1c6e9f481c3f382847716db23feeccb1164aac524851f2718fbd7",
+  "gates/f49/runs/gated/banks/wikisort.json": "d43e46c79ccaf4fa2a48b563c33a36b84608f0aa5a1591700776b6e729242a25",
+  "gates/f49/runs/gated/banks/xgboost.npz": "e074bc77aa2989c648d78ab0cf1bbc974e59f9331107707666544b75c707b514",
+  "gates/f49/runs/gated/banks/xgboost.json": "80e0bcf8ee2ac91f31f3e1173f3a6fa0e0b2feb8bcd36fbf2543b0eae1d0b80b",
+  "gates/f51/capture/runs/v2/windows/bs.txt": "2e91a156c0de86ebe67fa7ccc1d4b9dbaf7e2ac73f84c4f7213162363b8b7417",
+  "gates/f51/capture/runs/v2/bs/power/w000.txt": "f04319ff448ba809becd9a1b59f72d6713fee4799b7b5c9db4e2a5b21ba97535",
+  "gates/f51/capture/runs/v2/bs/power/w001.txt": "ce5ee72946e38f7b22a82859fe1b7283b32f4120464d0cea739fdb384f6512be",
+  "gates/f51/capture/runs/v2/bs/power/w002.txt": "c838d0c1e64526891e8fa5d43342a0f1104faa23be14880c8f701cdbd7f85e18",
+  "gates/f51/capture/runs/v2/bs/power/w003.txt": "8fd2694727adbe3c41fbc49ef0929bfe6cf353fefd4dd2b127c42076be4694dd",
+  "gates/f51/capture/runs/v2/bs/power/w004.txt": "1f4d11db2f5cf2ecde72a0dce399a91062b006509f670ab5ea6f352b45458415",
+  "gates/f51/capture/runs/v2/bs/power/w005.txt": "5b6c5e8bdfbe3fd89d529d79c619757b000bfac2568990f961bfb589ba9afd03",
+  "gates/f51/capture/runs/v2/bs/power/w006.txt": "28bea1b12c3e8bfa4c9ee7aa0208a14f512899e527ccb224fdc24d34fa7abcd1",
+  "gates/f51/capture/runs/v2/bs/power/w007.txt": "5c017a6e0cf40ec1c6f1621b135702eeda6cdad002264d9aea993c20cc6bb099",
+  "gates/f51/capture/runs/v2/bs/power/w008.txt": "d36713b06ff4dd9e8e0126fb4d197c97bf7c48bcdc739ce04e5c7c698d1f3d25",
+  "gates/f51/capture/runs/v2/bs/power/w009.txt": "e5d1ea13e38c6f1b19b6e6a886d31b9f392f08b3bc155089cf5c9037e5e322da",
+  "gates/f51/capture/runs/v2/bs/power/w010.txt": "9c790502addde409a745080b52637d9c4414665f85a7ab5b0d61fdb9043bfed2",
+  "gates/f51/capture/runs/v2/bs/power/w011.txt": "ba43df9c4d95b3aead6b37a40d84c48893f748672538ae0be5121046d4351618",
+  "gates/f51/capture/runs/v2/bs/power/w012.txt": "30f740e7b77c454f009916ae04c9be38a296e49c56be6145fc412c82cd86672c",
+  "gates/f51/capture/runs/v2/bs/power/w013.txt": "deb03d48bdfbbb4d91e66ffbe9d0433f063275ffa392ba65a4a07debc2f871b2",
+  "gates/f51/capture/runs/v2/bs/power/w014.txt": "8376a70194974d3c0f7036e1745937e0bdcc2dddb2d303a6a005b3ad2f849889",
+  "gates/f51/capture/runs/v2/bs/power/w015.txt": "375aab72df9fc40d8b1b104c35612f4d6d02ebce57a0f2df7a84892f09ae9e1c",
+  "gates/f51/capture/runs/v2/bs/power/w016.txt": "395616ca6db847cdf14369e838dcbc350b834468f3ba386503e176e3266e727d",
+  "gates/f51/capture/runs/v2/bs/power/w017.txt": "44e4317175c3ea6723c6ab3c547be9bc378f9e2fbfa6978c8de42d6835a10c65",
+  "gates/f51/capture/runs/v2/bs/power/w018.txt": "05fef991fb9aa2d571359af0d68332d9054cb772ac2be564f1598dd2fa0f16f3",
+  "gates/f51/capture/runs/v2/bs/power/w019.txt": "7be7b678fd8ab56904f19d988cfacfc696fcc48fafc5772bd8ff2bb067ed6be2",
+  "gates/f51/capture/runs/v2/windows/cover.txt": "b41fba5a2c6b9a97dd9ec65eeb519202617afd164ebb59699452e56cddade9bd",
+  "gates/f51/capture/runs/v2/cover/power/w000.txt": "2e123ad5f157334754d21cbc433ef5bd621e1497e7055a8529f1661c9544d204",
+  "gates/f51/capture/runs/v2/cover/power/w001.txt": "705c48747f13781b123c4028252137cfdd530ceaced5af48fd46710bfc179553",
+  "gates/f51/capture/runs/v2/cover/power/w002.txt": "2bb46c775622da0129315217b3ce063299e74b80478c24e791459eba8fa0a363",
+  "gates/f51/capture/runs/v2/cover/power/w003.txt": "2afe0eb1d4a895438a4bb89fb6cc3982292aa04d3bbfb77718f7b7da50965879",
+  "gates/f51/capture/runs/v2/cover/power/w004.txt": "eeed85dcdd53cd92d0ca6f5c015d40d3a34a95b5deaf42d334867a58ec88a81f",
+  "gates/f51/capture/runs/v2/cover/power/w005.txt": "350562910a957fc66ac657e634a7e50684d9691c085a361a669b63a5a291fb73",
+  "gates/f51/capture/runs/v2/cover/power/w006.txt": "ee3798f4b0b0a6ca64976ee087133400cd49b60983708538a039aad72fe81499",
+  "gates/f51/capture/runs/v2/cover/power/w007.txt": "1c67cbcb039cccf0be7aa713c077c57888e0623b273328d1a0df784e639ad57a",
+  "gates/f51/capture/runs/v2/cover/power/w008.txt": "2fcf359354526179c9ceefedfe01a264f023e00147b793ed2c19d8b832aa22ce",
+  "gates/f51/capture/runs/v2/cover/power/w009.txt": "2dbad29feb6d3428a51c29c7354ae32b1454024c11872802d6c0c48c0356b3ed",
+  "gates/f51/capture/runs/v2/cover/power/w010.txt": "ecba67fc3fc28b06f51467e1a78a70799aac89429bd30094026cf1cf1d230151",
+  "gates/f51/capture/runs/v2/cover/power/w011.txt": "d833c52a92e1234f5c5203cf01d1f004166fc144689e9709cf8d4baeb265a040",
+  "gates/f51/capture/runs/v2/cover/power/w012.txt": "aa53b7d4fd7f1f725c7b4e2c5052e000733651f22f1667ead30666d8d128d8cd",
+  "gates/f51/capture/runs/v2/cover/power/w013.txt": "38e530779c8c69dd63240d3875804769e78f7fd602a480570d3eff5ab41b5931",
+  "gates/f51/capture/runs/v2/cover/power/w014.txt": "422bf851dae1dd9f8c77ab0b733b1c65f9be8006fa8864306686a4917c007edc",
+  "gates/f51/capture/runs/v2/cover/power/w015.txt": "df9d7f5718499aa2fb7a08721ffb3c60b69a7d72d62aa25d8e84be014ab31bb5",
+  "gates/f51/capture/runs/v2/cover/power/w016.txt": "0dcd666c78434667dc20f2dbe32625a4fac9cbd8152e0f42446eebd7e2ff1cb8",
+  "gates/f51/capture/runs/v2/cover/power/w017.txt": "334e2a8c535e3486fc31e4ead5cb1f60ae7f63881701e8b1915ff6ee31686b96",
+  "gates/f51/capture/runs/v2/cover/power/w018.txt": "66d9e069ab3647493969dd3202812a3e04e01068a67d4b0e526f412899e8767c",
+  "gates/f51/capture/runs/v2/cover/power/w019.txt": "f68999c368add57af1656328bb087c3735da0b2e79cd326427d275c94b048fdc",
+  "gates/f51/capture/runs/v2/windows/newlib-log.txt": "f5cad2874f757b7c3eb5b9127fca2f15f1c112ecfc444e2b243424457f00e32e",
+  "gates/f51/capture/runs/v2/newlib-log/power/w000.txt": "198cfdc2a1770f0f0eb7b5451bb5d8d293d56a35571bd7cc689496f06a3ab7a5",
+  "gates/f51/capture/runs/v2/newlib-log/power/w001.txt": "8da91db6a29ec8da1dfbda70ca58ebd1141e3a49079653b7a71964c6abec6ce1",
+  "gates/f51/capture/runs/v2/newlib-log/power/w002.txt": "dc9cb06cc0daa4bc1ac841d4b95b8d18153de476d2733f89635534e45d78e7a1",
+  "gates/f51/capture/runs/v2/newlib-log/power/w003.txt": "5f890ae95bb7ad95dde21805cb9754f8a6888b70a0806c58fa687cf46c0e8120",
+  "gates/f51/capture/runs/v2/newlib-log/power/w004.txt": "4cebb4e596bc75d347a0ff86e5185815a2ca6b84b5836bffae7048aa7107d2ff",
+  "gates/f51/capture/runs/v2/newlib-log/power/w005.txt": "4d4ece39d69efa8f781b8476babebfd1995491bc73572e2f35feea9af23f21ee",
+  "gates/f51/capture/runs/v2/newlib-log/power/w006.txt": "b7d4002590d32ae65033ef9f40f6ce33ace26fab51be01c53dbd3d77834f94b8",
+  "gates/f51/capture/runs/v2/newlib-log/power/w007.txt": "a01bb01e389402c999c3689d44bda5f3f733b06ecfb2bd4f2430a23299e0b090",
+  "gates/f51/capture/runs/v2/newlib-log/power/w008.txt": "94f399067246dd8c4d4e24f1046250ef0acc87c0bbdf84ccc36d259d8447f714",
+  "gates/f51/capture/runs/v2/newlib-log/power/w009.txt": "ef131008ba28577d88e498686301633d1f35ca39e85af795518fa773e10e1e90",
+  "gates/f51/capture/runs/v2/newlib-log/power/w010.txt": "588815e85fcefa1ddb327b47dc9193074ec3ed01851c697868a4446b6544fdc9",
+  "gates/f51/capture/runs/v2/newlib-log/power/w011.txt": "cb8fadfe248f00a772f8a73e83f499619583ed0203ab8b3f53e17558843aeffd",
+  "gates/f51/capture/runs/v2/newlib-log/power/w012.txt": "da46bd8f4e54617d2fdbed78fe65ce59fd382f9cc790083ce8c77f613fdd2414",
+  "gates/f51/capture/runs/v2/newlib-log/power/w013.txt": "bb3c7145afd71a84c5272a085c9c260943ac3a7c4c158fd2c2c6aaa7bb22c915",
+  "gates/f51/capture/runs/v2/newlib-log/power/w014.txt": "f7cc55011679385334fc977eb4cf8f8c092dd090c57adb8a286cef1bb3bbc24a",
+  "gates/f51/capture/runs/v2/newlib-log/power/w015.txt": "9b9b1a47fa965f234e181fe7bc1ea0dcdacdc9f0406a670c2d5deb7d26a66c77",
+  "gates/f51/capture/runs/v2/newlib-log/power/w016.txt": "183784ed3deeeebca1c0d3b6c165f77fe3b89dc5cc92700c7d2c18fb0a98a7f7",
+  "gates/f51/capture/runs/v2/newlib-log/power/w017.txt": "29e5b13a81a187a64eab1400675b749390871d3261966155b73669b01f14ace7",
+  "gates/f51/capture/runs/v2/newlib-log/power/w018.txt": "452d56080c08466ba921a43f5b4fa6b8723fda9b70af4cb47b4f83f13014b47b",
+  "gates/f51/capture/runs/v2/newlib-log/power/w019.txt": "ddf613926dc3f7a17d87c7af0945dc509a796e2f98e5c6d9f83c4095493f1c01",
+  "gates/f51/capture/runs/v2/windows/qsort.txt": "4b790b17e187585d85f6c62a92bc902ed18cdbbb623908619941e225bd650eae",
+  "gates/f51/capture/runs/v2/qsort/power/w000.txt": "d0f6e882676ba74ac5748f6cd90771953ca4cb52dcbbab899cf9cdd72228aace",
+  "gates/f51/capture/runs/v2/qsort/power/w001.txt": "03f99287ec5e54f0fee3810851cca6f09c785c2213411c4b907c14a3c6b7b0d6",
+  "gates/f51/capture/runs/v2/qsort/power/w002.txt": "103cb6476d277cbd7d2ab88f56c6deb4d396c2a64e1b0292cb30b0d27c76d92b",
+  "gates/f51/capture/runs/v2/qsort/power/w003.txt": "b7b0aca3d9c64d7070d1e6268b011b08d281e971690f73340f84de5cb9de8be7",
+  "gates/f51/capture/runs/v2/qsort/power/w004.txt": "fa42011b74a81b4acb6635a8b3e72cb0198a9848dc0572de975c79747e0c2686",
+  "gates/f51/capture/runs/v2/qsort/power/w005.txt": "9f17fb24dbf5befdb6951994e1e4bc82db9bb69c4f0631e2acde40d8c75bfa79",
+  "gates/f51/capture/runs/v2/qsort/power/w006.txt": "1a9b9ec2270eae36e6c4d4ba52b109e59a13fd12237552e4c5c47e4b4a94c040",
+  "gates/f51/capture/runs/v2/qsort/power/w007.txt": "912373b29ffb95ce913c44a0ad7d40c4ae19ae2093286aebe75406f62f8004b6",
+  "gates/f51/capture/runs/v2/qsort/power/w008.txt": "11f9b9c0f7cbfdbea20bb581a6c547394a6fa2e9e2382b024f2f434e909d3db4",
+  "gates/f51/capture/runs/v2/qsort/power/w009.txt": "7c7e8b26fbd4783c4837ae4537de4f8ae8bcab24db0014e2d15bf75bca87ce18",
+  "gates/f51/capture/runs/v2/qsort/power/w010.txt": "a30b2764ace0c936743bf4d58d489b29cafcbf01a7592aeb4992b3d36b294f35",
+  "gates/f51/capture/runs/v2/qsort/power/w011.txt": "a91d65d036a85761264908b678091fd5f0740ebc79c25e9389cf38a2f812cb9e",
+  "gates/f51/capture/runs/v2/qsort/power/w012.txt": "e30de4f55c5036c1557e1db50b6a74be2ed04e98aa7d8fdfbb485610c91e55e5",
+  "gates/f51/capture/runs/v2/qsort/power/w013.txt": "29e70ccdc1bdd552d7eaadcd85a6394b07def4c44869632568d60cebaed233af",
+  "gates/f51/capture/runs/v2/qsort/power/w014.txt": "547a6ba91c1ffdaea296c0a5dc21d32b1be88817b2c0ca9a1206d464ac8b9286",
+  "gates/f51/capture/runs/v2/qsort/power/w015.txt": "8a8669e94170836b71b3a79b2dc583f47f5f4c402104fa1b41937dceb6be4ac0",
+  "gates/f51/capture/runs/v2/qsort/power/w016.txt": "5cd25164a3477633689cc10528f52840704436b93b1ac00cadf4db0b78a0b9b2",
+  "gates/f51/capture/runs/v2/qsort/power/w017.txt": "73ab221832f0dc323270c8719ac51a65967b96a27263270013432ee8c046479e",
+  "gates/f51/capture/runs/v2/qsort/power/w018.txt": "75d121a30acf5eaf19fd2ee75f381f1f800d5824d1355f2e9c14495a76b2e3aa",
+  "gates/f51/capture/runs/v2/qsort/power/w019.txt": "ac0f18b466044a7c3ae1d181e68a70ed9cf3a48d9b6aa1b2a22f87fe5eb1dc12",
+  "gates/f51/capture/runs/v2/windows/qurt.txt": "63f3057d92eac825d16b5f29961a6a13a085f03b44dd290a09eaf15f19f02608",
+  "gates/f51/capture/runs/v2/qurt/power/w000.txt": "d635d0f639f9188b77c9852700376e44f337631130dd9343181275427e8ddc56",
+  "gates/f51/capture/runs/v2/qurt/power/w001.txt": "880da7280d4078e60605774594b9110e427ca211ba202d0ad33e73592439ef17",
+  "gates/f51/capture/runs/v2/qurt/power/w002.txt": "2e3ca529fd9b4b4c3d5341a89fb3194f967faa89398fa3f89a8e80696f98954b",
+  "gates/f51/capture/runs/v2/qurt/power/w003.txt": "82a92ba8d4d40f4d4cb299c9aabc6599e26f37ac40c8213b308b61f70a514199",
+  "gates/f51/capture/runs/v2/qurt/power/w004.txt": "0747c698299cbc9301fa9f75719a4fa639a5bf86b2469e08ad87ae77ea0cf74b",
+  "gates/f51/capture/runs/v2/qurt/power/w005.txt": "c2c32c706d1ded62b2b393b6a7dd88fe0a7e8e6ed37d75dc6f13409e6c81c512",
+  "gates/f51/capture/runs/v2/qurt/power/w006.txt": "9681df1add773a68cedaea9e487ef175159afaad6cbf7241ad7f1c9e0602d288",
+  "gates/f51/capture/runs/v2/qurt/power/w007.txt": "1922e39bd05256a5d9c673193d751a87c96249ff591429c432d596799cda89ae",
+  "gates/f51/capture/runs/v2/qurt/power/w008.txt": "72c73c0094ed29887ac7bef116613e6ff08936c490c8354f55f33d55ef9533ad",
+  "gates/f51/capture/runs/v2/qurt/power/w009.txt": "9759cda8f17482fa335aae1405b1018e71a3c44b4b0fad986b8c4b8cedb73bae",
+  "gates/f51/capture/runs/v2/qurt/power/w010.txt": "2d00f2cebe849d78cf4e4f1bc90f8ca1a8f1d53c6763e042863f22e7e974d580",
+  "gates/f51/capture/runs/v2/qurt/power/w011.txt": "3ec36dd77e508d00a83c9c0e5f9f387a790be9a7828b125aa2994ac5fee58f1d",
+  "gates/f51/capture/runs/v2/qurt/power/w012.txt": "143cb4a85b1eea11e4d862353d3816a1958544f0ad9c7f9acbcfe65344d63190",
+  "gates/f51/capture/runs/v2/qurt/power/w013.txt": "05fbab7e4ee00c8dfc4b859e3851855eb660d9886322bc1d1b0dc3cffe7f9274",
+  "gates/f51/capture/runs/v2/qurt/power/w014.txt": "bdbf15e8c0880d101d5086409bbce509fb83460203a3864be39aa37e155f696e",
+  "gates/f51/capture/runs/v2/qurt/power/w015.txt": "e2d27f6da0b99b3ca56a218ff45e18d6d253d495ea7c510d6fb29eb5ba7a0cd1",
+  "gates/f51/capture/runs/v2/qurt/power/w016.txt": "f0d3afcca28f095c3b362473c349a80b11172f7e2e1dc9326ac266da9a8f4fb7",
+  "gates/f51/capture/runs/v2/qurt/power/w017.txt": "6e407970d468820984e139f642fda22879d5abe5416b4adff3eb1f7b624ea75d",
+  "gates/f51/capture/runs/v2/qurt/power/w018.txt": "ca1825362647e23e58c541ed0014ae1e239655711a923841c7c31b608245257a",
+  "gates/f51/capture/runs/v2/qurt/power/w019.txt": "a552cc383ce64e04680cb3131432539aaac99c957dc3c33859966f9069026ac1",
+  "gates/f51/capture/runs/v2/bs/timeline.csv": "1a3d0eee34c9c97ca6869b9b9e834cc51b92bead0421ce4e00127c4a69776470",
+  "gates/f51/capture/runs/v2/cover/timeline.csv": "f01c83fad83ec3ec3aa4d2c8541d56656b115f7d8bbbc4ecc457704d8e2d8806",
+  "gates/f51/capture/runs/v2/newlib-log/timeline.csv": "a8ea3b4c63005caedfcc2718d882ea79688870688f46d4b9c021a4b0bac8f028",
+  "gates/f51/capture/runs/v2/qsort/timeline.csv": "071b76045cb3df4cb3efaaf1d1ba4fe0bf43f06dc32cf90173a8f71865a0d50c",
+  "gates/f51/capture/runs/v2/qurt/timeline.csv": "b064c3b8c3cb4fa8e37aa11b80968d0138f83d8110aa87b12571e1a388fa323b",
+  "gates/f51/runs/main/banks/aha-mont64.npz": "cc2e17d568eba51b2a0dd1d627a5932ac26ba15698018fe0354071827e6dee94",
+  "gates/f51/runs/main/banks/aha-mont64.json": "6cb7f1cfca44efe82301e7440099c0c2b227e750c0871bce75b2c4338be671b2",
+  "gates/f51/runs/main/banks/crc32.npz": "541f228906dbd4bdb2bd09af1fcd374fec7bd260a2a0990624644eae7a2909e9",
+  "gates/f51/runs/main/banks/crc32.json": "15dc62727ce14b989ddae15f390dc8b0f473df2e84c52c562fa7b024a200a6a7",
+  "gates/f51/runs/main/banks/edn.npz": "b52ed7457b8146d4ecbcc10d76708ea1a1f3e4c0451643f39eb3db5e8adceaa6",
+  "gates/f51/runs/main/banks/edn.json": "8d917593e890838a3f26556702d916e1c6a755fc8152f6a789cac58bf451b63e",
+  "gates/f51/runs/main/banks/huffbench.npz": "bb56f44c44fb2f06b11162eb4c274ed9e8e85cc558b21a404e8296c5809b4a4a",
+  "gates/f51/runs/main/banks/huffbench.json": "fbc01f17d6d988a322d16303a9e4a676eae291621a7ff6d9d12712a0fd5fc6e8",
+  "gates/f51/runs/main/banks/idle.npz": "50e304f9af74478349a0954499f4b58a635db6076f3a20938337ef6c1aefef40",
+  "gates/f51/runs/main/banks/idle.json": "adbfaea9c3683916700e5278cb1438812299a8a99db098bd3cede5395ebf4882",
+  "gates/f51/runs/main/banks/nettle-aes.npz": "511ff25dab32f10c1a8804f6d0e634388274a397c0db08aac22ef98097c32021",
+  "gates/f51/runs/main/banks/nettle-aes.json": "6b37e957ef27a318d513454bca26734406da55282808ee8c2f36d4c6f9c88ed4",
+  "gates/f51/runs/main/banks/nettle-sha256.npz": "b16f6c652263e0bba15a0908747c4ff8ec54a115a99822946f21ef56e1f6cd6c",
+  "gates/f51/runs/main/banks/nettle-sha256.json": "785fa16f208475ee986c933606ab5ee69d7b3edc50e15d37747a558242142e43",
+  "gates/f51/runs/main/banks/picojpeg.npz": "8d986390575eb26474d5d0c6bbddee140bbbbcc2b588a557bd6e0267f1846869",
+  "gates/f51/runs/main/banks/picojpeg.json": "c640d9d5e1c7b2a151514d967f37a8e2950980b44aada805299538693ec525a1",
+  "gates/f51/runs/main/banks/sglib-combined.npz": "683bb60b66cd6bc25917186495957e9a1af94f8fd53ca4f1e3b50a4ada6eb781",
+  "gates/f51/runs/main/banks/sglib-combined.json": "7b74be0c6e539a221896d0d7b0f4b523dd399062f0ade37c2e262ce94149745c",
+  "gates/f51/runs/main/banks/statemate.npz": "2a5ee009c3fe9944577fc6b0106275fcca775ce492303dfe6ef2fe2caee6e5a0",
+  "gates/f51/runs/main/banks/statemate.json": "90b78ce7951e28642204feb6485d0e3b773e244a7c29dce51f4735a080d146ee",
+  "gates/f51/runs/main/banks/tarfind.npz": "c912d293c00917f6d37db3179c355df0b36855d6d3845407a2281beac36e667b",
+  "gates/f51/runs/main/banks/tarfind.json": "bfc7db4ea91069af26b71f2a28b7dc293e53cb10957b852b6c942340a2d19f97",
+  "gates/f51/runs/main/banks/ud.npz": "781507f1724608240193e77c4b44cf044c45f8d6edca92e828d03a50b6e07715",
+  "gates/f51/runs/main/banks/ud.json": "3437de033b8e58fc48c211d247204bc28b4de41827e05deda44e79c9ed144538",
+  "gates/f51/runs/main/banks/bs.npz": "5be5f439093c5bbb6d58a29ae170464f61ee8324069543f673004ec77949cef9",
+  "gates/f51/runs/main/banks/bs.json": "6dd7b55bfeeb3820a8acc53ca430cdb599263a5a0058fd3b6b85e9a80d6cb2f8",
+  "gates/f51/runs/main/banks/cover.npz": "eeb7432b964108171b9bbfd88e4dc58c6086ff2082e0051af0add863b32ae76a",
+  "gates/f51/runs/main/banks/cover.json": "35efde9026236c5b99327c9b98c2ed145825a8fbbbad439af9c03ffe13a63cd9",
+  "gates/f51/runs/main/banks/newlib-log.npz": "d45b3da303856330bc30e76c74434f8ca6b397416fe72421ca879356c0a43932",
+  "gates/f51/runs/main/banks/newlib-log.json": "f727321f0f0ae9711200370e9bbae7157cf7cf2251eeaa3131e45e45a225d212",
+  "gates/f51/runs/main/banks/qsort.npz": "d6b4a86800341f5074a8a10376371a0acc11af29d847557d8a20638715dadcfe",
+  "gates/f51/runs/main/banks/qsort.json": "242c3e5f27f91c3f42eca7540d7806b8ab7d6cd0c90f1355f253d528de9992f0",
+  "gates/f51/runs/main/banks/qurt.npz": "f3d8d7afed98346272d7912744ba32d189d6bb93883f374c9926b38d069ad5cd",
+  "gates/f51/runs/main/banks/qurt.json": "c3959f48dd5daa995c859cf5c8dd271e5b65ab11d763d522de65e499e62ef093"
+ },
+ "code_sha256": {
+  "gates/f46/build_cases.py": "c88a4310182d716be0beef4658a338149908f79fd1105841d1ea35fca49d7673",
+  "gates/f46/dry/probe.py": "f7e3c2a51e507ba4f1895297e7859170409b867169a5c3d7f3bef121770277dc",
+  "gates/f49/dry/banks.py": "6761fe4aef72122cb0f8834b76de68ebf1238b1726b0cba38f51745ea00817e9",
+  "gates/f49/run.py": "ce6f44d6ab22a3739e6fa13c533bdfbd982c4fde879c2b714a9a4bb581ec0295",
+  "gates/f51/run.py": "78744ce922d34d41de8cd5131f975febec942c1a4c2ceef3d1c425594759674f",
+  "gates/g109/amend_cases.py": "50284b7ac9a1d35242291640cafd3750794662a4da85796978e996602d5cc31f",
+  "gates/g110/run.py": "a19b3476fd4c3b5d84551d82f6b450c6ec07f1407bee826938e96ce97bca1737",
+  "gates/g110/unseen.py": "ef3cdc0d5b9b3fbd02a490357c454d48a4c78021b547b59560cdaeed61f93259",
+  "gates/g84/make_cases.py": "03defb21a0b6d5d8422a5ba5a5ba471ef7bedbe318d8f304e0d55499747f39b4",
+  "gates/g93/stacks.py": "75fe5bdbfd1f08926676d60837f15a8adc503b1dd763b6050b43d7e32d2c9d9a",
+  "opentsense/__init__.py": "f4a38e1833ad3fcea97462959c76ea2a877f7aba20e8592166a46f493e43f47c",
+  "opentsense/bench/__init__.py": "ca26efdf01fb1d8d5dc3e439db48ea7a0350f8c55212aa771acdf0a1a1bebfe7",
+  "opentsense/bench/cases.py": "ba4322c2c4859b2a1aad36aae7ae1e6af8b85da862f02316ad32b4d201b0ebbe",
+  "opentsense/bench/estimators.py": "28c4ba7a89503810a5fb68d3abb5e91a2d40b3ca45462f2804936808b49fd12d",
+  "opentsense/bench/learned.py": "5ed51be5f04f0dfbf3b6e66dfa9c7970ac4719eaa0be50a64bd41d23085a798d",
+  "opentsense/bench/metrics.py": "018e71602d627488ab080f9ef4fbb7e5a8d6c969b13f29a1dc5a8b3e51f3230d",
+  "opentsense/bench/score.py": "ed97d499287f11ff13a01fc88e25cdca1ef6bbedd413ff03a2661981a074cb12",
+  "opentsense/estimate/__init__.py": "833837b187b586c7f7177ddf5500973a91969cbdae1fdeabb31554c097a43144",
+  "opentsense/estimate/calibrate.py": "e7bca9379531e9398c248d4e62d2fbfdcec51b4b49623900c60fe82612bb3737",
+  "opentsense/estimate/dynamic.py": "582b7d1698709087578df5470d53acb0ebf096f36f00c6a90f5812713ab840f4",
+  "opentsense/estimate/field_model.py": "2b372d9d85077c51814a302f968cd8802db33761dfa9dbc2d5d86353fedbde74",
+  "opentsense/estimate/placement.py": "c4af44ca97a2f48905015be8648d15eadf470eacff73ef2f9b52b73a8b844811",
+  "opentsense/estimate/regularise.py": "9218f80b0d1779d770275224b43ce47d07b316e49fbcd0dd1be1adc0504c68d1",
+  "opentsense/manifest.py": "01b2e21768af404d400b7332bda5acd49aad96bb0b8ce60919fd2974ecbfe7f4",
+  "opentsense/power/__init__.py": "614f4ba0e17ec845b53e6e03c34726b0de4c7d045913715ca8aafc3a1cb60c6a",
+  "opentsense/power/cache.py": "8ccf0eb532dd3415a6ece65ffa49c318ca479af209b29ece6872e2f8c9e7a82d",
+  "opentsense/power/dram.py": "a08cace3634a5b7be3874cbdf06f288eeedef21960846886f6f08493d679c1d1",
+  "opentsense/power/dramctl.py": "750b7bdae03c4be192ace6ba1ada78129e56f0f27468b06418cf40b10d10d1fd",
+  "opentsense/power/dramenergy.py": "2b79dea8a34f16e57bf9e85c7ebd29d6459724653d25981507fe687c28601b74",
+  "opentsense/power/maps.py": "07125132c48c2ef9928aed091ee230f0883c34d4b785618756ad82b77e5d2e4b",
+  "opentsense/stack/__init__.py": "91f78ac84806222cc55d781832b0a2a5f10fc90b44691977d254482fd429faaa",
+  "opentsense/stack/floorplan.py": "aa48e6fd284a6d63054e8590b081dac4214abc1e110a52c3ab947a2f861e8107",
+  "opentsense/stack/model.py": "99d9afbe84ccdea8d0375c593914341535d5907a4f5503327856797932f5a572",
+  "opentsense/stack/to_3dice.py": "b3de296d3f94412f79e711fb05398e3f8d5d41b9a1132a9cbaaa83f51d2bbeff",
+  "opentsense/stack/to_hotspot.py": "90be12152861cd8cdd0ba1e8dd2c5751bbe31e11e09fbe307eb39d483cc8cbbf",
+  "opentsense/stack/to_pact.py": "1385b1434bf579dd4ac27f51d4cb7389b3c48dd8c05b558b3d9cf8869910578a",
+  "opentsense/thermal/__init__.py": "ff4e34fbe10eec0a00cac51d5ad7188db2ca2816b59db9e0f61499d487e4a84e",
+  "opentsense/thermal/electrothermal.py": "f695410e31fa2961f5a6cac872bf71afb3b23103c5787c4afc173af17fe21144",
+  "opentsense/thermal/response.py": "b4c90d32765b2be51ab09c7a053351206c5b853aa6beb9f8129e621f87675f00",
+  "opentsense/thermal/run.py": "90d2dc4601d890451cbf7f6a38f2322fafee5f1ff979a11b7719090bd2cea0d2"
+ },
+ "wall_s": 2372.1
+}
