@@ -24,6 +24,15 @@ at G93's cells (0.25 to 0.5 mm) the 97 um texture of a routed tile averages out 
 layout and its densities reach the solver. `density_from_maps` gives a routed tile's mean density, so a block can
 take its density from our own real-activity runs. `power_map` rasterises by exact area overlap, so totals are kept.
 
+## `opentsense/stack/gen.py`
+
+    python -m opentsense.stack.gen OUT.yaml [--name] [--size-um] [--grid] [--htc] [--top-um] [--bot-um] [--bond-um] [--bond-k] [--k-T-exp]
+
+Writes a face-to-face two-die stack (copper spreader, TIM, `top` die, bond, buried `bot` die). The defaults load to
+the same model as `configs/stacks/g71_3d.yaml` (tested). The fresh tier's stack (F74 draft) is
+`--top-um 100 --bot-um 50 --bond-um 10`: G71's materials and footprint with a new geometry, since G109 D7 already
+swapped the dies' roles on G71's.
+
 ## `opentsense/stack/model.py`
 
 ### Module
