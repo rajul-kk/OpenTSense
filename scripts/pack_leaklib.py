@@ -12,8 +12,8 @@ from pathlib import Path
 
 KITS = {"ihp": "Apache-2.0", "asap7": "BSD-3-Clause", "asap7_lvt": "BSD-3-Clause"}
 HERE = Path(__file__).resolve().parent.parent
-NOTICE = (b"/* Modified by OpenTSense (G92e): leakage_power and cell_leakage_power values replaced by ngspice values\n"
-          b"   at the temperature in this file's name; all other content is the shipped library's. */\n")
+NOTICE = (b"/* Modified by OpenTSense (G92e): leakage_power values replaced by ngspice values at the temperature in this\n"
+          b"   file's name, and cell_leakage_power rescaled from them; all other content is the shipped library's. */\n")
 
 
 def main(run, out):
