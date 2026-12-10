@@ -12,6 +12,11 @@ dependencies = ["numpy", "scipy", "pyyaml"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+learned = ["scikit-learn"]
+
+[project.scripts]
+opentsense-score = "opentsense.bench.report:main"
+opentsense-batch = "opentsense.bench.batch:main"
 
 [tool.setuptools.packages.find]
 include = ["opentsense*"]
