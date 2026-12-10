@@ -60,6 +60,12 @@ def score(cs, names, split="test", baseline="average", n_boot=10000, estimators=
     return res, per
 
 
+def means(res, keys=("peak_err_K", "rmse_K", "pow_rel")):
+    """{estimator: {die: {metric: mean group median}}} over all scored cases of a `score` result."""
+    return {e: {d: {k: v["all"][k]["mean_group_median"] for k in keys if v["all"].get(k)} for d, v in r["summary"].items()}
+            for e, r in res["estimators"].items()}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cases")
