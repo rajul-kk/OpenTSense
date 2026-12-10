@@ -49,6 +49,13 @@ scipy.sparse.linalg.splu once. Saving A lets the response operator reuse PACT's 
 patterns with one factorisation (see thermal.response).
 Usage (from $PACT_SRC): python pact_capture.py <out prefix> <PACT.py args...>
 
+## `opentsense/thermal/native.py`
+
+`solver(stack, A)` factorises an already captured PACT matrix (no PACT run) and returns a function from a list of
+{die: (ny, nx) W} to (n, D, ny, nx) rises, solved in batches through `response._solves`. It is G84's `_make_solver`
+in the package: on G71's seed-0 power it gives the same plumbing gap to G71's stored PACT fields as G109 recorded
+(0.0050 K per die, 5 Dec). Kept out of `response.py`, which frozen gates pin by sha256.
+
 ## `opentsense/thermal/response.py`
 
 ### Module
@@ -145,7 +152,7 @@ is relative to T_cap (default 1000 K): "runaway" means no operating point at or 
 
 Limit: the certificates compare floating-point evaluations of the loop map H, with a margin for the rounding of the
 matrix product only (not of the per-tile leakage sum or the interpolation). A boundary within about 1e-10 K of a
-probe's H(U) - U, or a root within that of T_cap, can be classified on the wrong side (RF-5/RF-6: built with
+probe's H(U) - U, or a root within that of T_cap, can be classified on the wrong side (found in testing: built with
 thousands of summed instances or a cap set to 2^-36 K; endpoints off by ~1e-13 relative). That is about nine orders
 below critical_scale's rtol (1e-4), so brackets hold to their tolerance; exact enclosures would need interval
 arithmetic on every evaluation.
