@@ -4,16 +4,19 @@ Open testbed for recovering per-die power and temperature in 2.5D/3D chip stacks
 
 | Folder | What is in it |
 |---|---|
-| `opentsense/stack/` | Stack YAML (dies, layers, materials, bonds, cooling) and converters to 3D-ICE `.stk` and PACT |
-| `opentsense/thermal/` | Thermal solves and the response-matrix operator builder |
-| `opentsense/power/` | VCD → OpenSTA per-instance power → per-tile maps; leakage(T) from ngspice |
+| `opentsense/stack/` | Stack YAML (dies, layers, materials, bonds, cooling), a two-die stack generator, and converters to 3D-ICE, PACT and HotSpot |
+| `opentsense/thermal/` | Thermal solves, the response-matrix operator, the leakage-temperature loop and its runaway boundary |
+| `opentsense/power/` | VCD → OpenSTA per-instance power → per-tile maps; leakage(T) from ngspice; memory-die power from DRAM traffic |
+| `opentsense/estimate/` | Estimators from a few sensors: Gaussian field model, sensor placement, Tikhonov power recovery, Kalman power over time, sensor models and fault check |
+| `opentsense/bench/` | Benchmark: case-set format, estimators, metrics, one-command scoring (`opentsense-score`, `opentsense-batch`) |
 | `configs/stacks/` | Stack YAML files |
-| `gates/` | One folder per FYP gate (G70 onwards): script, config, results JSON |
-| `docker/` | Pinned tool environment (ORFS/OpenROAD, OpenSTA, Icarus, Verilator, 3D-ICE, PACT, ngspice) |
+| `gates/` | One folder per gate: registration, scripts, `README.md` with the verdict, `record/` with its result and manifest (`gates/NUMBERS.md` maps IDs) |
+| `docker/` | Pinned tool environment (ORFS/OpenROAD, OpenSTA, Icarus, Verilator, 3D-ICE, PACT, HotSpot, ngspice) |
+| `docs/code/` | One page per package folder: usage and formats |
 | `scripts/` | Helper scripts |
 | `tests/` | pytest tests |
 
-Plan, gates and findings: `../plan.md`, `../todo-gates.md`, `../gates.md`.
+Every tool, its inputs, outputs and status: `PIPELINE.md`.
 
 ## Designs the gates use
 
@@ -29,6 +32,7 @@ has the tile's power texture, not an accelerator's floorplan.
 ```
 pip install -e .[dev]
 pytest
+opentsense-score CASES.npz --out results/   # score the estimators on one case set
 ```
 
 ## Licence
