@@ -2,7 +2,8 @@
 
 The recipe is G84's (`gates/g84/make_cases.py`), covering only G109's g71 and seeded s2 paths at cpu_scale 1 (not
 s4, dram_dir or cpu_scale). This copy takes arrays, not paths, so new work can build
-case sets without gate imports. `assemble` draws the powers; `finish` solves them and adds bins, sensors and noise.
+case sets without gate imports. A recipe (`g71_recipe`, `s2_recipe`) holds one stack's power maps; `assemble` draws
+powers through it; `finish` solves them and adds bins, sensors and noise.
 One rng stream (seed 84) runs through both, in G84's order, so the content sha256 matches G109's sets.
 """
 import numpy as np
@@ -37,17 +38,16 @@ def make_solver(stack, A, src):
     return dies, solve
 
 
-def resample(M, ny, nx=None):
+def resample(M, ny, nx):
     """Area-weighted resample of (ky, kx) map M to (ny, nx), keeping its total."""
-    nx = ny if nx is None else nx
     ky, kx = M.shape
     return (np.kron(M, np.ones((ny, nx))) / (ny * nx)).reshape(ny, ky, nx, kx).sum((1, 3))
 
 
-def bin_slices(i0, i1, j0, j1, nbin=NBIN):
-    """nbin x nbin (row_slice, col_slice) partitioning powered silicon [i0:i1, j0:j1] via np.array_split."""
-    rs = [slice(int(a[0]), int(a[-1]) + 1) for a in np.array_split(np.arange(i0, i1), nbin)]
-    cs = [slice(int(a[0]), int(a[-1]) + 1) for a in np.array_split(np.arange(j0, j1), nbin)]
+def bin_slices(i0, i1, j0, j1):
+    """NBIN x NBIN (row_slice, col_slice) partitioning powered silicon [i0:i1, j0:j1] via np.array_split."""
+    rs = [slice(int(a[0]), int(a[-1]) + 1) for a in np.array_split(np.arange(i0, i1), NBIN)]
+    cs = [slice(int(a[0]), int(a[-1]) + 1) for a in np.array_split(np.arange(j0, j1), NBIN)]
     return [(r, c) for r in rs for c in cs]
 
 
@@ -59,43 +59,49 @@ def split_from_pin(pinned, progs):
     return split_of, sorted(p for p in progs if split_of[p] == "train")
 
 
-def assemble(dies, grid, cpu, norm_progs, rng, g71=None, s2=None):
-    """(powers, P_bins, meta) per program x segment; cpu {prog: (dyn W, timeline)}, g71 {act, tpu} or s2 {P_nom, box}."""
+def g71_recipe(grid, act, tpu):
+    """(CPU budget W, segment) for G71: segment(4x4 share, CPU W, rng) -> (powers, P_bins row, TPU workload)."""
     nx, ny = grid
-    progs = sorted(cpu)
+    (r0, c0), (r1, c1) = np.argwhere(act).min(0), np.argwhere(act).max(0) + 1
+    bs, dark = r1 - r0, np.where(act, 0.0, 0.4 / (~act).sum())
+    tpu = {w: resample(tpu[w], bs, bs) for w in TPU_WORKLOADS}
+    tpu_rel = {w: tpu[w].sum() / tpu["W1"].sum() for w in tpu}
+
+    def segment(share, cpu_block, rng):
+        cm = dark.copy(); cm[r0:r1, c0:c1] += np.kron(share, np.ones((bs // 4, bs // 4))) / (bs // 4) ** 2 * cpu_block
+        w = TPU_WORKLOADS[rng.integers(3)]
+        t = dark.copy(); t[r0:r1, c0:c1] += tpu[w] / tpu[w].sum() * TPU_BLOCK_W * tpu_rel[w] * rng.uniform(0.9, 1.1)
+        P_bins = [M.reshape(NBIN, ny // NBIN, NBIN, nx // NBIN).sum((1, 3)).ravel() for M in (t, cm)]
+        return {"top": t, "bot": cm}, P_bins, w
+    return CPU_BLOCK_W, segment
+
+
+def s2_recipe(dies, grid, P_nom, box):
+    """(CPU budget W, segment) for seeded S2: CPU on the base die in box, DRAM dies at P_nom x U(0.85, 1.15)."""
+    nx, ny = grid
+    i0, i1, j0, j1 = box
+    dy, dx, bins = i1 - i0, j1 - j0, bin_slices(i0, i1, j0, j1)
+
+    def segment(share, cpu_block, rng):
+        base = np.zeros((ny, nx)); base[i0:i1, j0:j1] = resample(share, dy, dx) * cpu_block
+        pm = {d: P_nom[d] * rng.uniform(0.85, 1.15) for d in dies if d != "base"} | {"base": base}
+        return pm, [[pm[d][r, c].sum() for r, c in bins] for d in dies], "dram"
+    return float(P_nom["base"].sum()), segment
+
+
+def assemble(cpu, norm_progs, rng, recipe):
+    """(powers, P_bins, meta) per program x segment; cpu {prog: (dyn W, timeline)}, recipe from g71_ or s2_recipe."""
+    cpu_budget, segment = recipe
     med = np.median([cpu[p][0] for p in norm_progs])
-    if g71 is not None:
-        act = g71["act"]
-        (r0, c0), (r1, c1) = np.argwhere(act).min(0), np.argwhere(act).max(0) + 1
-        bs, dark = r1 - r0, np.where(act, 0.0, 0.4 / (~act).sum())
-        tpu = {w: resample(g71["tpu"][w], bs, bs) for w in TPU_WORKLOADS}
-        tpu_rel = {w: tpu[w].sum() / tpu["W1"].sum() for w in tpu}
-        cpu_budget = CPU_BLOCK_W
-    else:
-        P_nom, (i0, i1, j0, j1) = s2["P_nom"], s2["box"]
-        dy, dx, bins = i1 - i0, j1 - j0, bin_slices(i0, i1, j0, j1)
-        cpu_budget = float(P_nom["base"].sum())
     powers, P_bins, meta = [], [], []
-    for p in progs:
+    for p in sorted(cpu):
         dyn, X = cpu[p]
-        segs = np.array_split(np.arange(len(X)), SEGS)
         mean_tog = X.sum(1).mean()
-        for s in segs:
+        for s in np.array_split(np.arange(len(X)), SEGS):
             share = X[s].sum(0).reshape(4, 4)
             share = share / share.sum() if share.sum() > 0 else np.full((4, 4), 1 / 16)   # idle asleep: no toggles, 0 W
-            cpu_block = cpu_budget * dyn / med * X[s].sum(1).mean() / mean_tog
-            if g71 is not None:
-                cm = dark.copy(); cm[r0:r1, c0:c1] += np.kron(share, np.ones((bs // 4, bs // 4))) / (bs // 4) ** 2 * cpu_block
-                w = TPU_WORKLOADS[rng.integers(3)]
-                t = dark.copy(); t[r0:r1, c0:c1] += tpu[w] / tpu[w].sum() * TPU_BLOCK_W * tpu_rel[w] * rng.uniform(0.9, 1.1)
-                powers.append({"top": t, "bot": cm})
-                P_bins.append([M.reshape(NBIN, ny // NBIN, NBIN, nx // NBIN).sum((1, 3)).ravel() for M in (t, cm)])
-            else:
-                base = np.zeros((ny, nx)); base[i0:i1, j0:j1] = resample(share, dy, dx) * cpu_block
-                pm = {d: P_nom[d] * rng.uniform(0.85, 1.15) for d in dies if d != "base"} | {"base": base}
-                powers.append(pm); w = "dram"
-                P_bins.append([[pm[d][r, c].sum() for r, c in bins] for d in dies])
-            meta.append((p, w))
+            pm, pb, w = segment(share, cpu_budget * dyn / med * X[s].sum(1).mean() / mean_tog, rng)
+            powers.append(pm); P_bins.append(pb); meta.append((p, w))
     return powers, P_bins, meta
 
 

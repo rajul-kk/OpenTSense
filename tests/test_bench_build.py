@@ -15,10 +15,8 @@ def test_assemble_matches_g109(name):
     from scripts import build_cases as bc
     if not (os.path.isdir(bc.CPU_RUN) and os.path.exists(REF.format(name))):
         pytest.skip("G109 run inputs not on disk")
-    stack, kw, *_ = bc.load_stack(name)
     cpu, split_of, norm = bc.load_cpu(bc.CPU_RUN)
-    _, P_bins, meta = build.assemble([d.name for d in stack.dies], stack.grid, cpu, norm,
-                                     np.random.default_rng(build.SEED), **kw)
+    _, P_bins, meta = build.assemble(cpu, norm, np.random.default_rng(build.SEED), bc.load_stack(name).recipe)
     ref = CaseSet.load(REF.format(name))
     assert np.array_equal(np.array(P_bins, np.float32), ref.P)
     assert np.array_equal([m[0] for m in meta], ref.group)

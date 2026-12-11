@@ -3,6 +3,7 @@
 Usage: python scripts/build_cases.py <out.npz> --stack g71|s2 [--cpu-run <dir>] [--check <ref.npz>]
 """
 import argparse
+import collections
 import json
 import os
 import sys
@@ -21,6 +22,7 @@ from opentsense.stack import model, to_pact  # noqa: E402
 G84_SPLIT = os.path.join(ROOT, "gates/g84/dry/cases.json")
 G84_SPLIT_SHA = "7cfeaae460fca0b0db4cf061c1328f41e0cb0889d8428bea2515212fbea34add"
 CPU_RUN = os.path.join(ROOT, "gates/g81b/runs/g109-ibex-tt")
+Loaded = collections.namedtuple("Loaded", "stack recipe box crop A src P0 F0")
 
 
 def path(*p):
@@ -28,7 +30,7 @@ def path(*p):
 
 
 def load_stack(name):
-    """(stack, assemble kwargs, box, crop, operator A, src layers, plumbing power, PACT fields) for g71 or s2."""
+    """Loaded(stack, power recipe, box, crop, operator A, src layers, plumbing power, PACT fields) for g71 or s2."""
     if name == "g71":
         stack = model.load(path("configs/stacks/g71_3d.yaml"))
         nx, ny = stack.grid
@@ -37,9 +39,10 @@ def load_stack(name):
         Z, F = np.load(path("gates/g71/inputs/maps.npz")), np.load(path("gates/g71/runs/main/3d_fields.npz"))
         key = {"top": "tpu", "bot": "cpu"}
         tz = np.load(path("gates/g100/record/tpu-800/maps.npz"))
-        kw = {"g71": {"act": Z["act3"], "tpu": {w: tz[w] for w in build.TPU_WORKLOADS}}}
-        return (stack, kw, (0, ny, 0, nx), False, sp.load_npz(path("gates/g71/runs/main/3d/operator/pact.A.npz")), src,
-                {d: Z[f"{key[d]}_s0"] for d in key}, {d: F[f"s0_{d}_pact"] for d in key})
+        recipe = build.g71_recipe(stack.grid, Z["act3"], {w: tz[w] for w in build.TPU_WORKLOADS})
+        A = sp.load_npz(path("gates/g71/runs/main/3d/operator/pact.A.npz"))
+        return Loaded(stack, recipe, (0, ny, 0, nx), False, A, src,
+                      {d: Z[f"{key[d]}_s0"] for d in key}, {d: F[f"s0_{d}_pact"] for d in key})
     from gates.g93 import stacks
     op = path("gates/g109/runs/op-s2")
     with open(os.path.join(op, "meta.json"), encoding="utf-8") as fh:
@@ -47,8 +50,9 @@ def load_stack(name):
     stack, P_nom = stacks.build("s2", meta["cell_um"])
     j0, j1, i0, i1 = stack.cells(stacks.powered(stack, stack.dies[0], P_nom)[0])
     box = (i0, i1, j0, j1)
-    return (stack, {"s2": {"P_nom": P_nom, "box": box}}, box, True, sp.load_npz(os.path.join(op, "pact.A.npz")),
-            meta["src"], P_nom, dict(np.load(os.path.join(op, "ref.npz"))))
+    recipe = build.s2_recipe([d.name for d in stack.dies], stack.grid, P_nom, box)
+    return Loaded(stack, recipe, box, True, sp.load_npz(os.path.join(op, "pact.A.npz")),
+                  meta["src"], P_nom, dict(np.load(os.path.join(op, "ref.npz"))))
 
 
 def load_cpu(cpu_run):
@@ -65,16 +69,17 @@ def load_cpu(cpu_run):
 
 
 def main(out, stack_name, cpu_run, check=None):
-    stack, kw, box, crop, A, src, P0, F0 = load_stack(stack_name)
-    dies, solve = build.make_solver(stack, A, src)
-    T0 = solve([P0])[0]
-    plumb = {d: float(np.abs(T0[i] - F0[d]).max()) for i, d in enumerate(dies)}
+    ld = load_stack(stack_name)
+    stack = ld.stack
+    dies, solve = build.make_solver(stack, ld.A, ld.src)
+    T0 = solve([ld.P0])[0]
+    plumb = {d: float(np.abs(T0[i] - ld.F0[d]).max()) for i, d in enumerate(dies)}
     print("plumbing vs PACT (max |dT| K):", plumb, flush=True)
     cpu, split_of, norm = load_cpu(cpu_run)
     rng = np.random.default_rng(build.SEED)
-    powers, P_bins, meta = build.assemble(dies, stack.grid, cpu, norm, rng, **kw)
+    powers, P_bins, meta = build.assemble(cpu, norm, rng, ld.recipe)
     print(f"{len(powers)} cases from {len(cpu)} programs; solving", flush=True)
-    cs = build.finish(dies, stack.grid, solve, powers, P_bins, meta, split_of, rng, box, crop, stack.name,
+    cs = build.finish(dies, stack.grid, solve, powers, P_bins, meta, split_of, rng, ld.box, ld.crop, stack.name,
                       float(stack.size_um[0] / stack.grid[0]))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     cs.save(out)
