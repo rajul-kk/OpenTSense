@@ -4,7 +4,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEMO = os.path.join(ROOT, "docs", "stage_demo")
-PILOT_SHA = "ddd0514ebcaf6476e88d94b53d0f007250c980f24229be7df69be1dcdfa3746c"
+PILOT_SHA = "0acd22a385b456a4c855d88c62e0d94ab7216cc037ef2a78562389f624e93c3f"
 
 
 def test_pilot_export_reproduces_case_139():

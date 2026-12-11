@@ -1,4 +1,4 @@
-"""Export G84's field model (fitted on train) and one test case for the live recovery demo, as base64 float32 JSON.
+"""Export G84's field model (fitted on train), test case 139 and one case per other test program, as base64 float32 JSON.
 
 The check rebuilds the posterior from the exported float32 arrays and must match the float64 estimator's buried peak
 and RMS error on the shown case within 0.01 K.
@@ -57,6 +57,11 @@ def main(out, case=139):
             "check": {"field_model_bot_peak_K": float(ref[b].max()), "true_bot_peak_K": float(truth.max()),
                       "field_model_bot_rmse_K": float(np.sqrt(((ref[b] - truth) ** 2).mean())),
                       "float32_diff_K": diff}}
+    te, hot = cs.idx("test"), cs.T[:, b].reshape(cs.N, -1).max(1)
+    picks = [case] + [int(max((i for i in te if cs.group[i] == g), key=lambda i: hot[i]))
+                      for g in sorted(set(cs.group[te])) if g != cs.group[case]]
+    data["workloads"] = [{"case": i, "program": str(cs.group[i]), "readings": [float(v) for v in cs.readings[i]],
+                          "truth": b64(cs.T[i])} for i in picks]
     txt = json.dumps(data)
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(txt)
