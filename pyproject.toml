@@ -21,5 +21,8 @@ opentsense-batch = "opentsense.bench.batch:main"
 [tool.setuptools.packages.find]
 include = ["opentsense*"]
 
+[tool.setuptools.package-data]
+"opentsense.data" = ["*.npz"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]   # gates/*/runs hold downloaded copies of tests/ (Kaggle bundles)
