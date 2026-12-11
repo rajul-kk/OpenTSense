@@ -101,12 +101,28 @@ footer { color: var(--muted); font-size: 13px; padding-block: 8px }
     <div style="min-width:0;max-width:100%"><div class="sub">buried die (CPU)</div><canvas id="rec-1" aria-label="Buried die map with draggable sensors"></canvas></div></div>
   <div class="legend" id="rec-lg"></div>
 </section>
-<footer>Sources: <code>gates/g81b/runs/main/&lt;program&gt;/{power/w*.txt,timeline.csv}</code>, <code>gates/g81b/runs/main/windows/</code>, <code>gates/g72/runs/main/power/{ibex_loc.csv,ibex_def.txt}</code>. Built by <code>docs/stage_demo/extract.py</code>. Stage 4: <code>docs/stage_demo/pilot.json</code> (<code>export_pilot.py</code>, from G84's <code>gates/g84/runs/main/host/cases.npz</code>).</footer>
+<section class="panel" id="dfs" aria-labelledby="h5s" style="margin-bottom:18px">
+  <span class="num">G73 · DEGREES OF FREEDOM</span><h2 id="h5s">How much each die's sensors can pin down</h2>
+  <p>DFS is the posterior's effective number of independent power patterns the sensors resolve on that die. Bars: top die and buried die per sensor count; the outlined tick is the equal-power control, where both dies get the same total prior variance. Hover for the reconstruction error.</p>
+  <div class="chips" id="dfs-b" role="group" aria-label="Bond"></div>
+  <div class="stats"><span><b id="dfs-rho"></b>Spearman, DFS vs error (18 cases)</span><span><b id="dfs-fw"></b>configurations with fewer buried DFS</span><span><b id="dfs-ep"></b>same, equal-power control</span></div>
+  <canvas id="c-dfs" aria-label="DFS per die and sensor count"></canvas>
+  <p class="sub">The buried die's lower DFS tracks the CPU's lower power: with equal prior variance the buried die never has fewer. That control equalises each die's total prior variance only, so burial's own effect is still untested (a swapped stack would test it). Source: <code>gates/g73/record/result.json</code>.</p>
+</section>
+<section class="panel" id="cf" aria-labelledby="h6s" style="margin-bottom:18px">
+  <span class="num">F46 · CONFORMAL MARGINS</span><h2 id="h6s">Does the error margin hold on unseen cases?</h2>
+  <p>Coverage of a margin on the largest error anywhere on the buried-die map (alpha 0.10; the control arm uses 0.50), as the mean over test groups and calibration seeds. The dashed line is the registered bar; the thin strip under each bar is the worst group.</p>
+  <div class="chips" id="cf-t" role="group" aria-label="Test set"></div>
+  <canvas id="c-cf" aria-label="Coverage per margin method"></canvas>
+  <p class="sub">The margins hold on unseen programs (both workload sets) but not on an unseen design (IHP) or on concentrated hotspots, where no pooled arm covers any case. Source: <code>gates/f46/record/gated/result.json</code>.</p>
+</section>
+<footer>Sources:<code>gates/g81b/runs/main/&lt;program&gt;/{power/w*.txt,timeline.csv}</code>, <code>gates/g81b/runs/main/windows/</code>, <code>gates/g72/runs/main/power/{ibex_loc.csv,ibex_def.txt}</code>. Built by <code>docs/stage_demo/extract.py</code>. Stage 4: <code>docs/stage_demo/pilot.json</code> (<code>export_pilot.py</code>, from G84's <code>gates/g84/runs/main/host/cases.npz</code>).</footer>
 </div>
 <div id="tip" role="tooltip"></div>
 
 <script id="data" type="application/json">__DATA__</script>
 <script id="pilot" type="application/json">__PILOT__</script>
+<script id="records" type="application/json">__RECORDS__</script>
 <script>
 /* recovery-math */
 function posteriorMean(mu, Phi, lam, resid, r, S, y, noise) {
@@ -267,8 +283,51 @@ if (PL) {
   };
 }
 
+/* G73 and F46 records */
+const RC = JSON.parse(document.getElementById("records").textContent);
+const chipsOf = (el, items, cur, on) => { el.innerHTML = items.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (!b) return; el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); on(b.dataset.v); }; };
+const BONDS = [["B0_microbump", "Micro-bump"], ["B1_hybrid", "Hybrid"], ["B2_m3dlike", "Monolithic-like"]];
+const TAGS = [["g71_workload", "g71 unseen programs"], ["s2_workload", "s2 unseen programs"], ["g71_ihp", "g71 unseen design (IHP)"], ["g71_hotspot", "g71 hotspots"], ["g71_cva6", "g71 CVA6 (report only)"]];
+const ARMS = [["pooled", "pooled"], ["dwr_pool", "group-level"], ["dwr_gmax", "group max"], ["act_class", "activity class"], ["ctrl_median", "control, α 0.5"]];
+let bond = "B0_microbump", tag = "g71_workload";
+chipsOf($("#dfs-b"), BONDS, bond, v => { bond = v; drawDfs(); });
+chipsOf($("#cf-t"), TAGS, tag, v => { tag = v; drawCf(); });
+const rowsAt = (b, K) => ["top", "buried"].map(d => RC.g73.rows.find(r => r.bond === b && r.K === K && r.die === d));
+const KS = [...new Set(RC.g73.rows.map(r => r.K))].sort((a, b) => a - b);
+/* records-math */
+const fewerBuried = (rows, key) => { const by = {}; rows.forEach(r => { (by[r.bond + "|" + r.K] = by[r.bond + "|" + r.K] || {})[r.die] = r[key]; });
+  const v = Object.values(by); return v.filter(p => p.buried < p.top).length + " / " + v.length; };
+/* end records-math */
+$("#dfs-rho").textContent = RC.g73.spearman.toFixed(2);
+$("#dfs-fw").textContent = fewerBuried(RC.g73.rows, "dfs");
+$("#dfs-ep").textContent = fewerBuried(RC.g73.rows, "dfs_equal_power");
+function drawDfs() { const cv = $("#c-dfs"), w = Math.min(W(cv), 560), h = 200, g = setup(cv, w, h), x0 = 34, x1 = w - 4, y0 = 22, y1 = h - 24;
+  const mx = Math.max(...RC.g73.rows.flatMap(r => [r.dfs, r.dfs_equal_power])), Y = v => y1 - (y1 - y0) * v / mx, gw = (x1 - x0) / KS.length, bw = Math.min(40, gw / 3), cols = ["--s1", "--s2"], bars = [];
+  g.fillStyle = css("--ink-2"); g.textBaseline = "top"; g.textAlign = "left"; g.fillText("DFS: ■ top  ■ buried  ▭ equal power", 0, 0);
+  g.fillStyle = css("--s1"); g.fillRect(g.measureText("DFS: ").width, 3, 8, 8); g.fillStyle = css("--s2"); g.fillRect(g.measureText("DFS: ■ top  ").width, 3, 8, 8);
+  g.strokeStyle = css("--rule"); g.textAlign = "right"; g.textBaseline = "middle"; g.fillStyle = css("--ink-2");
+  [0, Math.ceil(mx / 2) * 1, Math.floor(mx)].forEach(v => { g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke(); g.fillText(v, x0 - 5, Y(v)); });
+  KS.forEach((K, k) => { const cx = x0 + gw * (k + .5); g.fillStyle = css("--ink-2"); g.textAlign = "center"; g.textBaseline = "top"; g.fillText(K + " sensors", cx, y1 + 6);
+    rowsAt(bond, K).forEach((r, d) => { const x = cx + (d ? 2 : -bw - 2); g.fillStyle = css(cols[d]); g.beginPath(); g.roundRect(x, Y(r.dfs), bw, y1 - Y(r.dfs), [3, 3, 0, 0]); g.fill();
+      g.strokeStyle = css("--ink"); g.lineWidth = 2; g.strokeRect(x - 3, Y(r.dfs_equal_power) - 1.5, bw + 6, 3); bars.push([x - 3, x + bw + 3, r]); }); });
+  hover(cv, e => { const rc = cv.getBoundingClientRect(), px = (e.clientX - rc.left) / rc.width * w, b = bars.find(([a, c]) => px >= a && px <= c); if (!b) return null; const r = b[2];
+    return `${r.die} die, ${r.K} sensors\nDFS ${r.dfs.toFixed(2)} (equal power ${r.dfs_equal_power.toFixed(2)})\nreconstruction error ${(r.err * 100).toFixed(1)}%`; }); }
+function drawCf() { const cv = $("#c-cf"), w = Math.min(W(cv), 560), rh = 30, x0 = Math.min(110, w * .3), x1 = w - 64, h = ARMS.length * rh + 26, g = setup(cv, w, h), X = v => x0 + (x1 - x0) * v;
+  const S = RC.f46.scores[tag], bar = tag === "g71_cva6" ? null : RC.f46.bar[tag];
+  g.textBaseline = "middle"; ARMS.forEach(([a, t], k) => { const s = S[a], y = 22 + k * rh;
+    g.fillStyle = css("--ink-2"); g.textAlign = "right"; g.fillText(t, x0 - 6, y + rh / 2 - 2);
+    g.fillStyle = css("--rule"); g.fillRect(x0, y + 4, x1 - x0, rh - 10);
+    g.fillStyle = css(a === "ctrl_median" ? "--muted" : "--s1"); g.fillRect(x0, y + 4, X(s.group_mean) - x0, rh - 15);
+    g.globalAlpha = .45; g.fillRect(x0, y + rh - 9, X(s.group_min) - x0, 3); g.globalAlpha = 1;
+    g.fillStyle = css("--ink"); g.textAlign = "left"; g.fillText(s.group_mean.toFixed(3), x1 + 6, y + rh / 2 - 2); });
+  g.fillStyle = css("--ink-2"); g.textAlign = "left"; g.textBaseline = "top"; g.fillText("coverage, 0 to 1" + (bar ? `; bar ${bar.toFixed(3)}` : "; no bar (report only)"), 0, 0);
+  if (bar) { g.strokeStyle = css("--s2"); g.lineWidth = 2; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(X(bar), 18); g.lineTo(X(bar), h); g.stroke(); g.setLineDash([]); }
+  hover(cv, e => { const rc = cv.getBoundingClientRect(), k = Math.floor(((e.clientY - rc.top) / rc.height * h - 22) / rh); if (!ARMS[k]) return null; const s = S[ARMS[k][0]];
+    return `${ARMS[k][1]}\ncoverage ${s.group_mean.toFixed(3)}, worst group ${s.group_min.toFixed(3)}\nmean half-width ${s.half_width_K.toFixed(2)} K`; }); }
+
 function drawWin() { $("#wlab").textContent = `${wi + 1} of ${D.programs[P].windows.length}, cycle ${(D.programs[P].windows[wi].start || 0).toLocaleString()}`; drawAct(); drawPower(); }
-function all() { $("#win").max = D.programs[P].windows.length - 1; $("#win").value = wi; drawCells(); drawWin(); drawRec(); }
+function all() { $("#win").max = D.programs[P].windows.length - 1; $("#win").value = wi; drawCells(); drawWin(); drawRec(); drawDfs(); drawCf(); }
 all();
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(all, 150); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", all);
