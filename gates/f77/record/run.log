@@ -1,0 +1,45 @@
+41/41 pins ok
+def_shape {"top": {"peak_err_K": 2.0752191728875626, "rmse_K": 1.1181116278768901}, "bot": {"peak_err_K": 0.817558040197957, "rmse_K": 0.7686006669477068}}
+def_full {"top": {"peak_err_K": 51.21103289917889, "rmse_K": 21.59188497160705}, "bot": {"peak_err_K": 54.480546924801956, "rmse_K": 24.662650836839926}}
+{
+ "gate": "F77",
+ "validity": {
+  "plumb_max_K": {
+   "def_shape": 2.3447910280083306e-13,
+   "def_full": 5.542233338928781e-13
+  },
+  "plumb_ok": true,
+  "parity_g84": {
+   "field_max_K": 2.04407107418092e-06,
+   "bin_W_rel": 1.0945927793104058e-07
+  },
+  "parity_ok": true,
+  "cases": {
+   "def_shape": {
+    "nontrain_equal": true,
+    "train_differs": true
+   },
+   "def_full": {
+    "nontrain_equal": true,
+    "train_differs": true
+   }
+  },
+  "cases_ok": true,
+  "linear_vs_g84_worst_rel": 2.37383267598399e-12,
+  "linear_matches_g84": true
+ },
+ "ratio_def_shape_over_linear": {
+  "field_model_rmse": 8.016005507432372,
+  "bayes_power_err": 1.3052897414842177
+ },
+ "bar": {
+  "field_ge_2.0": true,
+  "power_ge_1.10": true
+ },
+ "def_full_descriptive": {
+  "field_model_rmse": 257.21542204886094,
+  "bayes_power_err": 5.9923692415345595
+ },
+ "verdict": "PASS"
+}
+rc=0
