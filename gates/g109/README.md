@@ -43,20 +43,19 @@ Registered 23 Nov 2026 ([registration.md](registration.md)) and built the same d
 - **For G110, not this case set:**
   - S4 has no training cases on its stack, so `bench/score.py` cannot score it yet. G110 defines unseen-stack scoring.
   - S2's seven DRAM dies count as buried but carry only scaled nominal power, so G110 reports per named die.
-- **Provisional choices:** D1-D8 stand under the owner's delegation (decisions row 17); the protocol's "median
+- **Provisional choices:** D1-D8 stand under the owner's go-ahead; the protocol's "median
   difference" wording is still open for the student.
 
-## Untangle pass (23 Nov, after the gated build)
+## Code audit (23 Nov, after the gated build)
 
-An audit found two places where the registered `check.py` checks less than its bars
-say:
+An audit of the code found two places where the registered `check.py` checks less than its bars say:
 - bar 3 trusts `v1.json`'s sha without loading `v1.npz`;
 - bar 2 on g71/S2 checks only that no test program is in train or cal, not that every split equals the pin.
-Both stronger checks were run read-only on the gated files afterwards and hold (`dry/untangle-u23.json`). The
+Both stronger checks were run read-only on the gated files afterwards and hold (`dry/stronger-checks.json`). The
 verdict stands. The checker itself is unchanged here; its fix is a dated amendment together with cva6.
 
-`make_cases.py` was untangled (shared SuperLU settings, one bin/sensor path for all stacks, budgets by die name). All
-four case sets rebuilt byte-identical: v1 `f5941ad7…`, g71 `ad8dcd19…`, S2 `f5e8caf0…`, S4 `78c630bb…`.
+`make_cases.py` was refactored (shared SuperLU settings, one bin/sensor path for all stacks, budgets by die name). All
+four case sets rebuilt byte-identical (`dry/rebuild-*.json`): v1 `f5941ad7…`, g71 `ad8dcd19…`, S2 `f5e8caf0…`, S4 `78c630bb…`.
 
 ## Cost
 
