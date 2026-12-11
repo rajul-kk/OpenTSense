@@ -1,3 +1,4 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ibex Stage Explorer</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -34,6 +35,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .winrow b { color: var(--ink); font-weight: 500 }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 18px }
 @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr) } }
+.panel[hidden] { display: none }
 .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0 }
 .num { font: 500 12px/1 var(--f-data); color: var(--accent); letter-spacing: .04em }
 h2 { font: 650 19px/1.2 var(--f-display); margin: 0 }
@@ -88,11 +90,38 @@ footer { color: var(--muted); font-size: 13px; padding-block: 8px }
     <canvas id="c-wins" aria-label="Total power per window"></canvas>
   </section>
 </div>
-<footer>Sources: <code>gates/g81b/runs/main/&lt;program&gt;/{power/w*.txt,timeline.csv}</code>, <code>gates/g81b/runs/main/windows/</code>, <code>gates/g72/runs/main/power/{ibex_loc.csv,ibex_def.txt}</code>. Built by <code>docs/stage_demo/extract.py</code>.</footer>
+<section class="panel" id="rec" aria-labelledby="h4s" style="margin-bottom:18px" hidden>
+  <span class="num">STAGE 4 · RECOVERY</span><h2 id="h4s">Reading the buried die from 16 sensors</h2>
+  <p>G84's field model, fitted on its training cases, estimates both dies of the 3D stack from 8 sensors per die. Drag a sensor to move it: it then reads the true rise at its new cell plus that sensor's noise sample from its original G84 site for the selected workload. At G84's layout the numbers are G84's own for this case.</p>
+  <div class="chips" id="rec-w" role="group" aria-label="Test workload"></div>
+  <div class="winrow"><div class="seg" id="rec-mode" role="group" aria-label="Map shows"><button type="button" data-v="est" aria-pressed="true">Estimate</button><button type="button" data-v="truth" aria-pressed="false">Truth</button><button type="button" data-v="err" aria-pressed="false">Error</button></div>
+    <button class="btn" id="rec-reset" type="button">G84 layout</button></div>
+  <div class="stats"><span><b id="rec-pk"></b>buried peak, estimated</span><span><b id="rec-tp"></b>buried peak, true</span><span><b id="rec-rm"></b>buried RMS error</span></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap"><div style="min-width:0;max-width:100%"><div class="sub">top die (TPU)</div><canvas id="rec-0" aria-label="Top die map with draggable sensors"></canvas></div>
+    <div style="min-width:0;max-width:100%"><div class="sub">buried die (CPU)</div><canvas id="rec-1" aria-label="Buried die map with draggable sensors"></canvas></div></div>
+  <div class="legend" id="rec-lg"></div>
+</section>
+<footer>Sources: <code>gates/g81b/runs/main/&lt;program&gt;/{power/w*.txt,timeline.csv}</code>, <code>gates/g81b/runs/main/windows/</code>, <code>gates/g72/runs/main/power/{ibex_loc.csv,ibex_def.txt}</code>. Built by <code>docs/stage_demo/extract.py</code>. Stage 4: <code>docs/stage_demo/pilot.json</code> (<code>export_pilot.py</code>, from G84's <code>gates/g84/runs/main/host/cases.npz</code>).</footer>
 </div>
 <div id="tip" role="tooltip"></div>
 
 <script id="data" type="application/json">__DATA__</script>
+<script id="pilot" type="application/json">__PILOT__</script>
+<script>
+/* recovery-math */
+function posteriorMean(mu, Phi, lam, resid, r, S, y, noise) {
+  const A = Array.from({ length: r }, () => new Float64Array(r + 1));
+  S.forEach((s, k) => { const w = 1 / (noise * noise + resid[s]), e = (y[k] - mu[s]) * w;
+    for (let i = 0; i < r; i++) { const p = Phi[s * r + i]; A[i][r] += p * e; for (let j = 0; j < r; j++) A[i][j] += p * Phi[s * r + j] * w; } });
+  for (let i = 0; i < r; i++) A[i][i] += 1 / lam[i];
+  for (let c = 0; c < r; c++) { let m = c; for (let i = c + 1; i < r; i++) if (Math.abs(A[i][c]) > Math.abs(A[m][c])) m = i;
+    [A[c], A[m]] = [A[m], A[c]]; for (let i = 0; i < r; i++) if (i !== c) { const f = A[i][c] / A[c][c]; for (let j = c; j <= r; j++) A[i][j] -= f * A[c][j]; } }
+  const a = A.map((row, i) => row[r] / row[i]), out = new Float64Array(mu.length);
+  for (let c = 0; c < mu.length; c++) { let v = mu[c]; for (let i = 0; i < r; i++) v += Phi[c * r + i] * a[i]; out[c] = v; }
+  return out;
+}
+/* end recovery-math */
+</script>
 <script>
 (function () {
 const D = JSON.parse(document.getElementById("data").textContent);
@@ -193,8 +222,53 @@ function drawPower() { const pr = D.programs[P], wd = pr.windows[wi], f = seq();
   hover(wc, e => { const r = wc.getBoundingClientRect(), k = Math.floor(((e.clientX - r.left) / r.width * ww - x0) / bw); return pr.windows[k] ? `window ${k + 1}: ${ts[k].toFixed(3)} mW` : null; });
   wc.onclick = e => { const r = wc.getBoundingClientRect(), k = Math.floor(((e.clientX - r.left) / r.width * ww - x0) / bw); if (pr.windows[k]) setW(k); }; }
 
+/* Stage 4: recovery */
+const PL = JSON.parse(document.getElementById("pilot").textContent);
+let drawRec = () => {};
+if (PL) {
+  $("#rec").hidden = false;
+  const f32 = b => new Float32Array(dec(b).buffer);
+  const mu = f32(PL.mu), Phi = f32(PL.Phi), lam = f32(PL.lam), resid = f32(PL.resid), r = PL.rank;
+  const [nd, ny, nx] = PL.shape, nc = ny * nx, S0 = PL.sensors.slice(), WL = PL.workloads, truths = WL.map(w => f32(w.truth));
+  const bot = PL.dies.indexOf("bot");
+  let wk = 0, S = S0.slice(), rmode = "est", drag = null;
+  const press = (el, b) => el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#rec-w").innerHTML = WL.map((w, k) => `<button type="button" data-v="${k}" aria-pressed="${k === 0}">${w.program} · case ${w.case}</button>`).join("");
+  $("#rec-w").onclick = e => { const b = e.target.closest("button"); if (!b) return; wk = +b.dataset.v; press($("#rec-w"), b); drawRec(); };
+  $("#rec-mode").onclick = e => { const b = e.target.closest("button"); if (!b) return; rmode = b.dataset.v; press($("#rec-mode"), b); drawRec(); };
+  $("#rec-reset").onclick = () => { S = S0.slice(); drawRec(); };
+  const cellAt = (cv, d, e) => { const rc = cv.getBoundingClientRect(), cl = (v, n) => Math.min(n - 1, Math.max(0, Math.floor(v * n)));
+    return d * nc + (ny - 1 - cl((e.clientY - rc.top) / rc.height, ny)) * nx + cl((e.clientX - rc.left) / rc.width, nx); };
+  const ij = s => [Math.floor((s % nc) / nx), s % nx];
+  drawRec = () => {
+    const T = truths[wk], y0 = WL[wk].readings;
+    const est = posteriorMean(mu, Phi, lam, resid, r, S, S.map((s, k) => T[s] + (y0[k] - T[S0[k]])), PL.noise_K);
+    let pk = -Infinity, tp = -Infinity, se = 0, lo = Infinity, hi = -Infinity, em = 0;
+    for (let c = bot * nc; c < (bot + 1) * nc; c++) { pk = Math.max(pk, est[c]); tp = Math.max(tp, T[c]); se += (est[c] - T[c]) ** 2; }
+    for (let c = 0; c < nd * nc; c++) { lo = Math.min(lo, T[c]); hi = Math.max(hi, T[c]); em = Math.max(em, Math.abs(est[c] - T[c])); }
+    $("#rec-pk").textContent = pk.toFixed(2) + " K"; $("#rec-tp").textContent = tp.toFixed(2) + " K"; $("#rec-rm").textContent = Math.sqrt(se / nc).toFixed(3) + " K";
+    const f = rmode === "err" ? div() : seq(), val = c => rmode === "est" ? est[c] : rmode === "truth" ? T[c] : est[c] - T[c];
+    const col = v => rmode === "err" ? f(v / (em || 1)) : f((v - lo) / (hi - lo || 1));
+    for (let d = 0; d < nd; d++) {
+      const cv = $("#rec-" + d), w = Math.min(300, $("#rec").clientWidth - 34), g = setup(cv, w, w), px = w / nx;
+      for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) { g.fillStyle = rgb(col(val(d * nc + i * nx + j))); g.fillRect(j * px, (ny - 1 - i) * px, px + .5, px + .5); }
+      S.forEach(s => { if (Math.floor(s / nc) !== d) return; const [i, j] = ij(s); g.beginPath(); g.arc((j + .5) * px, (ny - i - .5) * px, Math.max(5, px * 1.4), 0, 2 * Math.PI);
+        g.fillStyle = css("--surface"); g.fill(); g.lineWidth = 2; g.strokeStyle = css("--ink"); g.stroke(); });
+      cv.style.touchAction = "none"; cv.style.cursor = "grab";
+      cv.onpointerdown = e => { if (drag) return; const [i, j] = ij(cellAt(cv, d, e)); let b = null, bd = 3;
+        S.forEach((s, k) => { if (Math.floor(s / nc) !== d) return; const [a, c] = ij(s), q = Math.hypot(a - i, c - j); if (q <= bd) { b = k; bd = q; } });
+        if (b !== null) { drag = { k: b, id: e.pointerId, d }; cv.setPointerCapture(e.pointerId); } };
+      cv.onpointermove = e => { if (!drag || drag.id !== e.pointerId || drag.d !== d) return; const c = cellAt(cv, d, e); if (c !== S[drag.k]) { S[drag.k] = c; drawRec(); } };
+      cv.onpointerup = cv.onpointercancel = cv.onlostpointercapture = e => { if (drag && drag.id === e.pointerId) drag = null; };
+      hover(cv, e => { const c = cellAt(cv, d, e), [i, j] = ij(c); return `cell (${j}, ${i}) of ${nx} × ${ny}, ${PL.cell_um} µm\nestimate ${est[c].toFixed(2)} K\ntruth ${T[c].toFixed(2)} K`; });
+    }
+    if (rmode === "err") legend($("#rec-lg"), f, "−" + em.toFixed(2), "+" + em.toFixed(2), "K, estimate − truth", true);
+    else legend($("#rec-lg"), f, lo.toFixed(1), hi.toFixed(1), "K rise (truth range, both dies)", false);
+  };
+}
+
 function drawWin() { $("#wlab").textContent = `${wi + 1} of ${D.programs[P].windows.length}, cycle ${(D.programs[P].windows[wi].start || 0).toLocaleString()}`; drawAct(); drawPower(); }
-function all() { $("#win").max = D.programs[P].windows.length - 1; $("#win").value = wi; drawCells(); drawWin(); }
+function all() { $("#win").max = D.programs[P].windows.length - 1; $("#win").value = wi; drawCells(); drawWin(); drawRec(); }
 all();
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(all, 150); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", all);
