@@ -1,10 +1,10 @@
 # G109: benchmark v2 case set (DRAFT, 23 Nov 2026; freeze by Fri 15 Jan 2027)
 
-Plan rank 1a (`../../../gates-plan.md`, row 1). Merges G81f (variety) and G82 (cva6). This gate builds the
+Plan rank 1a. Merges G81f (variety) and G82 (cva6). This gate builds the
 case set that G110 scores and then freezes it. Its bars are **integrity bars only**. No estimator is compared on the
 new test groups before the freeze.
 
-## A2 inventory (23 Nov, checked on disk)
+## Input inventory (23 Nov, checked on disk)
 
 | Input | Where | Corner / clock | Count | Gap |
 |---|---|---|---|---|
@@ -17,12 +17,12 @@ new test groups before the freeze.
 | Sensor profiles (ring osc, dVBE, corners, supply squeeze) | `gates/g106/dry/profiles/`, `g106/run.py` | | 6 profiles | none |
 | G84 split | `g84/dry/cases.json` `programs_by_split` (12 / 4 / 4, idle in train) | | 20 | Normalisation used the **suite** median, including test programs (G84 disclosure) |
 
-## Decisions (provisional, under the owner's 23 Nov delegation: "do the rest and finsh the task graph without me having to prompt you"; each is a dated row in `../../../goals.md` decisions and can be changed until the freeze)
+## Decisions (provisional, under the student's 23 Nov go-ahead; each is dated and can be changed until the freeze)
 
 - **D1 Ibex activity on TT.** Rerun G81b's pipeline unchanged on G99's ibex-1400 layout:
   - the same 20 programs, windows and Verilator harness;
   - OpenSTA at TT with G99's SDC.
-  This is a new heavy job (A10). G81b took 5.9 h on the old layout. Before the full run, a one-program probe
+  This is a new heavy job. G81b took 5.9 h on the old layout. Before the full run, a one-program probe
   measures wall time and peak RAM. If the full run cannot finish by 20 Dec, fall back to G81b's timelines scaled
   per window by G100's k0-k4 TT/old ratio, labelled as such.
 - **D2 TPU.** G100's TT `W1`-`W3` maps, as G84 used G72's.
@@ -58,26 +58,26 @@ new test groups before the freeze.
 
 ## Integrity bars (fixed at registration, not tuned)
 
-1. **A2:** every case's inputs resolve to an inventory row by sha256; per-design total power is within 1e-3 of its
+1. Every case's inputs resolve to an inventory row by sha256; per-design total power is within 1e-3 of its
    G100/G75 record total.
-2. **L23 population:** no test program, cva6 kernel or S4 case appears in train or cal; normalisation inputs are
+2. **Population:** no test program, cva6 kernel or S4 case appears in train or cal; normalisation inputs are
    train-only (checked by an assert, and a deliberately leaked build must fail it).
 3. **Regression:** the v2 builder with v1 inputs rebuilds G84's case set to its recorded sha256 (the check G106 already
    ran), so the refactor changes nothing it should not.
 4. **Plumbing:** each stack's operator matches a full solve of one case within its G93/G71 bar.
 
-## Lints checked
+## Design checks
 
-- **A2:** the inventory above; bar 1.
-- **A4:** one split source (G84's pin), bar 2.
-- **A5:** `case_id`, program and profile ids are kept end to end.
-- **A9:** the split and normalisation are defined in one module.
-- **A10:** the D1 probe before the full run.
-- **A14:** a new record directory.
-- **A15:** bar 3.
-- **A16/A17:** per-program units in the rerun.
-- **A22:** grids fixed per stack before any case file.
-- **A25:** this inventory cites paths.
+- The inventory above; bar 1.
+- One split source (G84's pin), bar 2.
+- `case_id`, program and profile ids are kept end to end.
+- The split and normalisation are defined in one module.
+- The D1 probe before the full run.
+- A new record directory.
+- Bar 3.
+- Per-program units in the rerun.
+- Grids fixed per stack before any case file.
+- This inventory cites paths.
 
 ## D1 probe (23 Nov, `record/probe-v1-timing.json`, `record/probe-v1-sims.log`)
 
@@ -87,7 +87,7 @@ The probe ran crc32 alone on G99's ibex-1400 layout (`G81B_SRC=gates/g100/runs/i
   annotated 68,306 pin activities. The old layout annotated 70,206; the netlist differs.
 - **Time:** build 479 s, idle pass 79 s, sim 290 s (983,657 cycles, about 3,400 cycles/s), and power 164 s for 20
   windows (8.2 s each). Total 1,015 s.
-- **Projection (A10):** G81b's 23.4M cycles at 3,400 cycles/s, run two at a time, take about 1 h. Its 419 windows at
+- **Projection:** G81b's 23.4M cycles at 3,400 cycles/s, run two at a time, take about 1 h. Its 419 windows at
   8.2 s take about 57 min. With the build, the full run is about 2.3 h, well before 20 Dec. D1's fallback is not
   needed.
 - **Not measured:** peak RAM. The full run claims 4 GB, records its peak, and runs after open3d G2 has had the
@@ -114,7 +114,7 @@ The probe ran crc32 alone on G99's ibex-1400 layout (`G81B_SRC=gates/g100/runs/i
 
 - **Why S3 is dropped:** it is the only stack that needs Kaggle, and S2 plus S4 already cover a seen and an unseen
   stack. It can return as a dated amendment if G110 needs a 2.5D tag.
-- **Fixed before any case file (A22), per the note:**
+- **Fixed before any case file, per the note:**
   - bins and sensors on powered silicon only;
   - area-weighted rectangular resampling with `np.array_split` bin edges, because 22, 21 and 15 cells do not divide
     by 10;
@@ -140,7 +140,7 @@ The probe ran crc32 alone on G99's ibex-1400 layout (`G81B_SRC=gates/g100/runs/i
 - **Bars 1-4 all pass.** Bar 4's limit is 0.01 K on every stack. The first dry check used 1e-6 K on S2/S4 and failed
   at 0.0050 K, because each reference field is PACT's printed output, rounded to 0.01 K, as on G71. That limit was a
   mistake in the check, fixed before registration. No case changed.
-- **Review Q, all fixed before registration:**
+- **Check findings, all fixed before registration:**
   - S2/S4 fields and operators are cropped to powered silicon. They had been 46% (S2) and 91% (S4) air, which
     diluted the RMSE.
   - Bar 1 now requires the inventory's inputs: the pinned split, the TT activity record by sha, and G100's TPU maps

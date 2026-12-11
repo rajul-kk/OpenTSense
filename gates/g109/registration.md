@@ -1,8 +1,7 @@
 # G109 registration: benchmark v2 case set (integrity gate)
 
 Written **23 Nov 2026**, after the dry build (`draft.md`, "Dry build on TT activity") and before the gated build. The
-design decisions D1-D8 are made under the owner's delegation of 23 Nov ("do the rest and finsh the task graph
-without me having to prompt you"; decisions row 17 in `../../../goals.md`). They are provisional until the protocol
+design decisions D1-D8 were made under the student's go-ahead of 23 Nov. They are provisional until the protocol
 freeze (15 Jan 2027).
 
 ## What is built
@@ -29,14 +28,14 @@ S3 is dropped (D4). Sensor-profile variants (G106 circuits) and the 4/16-sensor 
 
 ## Bars (fixed now; `check.py`, unchanged after this file is queued)
 
-1. **Inputs are the inventory (A2).** Every hashed input is unchanged on disk; the inputs include the pinned split,
+1. **Inputs are the inventory.** Every hashed input is unchanged on disk; the inputs include the pinned split,
    the TT activity record by sha, and (g71, S4) G100's TPU maps, whose totals are within 1e-3 of G100's record.
-2. **Populations (L23).**
+2. **Populations.**
    - The split equals G84's pin, and normalisation uses exactly the train programs.
    - No G84 test program appears in train or cal.
    - S4 is all test / `unseen-stack`.
    - Each `.npz` matches the sha in its manifest.
-3. **Regression (A15).** The v1 path rebuilds G84's case set to its recorded sha (`f5941ad7…`).
+3. **Regression.** The v1 path rebuilds G84's case set to its recorded sha (`f5941ad7…`).
 4. **Plumbing.** Each operator reproduces its PACT reference field within 0.01 K, PACT's printed rounding.
 
 **PASS:** all bars hold on all three sets. **FAIL:** any bar misses. A failed build is fixed and re-registered,
@@ -46,7 +45,7 @@ never re-run as-is.
 
 The dry build used the same inputs and code. All bars passed, after two fixes:
 - bar 4's limit was corrected, because the reference fields are PACT's rounded output;
-- the Task Q review fixes were applied (silicon crop, inventory inputs, S4 held-out check).
+- the check fixes were applied (silicon crop, inventory inputs, S4 held-out check).
 Dry shas: g71 `ad8dcd19…`, S2 `f5e8caf0…`, S4 `78c630bb…`.
 
 **Prediction: PASS, with byte-identical shas to the dry build.** The build is deterministic (seed 84) and its inputs
@@ -62,7 +61,7 @@ G110 reports per named die.
 
 About 2 min on the host (22-51 s per set), 1.5 GB peak (dry build).
 
-## Lints
+## Design checks
 
-A2 (bar 1), A4 (one split source), A9, A14 (new `runs/gated/`, record copied), A15 (bar 3), A22 (grids, bins and the
-silicon crop fixed before this file), A25, L23 (bar 2).
+Bar 1, one split source, one source per constant, new `runs/gated/`, record copied, bar 3, grids, bins and the
+silicon crop fixed before this file, every number traceable, bar 2.
