@@ -1,0 +1,19 @@
+{
+ "gate": "F76",
+ "validity": {
+  "converged": true,
+  "nontrain_equal": true,
+  "linear_vs_g84_worst_rel": 2.37383267598399e-12,
+  "linear_matches_g84": true
+ },
+ "ratio_mismatch_over_matched": {
+  "f50": 1.0799670113421207,
+  "f75": 1.3013875507878632,
+  "f90": 1.5250816122760864
+ },
+ "bar": {
+  "f90_ge_1.25": true,
+  "rises": true
+ },
+ "verdict": "PASS"
+}
