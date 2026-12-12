@@ -1,6 +1,6 @@
 # G107: How few sensors does the buried die need? (O2, RQ3) · PASS (run 20 Nov 2026)
 
-Registration: `registration.md` (queued as #240 before the run; bars fixed under the student's delegation). Run:
+Registration: `registration.md` (committed before the run; bars fixed under the student's go-ahead). Run:
 `run.py runs/main` (chips 21-30; chips 1-5 were the dry run, `dry/budget.json`), scored by `evaluate.py runs/main`.
 Output `runs/main/` (git-ignored); record: `record/{result,manifest}.json`. `run.py` writes no manifest: the record's
 `manifest.json` was written after the run from the input hashes the run recorded in `scores.json` (its `note` says

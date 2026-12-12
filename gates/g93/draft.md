@@ -1,4 +1,4 @@
-# G93 draft (written 12 Nov 2026; NOT registered): consumer-sized stacks across three solvers (goals.md goal 4)
+# G93 draft (written 12 Nov 2026; NOT registered): consumer-sized stacks across three solvers
 
 ### G93: Do the three solvers still agree on stacks at consumer area and power? (O1/RQ1) · DRAFT
 
@@ -128,7 +128,7 @@ matches the local image's to within 0.02 GB in every solver (times are about 2x 
 
 S3 runs in all three solvers, but HotSpot needs 15.6 GB, more than this machine's 15.7 GB total: S3 runs on Kaggle
 (about 30 GB) or with a coarser HotSpot grid. Before any gated G93 result from Kaggle, one small stack is compared
-against the image's temperatures (architecture lint A18); this probe printed none.
+against the image's temperatures; this probe printed none.
 
 ## Interface resistances (16 Nov 2026, goal 10; before registration)
 
@@ -336,9 +336,9 @@ Seen:
   adequate. The first plated runs (`sens/coldplate_runs_v1/`, no baseline) are kept as run.
 - HotSpot and PACT refuse a cold plate (`model.check_one_sink`); this is a 3D-ICE-only check.
 
-## Leakage in the gated stacks (18 Nov 2026, decision delegated by the student)
+## Leakage in the gated stacks (18 Nov 2026, recommended option, on the student's go-ahead)
 
-The student delegated the choice (18 Nov: "no questions just do what youd recommend as id pick that option either
+The student asked for the recommended choice (18 Nov: "no questions just do what youd recommend as id pick that option either
 way"). Decision: the gated stacks carry leakage at a **10% share of each cell's nominal power at the 85 C reference**,
 on the ASAP7 LVT curve, solved by `run.solve_kT` in every solver. Why: 10% is the largest swept share that settles in
 every stack (S1 runs away at 25%; no published share for these dies was graded, so it stays ASSUMED) and
@@ -346,9 +346,9 @@ the loop is the same code for all three solvers, so the gate still compares solv
 The 85 C reference stays because the margins (G95) use it. A share of 0 and of 25% are reported from 3D-ICE, not
 gated. The noise-floor rule for the bars must then be measured with leakage on.
 
-## Bars by the noise-floor rule: the floor measurement (18 Nov 2026, decided under the student's delegation)
+## Bars by the noise-floor rule: the floor measurement (18 Nov 2026, decided under the student's go-ahead)
 
-The student delegated the choices (18 Nov: "no questions just do what youd recommend as id pick that option either
+The student asked for the recommended choices (18 Nov: "no questions just do what youd recommend as id pick that option either
 way"). Fixed here, before any solver is compared on these stacks:
 
 - **Cell.** 500 um for the gate: the largest tried size that runs S1, S2 and S4 here (`dry/size_probe_lid.jsonl`);
@@ -380,12 +380,12 @@ way"). Fixed here, before any solver is compared on these stacks:
   before that and is not changed by it.
 - **Where it runs.** `dry/kaggle_floor.py` on a Kaggle CPU session (no GPU quota): S1 and S4 refined are 403,088
   and 431,880 nodes (counted from `floor.refine`), HotSpot about 25 GB or more (S3 at 391k nodes took 25.55 GB), past
-  this machine. The parity check runs first and stops the session if it fails (A18): S2 on the gated mesh in every
+  this machine. The parity check runs first and stops the session if it fails: S2 on the gated mesh in every
   solver, all three present on both sides, against the image's units (`dry/floor_image.sh`, output
   `dry/floor_image/`), same `inputs` hash and each die's peak and spread within 0.1%. A unit starts only with its
   estimate left before 11.5 h and is capped at three times its estimate.
 
-Lints checked: A10 (cost re-estimated: one solve per unit, node counts from the refined stacks), A11 (detached, own
-time limit), A14 (outputs beside the probes; the first image units kept as `floor_image_v0/`), A15 (refine checked
-to conserve each die's power), A16 (one unit per file, a failed unit does not stop the rest), A18 (parity first,
-stops the session), A25 (every number above cites its file).
+Design checks: cost re-estimated: one solve per unit, node counts from the refined stacks, detached, own
+time limit, outputs beside the probes; the first image units kept as `floor_image_v0/`, refine checked
+to conserve each die's power, one unit per file, a failed unit does not stop the rest, parity first,
+stops the session, every number above cites its file.

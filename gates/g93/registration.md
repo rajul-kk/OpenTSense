@@ -1,8 +1,7 @@
 # G93 registration (written 18 Nov 2026, before the gated run)
 
-The history before this is in `draft.md`. The student delegated the choices left open there (18 Nov: "no questions
-just do what youd recommend as id pick that option either way"); each one taken under that delegation is marked
-*(delegated)*.
+The history before this is in `draft.md`. The student asked for the recommended choices left open there (18 Nov: "no questions
+just do what youd recommend as id pick that option either way"); each one taken that way is marked *(recommended)*.
 
 ### G93: Do the three solvers still agree on stacks at consumer area and power? (O1/RQ1) · REGISTERED
 
@@ -13,9 +12,9 @@ just do what youd recommend as id pick that option either way"); each one taken 
   stacks on an interposer), S4 3-tier buried die, as built by `stacks.build(name, 500)` (`stacks.py`; figures and
   sources in `draft.md`): BEOL on every die's source face, lid and cooler (`stacks.PACKAGE`), interface layers
   (`stacks.INTERFACES`), k(T) of silicon with exponent 1.3.
-- **Cell.** 500 um *(delegated)*: the largest tried size that ran S1, S2 and S4 on this machine under a 3 GB cap
+- **Cell.** 500 um *(recommended)*: the largest tried size that ran S1, S2 and S4 on this machine under a 3 GB cap
   (lidded stacks before BEOL was added, `dry/size_probe_lid.jsonl`); S3 is 391,406 nodes.
-- **Leakage** *(delegated, draft "Leakage in the gated stacks")*. Each cell's nominal power is its power at 85 C, of
+- **Leakage** *(recommended, draft "Leakage in the gated stacks")*. Each cell's nominal power is its power at 85 C, of
   which 10% is leakage on our ASAP7 LVT curve (`stacks.LEAK_CURVE`); k(T) and leakage settle together in
   `thermal.run.solve_kT` (tolerance 0.01 K, at most 40 solves), the same loop for all three solvers. One k per layer:
   in S3 the `hbase` layer holds the logic die and the four HBM base dies, and its silicon k is taken at the mean
@@ -27,7 +26,7 @@ just do what youd recommend as id pick that option either way"); each one taken 
   and the machine sat at about 4.3 to 5 GB free on 18 Nov with G94's HotSpot pass waiting for that slot. So every
   stack runs on Kaggle. Session A: S2, S4, S1 (each solver), then S3 3D-ICE and PACT.
   Session B: S3 HotSpot alone (4,483 s a solve, `dry/size_probe_kaggle_beol.jsonl`).
-- **Parity first (A18).** Each session first runs `dry/floor.py` on S2 at 500 um in every solver and compares with
+- **Parity first.** Each session first runs `dry/floor.py` on S2 at 500 um in every solver and compares with
   this machine's image units (`dry/floor_image/`) by `dry/floor_summary.py`'s rule: all three present, the same
   `inputs` hash, each die's peak and spread within 0.1%. A miss stops that session before any gated unit. The floor
   session passed this check with differences of 0.0 (`dry/floor_kaggle/parity.json`). Both sessions' units carry
@@ -57,7 +56,7 @@ just do what youd recommend as id pick that option either way"); each one taken 
     peak 1.07 / 1.04 / 1.08%; S4 top spread 1.59 / 1.57 / 1.56%; S4 mid peak ice-pact 1.02%; S4 bot spread ice-hs
     1.05%, hs-pact 1.08%; S3 (every region) peak 1.07 / 1.04 / 1.08% and spread 1.59 / 1.57 / 1.56%.
   - **How they meet plan.md 2.1.** They are equivalence margins of route (ii); the test is the direct comparison, as
-    both answers are deterministic. Why 2 (f_a + f_b) *(delegated, fixed in `draft.md` before any solver was
+    both answers are deterministic. Why 2 (f_a + f_b) *(recommended, fixed in `draft.md` before any solver was
     compared)*: a halving moves an error that goes as h^2 by 0.75 of it and one that goes as h by 0.5, so a solver's
     500 um error is at most about 2 f, and two solvers erring in opposite directions differ by at most 2 (f_a + f_b).
     1% keeps a solver whose answer does not move from setting a zero bar. No bar is tighter than the floor of the
@@ -103,11 +102,11 @@ just do what youd recommend as id pick that option either way"); each one taken 
   `sens/leak_runs/s2_500um_leak0.1.json`; no second solver.
 - Earlier 3D-ICE-only sensitivities on these stacks (`sens/`) are listed in `draft.md`.
 
-Lints checked: A4 (one population: every pair on the same stack build, cell and power), A9 (bars from one file,
-`dry/bars.json`; cell from `floor.CELL_UM`), A10 (cost from measured solve times and loop counts), A11 (Kaggle sessions
-detached, own time limits), A14 (outputs append-only, floor units kept as run), A16 (one unit per file, a failed unit
-does not stop the rest), A17 (units skip on equal inputs and image), A18 (parity first in each session), A25 (every
-number cites its file).
+Design checks: one population: every pair on the same stack build, cell and power, bars from one file,
+`dry/bars.json`; cell from `floor.CELL_UM`, cost from measured solve times and loop counts, Kaggle sessions
+detached, own time limits, outputs append-only, floor units kept as run, one unit per file, a failed unit
+does not stop the rest, units skip on equal inputs and image, parity first in each session, every
+number cites its file.
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
 
