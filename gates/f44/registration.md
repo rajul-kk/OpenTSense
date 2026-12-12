@@ -9,11 +9,11 @@ owner's decisions of 24 Nov (decisions 1–4 below, "do recommended", 15:25), an
 - The `test` splits of every case set in section 2 stay sealed until this file, [run.py](run.py) and
   [../../tests/test_f44_run.py](../../tests/test_f44_run.py) are queued.
 - The sealed evaluation runs **once**, in one command:
-  `python gates/f44/run.py gates/f44/runs/gated` (under a heavy slot). Units are resumable per tier (A17); a unit
+  `python gates/f44/run.py gates/f44/runs/gated` (under a heavy slot). Units are resumable per tier; a unit
   whose stored case sha differs from the case set is refused, never overwritten.
 - Each estimator is fitted on its tier's `train` split and scored once on that tier's `test` split.
 
-## 2. Pinned Input Case Sets (A2)
+## 2. Pinned Input Case Sets
 
 All are under `gates/f44/runs/cases/`, built by `build.py` from the operators of `capture_bond.py`. Every set shares
 G109's g71 split (`240/80/80`, 4 test programs: `matmult-int`, `md5sum`, `nsichneu`, `qrduino`), sensor sites,
@@ -45,7 +45,7 @@ Pinned dry records (floors are read from these, sha-checked by `run.py`):
 
 floor-v2 (`r13`, `r1p2`, `r1p2_thin`, `r0p3`, `r0p3_thin` × 3 fold seeds, `rc=0`, 204–261 s per unit,
 `record/2026-11-25_dry_v2/run.log`) reproduces v1 on the four shared tiers: 350 scores, contrasts, CI bounds and DFS
-values agree to at most 2.24e-13 absolute (A15).
+values agree to at most 2.24e-13 absolute.
 
 ## 3. Frozen Estimators
 
@@ -72,7 +72,7 @@ floor covers fold assignment only and is small; the group-bootstrap CI is the bi
 | `r0p3 − r0p3_thin`, `bot` `pow_rel` | `bayes_ref` | 0.000164 | 0.000491 | v2 `thin_pairs` |
 | `r0p3 − r0p3_thin`, `bot` `pow_rel` | `ridge_map` | 0.000303 | 0.000909 | v2 `thin_pairs` |
 
-**Bars** (thresholds are constants in `run.py`, the single source, A9):
+**Bars** (thresholds are constants in `run.py`, the single source):
 
 | Bar | Rule | Dry (train CV) |
 | --- | --- | --- |
@@ -107,21 +107,21 @@ floor covers fold assignment only and is small; the group-bootstrap CI is the bi
 - The secondary G110 ranking per tier is reported, not gated: every estimator's score per tier, die and metric is
   in `result.json` `reported_scores`.
 
-## 7. Cost and Lints
+## 7. Cost and design checks
 
 - Cost: 9 test units, each one fit per estimator on the 240 train cases. A dry CV unit (5 folds × 5 estimators) took
   193–565 s with a 2.21 GB peak working set (`D:\Work\job_scheduler.md`, F44 dry-floor row). A test unit is about one
   fold's work, so the sealed run should take about 6–17 min (estimate, not measured) with peak RAM under 3 GB.
-- Lints checked:
-  - **A2:** every case set and both dry records sha-pinned and checked before scoring.
-  - **A4:** one split source (G109 g71); train rows checked by `load_paired`, test groups and test power by `run.main`.
-  - **A5:** test program ids are the bootstrap groups.
-  - **A9:** thresholds live once, in `run.py`; this file quotes them.
-  - **A14:** the runner refuses an `OUT_DIR` that already holds `result.json` (single pass); the record is copied to
+- Design checks:
+  - Every case set and both dry records sha-pinned and checked before scoring.
+  - One split source (G109 g71); train rows checked by `load_paired`, test groups and test power by `run.main`.
+  - Test program ids are the bootstrap groups.
+  - Thresholds live once, in `run.py`; this file quotes them.
+  - The runner refuses an `OUT_DIR` that already holds `result.json` (single pass); the record is copied to
     `record/gated/`.
-  - **A15:** `r13` reproduces G109's gated g71; floor-v2 reproduces v1's shared entries.
-  - **A17:** each unit stores its case sha and reuse refuses a different one; `result.json` (with `end_marker`, both
+  - `r13` reproduces G109's gated g71; floor-v2 reproduces v1's shared entries.
+  - Each unit stores its case sha and reuse refuses a different one; `result.json` (with `end_marker`, both
     dry-record shas and the floors used) is written once, by atomic replace, after every unit is read.
-  - **A25:** README numbers cite `record/gated/result.json`.
-  - **L93/L94:** pinned units; non-finite inputs give INCONCLUSIVE, NaN trends are written as `null`.
-  - **L97:** a constant series is reported as no trend, never as a passing rank.
+  - README numbers cite `record/gated/result.json`.
+  - Pinned units; non-finite inputs give INCONCLUSIVE, NaN trends are written as `null`.
+  - A constant series is reported as no trend, never as a passing rank.

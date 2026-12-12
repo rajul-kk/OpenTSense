@@ -42,8 +42,8 @@ buried peak, since then the top die's sensors are its only view. The DFS per die
 
 1. **Operators** (`capture_bond.py`, Docker, heavy slot): one PACT capture per tier. Parity is measured per tier
    (`meta.json` `parity_max_dT_K`: PACT's own steady maps vs the builder's solve at the same power). Time and peak
-   are recorded (A10).
-2. **Control 1 (A15):** `r13` rebuilt through `build.py` must give G109's gated g71 sha256 (`ad8dcd19…`).
+   are recorded.
+2. **Control 1:** `r13` rebuilt through `build.py` must give G109's gated g71 sha256 (`ad8dcd19…`).
 3. **Floor:** grouped 5-fold CV inside train, fold seeds 0–2, per tier, as `gates/g110/dry/floor.py`. The floor SD
    is the SD over 3 fold seeds of the paired `tier − r13` contrast. Both tiers share folds, programs and the noise
    draw, so this floor covers fold assignment only and can be near 0. The gate therefore also uses the group
@@ -61,8 +61,8 @@ Sources: `runs/floor-v1/summary.json` (sha256 `634d5496…`, 12 train programs, 
 `dry_floor.py` run with `python -W error`, rc=0 in `runs/floor-v1-summary3.log`; the flag is recorded in the launch
 line, not the log), `runs/cases/r13.tier.json`, `runs/floor-v1.log`.
 
-- **Control 1 (A15):** `r13` rebuilt gives case sha `ad8dcd19…`, G109's gated g71 set (`r13.tier.json`).
-- **Cost (A10):** 21 units (7 tiers × 3 seeds), 193–565 s each, 5,377 s in total (`floor-v1.log`). Low-R'' tiers
+- **Control 1:** `r13` rebuilt gives case sha `ad8dcd19…`, G109's gated g71 set (`r13.tier.json`).
+- **Cost:** 21 units (7 tiers × 3 seeds), 193–565 s each, 5,377 s in total (`floor-v1.log`). Low-R'' tiers
   run faster (about 195 s) than `r13`/`r10` (291–565 s); the cause is unverified.
 - **Buried `pow_rel` per tier** (mean over groups and seeds):
 
@@ -84,7 +84,7 @@ line, not the log), `runs/cases/r13.tier.json`, `runs/floor-v1.log`.
 
   Both clear the proposed primary bar: the CI excludes 0 and the diff is at least 3 × floor_sd (0.008 and 0.014).
   Every thick tier's contrast with `r13` has a CI above 0 for both estimators, `r10` included (+0.008 / +0.009).
-- **Floor vs spread (L96):** for the two gated keys (`bayes_ref` and `ridge_map` buried `pow_rel`), the
+- **Floor vs spread:** for the two gated keys (`bayes_ref` and `ridge_map` buried `pow_rel`), the
   fold-seed floor_sd is 0.0006–0.0062 across all tier contrasts, while between_program_sd is 0.011–0.080. As the
   design says, the fold-only floor is far below the program-to-program spread, so the group bootstrap, not
   floor_sd, is the binding uncertainty.
@@ -149,7 +149,7 @@ line, not the log), `runs/cases/r13.tier.json`, `runs/floor-v1.log`.
   1. Control 2 needs a pass/fail form. One option: `nobur8` at `r13` must miss a buried peak bar that the
      with-sensor layout meets. The dry run gives `ridge_map` 0.543 K without buried sensors vs 0.184 K with them.
   2. A paired `r1p2 − r1p2_thin` floor, and a thin twin at `r0p3`, if the thin control is to be gated.
-  3. Whether to add the noise-redraw floor, since the fold floor is near zero (L96).
+  3. Whether to add the noise-redraw floor, since the fold floor is near zero.
   4. The buried DFS bar cannot fail on its own. Buried DFS and buried `pow_rel` are both monotone in R'', so
      ρ = −1.0 follows from the primary trend. The top die is the only independent test, and there `bayes_ref`
      (−0.54) and `ridge_map` (−0.49) would miss ≤ −0.8. Should the DFS bar be on the top die, both dies, or
@@ -167,33 +167,33 @@ line, not the log), `runs/cases/r13.tier.json`, `runs/floor-v1.log`.
 
 The bars as registered are in [registration.md](registration.md).
 
-## Lints checked
+## Design checks
 
-- **A2:** `r13` must reproduce G109's gated g71 sha (`runs/cases/r13.tier.json`). Every other tier's split,
+- `r13` must reproduce G109's gated g71 sha (`runs/cases/r13.tier.json`). Every other tier's split,
   sensors, train groups and train `P` must equal `r13`'s before scoring, and each case json names its tier operator
   (`build.record_tier_inputs`).
-- **A4:** tiers share cases and sites (checked: `dry_floor.load_paired`, also used by `dry_nobur.py`), and the noise
+- Tiers share cases and sites (checked: `dry_floor.load_paired`, also used by `dry_nobur.py`), and the noise
   draw by construction (`build.py` reuses G84's seeds; not checked by the scorer). Every contrast is like with like:
   only the operator changes, and the thin control isolates bond thickness.
-- **A9:** one tier table (`capture_bond.TIERS`); `build.py` imports it.
-- **A10:** cost is measured on `r13` before the other tiers.
-- **A14:** outputs go under `runs/` per tier, and reruns get new names. One exception: `floor-v1/summary.json` was
+- One tier table (`capture_bond.TIERS`); `build.py` imports it.
+- Cost is measured on `r13` before the other tiers.
+- Outputs go under `runs/` per tier, and reruns get new names. One exception: `floor-v1/summary.json` was
   regenerated in place twice from the same 21 units (summary-code fixes). The first code's output is kept as
   `runs/floor-v1/summary.v0.json`, and the intermediate `b12eb283…` is gone. Against v0, the scores agree to a
   relative 4e-16, `diff` to 2e-13, and `floor_sd` is identical. `between_program_sd` differs (up to 0.80 relative)
   because v0 used an earlier definition; the current one is the SD over programs of the seed-averaged per-group
   difference.
-- **A17 (24 Nov fix):** new CV units store the case sha that made them, and reuse refuses a missing or different
+- **24 Nov fix:** new CV units store the case sha that made them, and reuse refuses a missing or different
   pin (`dry_floor.cv_unit`). The v1 units predate the pin, so the current code refuses `runs/floor-v1` and
   `runs/nobur-v1`. A check on pinned scratch copies gave `summary.json` byte-identical (`634d5496…`) and
   `nobur.json` tiers equal.
-- **A15:** `r13` must reproduce G109's sha.
-- **A16/A17:** one unit per tier, skipped if `meta.json` exists, with the end marker written last.
-- **A21:** PACT is the only solver here. Cross-solver checks are G87's.
-- **A25:** README numbers cite `runs/` and `record/` files.
-- Code lints:
-  - **L91:** the swap is done in `build.py`, and the pinned `make_cases.py` is left untouched.
-  - **L93/L94:** the gated runner will pin every tier's case sha, and compute `complete` from the units.
+- `r13` must reproduce G109's sha.
+- One unit per tier, skipped if `meta.json` exists, with the end marker written last.
+- PACT is the only solver here. Cross-solver checks are G87's.
+- README numbers cite `runs/` and `record/` files.
+- Code checks:
+  - The swap is done in `build.py`, and the pinned `make_cases.py` is left untouched.
+  - The gated runner will pin every tier's case sha, and compute `complete` from the units.
 
 ## Caveats
 
