@@ -2,8 +2,8 @@
 
 The history is in `draft.md`: the transient paths (16 Nov), the student's choices (A "three discretisations", bars
 pairwise throughout, bar (c) after the first 5 ms with floor rule 0.2 K and level 5), the time-step correction and the
-dry runs. Terms the student left open were delegated on 18 Nov ("no questions just do what youd recommend as id pick
-that option either way") and are marked *(delegated)*.
+dry runs. Terms the student left open take the recommended option (18 Nov: "no questions just
+do what youd recommend as id pick that option either way") and are marked *(recommended)*.
 
 ### G94: Do the three solvers agree in time, not only at steady state? (O1, RQ2/RQ3) · REGISTERED
 
@@ -27,7 +27,7 @@ that option either way") and are marked *(delegated)*.
 - **Pass if all hold:**
   - **(a) Steady end:** every solver's last step row equals its own steady solve within 0.01 K, every stack.
   - **(b) Time constants:** per die, the time to 63% of the step's final peak rise agrees between every solver pair
-    within max(3 x floor, 5% of the pair's mean) *(5%: delegated, the draft's proposal)*.
+    within max(3 x floor, 5% of the pair's mean) *(5%: recommended, the draft's proposal)*.
   - **(c) Trajectories:** per die and case, the largest difference of the peak rise between every solver pair over
     t > 5 ms is within max(3 x floor, 0.5 K) (student, 17 Nov). The first 5 ms are reported, not gated.
 - **Validity (INCONCLUSIVE otherwise).** Every unit of every solver is present; every manifest in the run directory
@@ -61,9 +61,9 @@ kernel file `kaggle_kernel.py`), copied into `runs/main/` with their manifests r
 3D-ICE and PACT units: `bash gates/g94/run_local.sh` (opentsense:g94b) into `runs/main/`. Then
 `python gates/g94/evaluate.py gates/g94/runs/main` and `python scripts/record_gate.py g94`.
 
-Lints checked: A4 (one population: G93a's stacks, G71's seed-0 maps), A9 (settings in one file, read by the runner
-and the evaluator through the manifest), A16/A17 (one unit per file, written whole; reruns skip finished units), A18
-(Kaggle parity first), A25 (every number above cites its file).
+Design checks: one population: G93a's stacks, G71's seed-0 maps, settings in one file, read by the runner
+and the evaluator through the manifest, one unit per file, written whole; reruns skip finished units,
+Kaggle parity first, every number above cites its file.
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
 
