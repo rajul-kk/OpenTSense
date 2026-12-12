@@ -1,13 +1,13 @@
 # G110 Registration: Learned vs Classical Estimators on Benchmark v2
 
-Written **24 Nov 2026**, after completing G109 (`g109-amend`: Parts A, B, C, D7) and the G110 dry runs (`dry/floor-v1-summary.json`, `dry/unseen-v2.json`, `dry/controls-v1.json`), and **before** any estimator touches the sealed `test` splits or `s4.npz`. Design choices follow decisions rows 18 and 19 (`../../../goals.md`, provisional until the 15 Jan 2027 freeze).
+Written **24 Nov 2026**, after completing G109 (`g109-amend`: Parts A, B, C, D7) and the G110 dry runs (`dry/floor-v1-summary.json`, `dry/unseen-v2.json`, `dry/controls-v1.json`), and **before** any estimator touches the sealed `test` splits or `s4.npz`. Design choices are provisional until the 15 Jan 2027 freeze.
 
 ## 1. Sealing & Single-Pass Rule
 
 - `s4.npz` (`0/0/400` all `test`), `cva6.npz` (`0/0/60` all `test`), and the `test` splits of `g71`, `s2`, `g71_swapped`, and all sensor variants under `gates/g109/runs/amend/` remain sealed until this file, [run.py](run.py), and [../../tests/test_g110_run.py](../../tests/test_g110_run.py) are queued.
 - The sealed evaluation runs **once** in a single command (`python gates/g110/run.py gates/g110/runs/gated`), covering both the ideal-sensor gated sets (matching `floor-v1` and G84–G108) and the amended realistic-sensor, layout, `cva6`, and `g71_swapped` sets in one look at the held-out fields.
 
-## 2. Pinned Input Case Sets (A2)
+## 2. Pinned Input Case Sets
 
 Every CaseSet SHA-256 below is checked by [run.py](run.py) before scoring:
 
@@ -85,7 +85,7 @@ Holm-Bonferroni adjusted `p`-values across the 12 primary contrasts are reported
 - On `g71` and `s2`, `bayes_power` / `bayes_lw` / `bayes_ref` map power to temperature through the 10 × 10 bin operator `R` (whose bin residual is up to 2.0 K on `g71`), so temperature advantages of `ridge_map` / `field_model` over `bayes_*` partly reflect unbinned field prediction rather than power-inversion accuracy.
 - On `s2`, DRAM dies (`d0`–`d7`) carry scaled nominal power and are reported per die, never primary.
 
-## 7. Cost & Lints
+## 7. Cost & design checks
 
-- Expected host runtime: ~6–8 min (`OMP_NUM_THREADS=4`), peak RAM `< 1.7 GB`, resumable per unit (A17).
-- Lints: A2 (SHA verification), A4 (one split source, paired cases), A5 (group IDs to bootstrap), A6/A7 (estimators in `bench/learned.py`, S4 contract in `unseen.py`, runner in `run.py`), A9 (thresholds pinned here and in `run.py`), A14 (append-only `runs/gated/` + `record/gated/`), A17 (atomic per-unit save + `complete` marker), A25 (every number traceable to `record/gated/result.json`), L23 (strict train-only fit, single sealed look).
+- Expected host runtime: ~6–8 min (`OMP_NUM_THREADS=4`), peak RAM `< 1.7 GB`, resumable per unit.
+- Design checks: SHA verification, one split source, paired cases, group IDs to bootstrap, estimators in `bench/learned.py`, S4 contract in `unseen.py`, runner in `run.py`, thresholds pinned here and in `run.py`, append-only `runs/gated/` + `record/gated/`, atomic per-unit save + `complete` marker, every number traceable to `record/gated/result.json`, strict train-only fit, single sealed look.

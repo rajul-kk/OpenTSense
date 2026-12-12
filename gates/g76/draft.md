@@ -35,8 +35,8 @@
 - **Decisions for the student.** (1) Fine power texture: tiled real Ibex cells or random draws of them. (2) Whether
   G76 is worth its cost given G56's result, or whether G56's numbers, quoted as exploratory, are enough for the
   thesis with G76 dropped.
-- **Lints checked:** A3 (one grid: offsets defined on G84's 50 um cells), A21 (the window solve is ours inside the
-  solvers' path: plumbing check (b)), A22 (12.5 um divides 50 um exactly), A10 (cost probe before any run), A25.
+- **Design checks:** one grid: offsets defined on G84's 50 um cells, the window solve is ours inside the
+  solvers' path: plumbing check (b), 12.5 um divides 50 um exactly, cost probe before any run, every number traceable.
 
 ## Status (17 Nov 2026)
 

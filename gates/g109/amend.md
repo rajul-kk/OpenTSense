@@ -56,12 +56,12 @@ Built by [variants.py](variants.py) from the three frozen gated parents (`runs/g
   1. `readings.ambient_K` (`readings.py:18-19`) loads `configs/stacks/{stack_id}.yaml`, which does not exist for G93's code-built stacks (`ambient_K = 300.0`, `gates/g93/stacks.py:120`).
   2. `readings.read_circuit` (`readings.py:43,49`) evaluates `profile.total_sigma(T[cs.idx("train")])`, which returns `NaN` on zero-train `s4`. For `s4`, `noise_K` is evaluated at the public G93 nominal temperatures from `runs/op-s4/ref.npz` cropped to powered silicon (preserving sealing: zero S4 case temperatures in `noise_K`).
 
-## Lints Checked
+## Design checks
 
-- **A2:** every input (G75 `cva6` reports + `inst_loc.csv`, G100 TPU maps, G109 TT activity, G106 `derive.json`, frozen gated parents) is SHA-pinned; `cva6` tile totals verified within `1e-3` of G75's record (`<= 5.3e-5`).
-- **A4 / L23:** `cva6` is `0/0/60` all `test` (`unseen-design`); `g71_swapped` uses G84's pinned 12/4/4 split and train-only median normalisation; S4 `noise_K` uses zero S4 test cases.
-- **A15:** `u8 == parent.sensors` verified on all three stacks; non-sensor arrays verified byte-identical on `25/25` variants.
-- **A25:** all SHAs, totals, and costs cite `record/amend/{cva6,g71_swapped,variants}.json`.
+- Every input (G75 `cva6` reports + `inst_loc.csv`, G100 TPU maps, G109 TT activity, G106 `derive.json`, frozen gated parents) is SHA-pinned; `cva6` tile totals verified within `1e-3` of G75's record (`<= 5.3e-5`).
+- `cva6` is `0/0/60` all `test` (`unseen-design`); `g71_swapped` uses G84's pinned 12/4/4 split and train-only median normalisation; S4 `noise_K` uses zero S4 test cases.
+- `u8 == parent.sensors` verified on all three stacks; non-sensor arrays verified byte-identical on `25/25` variants.
+- All SHAs, totals, and costs cite `record/amend/{cva6,g71_swapped,variants}.json`.
 
 ## Part E: shift test tags from F46 (28 Nov 2026)
 
