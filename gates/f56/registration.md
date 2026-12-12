@@ -90,17 +90,16 @@
   the regional pattern.
 - **Not claimed.** One window's per-tile pattern stands for every window; full-swing toggle counting as G96; TT
   only; no delay-aware Ibex timelines (draft arm B not run).
-- **Who fixed the bars.** The student delegated the choice to two reviewers and the author's triage (29 Nov; 30 Nov:
-  "ok do all these gates"). Two reviewers set bars independently from the same brief (`cleanup/f56_bar_brief.md` in
-  the project notes); each part takes the stricter of the two:
+- **Who fixed the bars.** The student delegated the choice to two independent checks (29 Nov; 30 Nov:
+  "ok do all these gates"). Two independent checks set bars from the same brief; each part takes the stricter of the two:
 
-  | Part | Reviewer 1 | Reviewer 2 | Registered |
+  | Part | Check 1 | Check 2 | Registered |
   |---|---|---|---|
   | Gated arm | regional, both stacks; total reported | regional, both stacks; total and contrast 2 reported | equal |
-  | 1a | ties, abs diff < 0.0311 / 0.0623 K | ties, abs diff < 0.031106 / 0.062335 K | reviewer 1 (rounded down) |
-  | 1b | holds, <= -0.00167 / -0.00145, CI < 0 | holds, <= -0.001665 / -0.001449, CI upper < 0 | reviewer 1 |
-  | Peak, relative | min(field_model, ridge_map) <= 1.35 x G110 | none | reviewer 1 (exact 1.35 x) |
-  | Peak, absolute | none | panel best <= G110 best + 0.050 / 0.150 K | reviewer 2 |
+  | 1a | ties, abs diff < 0.0311 / 0.0623 K | ties, abs diff < 0.031106 / 0.062335 K | check 1 (rounded down) |
+  | 1b | holds, <= -0.00167 / -0.00145, CI < 0 | holds, <= -0.001665 / -0.001449, CI upper < 0 | check 1 |
+  | Peak, relative | min(field_model, ridge_map) <= 1.35 x G110 | none | check 1 (exact 1.35 x) |
+  | Peak, absolute | none | panel best <= G110 best + 0.050 / 0.150 K | check 2 |
   | Validity | front reproduces G110; provenance and orientation; P >= 0, plumbing, power ratios, budget restored; single pass, counts, per-case finiteness | parity, unit arrays, preserved arrays, factors incl. fallback, train-only fits, finite metrics and CIs, sanity controls | union |
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.

@@ -62,20 +62,19 @@
   node from PDK effects.
 - **Not claimed.** Node and PDK effects are not separated; IHP maps tiled and scaled to G71's budget (absolute power
   is not IHP's); five kernels, TT; one stack (g71).
-- **Who fixed the bars.** The student delegated the choice to two reviewers and the author's triage (29 Nov; 30 Nov:
-  "ok do all these gates"). Two reviewers set bars independently from the same brief (`cleanup/f57_bar_brief.md` in
-  the project notes); each part takes the stricter of the two:
+- **Who fixed the bars.** The student delegated the choice to two independent checks (29 Nov; 30 Nov:
+  "ok do all these gates"). Two independent checks set bars from the same brief; each part takes the stricter of the two:
 
-  | Part | Reviewer 1 | Reviewer 2 | Registered |
+  | Part | Check 1 | Check 2 | Registered |
   |---|---|---|---|
   | Scope | k0-k3 gated; all five and k4 reported | k0-k3 gated; all five and k4 reported | equal |
   | Statistic | point sign-and-size; CIs reported | point values; CIs reported | equal |
-  | 1a | abs diff <= 0.10 K | abs diff < 0.0311 K | reviewer 2 |
+  | 1a | abs diff <= 0.10 K | abs diff < 0.0311 K | check 2 |
   | 1b | <= -0.0017 | <= -0.00167 | equal |
-  | 2 | reported | abs diff < 0.1106 K | reviewer 2 |
-  | Top-3 by peak | {field_model, ridge_map, mlp_3seed} | reported | reviewer 1 |
-  | Peak budget | field_model and ridge_map <= 0.30 K | ridge_map vs 0.30 K reported | reviewer 1 |
-  | Power budget | ridge_map pow_rel <= 0.65 and < average | reported vs 0.571 | reviewer 1 |
+  | 2 | reported | abs diff < 0.1106 K | check 2 |
+  | Top-3 by peak | {field_model, ridge_map, mlp_3seed} | reported | check 1 |
+  | Peak budget | field_model and ridge_map <= 0.30 K | ridge_map vs 0.30 K reported | check 1 |
+  | Power budget | ridge_map pow_rel <= 0.65 and < average | reported vs 0.571 | check 1 |
   | Validity | content pin, schema, in-run cva6 parity, finiteness, active-slice controls, non-coincidence, no overwrite | content pin, schema, train-only fits, finiteness, clamp, active-slice controls | union |
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.

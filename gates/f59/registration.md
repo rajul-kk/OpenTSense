@@ -73,22 +73,21 @@
 - **Not claimed.** Effective isotropic layers, assumed thicknesses and k, no carrier in the gated arm (with the 50 um carrier the g71
   buried-die peak ratio falls from x1.75 to x1.19), no PDN electrical model (IR drop is F60), only the logic die changes,
   steady state, one sensor class.
-- **Who fixed the bars.** The student delegated the choice to two reviewers and the author's triage (29 Nov; 30 Nov:
-  "ok do all these gates"). Two reviewers set bars independently from the same brief (`cleanup/f59_bar_brief.md`
-  in the project notes); each part takes the stricter of the two:
+- **Who fixed the bars.** The student delegated the choice to two independent checks (29 Nov; 30 Nov:
+  "ok do all these gates"). Two independent checks set bars from the same brief; each part takes the stricter of the two:
 
-  | Part | Reviewer 1 | Reviewer 2 | Registered |
+  | Part | Check 1 | Check 2 | Registered |
   |---|---|---|---|
-  | Data | G107 chips 31-40, both offset models; G110 reported | G107 chips 31-40; G110 reported | reviewer 1 |
-  | D1 absolute | `bot2/uniform` <= 0.65 / 0.69 K | `bot2/uniform` <= 0.75 K | reviewer 1 |
+  | Data | G107 chips 31-40, both offset models; G110 reported | G107 chips 31-40; G110 reported | check 1 |
+  | D1 absolute | `bot2/uniform` <= 0.65 / 0.69 K | `bot2/uniform` <= 0.75 K | check 1 |
   | D1 relative | <= +0.25 K vs `bot8` | <= +0.25 K vs `bot8` | equal |
   | D2 `bot2/greedy_a` | <= -0.25 K vs `bot8` (indep) | <= 0.75 K and >= 0.25 K below `bot2/uniform` (indep) | both |
-  | D2 `bot4/greedy_a` | <= -0.25 K vs `bot8` and <= 0.65 / 0.69 K, both offsets | none | reviewer 1 |
+  | D2 `bot4/greedy_a` | <= -0.25 K vs `bot8` and <= 0.65 / 0.69 K, both offsets | none | check 1 |
   | Gated arm | no carrier | no carrier | equal |
-  | Plumbing | <= 0.01 K | <= 0.005 K | reviewer 2 |
+  | Plumbing | <= 0.01 K | <= 0.005 K | check 2 |
   | 3D-ICE | <= 1.0 K and <= 1.5% | <= 0.50 K | both |
   | Peak rise | > 5 K and 10% (g71), > 1 K and 2% (s2) | > 1 K, with a frontside control that must trip | both |
-  | Sanity | field model beats average (5 sets, every chip); G110 controls | none | reviewer 1 |
+  | Sanity | field model beats average (5 sets, every chip); G110 controls | none | check 1 |
 
   Design changes they asked for (capture folder and parameter check, frontside path, G107 run
   pinned to the dry record and chips 31-40, restore of G84's solvers, atomic and checked 3D-ICE record) were made
