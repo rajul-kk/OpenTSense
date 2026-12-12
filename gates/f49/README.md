@@ -83,4 +83,4 @@ cover the range real DRAM traffic spans.
   saved; the first build was overwritten by the rerun). Suspected cause: thread-count rounding in BLAS. No test
   program's DRAM energies had been computed and no test case scored (the seeded set itself is G109's, test cases
   included). Rerun with default threads, as the dry and G109 ran (`runs/gated-2.log`): 114 s.
-- Lints added: none new; the thread-count rounding is an instance of the existing bit-identical-rebuild rule (A15).
+- The thread-count rounding is an instance of the bit-identical-rebuild rule.

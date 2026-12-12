@@ -2,7 +2,7 @@
 
 Written **25 Nov 2026**, after the dry runs (`dry/sim2real-v1..3`, `dry/grid2d-v4`, `dry/grid-oof-v5`, `dry/means-v6a`,
 `dry/blend-v6b`; see [draft.md](draft.md)) and **before** any estimator reads a held-out world's `test` split.
-The bars follow the owner's decisions in `../../../goals.md`, rows 20 and 21 (25 Nov).
+The bars follow the owner's decisions of 25 Nov.
 
 ## 1. Question and framing
 
@@ -18,7 +18,7 @@ baseline on that world? The held-out worlds are off the grid (no inverse crime),
 - One command, run once: `python gates/f45/run.py gates/f45/runs/gated`. It refuses to run if
   `runs/gated/started.json` exists; that marker (with the input hashes) is written before any test split is read,
   so a crash after scoring cannot be retried silently.
-- Every case set is checked against its pinned SHA-256 (`run.PINNED`) before scoring (A2).
+- Every case set is checked against its pinned SHA-256 (`run.PINNED`) before scoring.
 
 ## 3. Worlds (all G109-v2 g71 case sets: 240 train / 80 cal / 80 test, 4 test groups, same split and groups)
 
@@ -46,7 +46,7 @@ Arms (scored on each held-out world's `test`):
   where a quadratic surface through the 18 grid worlds' simulated **cal-split** mean readings is nearest the world's
   cal mean; T = the bilinear mix of the 4 bracketing grid models; P = the same mix with readings re-centred per model.
 - `control`: the same arm with all weight on the worst cal-reading match (largest distance to the grid worlds' train
-  means), never the nearest world or nominal (L92: defined absolutely).
+  means), never the nearest world or nominal (defined absolutely).
 
 Statistic: `metrics.bootstrap_diff` (mean over the 4 test groups of each group's median, arm - baseline, so negative
 favours the arm; 10,000 group resamples, seed 0). Floor SDs (row 21): the max over the 3 dev worlds of the registered
@@ -94,10 +94,12 @@ parametric world gives FAIL.
 - Non-inferiority on `ice_r13_h1` is registered on `pow_rel` only; `result.json` also holds the peak contrast's
   `non_inferior` class, and the README reports both.
 
-## 7. Lints checked
+## 7. Design checks
 
-A2 (every case set sha-pinned), A4 (one split and the same groups across worlds, asserted), A10 (dry timed: 7.5 min
-of fits for v6b, `wall_s` 450), A14 (versioned dry outputs; the crashed v6b log is kept), A15 (3D-ICE basis checked against direct
-solves; worlds built by F44's builder), A25 (every number above cites a dry json), L23 (dry used train/cal only; the
-world's cal is the calibration budget), L92 (absolute control), L96 (the 4-group interval, not 3 × floor, is likely to
-bind).
+Every case set sha-pinned, one split and the same groups across worlds, asserted, dry timed: 7.5 min
+of fits for v6b, `wall_s` 450, versioned dry outputs; the crashed v6b log is kept, 3D-ICE basis checked against direct
+solves; worlds built by F44's builder, every number above cites a dry json, dry used train/cal only; the
+world's cal is the calibration budget, absolute control, the 4-group interval, not 3 × floor, is likely to
+bind.
+
+_Wording edited on 9 Dec 2026, after the run, to drop internal process notes; bars, rules, seeds and pins unchanged. The record holds the digest of the bytes at the run, which are in git history._

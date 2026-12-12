@@ -16,7 +16,7 @@ DRAM energy of a test program is computed or any test case is scored. Bars set b
   equal `dry/banks-v3` bit for bit, and the seeded rebuild equals G109's S2 sha. A stop there opens nothing sealed,
   so the cause may be fixed and the command run again (noted in the README).
 
-## 2. Inputs (A2)
+## 2. Inputs
 
 | Input | Pin |
 |---|---|
@@ -32,7 +32,7 @@ DRAM energy of a test program is computed or any test case is scored. Bars set b
 - `seeded`: G109's S2 set (synthetic DRAM-die maps, 1.5 W per die, +-15% per case).
 - `real`: the same set with F49's DRAM maps on d0-d7: per-window, per-bank energy (8 banks + IO) from G81f's chain at
   G109's TT clock, each die its own controller schedule (seed d+1), placed on the die footprint, one factor putting
-  the train-median program's mean die power at 1.5 W (fitted on train programs only, L23).
+  the train-median program's mean die power at 1.5 W (fitted on train programs only).
 Same seed, same sensors, same noise stream; only the DRAM-die power maps differ.
 
 ## 4. Gate
@@ -79,13 +79,13 @@ ridge_map peak 0.136-0.361 K and power error 0.261-0.295 across d0-d7, so **PASS
 - Only the shape and variation are real; the 1.5 W scale is S2's assumption (G93).
 - 4 test programs; a PASS says the estimators stay under the bars on these programs, not on DRAM workloads in general.
 
-## 7. Cost and lints
+## 7. Cost and design checks
 
 - Cost: energies about 5-6 min (the dry: 4 min for 16 programs), two case-set builds about 30 s each, scoring about
   20 s per arm (one fit, against the dry's 15-fit CV at 296 s). Peak RAM of the dry was not measured; G110's runner
   peaked under 1.7 GB, and the run takes a 3 GB slot through `with_slot.sh`.
-- Lints: A2 (inputs pinned and hashed), A4 (one split source, paired cases across arms), A9 (bars pinned here and in
-  `run.py`), A10 (cost above), A14 (append-only `runs/gated/`, refuses a second run; small `record/`), A15 (G109's
-  builder and G110's scorer unchanged; the seeded rebuild is checked by sha), A17 (resumable per program; case sets
-  rebuilt; result written atomically), A25 (every number in the README cites `runs/gated/result.json`), A27 (matched watts), L23 (scale and
-  estimators fitted on train only; one sealed look).
+- Design checks: inputs pinned and hashed, one split source, paired cases across arms, bars pinned here and in
+  `run.py`, cost above, append-only `runs/gated/`, refuses a second run; small `record/`, G109's
+  builder and G110's scorer unchanged; the seeded rebuild is checked by sha, resumable per program; case sets
+  rebuilt; result written atomically, every number in the README cites `runs/gated/result.json`, matched watts, scale and
+  estimators fitted on train only; one sealed look.
