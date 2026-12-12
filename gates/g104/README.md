@@ -1,6 +1,6 @@
 # G104: Does the field model still work with sensors only outside the dense logic? (O2, RQ3) · PASS (run 18 Nov 2026)
 
-Registration: `registration.md` (queued as #196 before the run; bars fixed under the student's delegation of 18 Nov).
+Registration: `registration.md` (committed before the run; bars fixed under the student's go-ahead of 18 Nov).
 Run: `run.py runs/main` (chips 21-30; chips 1-5 were the dry run, `dry/sites.json`), scored by
 `evaluate.py runs/main`. Output `runs/main/` (git-ignored); record: `record/{result,manifest}.json`.
 

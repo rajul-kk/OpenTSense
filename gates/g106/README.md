@@ -1,6 +1,6 @@
 # G106: Does G102's ranking survive sensors simulated as circuits? (O2, RQ3) · PASS (run 18 Nov 2026)
 
-Registration: `registration.md` (queued as #201 before the run; choices fixed under the student's delegation of
+Registration: `registration.md` (committed before the run; choices fixed under the student's go-ahead of
 18 Nov). Run: `run.py runs/main 21 30` (chips 1-5 were the dry run, `dry/profiles/`), scored by
 `evaluate.py runs/main`. Output `runs/main/` (git-ignored); record: `record/{result,manifest}.json`.
 

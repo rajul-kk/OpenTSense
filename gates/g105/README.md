@@ -1,6 +1,6 @@
 # G105: Do the field model's lead and the joint calibration survive spatially correlated sensor offsets? (O2, RQ3) · PASS (run 18 Nov 2026)
 
-Registration: `registration.md` (queued as #195 before the run; bars fixed under the student's delegation of 18 Nov).
+Registration: `registration.md` (committed before the run; bars fixed under the student's go-ahead of 18 Nov).
 Run: `run.py runs/main` (chips 21-30; chips 1-20 were the dry run, `dry/corr.json`), scored by
 `evaluate.py runs/main`. Output `runs/main/` (git-ignored); record: `record/{result,manifest}.json`.
 
