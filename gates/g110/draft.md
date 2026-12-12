@@ -1,10 +1,9 @@
 # G110: learned vs classical estimators on the benchmark v2 sets (DRAFT, 23 Nov 2026)
 
-Plan rank 1b (`../../../gates-plan.md`, row 1). G110 asks one question on G109's frozen sets: when do learned
+Plan rank 1b. G110 asks one question on G109's frozen sets: when do learned
 estimators (ridge regression, a small MLP) beat classical cross-die Bayes (sample-covariance and Ledoit-Wolf power
 priors, the PCA field model, a training-free Matérn prior)? That covers a seen stack, and a stack the learners never
-trained on. Design choices are made under the owner's 23 Nov delegation ("do the rest and finsh the task graph
-without me having to prompt you"), each logged as a dated decisions row.
+trained on. Design choices were made under the student's 23 Nov go-ahead, each dated.
 
 ## Sealing (the rule every dry step follows)
 
@@ -43,7 +42,7 @@ On S4 all 20 programs are test, so the unseen-stack contrast has 20 groups.
   imported inside `fit`.
 - **Incumbents:** `field_model` and `bayes_power` keep G84's settings, so G84-G108 stay comparable. Tuning only the
   learners is a stated asymmetry in the learners' favour.
-- **Check (narrowed after review S #4):** `ridge_map` and `field_model` are both affine in the readings
+- **Check (narrowed after check S #4):** `ridge_map` and `field_model` are both affine in the readings
   with priors learned from the same training fields, so they can coincide. The dry run measures this in train CV; if
   they coincide (median per-case peak difference under 0.01 K) that pair leaves the comparison family.
   `bayes_power`/`bayes_lw` cannot coincide with them: they map power to temperature through the 10 × 10 bin operator
@@ -56,8 +55,8 @@ On S4 all 20 programs are test, so the unseen-stack contrast has 20 groups.
 - **Scoring:** `score()` refuses a set with no train cases (`score.py:50-52`), so `gates/g110/` gets a zero-train
   scorer. It calls `predict`, `metrics.per_case` and the same summaries, and passes the stack metadata below
   explicitly (`cases.Public` carries readings, sensors, noise, R and shapes only). It is tested on a zero-train view of
-  S2 and a synthetic S4-shaped stack before the sealed run.
-- **Units:**
+  S2 and a synthetic S4-shaped stack before the sealed run (check S #1).
+- **Units (check S #3):**
   - Matérn bin centres are in die fractions [0, 1]², not mm. S4's cells are 500 × 514 µm and its 15 rows split
     into 2- and 1-cell bins.
   - The carried S2 prior moves as power density: divide by S2's bin areas, resample, multiply by S4's.
@@ -90,14 +89,14 @@ from the fixed grid (0.05-0.8) picked on target **train** only: **ℓ = 0.2** (b
 | S2 → g71 `bot`, train | 4.54 / 0.510 | 0.28 / 0.401 | 0.96 / 0.492 | 0.34 / 0.569 | 0.35 / 0.551 |
 | S2 → g71 `bot`, cal | 4.41 / 0.452 | 0.37 / 0.390 | 0.78 / 0.471 | 0.40 / 0.571 | 0.41 / 0.553 |
 
-- **v1 → v2:**
+- **v1 → v2 (check T #1):**
   - v1 took the nominal mean of the Ibex/TPU dies from their G93 floorplan maps. `make_cases` replaces those maps
     with Ibex/TPU power, so v1 put a 15× PHY strip (S2 base) or a 22× core/L3 contrast (S4 mid) into μ and C.
   - v2 spreads the floorplan's die total uniformly over the binned silicon. Power error drops on S2 for every
     estimator (nominal 1.11 → 0.64). Peak error rises (nominal 4.93 → 7.59 K): the strip had sat near the true peak
     by chance.
   - v1 is kept (`dry/unseen-v1.json`).
-- **g71 → S2 carry:** 64 of g71 `bot`'s 100 bins are dark (constant 0.0045 W). Its covariance is
+- **g71 → S2 carry (check T #2):** 64 of g71 `bot`'s 100 bins are dark (constant 0.0045 W). Its covariance is
   zero there, so the carried prior pins most of S2 `base` to the nominal mean. S2 → S4 (full-die Ibex to full-die
   Ibex) does not have this. The g71 → S2 direction understates the carried prior, and the registration says so.
 - **Reading (not a result):** on the held-back g71 die, the training-free Matérn prior is as good as the carried
@@ -127,7 +126,7 @@ from the fixed grid (0.05-0.8) picked on target **train** only: **ℓ = 0.2** (b
    power for G73's DFS ranking. It is built by `make_cases.py`, checked by G109's `check.py` and sha-pinned before
    anything scores it.
 
-## Dry plan (cost first, A10)
+## Dry plan (cost first)
 
 1. **Time one MLP fold** on g71 and S2 (CPU, 4 threads) before booking anything. sklearn at 240 cases ×
    (2·3600 + 200) outputs is expected in seconds; Kaggle is not assumed.
@@ -135,7 +134,7 @@ from the fixed grid (0.05-0.8) picked on target **train** only: **ℓ = 0.2** (b
    spread. The floor per contrast is the SD of the out-of-fold paired differences. k = 3 (plan rule, "bars ≥ 3×
    floor").
 3. **Near-miss controls, shown to fail on cal:**
-   - `ridge_map_a10000`: fixed α = 1e4, the grid's top ("chosen α × 1e4" could not fail, L92);
+   - `ridge_map_a10000`: fixed α = 1e4, the grid's top ("chosen α × 1e4" could not fail);
    - `bayes_power` with the prior of the wrong die (top and bottom swapped).
    Each must miss the bar on cal's 4 groups.
 4. **Leak test** (all new estimators): set T and P outside `idx` to NaN before `fit`, and the predictions must be
@@ -147,19 +146,19 @@ from the fixed grid (0.05-0.8) picked on target **train** only: **ℓ = 0.2** (b
 All estimators were fitted on train and scored on cal's 4 groups. Values are the mean over groups of the group
 median: buried-die peak error (K) / `pow_rel`. Code is `opentsense/bench/learned.py`, a separate module because
 G104/G107/G108 pin `bench/estimators.py` by sha. `bayes_power` from it is byte-identical to the committed one on
-both stacks (A15).
+both stacks.
 
 | Stack, die | average | field_model | bayes_power | bayes_lw | ridge_map | ridge_map_a10000 | mlp |
 |---|---|---|---|---|---|---|---|
 | g71 `bot` | 4.91 / 0.095 | 0.139 / – | 0.594 / 0.378 | 0.585 / 0.313 | 0.152 / 0.070 | 3.43 / 0.095 | 0.139 / 0.069 |
 | S2 `base` | 1.30 / 0.093 | 0.260 / – | 0.953 / 0.049 | 0.951 / 0.049 | 0.270 / 0.037 | 1.11 / 0.088 | 0.220 / 0.039 |
 
-`bayes_ref` (added after review S #4): g71 `bot` 2.13 K / 0.076, S2 `base` 0.388 K / 0.037. The power update no
+`bayes_ref` (added after check S #4): g71 `bot` 2.13 K / 0.076, S2 `base` 0.388 K / 0.037. The power update no
 longer reads the bin error as power (0.378 → 0.076 on g71). The temperature it implies, R·P, still carries the
-error. MLP numbers are after Task S #2 (one common output scale instead of per-mode whitening). The first run, with
+error. MLP numbers are after check S #2 (one common output scale instead of per-mode whitening). The first run, with
 whitening, gave 0.159 and 0.212 K and took 42 s.
 
-- **Cost (A10):**
+- **Cost:**
   - MLP fit with its 4-config grid × 5 folds: 12 s on both stacks, CPU, under 0.1 GB Python heap;
   - `field_model` fit: 33 s, 1.3 GB.
   No Kaggle is needed.
@@ -167,7 +166,7 @@ whitening, gave 0.159 and 0.212 K and took 42 s.
   α = 1 on S2.
 - **Controls:**
   - The first control, "chosen α × 1e4", could not fail on g71 (0.153 vs 0.152 K), because the chosen α sits at
-    the edge (L92).
+    the edge.
   - The fixed `ridge_map_a10000` fails on both stacks (3.43 and 1.11 K).
 - **Reading (not a result, 4 cal groups):** on peak error the learned maps tie `field_model` on g71 and the MLP
   leads on S2. On buried power both learned maps are far ahead of `bayes_power` on g71 (0.07 against 0.38), which
@@ -225,7 +224,7 @@ group-bootstrap 95% interval:
   temperature is dominated by R's bin error (above), so peak error cannot tell its priors apart. Power is that
   estimator's primary metric.
 
-## Proposed bars (for registration after `g109-amend`; decided under the owner's 23 Nov delegation)
+## Proposed bars (for registration after `g109-amend`; decided under the student's 23 Nov go-ahead)
 
 The sealed run is train → test on the amended sets.
 
@@ -252,17 +251,17 @@ The sealed run is train → test on the amended sets.
 It makes no claim that a placement gain is an estimator gain (Track P stays G80). Programs are G84's 20 Embench-style
 workloads on Ibex and the TPU. cva6 enters only through G109's amendment, as an `unseen-design` tag.
 
-## Lints checked
+## Design checks
 
-- **A4:** one split source (G109's sets), the same masks for every estimator.
-- **A5:** `case_id`/group kept to the bootstrap.
-- **A6/A7:** the estimators go in `bench/learned.py`, the S4 contract and pairwise family in `gates/g110/`.
+- One split source (G109's sets), the same masks for every estimator.
+- `case_id`/group kept to the bootstrap.
+- The estimators go in `bench/learned.py`, the S4 contract and pairwise family in `gates/g110/`.
   `score()` and `_compare` are unchanged, because G102-G108 import them.
-- **A9:** grids and the family are in one file (registration).
-- **A10:** the MLP is timed first.
-- **A14:** a new `runs/` with the record copied.
-- **A15:** the incumbents' G84 numbers are reproduced on G84's set before any v2 number.
-- **A22:** S4 bins are fixed by G109.
-- **A25:** this draft cites the `bootstrap_diff` check.
-- **L23:** sealing, and the leak test.
-- **L57/L76:** margins from G110's own floor; controls shown to fail.
+- Grids and the family are in one file (registration).
+- The MLP is timed first.
+- A new `runs/` with the record copied.
+- The incumbents' G84 numbers are reproduced on G84's set before any v2 number.
+- S4 bins are fixed by G109.
+- This draft cites the `bootstrap_diff` check.
+- Sealing, and the leak test.
+- Margins from G110's own floor; controls shown to fail.

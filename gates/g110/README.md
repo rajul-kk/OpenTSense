@@ -95,3 +95,5 @@ One independent review (code-review, 24 Nov; the planned second review did not r
 - The run was not resumed: `runs/gated/run.log` has 27 unit lines, one per unit, and no cached-unit line. So the resume path that could re-score the g71 test split did not run.
 - Changes from the draft and where they are stated: the `p_asap7_ring` arm reuses the ideal-sensor floor SDs (`registration.md` §4, before the run); the sweep runs the 7 core estimators with `mlp` meaning the single seed-0 MLP (`registration.md` §3 lists `mlp`, not `mlp_3seed`; the seed is not spelled out there); the draft's wrong-die prior control is not among the 4 registered sanity controls (§5), so it was not run on test.
 - Claim fixes made in this amendment: unit count 26 → 27; the s4 `p_ihp_ring` range; the `3.93 K` value is a total σ, not an offset; the MLP explanation and the D7 statements are marked as untested.
+
+_Wording edit (9 Dec 2026, after the run): internal process notes removed from the draft and from a comment in `unseen.py`. No code logic changed; the bytes the pins and records hold are in git history._

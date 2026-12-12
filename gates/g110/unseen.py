@@ -28,7 +28,7 @@ def nominal_bins(stack):
     j0, j1, i0, i1 = st.cells(stacks.powered(st, st.dies[0], P_nom)[0])
     bins = mc.bin_slices(i0, i1, j0, j1)
     area = np.array([(r.stop - r.start) * (c.stop - c.start) for r, c in bins], np.float64)
-    # make_cases replaces these dies' floorplan maps with Ibex/TPU power at the floorplan's total (Neon Task T #1)
+    # make_cases replaces these dies' floorplan maps with Ibex/TPU power at the floorplan's total
     swapped = {IBEX_DIE[stack], *TPU_DIES.get(stack, ())}
     return np.array([P_nom[d.name].sum() * area / area.sum() if d.name in swapped
                      else [P_nom[d.name][r, c].sum() for r, c in bins] for d in st.dies], dtype=np.float64)
