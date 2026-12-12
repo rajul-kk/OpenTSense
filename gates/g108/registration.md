@@ -1,6 +1,6 @@
 # G108 · Buried-die sensor budget with an active-block keep-out
 
-Decision 16 in [goals.md](../../../goals.md) fixes the contrast, bars and held-out chips.
+The recommended choice of 20 Nov, on the student's go-ahead, fixes the contrast, bars and held-out chips.
 
 **Question.** With the top die's sensors fixed, do two outside-uniform buried-die sites increase
 whole-die field-model temperature RMSE by at most 0.25 K relative to eight outside-uniform sites?
@@ -71,7 +71,7 @@ python -B gates/g108/evaluate.py gates/g108/runs/main
 
 The launcher holds a medium slot and starts [run.py](run.py) with the named output directory. It saves a
 unique `launch.*.log` per attempt. The runner verifies the already-built G84 case set and pins the dry input
-files used for scoring, with the scorer pinned at the version the A15 rerun used (`keepout.py` sha256
+files used for scoring, with the scorer pinned at the version the rebuild rerun used (`keepout.py` sha256
 `f7bbe5ed...`, [dry/a15/keepout.json](dry/a15/keepout.json)). The runner refuses to start unless Python, NumPy,
 SciPy and `OPENBLAS_NUM_THREADS` equal the dry record's; the evaluator requires the same, recomputes both bars
 from the per-unit scores, and writes its own sha256 into every `result.json`. The runner writes `manifest.json`
@@ -87,14 +87,14 @@ The original ten-unit dry used 48.2 s and its process peak working set was 2.06 
 The gated run scores twenty units serially and uses the same-size fit once. The slot limits in the command are
 resource reservations.
 
-## Lints checked
+## Design checks
 
-| Lint | Application |
-|---|---|
-| A1, A2, A4, A5, L29, L75 | Check explicit arm, die, offset and chip coverage. Carry ordered site identities through a single per-unit reading draw and paired differences. |
-| A3, A22, A23 | Reuse the fingerprinted G84 grid, split and units. Independently check site bounds and G104 mask eligibility. |
-| A6, A7, A8, A9, A24 | Reuse one scorer, one layout builder and the existing G104/G107 helpers. Imports do not launch a run. The existing cross-gate helpers remain explicit input dependencies. |
-| A10, A11, L11, L41, L79 | Budget from the full dry measurements. Use a hidden launcher with a watchdog, a checked medium slot and the Windows launcher PID. Record process working set. |
-| A14, A16, A17, L67, L77 | Fail closed on missing evidence. Use separate dry and gated records, a per-run lock, hash-bound checkpoint resume, a positive end marker, and a launcher receipt bound to `scores.json`. Supply the recorder's result and manifest. Input checks occur at checkpoint boundaries. |
-| A15 | A five-chip rerun with the updated scorer ([dry/a15](dry/a15/keepout.json), [log](dry/a15/keepout.log)) reproduced the frozen placement, every unit score and the summary of [keepout.json](dry/keepout.json); a test checks the pin against it. |
-| A25, L76 | Cite the dry record for measured numbers. Exercise both bars at the evaluator with a passing case and one-chip changes that drive each mean above its threshold. |
+| Application |
+|---|
+| Check explicit arm, die, offset and chip coverage. Carry ordered site identities through a single per-unit reading draw and paired differences. |
+| Reuse the fingerprinted G84 grid, split and units. Independently check site bounds and G104 mask eligibility. |
+| Reuse one scorer, one layout builder and the existing G104/G107 helpers. Imports do not launch a run. The existing cross-gate helpers remain explicit input dependencies. |
+| Budget from the full dry measurements. Use a hidden launcher with a watchdog, a checked medium slot and the Windows launcher PID. Record process working set. |
+| Fail closed on missing evidence. Use separate dry and gated records, a per-run lock, hash-bound checkpoint resume, a positive end marker, and a launcher receipt bound to `scores.json`. Supply the recorder's result and manifest. Input checks occur at checkpoint boundaries. |
+| A five-chip rerun with the updated scorer ([dry/a15](dry/a15/keepout.json), [log](dry/a15/keepout.log)) reproduced the frozen placement, every unit score and the summary of [keepout.json](dry/keepout.json); a test checks the pin against it. |
+| Cite the dry record for measured numbers. Exercise both bars at the evaluator with a passing case and one-chip changes that drive each mean above its threshold. |

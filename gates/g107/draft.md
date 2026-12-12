@@ -103,16 +103,15 @@ Seen:
   buried die starts.
 - Goal 21 item 3 closes with a verdict; G104's keep-out on the buried die is the natural follow-up.
 
-## Lints checked
+## Design checks
 
-| Lint | What the design does |
-|---|---|
-| A4 like with like | the same case set, splits, chips and one chip read per chip number for every set (`readings.subset`); the top die's 8 sites are G84's in every per-die set; differences paired by chip |
-| A6 package logic | sites from `estimate.placement` (uniform grid, greedy with start sites), readings and the new subset in `bench.readings`; the script picks budgets and loops |
-| A9 one source | profile, chips, salt, budgets and offset models are constants at the top of `dry/budget.py`; G105's setting is copied by value and named |
-| A10 cost | measured over the three dry runs: setup 121-160 s, 15-21 s for 100 scored runs (`setup_s`, `wall_s` in `dry/budget*.json`) |
-| A17 resume | `budget.json` is rewritten after each chip under a key of the settings and input hashes; a rerun skips finished chips and refuses other placed sites |
-| A1 every state | the zero-sensor die is its own set, `per_die_count` records [8, 0]; the field model conditions the joint field, the average ignores readings, so both are defined there |
-| A14 append-only | the first dry run is kept as `dry/budget_v1.json`; the gated run will write `runs/main/` |
-| A25 citations | every number above is from `dry/budget.json` or, where named, `dry/budget_v1.json` |
-| not applicable | A2, A3, A5, A11-A13, A15, A16, A18-A24 (no external tools, grids or long jobs) |
+| What the design does |
+|---|
+| The same case set, splits, chips and one chip read per chip number for every set (`readings.subset`); the top die's 8 sites are G84's in every per-die set; differences paired by chip |
+| Sites from `estimate.placement` (uniform grid, greedy with start sites), readings and the new subset in `bench.readings`; the script picks budgets and loops |
+| Profile, chips, salt, budgets and offset models are constants at the top of `dry/budget.py`; G105's setting is copied by value and named |
+| Measured over the three dry runs: setup 121-160 s, 15-21 s for 100 scored runs (`setup_s`, `wall_s` in `dry/budget*.json`) |
+| `budget.json` is rewritten after each chip under a key of the settings and input hashes; a rerun skips finished chips and refuses other placed sites |
+| The zero-sensor die is its own set, `per_die_count` records [8, 0]; the field model conditions the joint field, the average ignores readings, so both are defined there |
+| The first dry run is kept as `dry/budget_v1.json`; the gated run will write `runs/main/` |
+| Every number above is from `dry/budget.json` or, where named, `dry/budget_v1.json` |

@@ -39,7 +39,7 @@ the top die and varies the buried budget and restrictions; neither prior compari
 
 ## Dry results
 
-Run 20 Nov 2026 (date from `context.md`; the logs carry no timestamp). The reported result is the full run, chips
+Run 20 Nov 2026 (the logs carry no timestamp). The reported result is the full run, chips
 1-5 and both offset models ([dry/keepout.json](dry/keepout.json); `dry/keepout.log` ends rc=0): 48.2 s wall,
 2.06 GiB peak working set (2,208,784,384 B), 43.9 s of it setup including the fit and placement (91%). The earlier
 one-chip slice ([dry/slice.json](dry/slice.json)) is a cross-check only: its placement and chip-1 scores equal the
@@ -68,7 +68,7 @@ What the dry run shows for the design:
   +0.019 +- 0.027 K independent, -0.027 +- 0.056 K correlated).
 - **Resolution.** If the chip-to-chip variance stays as in the dry run, 10 held-out chips give SEs of about 0.038 K
   (independent) and 0.089 K (correlated), so a 0.25 K bar sits about 5.5 and 3.1 SEs above the dry means.
-- **What the primary contrast measures** (G108-D1). Both 2-site arms are (30,15) and (30,45) on the buried die;
+- **What the primary contrast measures** (design check D1). Both 2-site arms are (30,15) and (30,45) on the buried die;
   the 8-site rule outside the block swaps (30,30) for (50,50). On shared readings the primary delta equals the
   unrestricted 2-v-8 delta minus the 8-site keep-out cost (correlated: 0.086 - 0.113 = -0.027 K), so its negative
   correlated value comes from the reference moving, not from a gain at two sites. It answers "do two feasible sites
@@ -113,17 +113,17 @@ does not imply a placement failure.
 ranking outside this test, or within-block reconstruction fidelity. The ring is assumed, not a routed or measured
 TSV/bond-pad design. No transient, area, supply, fault, or cost model; no claim about independent technology stacks.
 
-## Lints checked: A1-A25
+## Design checks
 
-| Lint | What the design does |
-|---|---|
-| A1, A2 | Explicit arm and offset IDs, two nonzero buried budgets, and incomplete versus complete states; inventory sites against G107's dry controls and G104's mask. |
-| A3, A22, A23 | Reuse G84's fingerprinted grid/splits and the source active-block map, in die/row/column order. No resampling; mask and readings use the same cell grid and existing temperature convention. |
-| A4, A5 | Same case groups, top sites and test population throughout; keep site and chip identities through the ordered union, column lookup, and paired differences. |
-| A6, A7, A9 | Use package placement, readings, score and metrics; import the two prior gates' public fit/grid/mask helpers rather than copy them. These are explicit dry-protocol dependencies, not new public package APIs; shared helpers should move into the package only if this becomes a recurrent pattern. |
-| A8 | Setup, placement, scoring and output run from functions with explicit arguments; importing the script does not start a run. |
-| A10, A11, A12 | Measure the one-chip slice first, then the five-chip dry; hidden Windows launcher with a deadline, peak cap and verified medium slot. Record process working set, not a machine-wide attribution. At this grid the existing dense eigensolve uses quadratic memory in the number of cells; greedy uses the fitted rank, and chips score serially without duplicating the fit. |
-| A13, A18, A19, A21 | No offload, external service, converter, or new thermal solver; reuse G84's already built case set. This tests an estimator/placement comparison, not solver parity. |
-| A14, A16, A17 | Separate slice/full records, refuse to overwrite complete or hash-mismatched results, atomically checkpoint each offset/chip unit, and resume only completed units after rechecking placement. A failed unit leaves the record incomplete, with prior units intact. Future gated evaluation must independently check completeness and validity. |
-| A15, A20, A24 | No shared-code move/refactor, tool-limit raise, or new deployment bundle. Compare slice/full chip-1 outcomes; fit once and reuse the package's low-rank placement and scoring paths. |
-| A25 | The dry numbers are cited to the dry JSON; statements about previous gates cite their records. |
+| What the design does |
+|---|
+| Explicit arm and offset IDs, two nonzero buried budgets, and incomplete versus complete states; inventory sites against G107's dry controls and G104's mask. |
+| Reuse G84's fingerprinted grid/splits and the source active-block map, in die/row/column order. No resampling; mask and readings use the same cell grid and existing temperature convention. |
+| Same case groups, top sites and test population throughout; keep site and chip identities through the ordered union, column lookup, and paired differences. |
+| Use package placement, readings, score and metrics; import the two prior gates' public fit/grid/mask helpers rather than copy them. These are explicit dry-protocol dependencies, not new public package APIs; shared helpers should move into the package only if this becomes a recurrent pattern. |
+| Setup, placement, scoring and output run from functions with explicit arguments; importing the script does not start a run. |
+| Measure the one-chip slice first, then the five-chip dry; hidden Windows launcher with a deadline, peak cap and verified medium slot. Record process working set, not a machine-wide attribution. At this grid the existing dense eigensolve uses quadratic memory in the number of cells; greedy uses the fitted rank, and chips score serially without duplicating the fit. |
+| No offload, external service, converter, or new thermal solver; reuse G84's already built case set. This tests an estimator/placement comparison, not solver parity. |
+| Separate slice/full records, refuse to overwrite complete or hash-mismatched results, atomically checkpoint each offset/chip unit, and resume only completed units after rechecking placement. A failed unit leaves the record incomplete, with prior units intact. Future gated evaluation must independently check completeness and validity. |
+| No shared-code move/refactor, tool-limit raise, or new deployment bundle. Compare slice/full chip-1 outcomes; fit once and reuse the package's low-rank placement and scoring paths. |
+| The dry numbers are cited to the dry JSON; statements about previous gates cite their records. |
