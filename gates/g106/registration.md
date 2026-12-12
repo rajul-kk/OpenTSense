@@ -1,6 +1,6 @@
 # G106 registration (written 18 Nov 2026, after the dry runs, before the gated run)
 
-### G106: Does G102's ranking survive sensors simulated as circuits? (O2, RQ3; goals.md 18) · REGISTERED
+### G106: Does G102's ranking survive sensors simulated as circuits? (O2, RQ3) · REGISTERED
 
 - **Why.** G102's sensor profiles are datasheet classes. A sensor built from our own cells, trimmed as a real chip
   is, has an error set by its process corner and its supply. Draft: `draft.md` (SPICE sweep and derived errors).
@@ -47,3 +47,5 @@
   unchanged.
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
+
+_Wording edited on 10 Dec 2026, after the run, to drop internal process notes; bars, rules, seeds and pins unchanged. The record holds the digest of the bytes at the run, which are in git history._

@@ -1,6 +1,6 @@
 # G105 registration (written 18 Nov 2026, after the dry run, before the gated run)
 
-### G105: Do the field model's lead and the joint calibration survive spatially correlated sensor offsets? (O2, RQ3; goals.md 17) · REGISTERED
+### G105: Do the field model's lead and the joint calibration survive spatially correlated sensor offsets? (O2, RQ3) · REGISTERED
 
 - **Why.** Real offsets come partly from process variation, which is smooth across a die, so neighbouring sensors
   share part of their offset. G102 and G86b drew every offset independently. A smooth offset pattern looks like heat,
@@ -41,3 +41,5 @@
   pick that option either way"); these are the draft's proposed bars, fixed before any gated chip was drawn.
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
+
+_Wording edited on 10 Dec 2026, after the run, to drop internal process notes; bars, rules, seeds and pins unchanged. The record holds the digest of the bytes at the run, which are in git history._

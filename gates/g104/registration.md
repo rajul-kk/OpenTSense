@@ -1,6 +1,6 @@
 # G104 registration (written 18 Nov 2026, after the dry run, before the gated run)
 
-### G104: Does the field model still work with sensors only outside the dense logic? (O2, RQ3; goals.md 16) · REGISTERED
+### G104: Does the field model still work with sensors only outside the dense logic? (O2, RQ3) · REGISTERED
 
 - **Why.** G84 and G102 put sensors on a regular grid over the whole die, inside the dense logic block too. Real
   designs often cannot place a sensor inside a dense block. Draft: `draft.md`.
@@ -40,3 +40,5 @@
   pick that option either way"); these are the draft's proposed bars, fixed before any gated chip was drawn.
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
+
+_Wording edited on 10 Dec 2026, after the run, to drop internal process notes; bars, rules, seeds and pins unchanged. The record holds the digest of the bytes at the run, which are in git history._
