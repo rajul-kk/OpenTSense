@@ -44,7 +44,7 @@ From `dry/baseline.py` (`dry/baseline-v1.json`) and the one-window smokes of `dr
   shortcut "shape = data toggles" is from the gated OpenSTA shape).
 - **Estimator effect.** Rebuild G109-style case sets with the gated levels (same path, `g84/make_cases.py`, same
   split and sensors) and score G110's ridge and Bayes on gated vs ungated cases. One stack's build cost is measured
-  first (A10).
+  first.
 - **(b) Real gating (heavy).** Only if (a) moves the level spread or the estimator error beyond the dry noise floor.
   Insert integrated clock-gate cells (ASAP7 RVT ships `ICGx8DC`, which G103 characterised at SS; IHP sg13g2 has one,
   as `opentsense/power/leaklib.py` parses `clock_gating_integrated_cell`), re-route, rerun G100's windows, and
@@ -98,7 +98,7 @@ matches G109's `runs/gated/{g71,s2}.npz` to 5e-14 K in every reading (no array m
 byte. Two rebuilds of the same set differ by the same 5e-14 K in `readings` only, with T and P identical
 (`dry/builder_check-v1.json`), so the difference is run-to-run float noise in the build (multi-threaded BLAS is the
 likely cause, unverified), not a builder change. Scored on cal, the rebuilt and G109's sets agree to 2.7e-15
-(`dry/control_cal-v1.json`). Declared as a numerical control, not an A15 byte match.
+(`dry/control_cal-v1.json`). Declared as a numerical control, not a byte match.
 
 ## Realism
 
@@ -106,7 +106,7 @@ Gating is standard in commercial flows: synthesis inserts it automatically, and 
 is the realistic version. Part (a) brackets it: `flop` assumes perfect per-flop gating with the tree untouched,
 `tree` a gate at every clock leaf.
 
-Lints checked at the dry-run design: A2 (gated maps sum to the gated total; placed instances only, matching OpenSTA's
-design total to 1e-9 W on crc32 w005), A4/L23 (train/cal only; `gating.py` refuses other programs), A10 (6.7 s and
-0.09 GB per window measured before launch), A15 (the same OpenSTA per-instance files as G109), A16/A17 (one JSON line
-per window; resumes), L110 (thresholds from the dry run only).
+Design checks at the dry-run design: gated maps sum to the gated total; placed instances only, matching OpenSTA's
+design total to 1e-9 W on crc32 w005, train/cal only; `gating.py` refuses other programs, 6.7 s and
+0.09 GB per window measured before launch, the same OpenSTA per-instance files as G109, one JSON line
+per window; resumes, thresholds from the dry run only.

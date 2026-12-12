@@ -68,11 +68,11 @@ Dry prediction (train CV): `tree - ungated` about -0.05 K (ridge, g71), -0.045 K
 
 Record: `record/gated/result.json` and `manifest.json` copied from `runs/gated/`, README with the verdict table.
 
-Lints checked: A2 (input hashes above; control against G110's record), A4/L23 (same split; normaliser on train only;
-test ratios computed only in the gated run), A9 (no rerun floor on test; the bar is a fixed margin of 3x G110's g71
-floor SD), A15 (G84's builder and G110's scorer unchanged except `make_cases.CaseSpec.cpu_scale`, default 1.0),
-A16/A17 (both steps resume per unit), A26 (all gated inputs listed; the test programs' VCD headers and power files loaded by the same code, names only, no
-values: 4 programs, 80 windows, none missing a net or a power file, `dry/test_inputs_check-v1.json`), L110 (thresholds fixed here, not on test).
+Design checks: input hashes above; control against G110's record, same split; normaliser on train only;
+test ratios computed only in the gated run, no rerun floor on test; the bar is a fixed margin of 3x G110's g71
+floor SD, G84's builder and G110's scorer unchanged except `make_cases.CaseSpec.cpu_scale`, default 1.0,
+both steps resume per unit, all gated inputs listed; the test programs' VCD headers and power files loaded by the same code, names only, no
+values: 4 programs, 80 windows, none missing a net or a power file, `dry/test_inputs_check-v1.json`, thresholds fixed here, not on test.
 
 Builder: `gates/g84/make_cases.py` sha `58693990...97582` (G109 built its sets with `94df82b0...`; the file has
 been edited since, by the G109 amend work and by `cpu_scale`). Rebuilding a set twice gives T and P bit-identical and

@@ -62,8 +62,9 @@ gate, started 27 Nov 2026 on the owner's "do part b"; its status is in section 5
 Caveats: gating is emulated (per cycle from the VCD, without gate cells' own power, `draft.md`); 4 test groups, so
 CIs are wide; the bar is a point difference.
 
-Lints checked: A2, A4/L23, A9, A15, A16/A17, A25 (every number above is from `record/gated/result.json` or the
-cited dry files), A26, L110.
+Design checks: inputs pinned by hash, one population per comparison with train-only fits, one source per constant,
+bit-identical rebuilds, resumable units with end markers, every number above is from `record/gated/result.json` or
+the cited dry files, gated-only inputs checked before the run, no operating point chosen after scoring.
 
 ## 5. Part (b): real clock gating (in progress, not registered)
 
@@ -104,9 +105,9 @@ per program, then over the 16 programs; the range is across programs.
 
 All 339 windows fall between the tree and ungated levels, and still do with the 75 ICG cells' own power removed (1.0–1.6%
 of the total per program). Map shape, as Pearson r of 4x4 tile shares: 0.844 against ungated, 0.859 against flop, 0.880 against tree
-(ranges 0.79–0.87, 0.81–0.88, 0.78–0.91). The two dies differ, so r compares shape on a normalised grid only (A4).
+(ranges 0.79–0.87, 0.81–0.88, 0.78–0.91). The two dies differ, so r compares shape on a normalised grid only.
 The real routed arm draws about 10% less than the emulated flop arm. How much of that comes from gating and how much
-from the different layout, placement and clock tree is not separated (A4).
+from the different layout, placement and clock tree is not separated.
 
 **5b. G110's estimators on the real level** (`real/estimators.py`, `real/dry/est-v1/summary.json`). Each train/cal
 program's CPU power in G109's result is scaled by its real/ungated ratio. Test programs are left unscaled and are not
@@ -128,11 +129,11 @@ any build, the same window rows reproduce part (a)'s flop and tree ratios to 1e-
 | S2 relative power, ridge_map | 0.041 | 0.037 | 0.031 | **0.033** | 0.039 |
 
 Ungated/flop/tree come from part (a)'s `dry/est-v1/summary.json`. The budget-scaled arm multiplies G84's CPU budget by
-0.595, the ratio of train-median real to train-median ungated CPU power (A27, as part (a)'s `run.py`). field_model makes no power
+0.595, the ratio of train-median real to train-median ungated CPU power (as part (a)'s `run.py`). field_model makes no power
 estimate, so its relative-power cells are empty, as in part (a). Real-arm errors sit between the flop and tree arms in
 every cell but one (S2 field_model, 0.138 against flop's 0.137). ridge_map and field_model do better than on the ungated
 chip (ridge_map peak error lower by 0.045 K on g71 and 0.024 K on S2). bayes_ref is mixed (worse on g71, better on S2),
 and the average baseline does worse on both stacks. These are train-only CV numbers, not the test result.
 
 **Next:** bars from the owner, then F50b's registration and the sealed test capture. The smaller die and the 5x larger clock skew are differences in design, not only in gating
-(A4, `real/draft.md`).
+(`real/draft.md`).
