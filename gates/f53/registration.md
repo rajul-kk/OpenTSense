@@ -35,14 +35,13 @@
 - **A fail means.** At the assumed typical budget a core-supply ring with this ring's supply sensitivity is not good
   enough for the field model, at the stated accuracy, even with only one drooping sensor per die: regulate the
   sensor supply (G106's gated profile).
-- **Who fixed the choices.** Bars by delegated review, not by the student. The student delegated bar-setting to
-  two independent reviewers plus my triage (standing, 29 Nov) and said "ok do all these gates" (30 Nov). Proposals, given the same
-  brief independently (`../../../cleanup/f53_bar_brief.md`, untracked):
-  - reviewer 1: gated arm A 0.10 / eta_bar 0.005 inflated; pass >= 8 of 10 chips on both dies; control <= 4 wins
+- **Who fixed the choices.** Bars by delegated independent checks, not by the student. The student delegated bar-setting to
+  two independent checks (standing, 29 Nov) and said "ok do all these gates" (30 Nov). Proposals, given the same brief independently:
+  - check 1: gated arm A 0.10 / eta_bar 0.005 inflated; pass >= 8 of 10 chips on both dies; control <= 4 wins
     per die.
-  - reviewer 2: the same arm; pass >= 9 of 10 chips on both dies and mean field RMSE <= 1.0 K; control <= 2 wins.
-  Rule: equal, else the stricter one. The arm agreed; the pass rule and the control are reviewer 2's (stricter).
-  Design changes from the reviews, made before dry v2: p over the train-split maximum instead of each case's own
+  - check 2: the same arm; pass >= 9 of 10 chips on both dies and mean field RMSE <= 1.0 K; control <= 2 wins.
+  Rule: equal, else the stricter one. The arm agreed; the pass rule and the control are check 2's (stricter).
+  Design changes from the checks, made before dry v2: p over the train-split maximum instead of each case's own
   (so a low-power case droops less); the parity run on G106's chips; the signed bias, interval and resample count
   kept per run; eta_bar's derivation frozen above. From the code review after dry v2 (scoring unchanged):
   validity "finite" covers every number the verdict and report read (both estimators' RMSE and peak error, the

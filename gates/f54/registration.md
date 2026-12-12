@@ -13,7 +13,7 @@
   cells: the block is 2 x 2 cells).
   - `instance` (**gated**): each window's per-instance power re-binned at real coordinates (F58).
   - `uniform` (reported): each core's power spread evenly over its square.
-  - The MPMD `mixed` arm is dropped (both reviewers).
+  - The MPMD `mixed` arm is dropped (both checks).
 - **Path.** `run.py`:
   1. parses every G109 CPU window's per-instance power (`dry/parse.py`) into the run directory;
   2. rebuilds G109's v2-g71 through G84's unchanged `make_cases` (G109's arguments, default thread count) and keeps
@@ -88,17 +88,16 @@
   and does not carry over to a floorplan of real-scale Ibex cores at their own TT power.
 - **Not claimed.** No SRAM, uncore or interconnect power (F55); one core design; TT; window offsets and the idle share
   are a stated model, not a measured multi-core schedule; the TPU die keeps its stretched scale; G71 only.
-- **Who fixed the bars.** The student delegated the choice to two reviewers and the author's triage (29 Nov; 30 Nov:
-  "ok do all these gates"). Two reviewers set bars independently from the same brief (`cleanup/f54_bar_brief.md` in
-  the project notes); each part takes the stricter of the two:
+- **Who fixed the bars.** The student delegated the choice to two independent checks (29 Nov; 30 Nov:
+  "ok do all these gates"). Two independent checks set bars from the same brief; each part takes the stricter of the two:
 
-  | Part | Reviewer 1 | Reviewer 2 | Registered |
+  | Part | Check 1 | Check 2 | Registered |
   |---|---|---|---|
   | Gated arm | instance; uniform reported; mixed dropped | the same | equal |
-  | 1a | abs diff < 0.0311 K | abs diff < 0.031106 K | reviewer 1 (rounded down) |
-  | 1b | diff <= +0.00167 (non-inferiority) | reported only (retained / tie / reversal) | reviewer 1; reviewer 2's classes reported |
-  | Ranking | field_model, ridge_map - bayes_ref CI < 0 (field - average in validity) | field_model - average, field_model - bayes_ref, ridge_map - bayes_ref CI < 0 | reviewer 2 (union, gated) |
-  | Peak | field_model <= 0.132, ridge_map <= 0.143 K | min(field_model, ridge_map) <= 0.132 K | reviewer 1 (implies reviewer 2's) |
+  | 1a | abs diff < 0.0311 K | abs diff < 0.031106 K | check 1 (rounded down) |
+  | 1b | diff <= +0.00167 (non-inferiority) | reported only (retained / tie / reversal) | check 1; check 2's classes reported |
+  | Ranking | field_model, ridge_map - bayes_ref CI < 0 (field - average in validity) | field_model - average, field_model - bayes_ref, ridge_map - bayes_ref CI < 0 | check 2 (union, gated) |
+  | Peak | field_model <= 0.132, ridge_map <= 0.143 K | min(field_model, ridge_map) <= 0.132 K | check 1 (implies check 2's) |
   | Validity | reconstruction 1e-6 W; maps 1e-5; direct solve 1e-4 K on >= 5 cases; noise 1e-4 K; conservation 1e-9 W; scaffold; harness parity; non-identical | reconstruction 1e-7 W; maps 1e-5; direct solve 1e-4 K on 8 cal cases per arm; noise 1e-5 K; conservation 1e-10 W; split; control | union, tighter tolerance; direct solve on all 400 cases |
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.

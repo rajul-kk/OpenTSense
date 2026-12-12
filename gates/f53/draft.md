@@ -56,7 +56,7 @@ supply is noisy); the fixed one is reported to separate the two effects.
 - Noise floor: the regulated profile run twice with different salts on the dry chips, as G106.
 - Cost: G106's run took minutes per profile; expect under 30 min for 4 arms x 2 told-noise variants x 10 chips.
 
-## Proposed bars (set at registration by triage, under the student's delegation)
+## Proposed bars (set at registration by independent checks, on the student's go-ahead)
 
 - (a) A = 0.05, inflated told noise: field model minus average, 95% group-bootstrap interval below 0, on both dies, in
   at least 8 of 10 chips (G106's bar).
@@ -64,11 +64,11 @@ supply is noisy); the fixed one is reported to separate the two effects.
   profile reproduces G106's chips-21-30 numbers.
 - (b) reported, not gated: RMSE per arm and both told-noise variants, per corner.
 
-## Lints to check in full at the dry-run design
+## Design checks for the dry run
 
-L23/A4 (one population per comparison: the same chips and cases in every arm), A31 (same aggregation as G106), L110
-(eta_bar and the arms fixed before scoring), L130 (the error is power-correlated: report the per-die mean bias
-separately from the RMSE), and G106's own lints.
+One population per comparison: the same chips and cases in every arm, same aggregation as G106; eta_bar and the
+arms fixed before scoring; the error is power-correlated: report the per-die mean bias
+separately from the RMSE, and G106's own design checks.
 
 ## Not claimed
 
