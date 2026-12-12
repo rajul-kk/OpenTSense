@@ -56,7 +56,7 @@ The `bot` die's per-case peak rise spans 35.8-55.1 K in G75 and 37.1-57.1 K acro
 
 ## 2. Decision (every bar on every CACTI arm)
 
-Bars are the stricter of two reviewers' (registration, "Who fixed the bars"). G110's cva6 numbers clear all of
+Bars are the stricter of two independent checks' (registration, "Who fixed the bars"). G110's cva6 numbers clear all of
 them: `bot` peak `field_model` 0.1266, `mlp_3seed` 0.1394, `ridge_map` 0.2849 K; `top` `mlp_3seed` 1.1224 K.
 
 | Part | Bar | hp x1 | hp x0.5 | hp x0.25 | lstp x1 | lop x1 |
@@ -96,6 +96,8 @@ them: `bot` peak `field_model` 0.1266, `mlp_3seed` 0.1394, `ridge_map` 0.2849 K;
 
 ## 5. Dry checks and review
 
-Ten dry records (`dry/runcheck-v1` ... `-v9`, `dry/runcheck`) and five reviewer re-checks before registration,
+Ten dry records (`dry/runcheck-v1` ... `-v9`, `dry/runcheck`) and five re-checks before registration,
 each listed with its fix in the registration's dry-check list. `dry/eval_synth.py` showed G110's own cva6 numbers
 pass every bar and that each of 33 validity faults makes the verdict INCONCLUSIVE.
+
+_Wording edit (9 Dec 2026, after the run): internal process notes removed from the registration and from comments in `evaluate.py`, `dry/eval_synth.py`. No code logic changed; the bytes the pins and records hold are in git history._

@@ -63,7 +63,7 @@ every case. G110's 11 estimators were fitted on train and scored once on test.
 | field_model peak | <= 0.132 K | 0.0681 K | | yes |
 | ridge_map peak | <= 0.143 K | 0.0651 K | | yes |
 
-1b passes with room to spare: by reviewer 2's reported classes it is "retained" (<= -0.00167 with CI upper end < 0),
+1b passes with room to spare: by check 2's reported classes it is "retained" (<= -0.00167 with CI upper end < 0),
 and by G110's rule it "holds", as in G110.
 
 ## 3. Peak error per estimator (`bot`, test, K)

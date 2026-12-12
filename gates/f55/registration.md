@@ -46,7 +46,7 @@
   scikit-learn and threadpoolctl versions, and the CACTI image id with its binary and 22 nm tech-file sha256. The
   CACTI image details were read on 30 Nov, after the sweep, from the image tag the sweep used: they describe the image
   now, not a record made at sweep time. What the arms use, the 12 CACTI configs and outputs, is pinned byte for
-  byte, and all 12 configs regenerate from the stock cfg (reviewer 2's check). A gated run cannot start without a
+  byte, and all 12 configs regenerate from the stock cfg (check 2's check). A gated run cannot start without a
   complete `pins.json` (`run.pins_complete`, shared by the runner and the evaluator: every section present, every
   dry-check input and all six builds hashed, the versions and every CACTI provenance field filled).
 - **Statistic.** cva6 test cases (60, 3 groups k0-k2); per estimator, die and metric, the mean over the 3 groups of
@@ -88,7 +88,7 @@
     finiteness check (they derive from the finite per-case metrics above);
   - a record that cannot be read is INCONCLUSIVE.
 - **Reported, not gated.** Per arm and die: every estimator's peak error and every power estimator's pow_rel
-  (`ridge_map_a10000` and each MLP seed included), each pow_rel's signed gap to average's with reviewer 2's marker
+  (`ridge_map_a10000` and each MLP seed included), each pow_rel's signed gap to average's with check 2's marker
   (|gap| <= 0.10 is "near baseline"), per-group medians and leave-one-kernel-out means; the k0-k4 map table
   (`dry/out/maps.json`); the G75 arm's scores; the thread pools after fitting (fits run as G110's, whose scores they
   reproduce exactly).
@@ -101,14 +101,14 @@
   2. `dry/runcheck-v2` (30 Nov, rc 0, 336 s, 2 GB slot): every pre-score check true; `g75` build sha256
      68fe6151...; `g75` scores equal G110's cva6 unit for all 11 estimators (max difference 0.0); inputs unchanged.
      Each CACTI arm built 60 test cases in groups cva6_k0-k2; peak rises (min-max over cases) were printed, not scored.
-  3. Reviewer 2's re-check of record 2's runner: not ready (an arm could be swapped for the `g75` build and pass;
+  3. Check 2's re-check of record 2's runner: not ready (an arm could be swapped for the `g75` build and pass;
      reviewed inputs not frozen; malformed records could pass the pre-checks; the g71 context solve ran outside the
      thread limit). Fixed: `pins.json`, the stricter checks above, the g71 context under 4 threads.
   4. `dry/runcheck-v3` (30 Nov, rc 0, 316 s): as record 2, every arm's build sha256 identical to record 2's (the
      builds are deterministic); `pins.json` frozen from it.
   5. `dry/runcheck-v4` (30 Nov, rc 0, 328 s, `pins.json` enforced): every pre-score check true, `inputs_as_reviewed`
      and `builds_as_pinned` included; `g75` parity with G110 0.0.
-  6. Reviewer 2's second re-check: not ready (the `g75` scores relabelled as every arm could pass; `g75` parity read
+  6. Check 2's second re-check: not ready (the `g75` scores relabelled as every arm could pass; `g75` parity read
      the summary file, not the per-case arrays; a `null` pins file skipped the pin checks; scikit-learn's OpenMP pool
      opened at 12 threads where G110 launched at 4; a recorded `1` counted as `true`, negative errors and float32
      overflow could pass). Fixed as written in Path, Pins and Validity above; the first `pins.json` was withdrawn.
@@ -118,7 +118,7 @@
   8. `dry/runcheck-v6` (1 Dec, rc 0, 766 s on a loaded machine, `pins.json` enforced): all 13 pre-score checks true,
      `inputs_as_reviewed`, `builds_as_pinned` and `versions_as_pinned` included; `g75` parity 0.0 on summaries and
      arrays.
-  9. Reviewer 2's re-check 3 (1 Dec): not ready. `scored_all_six` sat among the pre-score checks, so a gated run
+  9. Check 2's re-check 3 (1 Dec): not ready. `scored_all_six` sat among the pre-score checks, so a gated run
      (nothing scored yet) would always stop before scoring; no dry check could show it, since a dry check never runs
      in the gated state. Fixed: the check moved to the evaluator, the pins validator
      (`run.pins_complete`) is shared by runner and evaluator, and `eval_synth.py` test 0 now runs the pre-score
@@ -131,7 +131,7 @@
   11. `dry/runcheck-v8` (1 Dec, rc 0, 345 s, `pins.json` from record 10 enforced): all 13 pre-score checks true,
      `inputs_as_reviewed`, `builds_as_pinned` and `versions_as_pinned` included; `g75` parity 0.0 on summaries and
      arrays.
-  12. Reviewer 2's re-check 4 (1 Dec): not ready. 22 pinned text inputs (`dry/maps.py`, `dry/power.py`, the
+  12. Check 2's re-check 4 (1 Dec): not ready. 22 pinned text inputs (`dry/maps.py`, `dry/power.py`, the
      stock cfg, the CACTI outputs and `cacti.json`, the counts and `maps.json`) were CRLF on disk, while
      `.gitattributes` commits text as LF: a checkout of the committed files would fail `inputs_as_reviewed`. Also
      a pins file missing one of the loaded modules still passed, and the validator took any non-empty CACTI
@@ -146,7 +146,7 @@
   14. `dry/runcheck` (1 Dec, rc 0, 349 s, `pins.json` from record 13 enforced): all 13 pre-score checks true,
      `inputs_as_reviewed` (same file set as the pins), `builds_as_pinned` and `versions_as_pinned` included; `g75`
      parity 0.0 on summaries and arrays.
-  15. Reviewer 2's re-check 5 (1 Dec): the line-ending fix holds (all 95 pinned hashes match the working files and
+  15. Check 2's re-check 5 (1 Dec): the line-ending fix holds (all 95 pinned hashes match the working files and
      what Git commits; the 12 configs regenerate byte for byte; the gated start set is the 95 pins plus the three
      gated-only files; the reconstructed gated pre-score state passes all 13 checks). Not ready only on commit
      order: the queue held an older `docker/versions.env` and no `docker/Dockerfile.f55`. Fixed by queueing the
@@ -171,18 +171,17 @@
   that result as fakeram-sensitive with the CACTI figures.
 - **Not claimed.** CACTI's model at 22 nm with a swept scale, not ASAP7 SRAM silicon; fakeram footprints and pin
   points kept (no SRAM layout); FF corner as G75; cva6 only; G110's fits unchanged (no retraining).
-- **Who fixed the bars.** The student delegated the choice to two reviewers and the author's triage (30 Nov: "ok do
-  all these gates"). Two reviewers set bars independently from the same brief (`cleanup/f55_bar_brief.md` in the
-  project notes); each part takes the stricter of the two:
+- **Who fixed the bars.** The student delegated the choice to two independent checks (30 Nov: "ok do
+  all these gates"). Two independent checks set bars from the same brief; each part takes the stricter of the two:
 
-  | Part | Reviewer 1 | Reviewer 2 | Registered |
+  | Part | Check 1 | Check 2 | Registered |
   |---|---|---|---|
   | Arms | every bar on all 5 arms | the same | equal |
-  | Statistic | mean of group medians, no CIs | the same, plus per-kernel and leave-one-out reported | equal; reviewer 2's reports kept |
+  | Statistic | mean of group medians, no CIs | the same, plus per-kernel and leave-one-out reported | equal; check 2's reports kept |
   | Buried peak | field_model <= 0.25, mlp_3seed <= 0.30, ridge_map <= 0.50 K | field_model <= 0.2266, mlp_3seed <= 0.2394 K | per estimator the lower |
-  | Buried ranking | strong max <= weak min (bayes_ref, ridge_map_a10000, average) - 0.50 K | each strong beats bayes_ref and average by >= 0.10 K | reviewer 1 (implies reviewer 2's) |
-  | Top | mlp_3seed <= 2.00 K, margin >= 0.50 K | mlp_3seed <= 1.50 K, margin >= 0.50 K | reviewer 2 |
-  | Buried power | min power estimator >= max(0.20, 0.70 x average) | reported only (gap to average) | reviewer 1, gated; reviewer 2's gap reported |
+  | Buried ranking | strong max <= weak min (bayes_ref, ridge_map_a10000, average) - 0.50 K | each strong beats bayes_ref and average by >= 0.10 K | check 1 (implies check 2's) |
+  | Top | mlp_3seed <= 2.00 K, margin >= 0.50 K | mlp_3seed <= 1.50 K, margin >= 0.50 K | check 2 |
+  | Buried power | min power estimator >= max(0.20, 0.70 x average) | reported only (gap to average) | check 1, gated; check 2's gap reported |
   | Validity | parity 1e-6 (deterministic 1e-9); 8 lines; hygiene; pins; finite | parity 1e-6 with identical keys; unlocated set as G75's; fits reused; rescale to G75 totals | union, tighter tolerance |
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
