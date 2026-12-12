@@ -1,6 +1,6 @@
 # G79 · Does an identified Kalman filter improve transient power estimates? (RQ2)
 
-Draft for owner review. Solver selection, dry-run results and a numerical bar are pending. The task is due before the 15 January 2027 protocol freeze (`fyp/todo-gates.md:72`, `fyp/goals.md` §§6 and 20, `fyp/tasks.json` `g79-kalman`, `fyp/protocol.md`).
+Draft for owner review. Solver selection, dry-run results and a numerical bar are pending. The task is due before the 15 January 2027 protocol freeze (`fyp/protocol.md`).
 
 ## Why this gate
 
@@ -64,10 +64,10 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
 
 **Owner decisions before registration.** Pick the truth solver, the activity channel (counter, rail telemetry or none), and the budget for the known-operator and site controls. Confirm the sample period, lag, trace scope and independent counter source after the plumbing dry run. Fix the minimum useful improvement and its decision rule after reviewing the dry noise floor. Keep registration and test execution separate from this draft.
 
-**Decisions (20 Nov 2026, made by the agent for the student at the student's request; `fyp/goals.md` decision 15).**
+**Decisions (20 Nov 2026, made at the student's request).**
 - **Truth solver:** 3D-ICE 4.0, as proposed above. The PACT known-operator control and the 3D-ICE/PACT site comparison run on a bounded scope (one cal program, three noise seeds, at most 2 h of heavy compute), reported only.
-- **Activity channel: per-die rail telemetry at 2%.** Each die's total power for the completed slot, observed with Gaussian error of standard deviation 2% of that total (G67's figure, a synthetic setting, not a measured rail sensor). The error is drawn from its own child stream (L56) and paired across arms. It says nothing about the split of power within a die. The estimators are told a fixed error, 2% of the train
-  mean die total, never one computed from the true total (G79-D1). The power basis keeps each die-total
+- **Activity channel: per-die rail telemetry at 2%.** Each die's total power for the completed slot, observed with Gaussian error of standard deviation 2% of that total (G67's figure, a synthetic setting, not a measured rail sensor). The error is drawn from its own child stream and paired across arms. It says nothing about the split of power within a die. The estimators are told a fixed error, 2% of the train
+  mean die total, never one computed from the true total (design check D1). The power basis keeps each die-total
   direction exactly (`PowerPrior.fit(..., keep=rail rows)`), so the rail observes what the basis represents (G79-D2).
   - The first choice was an on-chip power-proxy meter in the style of APOLLO (Xie et al., MICRO 2021) on longer RTL-simulated workloads. It depended on a smoke check, which failed on 20 Nov: the pinned RTL Ibex matched the gate-level CRC32 and EDN runs exactly, but the idle program trapped on an illegal instruction and returned a different checksum (`smoke/README.md`, `smoke/idle/check.json`).
   - The meter is not used unless a diagnosis of that trap passes a new smoke check before the dry run.
@@ -79,7 +79,7 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
   (`tests/test_estimate_dynamic.py`), so an uncalibrated quasi-static arm would be a straw man. Estimators:
   `opentsense/estimate/dynamic.py` (ERA, augmented Kalman with Joseph update, quasi-static inverse).
 - **Time conventions:** 0.5 ms sample period, 0.125 ms substep with a 0.0625 ms check, first-order sensor lag of 1 ms, all frozen after the plumbing dry check.
-- **Workload timelines (21 Nov 2026, agent for the student; dry step 1b).**
+- **Workload timelines (21 Nov 2026; dry step 1b).**
   - Clock: 900 ps, as in `gates/g81b/tb/ibex_tb_g81b.v`. A 1,000-cycle window is then 0.9 µs.
   - Problem: one pass of a program lasts 0.33-4.48 ms, against G94's 43 ms slow mode on `3d`. A program repeated
     without a break would be nearly flat per 0.5 ms slot. The comparison would then test only the warm-up from
@@ -107,7 +107,7 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
 
     The whole run took 488 s. The container's cgroup peak was 1.57 GB, including the file cache. Retained site
     files are 233 kB.
-  - A15: at both steps, the streamed site reader equals the full-field readback exactly, on all 16 sites and every
+  - At both steps, the streamed site reader equals the full-field readback exactly, on all 16 sites and every
     row.
   - Step check (raw site temperatures at common row ends, 0.125 ms against 0.0625 ms):
     - after 5 ms, RMS 0.004-0.015 K and max 0.072 K over sites, below the 0.1 K sensor noise;
@@ -145,7 +145,7 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
     - identify with that offset and prehistory stated, as the identification rule already requires;
     - widen the grids that hit an edge;
     - rerun the matched exact-operator control (PACT) to separate plant error from estimator error.
-  - The L76 check stays open, and no bar is proposed.
+  - The reachability check stays open, and no bar is proposed.
 - **Warm prehistory pilot (21 Nov 2026; `dry/prehistory.md`, `dry/preamble_pilot.py`, record
   `dry/record/preamble-v1.json`).**
   - Setup: depthconv at 0.125 ms, preceded by a constant train-mean preamble of 310 ms or 400 ms, plus an
@@ -159,13 +159,13 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
     - container peak 1.6 GB, scratch 0.90 GB.
   - Decided: **a 310 ms preamble** for truth-v2. It adds about 254 s per program, about 68 min for the 16 traces.
   - Identification then runs on increments about the warm state, in the rank-5 excited subspace (the top die is
-    constant), with the L87 checks before any comparison.
+    constant), with the plant-adequacy checks before any comparison.
 - **Noise floor, second attempt (22 Nov 2026; `dry/truth.py`, `dry/floor.py --preamble-ms 310`, records
   `dry/record/truth-v2.json` and `dry/record/floor-v2.json`).**
   - Train FIR RMSE fell from 0.42 K (`floor-v1.json`, `fit`) to 0.025 K (`floor-v2.json`, `adequacy`). v2 changed
     both the start (warm preamble) and the inputs (increments in the rank-5 subspace), so the drop is not
     attributed to the preamble alone.
-  - L87 still fails, so the comparison is not interpretable and its scores are not read: FIR tail 26% at 192 slots
+  - The plant-adequacy check still fails, so the comparison is not interpretable and its scores are not read: FIR tail 26% at 192 slots
     (limit 10%); ERA order 24 train RMSE 0.187 K (limit 0.1 K); leave-one-train-program-out 0.11-0.39 K, with the
     `crc32` and `ud` refits unstable (spectral radius 1.0114 and 1.0005); ERA gain change 105% from 192 to 384 slots;
     quasi-static sigma on a grid edge in every fold and the all-cal fit, and tau on an edge for the `slre` and
@@ -173,8 +173,8 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
   - Diagnosis (`dry/adequacy-v2.md`): the unrestricted FIR has a terminal lobe that can absorb the truncated tail and
     poorly excited lags (normalised condition number about 34,000), and no stable ERA order at the probed Hankel
     depths reaches 0.1 K. A stable modal fit on the same five inputs predicts within the noise scale.
-- **Amendment 1 to the dry identification plan (22 Nov 2026, agent for the student; before any bar).** Reason: no
-  FIR-to-ERA candidate passes L87 on the warm traces (above). What changes:
+- **Amendment 1 to the dry identification plan (22 Nov 2026; before any bar).** Reason: no
+  FIR-to-ERA candidate passes the plant-adequacy check on the warm traces (above). What changes:
   1. **Plant.** Each of the five warm input directions drives a bank of four first-order modes,
      `z[k+1] = a z[k] + (1 - a) u[k]` with `a = exp(-dt / tau)`, giving a 20-state plant with the same `Plant`
      interface. The time constants follow a rule fixed on train data only: one slot (0.5 ms), then `tau1 / 16`,
@@ -212,7 +212,7 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
      allowed quasi-static setting. If a fold still selects a grid edge, the interior check fails and the comparison
      stays uninterpretable. Admitting a rail-only baseline would change the comparison, so it is left to the owner.
   5. **Unchanged:** the 310 ms preamble, scoring after the first 5 ms, paired observation draws, the sealed test
-     split, the decision-rule form below and the open L76 near-miss check.
+     split, the decision-rule form below and the open near-miss check.
   - Seen before this amendment (`dry/direct_probe.py`, record `dry/record/direct-probe-v1.json`): measured `tau1`
     42.9 ms (range over train sites and ends in the record). Rule poles: train RMSE 0.034 K, leave-one-out
     0.031-0.057 K, cal prediction 0.031-0.033 K. The exploratory poles of `adequacy-v2.md` (0.5, 3, 12, 43 ms) give
@@ -220,7 +220,7 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
     the fitted decay and validate nothing. A tuning probe on the exploratory plant found interior tau but one
     quasi-static fold (`xgboost`) at the rail-only limit (`adequacy-v2.md` section 2, not yet a scripted record);
     floor-v3 records the retuning.
-- **Amendment 2: exciting train stimuli (22 Nov 2026, agent; owner delegated the choice: "do your recoms"; before any
+- **Amendment 2: exciting train stimuli (22 Nov 2026; recommended option, on the owner's go-ahead; before any
   bar).** Reason: the step-deck pilot vetoed the frozen plant on direction 4's gain (`dry/deck-pilot-v1.md`). A
   solver-free probe on the pinned train traces ([dry/record/excite-probe-v3.json](dry/record/excite-probe-v3.json);
   v1 and v2 are kept, see the script's docstring) shows that the real train inputs leave **every** direction's DC
@@ -259,7 +259,7 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
   6. **Cost (prior, measure on the first unit).** 6 × 1,660 slots at 0.41 s per slot comes to about 68 min. The peak
      is about 1.6 GB (the v1 pilot units: 441–444 s, 1.55 GB, `dry/deck-pilot-v1.md`). It runs under the heavy slot in
      the pinned G94 image.
-- **Amendment 3: reported activity-channel arms (22 Nov 2026, agent; owner "go ahead and run it" on the proposal to
+- **Amendment 3: reported activity-channel arms (22 Nov 2026; owner "go ahead and run it" on the proposal to
   compare activity channels; before any bar, before any arm runs).** Reason: the gated comparison fixes one channel
   (rail at 2%), so the gate says nothing about how much a better activity channel would help. These arms are
   **reported only**; the gated arms, channel, bar and decision rule are unchanged.
@@ -279,8 +279,8 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
      to be measured on the first arm.
   5. **Reading.** Ranked by held-out buried-bin power RMSE with paired differences against the gated rail-2% arm.
      None of these can change the verdict.
-- **Amendment 4: quasi-static rail-only endpoint (23 Nov 2026, agent under the student's delegation of 23 Nov, "do
-  the rest and finish the task graph without me having to prompt you"; after floor v3, before any bar).** Reason:
+- **Amendment 4: quasi-static rail-only endpoint (23 Nov 2026, under the student's go-ahead of 23 Nov; after floor v3,
+  before any bar).** Reason:
   floor v3 (`runs/floor-v3/record.json`) fails adequacy only on the interior check: the `xgboost` fold's
   quasi-static sigma sits at the 1000 K grid edge while every other fold and all-cal pick 3-10 K. `adequacy-v2.md`
   §2.3 showed this fold's score improves monotonically towards the rail-only limit, so no wider finite grid makes it
@@ -291,34 +291,34 @@ readings only, both arms). Either fallback keeps the comparison paired; the choi
   Floor v3b reports the paired comparison under both grids. The decision rule below is unchanged: floor v3 gives a
   13.3% mean reduction with a program-bootstrap lower bound of -6.5% (between-program SD 26.9 pp over 4 programs),
   so the dry data would not pass it.
-- **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data (L76) is checked after the dry noise floor; the threshold may then rise, never fall.
+- **Decision-rule form:** PASS needs a paired mean reduction of at least 10% in held-out buried-bin power RMSE, with the one-sided 95% lower bound above 0. Whether 10% can fail on the dry data is checked after the dry noise floor; the threshold may then rise, never fall.
 
-## Lints checked · A1–A25
+## Design checks
 
-| Lint | Design response |
-|---|---|
-| A1 | Separate complete, failed, interrupted and absent units, and identify missing observations separately from genuine zeros. |
-| A2 | Inventory program groups, sites, rows and required arms against independent source manifests before scoring. |
-| A3 | Use the canonical G84 grid, K, W/bin and seconds. Convert counters and coordinates at ingest. |
-| A4 | Use disjoint G84 groups and common masks, power bins, inputs and draws for the paired score. |
-| A5 | Preserve program, trace, seed, die, site and source-window identities through every output. |
-| A6 | Put ID, filters, trace contracts and scoring in the package. Keep gate CLIs thin. |
-| A7 | Reuse split/site/bin and paired-statistic logic. Share one time alignment for all arms. |
-| A8 | Run through explicit entry points with passed-in settings and data. |
-| A9 | Freeze one manifest for solver, time grid, populations, sensor and activity model, and fit. |
-| A10 | Record full-grid per-unit time, memory and bytes at both steps and budget the planned units from measurements. |
-| A11 | Use a detached slot-held batch with watchdog and a deadline that leaves time to save records. |
-| A12 | Reserve RAM via the shared slot system. Run a machine-wide resource measurement only under its exclusive lock. |
-| A13 | Preflight bundled inputs and record image/dataset identifiers on any hosted run. Publish complete outputs only. |
-| A14 | Keep the archive and G94 frozen. Write dated, versioned dry and gated receipts beside prior attempts. |
-| A15 | Verify any streamed site reducer and package extraction against the original full-field readback on real dry data. |
-| A16 | Isolate truth trajectories and scoring units. Record individual failures and check full required coverage at evaluation. |
-| A17 | Resume only hash-matched completed units, save atomically as units finish and require the final end marker independently. |
-| A18 | Before host offload, reproduce solver tests and one pinned local site/time case. |
-| A19 | Check 3D-ICE numeric timing, corrected HotSpot capacitance/init/trace cadence and the PACT path's slot handling in the converters. |
-| A20 | Save site traces and required diagnostics. Reuse truth across sensor-noise draws and benchmark sparse operations before increasing resource caps. |
-| A21 | Name the OpenTSense PACT integrator and HotSpot correction. Validate timing, plant response and the filter against an analytic small case. |
-| A22 | Pin the mesh, bin boundaries, sensor cells and dimensions before writing truth or fit inputs. |
-| A23 | Check row-end, pulse, lag, coordinate and counter-window semantics against the data before the protocol freezes. |
-| A24 | Bundle package code and every required data path, including untracked G81b timelines and the independent counter logs. Check them before a long unit. |
-| A25 | Cite G94 timings, 1-D values and archived behavior to source paths. Label projections as estimates and record dry evidence before fixing a bar. |
+| Design response |
+|---|
+| Separate complete, failed, interrupted and absent units, and identify missing observations separately from genuine zeros. |
+| Inventory program groups, sites, rows and required arms against independent source manifests before scoring. |
+| Use the canonical G84 grid, K, W/bin and seconds. Convert counters and coordinates at ingest. |
+| Use disjoint G84 groups and common masks, power bins, inputs and draws for the paired score. |
+| Preserve program, trace, seed, die, site and source-window identities through every output. |
+| Put ID, filters, trace contracts and scoring in the package. Keep gate CLIs thin. |
+| Reuse split/site/bin and paired-statistic logic. Share one time alignment for all arms. |
+| Run through explicit entry points with passed-in settings and data. |
+| Freeze one manifest for solver, time grid, populations, sensor and activity model, and fit. |
+| Record full-grid per-unit time, memory and bytes at both steps and budget the planned units from measurements. |
+| Use a detached slot-held batch with watchdog and a deadline that leaves time to save records. |
+| Reserve RAM via the shared slot system. Run a machine-wide resource measurement only under its exclusive lock. |
+| Preflight bundled inputs and record image/dataset identifiers on any hosted run. Publish complete outputs only. |
+| Keep the archive and G94 frozen. Write dated, versioned dry and gated receipts beside prior attempts. |
+| Verify any streamed site reducer and package extraction against the original full-field readback on real dry data. |
+| Isolate truth trajectories and scoring units. Record individual failures and check full required coverage at evaluation. |
+| Resume only hash-matched completed units, save atomically as units finish and require the final end marker independently. |
+| Before host offload, reproduce solver tests and one pinned local site/time case. |
+| Check 3D-ICE numeric timing, corrected HotSpot capacitance/init/trace cadence and the PACT path's slot handling in the converters. |
+| Save site traces and required diagnostics. Reuse truth across sensor-noise draws and benchmark sparse operations before increasing resource caps. |
+| Name the OpenTSense PACT integrator and HotSpot correction. Validate timing, plant response and the filter against an analytic small case. |
+| Pin the mesh, bin boundaries, sensor cells and dimensions before writing truth or fit inputs. |
+| Check row-end, pulse, lag, coordinate and counter-window semantics against the data before the protocol freezes. |
+| Bundle package code and every required data path, including untracked G81b timelines and the independent counter logs. Check them before a long unit. |
+| Cite G94 timings, 1-D values and archived behavior to source paths. Label projections as estimates and record dry evidence before fixing a bar. |

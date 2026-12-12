@@ -111,7 +111,7 @@ def _copy_frozen_v2(dst, *, include_pilot_receipt=True):
 def test_adopt_pilot_prepares_v2_dir_and_passes_deck_solve_pilot_gate(tmp_path):
     v1_rec = json.loads((deck_v2.DEFAULT_V1_DIR / deck_solve.RECORD_FILE).read_text(encoding="utf-8"))
 
-    # Case 1: existing Task E pilot_receipt.json is kept and passes deck_solve.verify_pilot_receipt.
+    # Case 1: existing pilot_receipt.json is kept and passes deck_solve.verify_pilot_receipt.
     out1 = tmp_path / "v2_with_receipt"
     _copy_frozen_v2(out1, include_pilot_receipt=True)
     orig_receipt_sha = manifest.file_sha256(out1 / deck_solve.PILOT_RECEIPT_FILE)

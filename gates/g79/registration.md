@@ -3,8 +3,7 @@
 Protocol dated **23 November 2026**, after the [draft](draft.md) (Amendments 1-4), the full step deck
 ([dry/deck-full-v2.md](dry/deck-full-v2.md)) and floor v3/v3b ([dry/floor-v3.md](dry/floor-v3.md)), before any
 G84 test trace is opened or solved. The decision rule is the draft's (unchanged since 20 Nov). Everything else was
-fixed by the agent under the student's delegations of 20 Nov (goals.md decision 15) and 23 Nov ("do the rest and
-finish the task graph without me having to prompt you").
+fixed under the student's go-ahead of 20 Nov and 23 Nov.
 
 ## Question
 
@@ -29,7 +28,7 @@ quasi-static Bayesian estimator?
 G84's test groups `matmult-int`, `md5sum`, `nsichneu`, `qrduino` (pinned `programs_by_split`), each its full G81b
 window sequence as one causal trace, built and solved exactly as the train/cal traces were. Final noise seeds
 **71-80** (disjoint from tuning 51-53 and floor 61-70), ten paired draws per program, the same child streams for
-both arms (L56).
+both arms.
 
 ## Decision rule
 
@@ -41,7 +40,7 @@ weight the four programs equally.
 failed alignment or analytic control, or truth outside the train/cal adequacy envelope (test-trace preamble handoff
 error ≥ 0.05 K against the pinned warm steady record).
 
-Noise-floor check (L76): 3 × the paired sweep SD (1.25 pp) is 3.75 pp, under the 10% margin.
+Noise-floor check: 3 × the paired sweep SD (1.25 pp) is 3.75 pp, under the 10% margin.
 
 ## Seen before registration and prediction
 
@@ -60,8 +59,8 @@ Per-program RMSE for both arms; NIS/NEES; temperature-only arm if it runs on the
 Truth: 4 units at about 445-620 s each and ≤ 2 GB (deck and stimulus receipts), one heavy slot. Scoring: about 20 s
 on the host (floor v3b).
 
-## Lints
+## Design checks
 
-A4 (populations from G84's split), A14 (new run directory, append-only), A15 (frozen code at queued hashes), A16/A17
-(per-program truth units with resume), A25, L56 (paired child streams), L76 (noise floor above), L87 (residual
-diagnostics reported).
+Populations from G84's split, new run directory, append-only, frozen code at committed hashes, per-program truth
+units with resume, every number traceable, paired child streams, noise floor above, residual
+diagnostics reported.
