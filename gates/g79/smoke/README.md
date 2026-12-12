@@ -69,14 +69,14 @@ the meter on the chosen workload set regardless of throughput.
 [CRC32 throughput](crc32/check.json) · [EDN throughput](edn/check.json)
 · [Testbench clock](../../g81b/tb/ibex_tb_g81b.v)
 
-## Lints checked
+## Design checks
 
-| Lints | Application |
-|---|---|
-| A10, L11 | Record host whole-machine RAM and wall time. Check a short slice first and estimate slot time from passing full executions. |
-| A16, A17 | Separate build, slice and program records. Keep the first failed run. Record input hashes and retain the raw logs. |
-| A21, A23 | Compare with preserved gate-level results. Use G81b's clock, falling-edge sampling and row-end convention. |
-| A24 | Verify the source and configuration bytes against the pinned image and public commit. Record the original firmware and testbench hashes. |
-| A25 | Cite the logs, metrics and computed comparisons. |
-| L5, L29, L67 | Require a build marker, complete result, ordered markers, the expected timeline rows and a harness end marker. Idle exited zero but failed comparison. |
-| L24, L41, L79 | Disable Git Bash path rewriting for Docker. Acquire and validate a heavy slot without an MSYS PID and release it after each stage. |
+| Application |
+|---|
+| Record host whole-machine RAM and wall time. Check a short slice first and estimate slot time from passing full executions. |
+| Separate build, slice and program records. Keep the first failed run. Record input hashes and retain the raw logs. |
+| Compare with preserved gate-level results. Use G81b's clock, falling-edge sampling and row-end convention. |
+| Verify the source and configuration bytes against the pinned image and public commit. Record the original firmware and testbench hashes. |
+| Cite the logs, metrics and computed comparisons. |
+| Require a build marker, complete result, ordered markers, the expected timeline rows and a harness end marker. Idle exited zero but failed comparison. |
+| Disable Git Bash path rewriting for Docker. Acquire and validate a heavy slot without an MSYS PID and release it after each stage. |
