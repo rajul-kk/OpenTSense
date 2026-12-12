@@ -60,8 +60,8 @@ Seen:
   (columns 28-30 on the top die) and is the best set under correlated offsets. The cause is not known.
 - Greedy on the whole die is the best set in both offset models, but not resolved: -0.05 / -0.07 K with
   independent offsets (one to two standard errors), -0.04 / -0.02 K with correlated ones (under a third of one).
-- Five chips resolve differences of about 0.1 K with independent offsets and about 0.25 K with correlated ones (code
-  lint L57; G105's 5-chip run misled at this size). The gate below takes 10 chips per offset model.
+- Five chips resolve differences of about 0.1 K with independent offsets and about 0.25 K with correlated ones
+  (G105's 5-chip run misled at this size). The gate below takes 10 chips per offset model.
 
 ## Proposed gate (for the student; chips 21-30, unseen by the dry run, salt 104; both offset models)
 
@@ -73,16 +73,15 @@ Seen:
   `outside/greedy_a` loses to `outside/uniform` under correlated offsets.
 - Cost: about 70 s of setup and well under a second per scored set and chip, so the gate's 80 take minutes.
 
-## Lints checked
+## Design checks
 
-| Lint | What the design does |
-|---|---|
-| A4 like with like | every set has 8 sensors per die (`per_die_count`), the same case set, splits, chips and readings stream; differences paired by chip |
-| A6 package logic | placement in `estimate.placement` (greedy start sites, uniform grid refusing too few cells), readings in `bench.readings`; the script picks masks and loops |
-| A9 one source | profile, chips, salt, ring and the offset models are constants at the top of `dry/sites.py`; G105's setting is copied by value and named |
-| A10 cost | measured (`dry/sites.json`): setup (load, one field-model fit, placement) 68.4 s, then 5.3 s for 40 scored runs; the first run refitted each time, 3,971 s (`dry/sites_v1.json`) |
-| A17 resume | `sites.json` is rewritten after each chip under a key of the settings and input hashes; a rerun skips finished chips |
-| A14 append-only | dry output beside the code; the gated run writes `runs/main/` |
-| A15 equivalence | `all/uniform` is checked equal to G84's sites before the fit; fitting the field model once gives the first run's results exactly (`dry/sites_v1.json`) |
-| A25 citations | every number above is from `dry/sites.json` |
-| not applicable | A1-A3, A5, A11-A13, A16-A24 (no external tools, grids or long jobs) |
+| What the design does |
+|---|
+| Every set has 8 sensors per die (`per_die_count`), the same case set, splits, chips and readings stream; differences paired by chip |
+| Placement in `estimate.placement` (greedy start sites, uniform grid refusing too few cells), readings in `bench.readings`; the script picks masks and loops |
+| Profile, chips, salt, ring and the offset models are constants at the top of `dry/sites.py`; G105's setting is copied by value and named |
+| Measured (`dry/sites.json`): setup (load, one field-model fit, placement) 68.4 s, then 5.3 s for 40 scored runs; the first run refitted each time, 3,971 s (`dry/sites_v1.json`) |
+| `sites.json` is rewritten after each chip under a key of the settings and input hashes; a rerun skips finished chips |
+| Dry output beside the code; the gated run writes `runs/main/` |
+| `all/uniform` is checked equal to G84's sites before the fit; fitting the field model once gives the first run's results exactly (`dry/sites_v1.json`) |
+| Every number above is from `dry/sites.json` |

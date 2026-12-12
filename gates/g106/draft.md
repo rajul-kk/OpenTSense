@@ -8,7 +8,7 @@ cells give, after the trim a real chip gets, across process corners and supply, 
 - `estimate.sensor_spice`: an 11-stage ring oscillator of minimum inverters (ASAP7 INVx1 RVT at 0.7 V, IHP
   sg13g2_inv_1 at 1.2 V), 1 fF per node (ASSUMED wiring), started from alternating node levels; the period is the
   mean of cycles 7-10 and must match cycles 4-7 to 0.2% (an all-low start ran a harmonic mode at 4x the frequency
-  and was caught only at 125 C; code lint L55). And the IHP npn13G2 dVBE pair (ratio 8, 1 uA, ideal bias).
+  and was caught only at 125 C). And the IHP npn13G2 dVBE pair (ratio 8, 1 uA, ideal bias).
 - `dry/sweep.py` (opentsense:g103, ngspice 45.2): 0-125 C (7 points), corners TT/SS/FF (G103's models), supply
   nominal x 0.95-1.05 (7 points); 45 decks, 16 s each on average (69 s worst, with other jobs running);
   `dry/sweep.json`. The key covers the image's model versions; a failed deck is retried, not stored.
@@ -59,16 +59,15 @@ Bars: (a) regulated, field model beats the average (CI below 0) in >= 8 of 10 ch
 reported, with the same test. Student decisions first: which supply case is the realistic one for this benchmark,
 and whether the dVBE profile takes the one-point (3.7 K) or two-point (0.6 K) trim.
 
-## Lints checked
+## Design checks
 
-| Lint | What the design does |
-|---|---|
-| A6 package logic | decks and parsing in `estimate.sensor_spice`, reusing `power.leak.ngspice` and its abort patterns |
-| A9 one source | nominal supplies, the dVBE ratio and the corners come from `sensor_spice` and `power.leak`, not copies |
-| A10 cost | measured: 16 s per deck on average, 45 decks |
-| A16 per unit | one deck per (kit, corner, supply); a failed deck is reported alone and retried on the next run (L54) |
-| A17 resume | `sweep.json` is written after each unit; the key hashes the code, the image tag and its model versions |
-| A19 tool quirks | ngspice: `uic` start state, two-window periodicity check (L55); IHP HBT is a subcircuit with its own corner libs |
-| A21 independent reference | dVBE against the ideal kT/q ln 8 line |
-| A25 citations | numbers above from `dry/derive.json` and `dry/sweep.json`; G97 squeeze from `gates/g97/README.md` |
-| not applicable | A1-A5, A11-A13, A18, A20, A22-A24 |
+| What the design does |
+|---|
+| Decks and parsing in `estimate.sensor_spice`, reusing `power.leak.ngspice` and its abort patterns |
+| Nominal supplies, the dVBE ratio and the corners come from `sensor_spice` and `power.leak`, not copies |
+| Measured: 16 s per deck on average, 45 decks |
+| One deck per (kit, corner, supply); a failed deck is reported alone and retried on the next run |
+| `sweep.json` is written after each unit; the key hashes the code, the image tag and its model versions |
+| ngspice: `uic` start state, two-window periodicity check; IHP HBT is a subcircuit with its own corner libs |
+| dVBE against the ideal kT/q ln 8 line |
+| Numbers above from `dry/derive.json` and `dry/sweep.json`; G97 squeeze from `gates/g97/README.md` |

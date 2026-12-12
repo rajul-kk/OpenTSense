@@ -62,15 +62,14 @@ Seen:
 - (b) the calibrated field model is no worse than the uncalibrated one by more than 0.1 K mean RMSE, both dies.
 - Reported, not gated: RMSE and calibration residual per setting; false alarms.
 
-## Lints checked
+## Design checks
 
-| Lint | What the design does |
-|---|---|
-| A4 like with like | settings share chip seeds, the independent stream and read noise (paired by chip); the same case set, sites and splits |
-| A6 package logic | the correlation model is `estimate.sensor.Correlation`, readings `bench.readings`; the script only loops |
-| A9 one source | settings, chips, salt and alpha are constants at the top of `dry/corr.py` |
-| A10 cost | measured: 129 s for 4 settings x 20 chips |
-| A14 append-only | dry output beside the code; the gated run writes `runs/main/` |
-| A15 equivalence | moving G102's readings to the package reproduces G102's readings exactly (checked above) |
-| A25 citations | every number above is from `dry/corr.json` |
-| not applicable | A1-A3, A5, A11-A13, A16-A24 (no external tools, grids or long jobs) |
+| What the design does |
+|---|
+| Settings share chip seeds, the independent stream and read noise (paired by chip); the same case set, sites and splits |
+| The correlation model is `estimate.sensor.Correlation`, readings `bench.readings`; the script only loops |
+| Settings, chips, salt and alpha are constants at the top of `dry/corr.py` |
+| Measured: 129 s for 4 settings x 20 chips |
+| Dry output beside the code; the gated run writes `runs/main/` |
+| Moving G102's readings to the package reproduces G102's readings exactly (checked above) |
+| Every number above is from `dry/corr.json` |
