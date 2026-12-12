@@ -1,6 +1,6 @@
 # F45 (G87): wrong thermal model, and does calibrating it help? (DRAFT, 25 Nov 2026)
 
-Plan rank 3 (`../../../gates-plan.md` rows 57, 86), RQ3 (model error). The exploratory gates found a wrong stack
+Plan rank 3, RQ3 (model error). The exploratory gates found a wrong stack
 model "costs little in temperature (0.61 / 0.94 K, G43), but matters for power recovery (G17)" (`findings.md:64`).
 F45 asks this on the frozen v2 benchmark:
 
@@ -172,7 +172,7 @@ cal), `blend_tr` to its train means. Mean over fold seeds (SD):
   - `field_model` (peak);
   - `bayes_ref` (power).
 - **Primary contrast:** best calibrated arm vs **re-centred**, per held-out world, on g71 `bot` `pow_rel` and peak.
-- **Control** (L92, defined absolutely):
+- **Control** (defined absolutely):
   - a calibration that picks the grid world **reflected** about nominal (as far on the other side);
   - it must fail on cal, and a control that does not fail makes the verdict INCONCLUSIVE (owner, 25 Nov).
 - **Cost:**
@@ -187,7 +187,7 @@ cal), `blend_tr` to its train means. Mean over fold seeds (SD):
 2. **Parameters.** (a) Joint bond R'' × HTC grid, as the plan row says (recommended). (b) Bond only, reusing F44's
    tiers with no new captures.
 3. **Cross-solver world.** (a) Include 3D-ICE truth as the held-out world the parameters cannot express
-   (recommended). It needs 400 3D-ICE solves, or a basis proof (A15) if the truth is linear in a small power basis.
+   (recommended). It needs 400 3D-ICE solves, or a basis proof if the truth is linear in a small power basis.
    (b) Defer to the write-up as a limitation.
 4. **Bar.**
    - (a) Recommended: a calibrated arm holds against re-centred when its paired improvement is ≥ 3× the dry floor and
@@ -195,9 +195,9 @@ cal), `blend_tr` to its train means. Mean over fold seeds (SD):
      reports each, and PASS needs the primary (`ridge_map` `pow_rel`) on every world.
    - (b) Pool the held-out worlds into one contrast.
 
-## Lints checked
+## Design checks
 
-A2 (F44 cases inventoried by sha in the probe's json), A4 (one split, the same masks across worlds), A10 (probe timed
-first), A14 (new outputs per version), A15 (worlds built by F44's builder, r13 reproduced G109's sha in F44), A25,
-L23 (train/cal only; the world's cal is the calibration budget and train the score), L92 (absolute control), L96
-(fold floor << program SD: the interval, not 3× floor, will bind).
+F44 cases inventoried by sha in the probe's json, one split, the same masks across worlds, probe timed
+first, new outputs per version, worlds built by F44's builder, r13 reproduced G109's sha in F44, every
+number traceable, train/cal only; the world's cal is the calibration budget and train the score, absolute
+control, floor against spread (fold floor << program SD: the interval, not 3× floor, will bind).
