@@ -46,7 +46,7 @@ Resulting bars:
 6. **The draft §5 "improves worst-group coverage over pooled" clause is dropped from the verdict.** The owner's item 8
    superseded it. Worst-group coverage and pooled are reported.
 
-Questions for reviewers:
+Questions for the checks:
 - Do you agree with 1-6?
 - Is any choice biased toward PASS?
 - Is anything missing that would make the run uninterpretable?

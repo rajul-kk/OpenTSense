@@ -15,7 +15,7 @@ sat at the 0 K margin floor).
 2. **Guard policies at matched violation (G81c lesson):** When throttling margins are compared at **matched realised
    violation rate** (allowing negative margins, removing G81c's 0 K floor), does the estimate-driven policy `E`
    (`ridge_map` predicted peak) deliver higher unthrottled throughput than the raw-sensor policy `R` (buried sensor max)?
-3. **No pooled claims (`L23`, `A4`):** Coverage, worst-group coverage, interval half-width (K), and matched-violation
+3. **No pooled claims:** Coverage, worst-group coverage, interval half-width (K), and matched-violation
    throughput are reported **per hold-out tag**, never pooled across seen and unseen tags.
 
 ## 2. Existing case sets and the sealing problem
@@ -96,7 +96,7 @@ $(K + 1)(1 - \alpha) / K$ is finite iff $K \ge (1 - \alpha) / \alpha$:
      cross-die sensor temperature gradient $\bar{y}_{\text{bur}} - \bar{y}_{\text{top}}$ (zero truth leakage; correlates
      with $s_i$ at $r = -0.636$ on `g71` and $r = -0.751$ on `s2` on `train+cal`, capturing low-power/idle transitions
      without ambient dependence) — with bin edges and per-class quantiles fitted strictly on calibration data.
-  5. `ctrl_median` (absolute negative control, `L92`): `conformal_q(s_cal, 0.50)`. Defined absolutely (50% nominal
+  5. `ctrl_median` (absolute negative control): `conformal_q(s_cal, 0.50)`. Defined absolutely (50% nominal
      coverage vs 90% target); **must fail** the coverage bar on every hold-out tag, otherwise the gate is `INCONCLUSIVE`.
 - **Matched-violation guard policy comparison (G81c):**
   - Thermal limit $T_{\text{lim}}$ fixed on calibration folds only (70th percentile of calibration true peaks, matching
@@ -108,7 +108,7 @@ $(K + 1)(1 - \alpha) / K$ is finite iff $K \ge (1 - \alpha) / \alpha$:
 
 ## 4. Dry probe (v1 — train/cal only; `dry/probe-v1.json`, `dry/probe-v1.log`)
 
-- **A10 single-tag timing (`dry/probe-v1-timing.json`, `OMP_NUM_THREADS=4`):** `g71_ideal` (3 seeds × 4 outer folds × 5
+- **Single-tag timing (`dry/probe-v1-timing.json`, `OMP_NUM_THREADS=4`):** `g71_ideal` (3 seeds × 4 outer folds × 5
   `ridge_map` fits = 60 fits) took **120.62 s** and **0.165 GB** peak RSS.
 - **Full 3-tag dry run (`dry/probe-v1.json`, `dry/probe-v1.log`):** **651.67 s** total (`g71_ideal` 127.79 s, `s2_ideal`
   287.58 s, `g71_ring` 236.30 s), **0.165 GB** peak RSS, `rc=0`. Strictly `train + cal` (320 cases, 16 groups per tag);
@@ -160,7 +160,7 @@ $(K + 1)(1 - \alpha) / K$ is finite iff $K \ge (1 - \alpha) / \alpha$:
   it holds coverage (**0.940 / 0.942**) at **27–28% tighter half-width** than `dwr_pool` (`2.24` vs `3.09 K`, `2.68` vs
   `3.66 K`). On `s2_ideal`, splitting 12 calibration groups into 3 tercile bins leaves too few groups per bin for exact
   DWR, falling back to pooled `conformal_q` inside bins and under-covering at **0.862**.
-- **Control validity (`L92`):** `ctrl_median` lands at **0.509–0.564** (worst-group 0.000–0.017) and fails cleanly on
+- **Control validity:** `ctrl_median` lands at **0.509–0.564** (worst-group 0.000–0.017) and fails cleanly on
   every tag.
 - **Matched-violation guard policy (G81c):** `E` beats `R` on every tag and violation level, with a large gain on
   `s2_ideal` (**+16.4 pp** at 5% violation, >25× its 0.0065 floor; **+17.6 pp** at 1%) and smaller positive gains on
@@ -215,7 +215,7 @@ Also corrected: `act_class` on `s2_ideal` is 0.861 to 3 dp (`0.8615`; the v1 tex
 
 ## 5. Proposed primary contrasts and bars (for owner decision — not fixed)
 
-1. **Control validity (`L92`):** `ctrl_median` must fail target coverage ($< 1 - \alpha$ minus margin) on every hold-out
+1. **Control validity:** `ctrl_median` must fail target coverage ($< 1 - \alpha$ minus margin) on every hold-out
    tag; any tag where `ctrl_median` passes renders the verdict `INCONCLUSIVE`.
 2. **Conformal coverage per hold-out tag (never pooled):**
    - Primary candidate (`dwr_pool` or `act_class`; owner Q3) holds target coverage $\ge 1 - \alpha - \delta_{\text{cov}}$
@@ -227,18 +227,18 @@ Also corrected: `act_class` on `s2_ideal` is 0.861 to 3 dp (`0.8615`; the v1 tex
 3. **Matched-violation guard policy (G81c):** at matched realised violation $v^* \in \{1\%, 5\%\}$, `E` beats `R` on
    unthrottled throughput by $\ge 3\times$ the dry throughput floor with group-bootstrap 95% CI $> 0$.
 
-## 6. Lints checked
+## 6. Design checks
 
-- **A2:** every consumed case set SHA-pinned in `probe-v1.json`; new sealed sets will verify tile totals against G75
+- Every consumed case set SHA-pinned in `probe-v1.json`; new sealed sets will verify tile totals against G75
   records (`<= 1e-3`) and PACT plumbing (`<= 0.01 K`) as in `amend_cases.py`.
-- **A4 / L23:** every hold-out tag reported separately (never pooled); identical case masks and thermal limits for `E`
+- Every hold-out tag reported separately (never pooled); identical case masks and thermal limits for `E`
   and `R` in the matched-violation comparison; explicit non-`assert` check that `"test"` never enters dry indices.
-- **A6 / A7 / A8:** reuses `opentsense/estimate/calibrate.py` (`conformal_q`), `opentsense/bench/cases.py` (`CaseSet`),
+- Reuses `opentsense/estimate/calibrate.py` (`conformal_q`), `opentsense/bench/cases.py` (`CaseSet`),
   `opentsense/bench/learned.py` (`REGISTRY`, `group_folds`); all probe functions pure with CLI inside `main()`.
-- **A10:** 1 hold-out tag (`g71_ideal`) timed first (`dry/probe-v1-timing.json`) before running all 3 dry tags.
-- **A14:** versioned outputs (`dry/probe-v1.json`, `dry/probe-v1.log`).
-- **A25:** every dry number cites `dry/probe-v1.json`; all dataset facts cite G109/G110/G75/G81d2 records.
-- **L43 / L57 / L76 / L87 / L92 / L96:** nested grouped OOF prevents in-sample residual optimism; 3-seed SD gives dry
+- 1 hold-out tag (`g71_ideal`) timed first (`dry/probe-v1-timing.json`) before running all 3 dry tags.
+- Versioned outputs (`dry/probe-v1.json`, `dry/probe-v1.log`).
+- Every dry number cites `dry/probe-v1.json`; all dataset facts cite G109/G110/G75/G81d2 records.
+- Nested grouped OOF prevents in-sample residual optimism; 3-seed SD gives dry
   floors; `ctrl_median` is an absolute fail-guaranteed control; point-estimator residual spread is inspected per group
   before reading margins.
 
@@ -311,7 +311,7 @@ sampling spread plus 3× the dry floor), the hotspot generator, and the offload 
       over the rest of the block.
     Total die power stays in g71's envelope; only the spatial concentration changes.
 
-### Bar details, round 3 (28 Nov 2026; delegated by the owner, decided by triage of two reviews; `dry/bar-details.md`)
+### Bar details, round 3 (28 Nov 2026; on the owner's go-ahead, decided by two independent checks; `dry/bar-details.md`)
 
 11. **Coverage statistic:** the equal-weight mean of the groups' covered fractions (the unit dwr_pool's guarantee is
     stated for). Pooled-over-cases coverage and the worst group are also reported.

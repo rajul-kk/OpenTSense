@@ -1,8 +1,8 @@
 # F46 (G89) Registration: group-level conformal margins on unseen workloads, designs and hotspots
 
 Registered 28 Nov 2026 after dry runs v1 and v2 (`dry/probe-v2.json`) and the owner's decisions (`draft.md` section 8,
-items 1-10). The bar details were delegated by the owner and settled by triage of two independent reviews (items 11-18,
-`dry/bar-details.md`). This file is queued before the sealed run.
+items 1-10). The bar details were settled on the owner's go-ahead by two independent checks (items 11-18,
+`dry/bar-details.md`). This file is committed before the sealed run.
 
 ## 1. Sealing and single pass
 
@@ -21,7 +21,7 @@ items 1-10). The bar details were delegated by the owner and settled by triage o
 - Order:
   1. the case build;
   2. the case hashes copied into `run.py` `CASE_SHA` and this file;
-  3. this file queued;
+  3. this file committed;
   4. one run.
 
   `run.py` writes the fixed `record/gated` and refuses to start if it is not empty. Any refusal or crash after start
