@@ -21,19 +21,19 @@ levels and maps like part (a)'s emulated arms, and do G110's estimators score th
    holds no unproven heavy step. Dry scripts refuse test programs.
 5. **Dry comparison on train/cal**: real per-window power against part (a)'s `ungated`, `flop`, `tree` levels
    (where it lands, not assumed to be inside the bracket: ICG cell power and a rebuilt tree are new); map shape;
-   case sets via `g84/make_cases.py` in both arm types (A27): G84's budget, and the budget scaled by the train-median
+   case sets via `g84/make_cases.py` in both arm types: G84's budget, and the budget scaled by the train-median
    gated level; train-only CV of G110's estimators as in `../dry/estimators.py`.
 6. Bars to the owner, registration queued, sealed test scoring.
 
 ## Design notes
 
-- **Confound (A4):** the gated layout is a new placement, so region shares and `ibex_loc.csv` change for reasons other
+- **Confound:** the gated layout is a new placement, so region shares and `ibex_loc.csv` change for reasons other
   than gating. The contrast is "gated design vs ungated design". Whether to add an ungated re-route to size the
   placement effect is decided after step 2 (does a plain rerun of G99's flow reproduce its layout?).
 - **Region toggles:** G81b counts data-net toggles sampled at the falling edge, so the gated clock nets (ICG outputs)
   must stay out of region counts like the root clock. Checked at step 3.
 
-Lints checked: A4 (contrast stated as design vs design), A10 (smoke cost measured before the 20-program capture),
-A15 (same scripts and pinned image as G99/G109), A17 (per-program resume, hashed inputs), A19 (ICG dont-use read in
-every later stage before overriding anything), A26 (test captures loaded and checked before registration), A27 (both
-budget arm types, train-median watts printed), A28 (real gates act per cycle by construction).
+Design checks: contrast stated as design vs design, smoke cost measured before the 20-program capture,
+same scripts and pinned image as G99/G109, per-program resume, hashed inputs, ICG dont-use read in
+every later stage before overriding anything, test captures loaded and checked before registration, both
+budget arm types, train-median watts printed, real gates act per cycle by construction.

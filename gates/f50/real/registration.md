@@ -12,7 +12,7 @@ step on the gated layout.
   `gates/f50/run.py` `build_and_score`.
 - No test program has been simulated or powered on the gated layout. `capture.sh` refuses test programs without
   `--sealed`; `compare_levels.py` and `estimators.py` refuse them outright.
-- Before this file was queued (A26), `check_test_inputs.py` loaded every gated-only input that exists before the
+- Before this file was queued, `check_test_inputs.py` loaded every gated-only input that exists before the
   capture, by metadata only (G109's test hex, windows, run.log RESULT lines, timeline.csv; part (a)'s test row keys):
   all passed (`dry/test-inputs.json`). The scorer's controls and plumbing were run on train/cal data with scoring
   stubbed out; no test score was computed.
@@ -54,11 +54,10 @@ ratio; g71 (`bot`) and S2 (`base`) case sets rebuilt by G84's `make_cases.main` 
 | `real_budget` | x real ratio | x 0.595 (train-median real/ungated, train only) | reported |
 | part (a)'s `flop`, `tree` | part (a)'s pinned units | G84's | reported, for `real - flop` and `real - tree` |
 
-Scope (A27): with G84's fixed CPU budget the uniform part of the real level cancels, so `real` tests only the
+Scope: with G84's fixed CPU budget the uniform part of the real level cancels, so `real` tests only the
 relative spread of power between programs; absolute watts enter in `real_budget`. make_cases takes the spatial shape
 from G109's ungated `timeline.csv`; only dyn_W's mean comes from the gated layout. The real arm draws about 10% less
-than part (a)'s flop arm; how much of that is gating and how much layout, placement and clock tree is not separated
-(A4).
+than part (a)'s flop arm; how much of that is gating and how much layout, placement and clock tree is not separated.
 
 ## 4. Statistic, controls and bar
 
@@ -95,6 +94,6 @@ python gates/f50/real/run.py test gates/f50/real/runs/gated gates/f50/real/recor
 
 Outputs: `record/gated/result.json` and `record/gated/manifest.json` (case sets and units stay in `runs/gated`).
 
-Lints checked: A2 (inputs pinned by hash), A4 (design vs design; the 10% below flop not attributed to gating), A10
-(dry cost and floor measured), A17 (inputs hashed, resumable per program, sealed inputs = traincal's), A26 (gated-only
-inputs loaded before registration; controls and plumbing run on train/cal), A27 (budget scope stated, both arm types).
+Design checks: inputs pinned by hash, design vs design; the 10% below flop not attributed to gating, dry
+cost and floor measured, inputs hashed, resumable per program, sealed inputs = traincal's, gated-only
+inputs loaded before registration; controls and plumbing run on train/cal, budget scope stated, both arm types.
