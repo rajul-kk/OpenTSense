@@ -26,7 +26,7 @@ better than the plain regional toggle counts G81b already records?
   reported arm beside the oracle-regional and rail-noise arms (G79 Amendment 3). G79p does not change G79's gated
   comparison.
 
-## Data and populations (A4, A5)
+## Data and populations
 
 - Splits: G84's `programs_by_split` (`gates/g84/dry/cases.json`, fingerprint against
   `gates/g84/record/result.json::case_set.sha256`). Train: 12 programs incl. idle (259 windows: 11 × 20 plus idle 39); cal: depthconv,
@@ -38,8 +38,8 @@ better than the plain regional toggle counts G81b already records?
 ## Labels (independent of the meter's inputs)
 
 - Per-region window power = per-instance OpenSTA total power summed into the 4 × 4 placement grid with
-  `opentsense.power.maps.tile_map` and G72's `ibex_loc.csv`, exactly as `gates/g81b/evaluate.py` does (reuse, A7).
-- Checks before any fit (A2): instance sum equals the report's `Total` line within print rounding; the placed and
+  `opentsense.power.maps.tile_map` and G72's `ibex_loc.csv`, exactly as `gates/g81b/evaluate.py` does (reuse).
+- Checks before any fit: instance sum equals the report's `Total` line within print rounding; the placed and
   missing instance counts equal G81b's; per-program region shares reproduce `gates/g81b/record/result.json`.
 - Also a 2 × 2 quadrant label (G81b's QUAD map) and the die total, to report the meter at three resolutions.
 
@@ -50,7 +50,7 @@ better than the plain regional toggle counts G81b already records?
   and the markers leak program phase.
 - Per window, per signal: value changes inside the window, excluding the initial `$dumpvars` dump. Measured parse
   cost on `crc32/w000.vcd` (79 MB): 1.7 s on the host, 36,427 distinct 1-bit `dut` ids (scratch timing, to be
-  re-measured by the extractor and recorded with wall time and peak RAM, A10).
+  re-measured by the extractor and recorded with wall time and peak RAM).
 - Output: one sparse matrix per program (windows × signals) plus the signal table (id code, first name, alias
   count), each with sha256 in a manifest. Raw VCDs are never copied (31 GB stay in G81b).
 
@@ -87,18 +87,18 @@ will import); LOPO selection stability; cost.
 N and bit width for the record; the bar (e.g. meter per-region relative RMSE on held-out programs at most X and
 better than B1 by at least Y with a paired test); whether the cal error model is good enough to import into G79.
 
-## Lints checked
+## Design checks
 
-| Lint | What the design does |
-|---|---|
-| A2 | Labels reconciled against the report total, instance counts and G81b's recorded shares before any fit. |
-| A3 | mW and the G81b 4 × 4 grid with `tile_map`'s row convention; converted once at load. |
-| A4 | G84 splits; every arm and baseline on the same windows. |
-| A5 | (program, window, start cycle) identity end to end. |
-| A6/A7 | Labels reuse `maps.tile_map`/`read_locations`; extraction in the package (`opentsense/power/`), gate scripts thin. |
-| A9 | One manifest: split fingerprint, signal table sha, label sha, N grid, seeds. |
-| A10 | Parse cost measured on one window (1.7 s); the extractor records wall and RAM over all train/cal windows. |
-| A14 | Records versioned under `gates/g79p/dry/record/`. |
-| A16/A17 | Extraction fails and resumes per window. |
-| A25 | Every number in the README cites its output file. |
-| L56 | No random draws except LOPO order (deterministic) and C1's permutation (seeded child stream, recorded). |
+| What the design does |
+|---|
+| Labels reconciled against the report total, instance counts and G81b's recorded shares before any fit. |
+| mW and the G81b 4 × 4 grid with `tile_map`'s row convention; converted once at load. |
+| G84 splits; every arm and baseline on the same windows. |
+| (program, window, start cycle) identity end to end. |
+| Labels reuse `maps.tile_map`/`read_locations`; extraction in the package (`opentsense/power/`), gate scripts thin. |
+| One manifest: split fingerprint, signal table sha, label sha, N grid, seeds. |
+| Parse cost measured on one window (1.7 s); the extractor records wall and RAM over all train/cal windows. |
+| Records versioned under `gates/g79p/dry/record/`. |
+| Extraction fails and resumes per window. |
+| Every number in the README cites its output file. |
+| No random draws except LOPO order (deterministic) and C1's permutation (seeded child stream, recorded). |

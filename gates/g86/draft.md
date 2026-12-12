@@ -44,6 +44,6 @@
   Gaussian across sensors), so it needs calibrating on the cal split.
 - **Not claimed.** One stack, steady state, 8 sensors per die, one fault at a time, faults lasting the whole test
   split; no intermittent faults, no two faults.
-- **Lints checked:** A4 (both dies and all faults scored on the same test cases), A6 (the check is package code with
-  tests, `tests/test_fault.py`), A14 (dry outputs kept; floor.py kept as run, faults.py beside it), A25 (every number
-  above is in `dry/floor.json` or `dry/faults.json`, printed by `dry/summarise.py` and `dry/faults.py`).
+- **Design checks:** both dies and all faults scored on the same test cases, the check is package code with
+  tests, `tests/test_fault.py`, dry outputs kept; floor.py kept as run, faults.py beside it, every number
+  above is in `dry/floor.json` or `dry/faults.json`, printed by `dry/summarise.py` and `dry/faults.py`.

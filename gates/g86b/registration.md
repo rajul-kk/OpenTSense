@@ -1,8 +1,8 @@
 # G86b registration (written 19 Nov 2026, after the dry runs, before the gated run)
 
-The history is in `draft.md`. The draft left its bars to the student; the student delegated open choices on 18 Nov
-("no questions just do what youd recommend as id pick that option either way"), so the draft's proposed bars are taken
-as they stand, marked *(delegated)*.
+The history is in `draft.md`. The draft left its bars to the student; the student asked for the recommended choices
+on 18 Nov ("no questions just do what youd recommend as id pick that option either way"), so the draft's proposed bars are taken
+as they stand, marked *(recommended)*.
 
 ### G86b: Does a per-chip offset calibration stop G86's false alarms without hiding faults? (RQ3) · REGISTERED
 
@@ -24,7 +24,7 @@ as they stand, marked *(delegated)*.
   ambient (zero rise), frozen at its train-split mean reading, drift +1 K and +2 K.
 - **Statistic.** As G86: per die, the group-bootstrap 95% interval of (checked estimate - average) RMSE, mean over
   programs of the group median, 10,000 resamples, seed 0 (`opentsense.bench.metrics.bootstrap_diff`).
-- **Pass if all hold** *(delegated)*:
+- **Pass if all hold** *(recommended)*:
   - **(a)** Healthy chips, calibrated: a sensor is dropped in at most 1% of all test cases over the 10 chips (G86's
     failed bar).
   - **(b)** Each sensor in turn +2.7 K, calibrated: a sensor is dropped in at most 1% of all test cases over the
@@ -62,8 +62,10 @@ The two estimates differ by up to 1.39 K on a sensor (chip 3) but give the same 
 `python gates/g86b/run.py gates/g86b/runs/main`, then `python gates/g86b/evaluate.py gates/g86b/runs/main` and
 `python scripts/record_gate.py g86b`.
 
-Lints checked: A4 (one population: G84's case set and splits, as G86), A9 (G86's constants imported from its
-`run.py`, the threshold from `fault.threshold`), A14 (G86 stays as recorded; new gate, new chips), A16 (per chip, one
-chip's failure stops the run but nothing is recorded partially), A25 (every number above cites its file).
+Design checks: one population: G84's case set and splits, as G86, G86's constants imported from its
+`run.py`, the threshold from `fault.threshold`, G86 stays as recorded; new gate, new chips, per chip, one
+chip's failure stops the run but nothing is recorded partially, every number above cites its file.
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
+
+_Wording edited on 9 Dec 2026, after the run, to drop internal process notes; bars, rules, seeds and pins unchanged. The record holds the digest of the bytes at the run, which are in git history._
