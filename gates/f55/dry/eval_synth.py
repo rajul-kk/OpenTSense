@@ -123,7 +123,7 @@ ARM = ARMS[2]
 BOT, TOP = 1, 0
 
 # 0. the runner's own gate: a gated run's state at the pre-score check (not dry, nothing scored yet) must pass every
-#    check, or the gated run would abort before scoring (reviewer 2, re-check 3)
+#    check, or the gated run would abort before scoring (check 2, re-check 3)
 s0 = json.load(open(os.path.join(SRC, "scores.json")))
 s0.update(dry_check=False, scored={}, units_sha256={}, units_json_sha256={})
 pre0 = f55.prechecks(s0, f55.load_pins())

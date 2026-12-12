@@ -30,7 +30,7 @@ POW_FLOOR, POW_FRAC = 0.20, 0.70
 GROUPS = ["cva6_k0", "cva6_k1", "cva6_k2"]
 NOT_POWER = ("field_model",)          # the field model predicts no power map: its pow_rel / total_rel are nan
 PINNED_HERE = ("gates/f55/evaluate.py", "gates/f55/registration.md", f55.PINS)
-NEAR_AVERAGE = 0.10                   # reviewer 2's report marker: |pow_rel - average's| <= 0.10 is "near baseline"
+NEAR_AVERAGE = 0.10                   # check 2's report marker: |pow_rel - average's| <= 0.10 is "near baseline"
 
 
 def group_meds(u, name, metric, di):
