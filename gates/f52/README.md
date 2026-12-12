@@ -53,5 +53,7 @@ power error holds. Caveats: global corners only (no within-die variation, no RC 
 the CPU block only; SS at the TT clock is non-physical (SS misses timing by 658 ps), and SS_slow models the slowed
 clock as a power scale only (a 1.47x longer run is not modelled in the case windows); 4 test groups.
 
-Lints checked: A2, A4/L23, A15, A16/A17, A25 (every number above is from `record/gated/result.json` or the cited dry
-files), A26, A27 (corner applied to the scored rows so the train normaliser stays at TT), L110.
+Design checks: inputs pinned by hash, one population per comparison with train-only fits, bit-identical rebuilds,
+resumable units with end markers, every number above is from `record/gated/result.json` or the cited dry files,
+gated-only inputs checked before the run, corner applied to the scored rows so the train normaliser stays at TT, no
+operating point chosen after scoring.

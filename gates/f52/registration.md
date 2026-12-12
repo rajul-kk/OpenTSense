@@ -56,6 +56,6 @@ Liberty file per cell family (v1 also loaded FF's newer SIMPLE library; v2's tot
 to v1's). The train/cal identity check compares T and P only, which is what every variant shares by construction;
 `readings` carry the build's 5e-14 noise. `run.py` checks the two pinned hashes before building.
 
-Lints checked: A2 (TT source hash; train/cal identity and G110 control), A4/L23 (same split; normaliser from TT
-train only), A15 (G110's scorer unchanged; builder as above), A16/A17 (resumes per unit), A26 (factors fixed above
-from dry files), L110 (thresholds fixed here).
+Design checks: TT source hash; train/cal identity and G110 control, same split; normaliser from TT
+train only, G110's scorer unchanged; builder as above, resumes per unit, factors fixed above
+from dry files, thresholds fixed here.

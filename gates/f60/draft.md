@@ -41,11 +41,11 @@ Upper bound K_LOW x G97 (if all drop sat in the lower layers); below that becaus
 At K_LOW 10: Ibex below 25 mV, TPU below 50 mV native; the TPU at G84's density likely crosses 2.5% even at
 K_LOW 3 (G97's 5.02 mV x 3.35 = 16.8 mV already at factor 1).
 
-## Lints checked
+## Design checks
 
-A4 (one population: the same layouts, VCDs and evaluator in every arm), L110 (factors and the layer split fixed
-before any scaled number), L54 (a failed PDNSim run is a failure, not a missing value: G97's validity checks per
-window), A31 (G97's aggregation: worst tile squeeze over windows, FULL source).
+One population: the same layouts, VCDs and evaluator in every arm, factors and the layer split fixed
+before any scaled number, a failed PDNSim run is a failure, not a missing value: G97's validity checks per
+window, G97's aggregation: worst tile squeeze over windows, FULL source.
 
 ## Not claimed
 
