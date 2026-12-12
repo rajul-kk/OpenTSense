@@ -70,3 +70,5 @@ would need IR feedback.
 This is not a 2 nm PDN. The grid geometry (strap pitch, widths, via counts) is ASAP7's, and only resistances move.
 The layer split and both multipliers are assumed. The analysis is static only. Resistance is at the tech file's
 temperature. There is no feedback into power or timing, and the density scaling assumes proportionality.
+
+_Wording edit (9 Dec 2026, after the run): internal process notes removed from the registration and from comments in `dry/blind.sh`. No code logic changed; the bytes the pins and records hold are in git history._

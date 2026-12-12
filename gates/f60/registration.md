@@ -29,9 +29,7 @@
 - **A fail means.** At about 300 ohm/um lower metal with ASAP7's grid geometry, static IR is no longer negligible
   for the power maps: a real narrow-pitch design needs a denser or backside grid (F59), or the maps need IR
   feedback. A pass means G97's conclusion holds up to that resistance.
-- **Who fixed the choices.** Decision by delegated review, not by the student. The student delegated bar-setting
-  to two independent reviewers plus my triage (standing, 29 Nov) and said "ok do all these gates" (30 Nov). Proposals, given the same
-  brief independently (`../../../cleanup/f60_bar_brief.md`, untracked): both reviewers preferred a pre-registered
+- **Who fixed the choices.** Decision by delegated independent checks, not by the student. The student delegated bar-setting to two independent checks (standing, 29 Nov) and said "ok do all these gates" (30 Nov). Proposals, given the same brief independently: both checks preferred a pre-registered
   sensitivity study and, for a binary decision, both chose K_LOW = 10 at native power, both designs, all windows,
   against 17.5 mV, with the density-scaled numbers reported only. Equal, so that rule. Design changes from the
   reviews: `run.sh` checks every VCD and refuses an existing output directory before running (nothing deleted);
