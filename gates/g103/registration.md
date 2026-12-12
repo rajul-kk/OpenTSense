@@ -1,6 +1,6 @@
 # G103 registration (written 16 Nov 2026, before the gated run)
 
-### G103: Leakage margins at the slow and fast process corners (RQ1; goals.md 13) · REGISTERED
+### G103: Leakage margins at the slow and fast process corners (RQ1) · REGISTERED
 
 - **Why.** G95's leakage margins (how many times the library's leakage the design can take before thermal runaway,
   at an 85 C ambient) are at the typical corner only: IHP 4,580-4,620, ASAP7 RVT 22.8-25.2, ASAP7 LVT 4.1-4.5.

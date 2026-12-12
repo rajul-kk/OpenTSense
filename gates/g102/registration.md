@@ -1,6 +1,6 @@
 # G102 registration (written 16 Nov 2026, after a dry run, before the gated run)
 
-### G102: Does the estimator ranking survive a realistic sensor? (O2, RQ3; goals.md 12) · REGISTERED
+### G102: Does the estimator ranking survive a realistic sensor? (O2, RQ3) · REGISTERED
 
 - **Why.** Every estimation result so far reads each sensor as its cell's exact temperature plus N(0, 0.1 K). Real
   on-die sensors have a fixed offset and gain error per sensor and a quantised code. Draft: `draft.md`.
@@ -52,3 +52,5 @@
 - **Code and output.** `readings.py`, `run.py`, `evaluate.py` here; output in `runs/main/`.
 
 Amendments go below, dated, each with the reason. Never re-run until it passes.
+
+_Wording edited on 10 Dec 2026, after the run, to drop internal process notes; bars, rules, seeds and pins unchanged. The record holds the digest of the bytes at the run, which are in git history._

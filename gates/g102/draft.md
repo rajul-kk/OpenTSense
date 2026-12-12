@@ -1,6 +1,6 @@
 # G102 draft (written 16 Nov 2026; NOT registered: bars below are proposals, fixed after the dry run measures the floor)
 
-### G102: Do the estimation results survive a realistic sensor? (O2, RQ3; goals.md 12) · DRAFT
+### G102: Do the estimation results survive a realistic sensor? (O2, RQ3) · DRAFT
 
 - **Why.** Every estimation result so far reads each sensor as its cell's exact temperature plus N(0, 0.1 K) (G84 and
   the case sets). Real on-die sensors have a fixed offset and gain error per sensor, a quantised code and a sample
