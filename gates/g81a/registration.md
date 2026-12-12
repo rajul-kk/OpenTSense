@@ -5,7 +5,7 @@
 - **Activity gap (the reason for G81a–c).**
   - The recovery experiments' power comes from 4 short ibex kernels (about 1,000-cycle windows) and 3 TPU stimuli. These are tiled onto 13 × 13 and 10 × 10 core grids by a random phase generator (`experiments/code/sens/g42.py` `phase_maps`).
   - Phase durations are drawn at random (log-uniform, about 1–200 ms) and CPU/TPU pairing is random.
-  - The kernels move ibex dynamic power by only 11% (`goals.md` §2b). There are no idle (WFI) phases, and memory power does not follow the workload.
+  - The kernels move ibex dynamic power by only 11%. There are no idle (WFI) phases, and memory power does not follow the workload.
 - **What is built.**
   - A Verilator gate-level build of the routed ASAP7 ibex: the G72 netlist and testbench, with the G49 Verilator-compatible ASAP7 models (UDP cells replaced by behavioural equivalents).
   - Every cell-pin net is made visible in the trace (public nets and/or no inlining). The flags are chosen in a dry run on window k0 only.

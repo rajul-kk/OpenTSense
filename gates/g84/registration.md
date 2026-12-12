@@ -3,7 +3,7 @@
 ### G84: Benchmark scorer: one command scores any estimator (O2) · REGISTERED
 
 - **Why.** "Score any estimator with one command" is a proposal success criterion, and porting G76–G80 without a
-  scorer would give each port its own scoring (`goals.md` O5). The metrics and aggregation follow the draft
+  scorer would give each port its own scoring. The metrics and aggregation follow the draft
   `../../../protocol.md` (sections 2–5).
 - **What is built.**
   - `opentsense/bench/`: case-set format (`cases.py`), metrics and group bootstrap (`metrics.py`), estimator

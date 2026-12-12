@@ -1,6 +1,6 @@
 # G107 registration (written 20 Nov 2026, after the dry run, before the gated run)
 
-### G107: How few sensors does the buried die need? (O2, RQ3; goals.md 21, item 3) · REGISTERED
+### G107: How few sensors does the buried die need? (O2, RQ3) · REGISTERED
 
 - **Why.** A buried die's sensors must be read out across the bond (TSVs or bond pads), and TSV area is scarce. The
   protocol (section 1.1) has a Track R case set with no sensor on the buried die, and Track P gives each die its own
