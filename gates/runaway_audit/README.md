@@ -69,11 +69,11 @@ All 12 windows of these units were decided this way, as expected (`envelope` in 
 
 - **G101 sets.** The probes confirm only a bracket of about 2e-4 relative width around each recorded s*. G101's
   set rankings, ties and its sensitivity bar are not re-checked here.
-- **Status only.** No amplification 1/(1 - rho) is computed at a fixed-point endpoint (RF-4).
+- **Status only.** No amplification 1/(1 - rho) is computed at a fixed-point endpoint (review item RF-4).
 - **Envelope verdicts are existence only.** For the three corner units above, they do not say the loop settles at
   the operating point from ambient.
 
-Review confirmed the bracket argument (RA-0) and the fixes for RA-1 and RA-3 before the record run. RA-2 was
+Review: a second review confirmed the bracket argument (RA-0) and the fixes for RA-1 and RA-3 before the record run. RA-2 was
 only partly fixed; the remaining gap is stated under What was run. Two earlier attempts are kept beside the record
 run `runs/record_v3`, but they are git-ignored and not in `record/`:
 - `runs/main/audit.log`: stopped at asap7 SS on the refusal above, rc=1.
