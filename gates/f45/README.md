@@ -6,8 +6,8 @@
     3× the floor, with CIs excluding 0.
   - It is non-inferior on the 3D-ICE world.
   - All 4 controls fail as intended.
-- **Registration:** [registration.md](registration.md). Owner decisions: `goals.md` rows 20 and 21. Queued #422,
-  with review-round-2 fixes in #424, before the single sealed run.
+- **Registration:** [registration.md](registration.md). Committed, with review fixes, before the single sealed
+  run.
 - **Record:**
   - [record/gated/result.json](record/gated/result.json) (sha256 `38834ac1…`);
   - [record/gated/started.json](record/gated/started.json), the seal marker written before any test split was read,

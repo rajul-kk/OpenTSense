@@ -111,8 +111,10 @@ python gates/f46/run.py gates/f46/cases/v1 gates/f46/runs/gated   # record: gate
 | Case build: G109 g71 and s2 reproduced key for key, PACT plumbing ≤ 0.005 K on every die, dynamic-power reader equal to G109's dyn_W | all pass; 266 s, 1.70 GB | `cases/v1/build.json` (sha256 49a4ec6f…) |
 | Every pre-test control of `run.py` on the five built tags (counts 5/100, 5/100, 5/100, 2/40, 8/160) | all pass | `dry/test-inputs.json` |
 | The dry floors reproduce under the pinned `probe.py` (f7e3c2a5; `probe-v2.json` was written by 95a53c0f, edited 4 min later) | summaries identical on all three dry tags | `dry/probe-v2-check.json` |
-| Scorer plumbing on G109's unsealed test split, before and after the untangle pass | identical; dwr_pool 0.988 / 1.0, ctrl_median 0.475 / 0.429 | `dry/smoke-v3.json` |
+| Scorer plumbing on G109's unsealed test split, before and after the code clean-up | identical; dwr_pool 0.988 / 1.0, ctrl_median 0.475 / 0.429 | `dry/smoke-v3.json` |
 
 Registered code (sha256): `run.py` 4b2534bcb9d173d991af25318cdacace7bb99147380ccbbcd44cffb993038e73,
 `build_cases.py` c88a4310182d716be0beef4658a338149908f79fd1105841d1ea35fca49d7673. The sealed run uses these files
 unchanged.
+
+_Wording edited on 10 Dec 2026 to drop internal process notes; bars, rules, seeds and pins unchanged._
