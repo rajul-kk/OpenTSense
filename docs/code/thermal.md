@@ -202,3 +202,23 @@ in kw), by bisection in log s on `classify`'s status.
 make_leak(s) -> LeakModel with every instance's leakage times s. Needs classify(lo) converged and classify(hi)
 runaway. Returns (s_lo, s_hi, n_classified): s_lo converged, s_hi runaway, s_hi / s_lo - 1 <= rtol.
 Raises RuntimeError if the bracket is wrong or any probe is not converged (the boundary is then not located).
+
+## `opentsense/thermal/network.py`
+
+Own sparse steady thermal network of a stack, laid out like PACT's resistor network (one node per plane, row and
+column, with the sink film last, plus an interface node on each lateral edge that joins two materials), so each edge
+is one material. `Network(stack).matrix()` is the conductance matrix; `tile_operator(net, dies, window)` solves it
+for 1 W in each tile, giving the tile operator R in our row order (y from the low edge; die-major, row-major
+over the window).
+Stacks with more than one sink are refused. Gate F78 compares it with PACT's captured operators (pending).
+
+## `opentsense/thermal/pdn.py`
+
+Supply network coupled into the certified runaway margin. Each tile has a temperature T and a cell-supply deficit
+d (VDD drop plus VSS rise). `transfer` gives one net's tile transfer resistance A from its resistor edges and
+sources. `Coupled` is the map from (T, d) to the next (T, d) on a two-tier tile operator R. Dynamic current grows as
+the voltage drops; leakage grows with T and, through kappa (DIBL), with the deficit; and A scales with the Cu TCR
+at each tier's hottest tile. `safe` certifies an invariant box below T_cap and above V_floor; `runaway` certifies
+that no admissible fixed point exists (leakage evaluated at V_floor). `critical_scale` bisects in log s between the
+two and returns (s_lo, s_top, s_hi). With A = 0 and kappa = 0 it reproduces the one-tile analytic margin
+(`tests/test_pdn.py`).
