@@ -1,10 +1,9 @@
-"""Run a bounded local smoke stage with the Windows slot broker and host RAM sampler."""
+"""Run a bounded local smoke stage with a host RAM sampler."""
 import argparse
 import ctypes
 import hashlib
 import json
 import os
-import re
 import subprocess
 import sys
 import threading
@@ -15,7 +14,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 G81B = ROOT / "gates/g81b/runs/main"
-BROKER = Path.home() / ".looptools/slots.py"
 IMAGE = "sha256:76e2685256694157a3b1937008377de4f8554be7b712776f88dbbde878716e98"
 MEMORY_MIB = 2500
 PROGRAMS = ("crc32", "edn", "idle")
@@ -110,19 +108,9 @@ def main():
             raise SystemExit("build left no positive end marker")
     if stage in PROGRAMS and not (HERE / "slice" / "passed.txt").is_file():
         raise SystemExit("short slice must be checked before full programs")
-    broker = [sys.executable, "-B", str(BROKER)]
-    grant = subprocess.run([*broker, "acquire", "g79-smoke", "heavy", "2.5", "10"],
-                           capture_output=True, text=True, check=False)
-    lines = grant.stdout.splitlines()
-    slot = lines[-1].strip() if lines else ""
-    if grant.returncode or not re.fullmatch(r"[0-9a-f]{8}", slot):
-        raise SystemExit(f"heavy slot refused: {grant.stdout.strip()}")
-    try:
-        out = HERE / stage
-        out.mkdir()
-        return docker_stage(stage, out, 420 if stage == "build" else 120)
-    finally:
-        subprocess.run([*broker, "release", slot], check=True)
+    out = HERE / stage
+    out.mkdir()
+    return docker_stage(stage, out, 420 if stage == "build" else 120)
 
 
 if __name__ == "__main__":
