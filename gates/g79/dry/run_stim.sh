@@ -1,6 +1,6 @@
 #!/bin/bash
 # G79 Amendment 2 stimulus truth solve stage in the pinned G94 image.
-# Recipe: heavy slot (with_slot.sh, Docker), ~1.6 GB peak container RAM (6g cap),
+# Recipe: heavy job (Docker), ~1.6 GB peak container RAM (6g cap),
 # ~68 min for 6 units (6 x 1,660 slots at 0.41 s/slot prior from cost-v1.json).
 # Fresh private cgroup v2 for memory.peak; --network none.
 # Usage:
@@ -106,11 +106,9 @@ for rel in STAGE_FILES:
 PY
 
 mkdir -p "$(dirname "$OUT")"
-python C:/Users/rajul/.looptools/eventlog.py emit g79-stim start out="$OUT" resume="$RESUME" args="${PASS_ARGS[*]}"
 MSYS_NO_PATHCONV=1 docker run --rm --network none --memory 6g --cgroupns private \
   -v "$(pwd -W):/work" -w /work -e PYTHONPATH=/work -e OPENBLAS_NUM_THREADS=2 \
   sha256:bc6e5483861a03dca64c1d1d85888e91faa30f1d04acb9906a87be772a8642c8 \
   python -B gates/g79/dry/stim_solve.py solve "/work/$OUT" "${PASS_ARGS[@]}"
 rc=$?
-python C:/Users/rajul/.looptools/eventlog.py emit g79-stim end rc=$rc
 exit $rc
