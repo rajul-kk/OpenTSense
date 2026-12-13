@@ -3,9 +3,8 @@
 Reuses G71's capture path (`opentsense.thermal.run.run_pact(..., capture=True, return_src=True)`): writes
 `gates/g109/runs/op-<stack>/{pact.A.npz, pact.b.npy, ref.npz, meta.json}`. Run inside the OpenTSense image.
 
-Launch (Git Bash, heavy slot, Docker; S2 ~10 s / 0.5 GB, S4 ~79 s / 1.3 GB):
-  C:/Users/rajul/.looptools/with_slot.sh D:/Work/FYP-search/fyp/opentsense g109-op heavy 2 15 0 \
-    gates/g109/runs/capture_op.log MSYS_NO_PATHCONV=1 docker run --rm --memory 4g --cgroupns private \
+Launch (Git Bash, Docker; S2 ~10 s / 0.5 GB, S4 ~79 s / 1.3 GB):
+  MSYS_NO_PATHCONV=1 docker run --rm --memory 4g --cgroupns private \
     -v D:/Work/FYP-search/fyp/opentsense:/work -w /work -e PYTHONPATH=/work \
     sha256:bc6e5483861a03dca64c1d1d85888e91faa30f1d04acb9906a87be772a8642c8 \
     python -B gates/g109/capture_op.py s2 s4
