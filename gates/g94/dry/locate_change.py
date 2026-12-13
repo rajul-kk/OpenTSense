@@ -1,4 +1,4 @@
-"""G94 dry: where in time the peak-rise change between refinement levels sits (goals.md, G94, 17 Nov: the change
+"""G94 dry: where in time the peak-rise change between refinement levels sits (the change
 stays 2-3 K at every level while t63's change halves).
 
 The 3d stack's step case of seed 1 (power switched on at t = 0 and held), as convergence.py, for 3D-ICE and PACT.
