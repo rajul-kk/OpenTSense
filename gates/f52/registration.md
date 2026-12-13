@@ -44,7 +44,7 @@ Dry prediction: the estimators calibrate a power level on TT chips, so a uniform
 the test chips roughly proportional to |k - 1| of the CPU block's temperature rise. FF (+30%) is the likeliest
 failure; SS_slow (-46%) could fail too. Not predicted numerically.
 
-## 4. Command (once, medium slot, eventlog and job_scheduler rows)
+## 4. Command (once, medium memory slot, logged)
 
 `python gates/f52/run.py gates/f52/runs/gated` (8 case-set builds, 8 scoring units).
 Record: `record/gated/result.json` and `manifest.json`; README with the verdict table.
@@ -59,3 +59,5 @@ to v1's). The train/cal identity check compares T and P only, which is what ever
 Design checks: TT source hash; train/cal identity and G110 control, same split; normaliser from TT
 train only, G110's scorer unchanged; builder as above, resumes per unit, factors fixed above
 from dry files, thresholds fixed here.
+
+_Wording edited on 10 Dec 2026 to drop internal process notes; bars, rules, seeds and pins unchanged._

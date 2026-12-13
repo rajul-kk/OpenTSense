@@ -59,7 +59,7 @@ arms, power error, `bayes_ref`, `average`) is reported, not gated.
 Dry prediction (train CV): `tree - ungated` about -0.05 K (ridge, g71), -0.045 K (field, g71), -0.03 K (ridge, S2),
 -0.01 K (field, S2): PASS. Budget arms: unpredicted (the dry run did not build them).
 
-## 5. Commands (once, in order, each under a slot with eventlog and job_scheduler rows)
+## 5. Commands (once, in order, each under a memory slot, logged)
 
 1. `python gates/f50/dry/gating.py --gated gates/f50/runs/gated/gating-test.jsonl <the 4 test programs>`
    (light-medium, about 80 x 7 s).
@@ -80,3 +80,5 @@ been edited since, by the G109 amend work and by `cpu_scale`). Rebuilding a set 
 scores of the rebuilt and G109's sets agree to 2.7e-15 (`dry/control_cal-v1.json`). Hence the 1e-6 control, not a sha
 match. `run.py` checks the three pinned input hashes above and that every program has one gating row per kept window
 before computing anything.
+
+_Wording edited on 10 Dec 2026 to drop internal process notes; bars, rules, seeds and pins unchanged._

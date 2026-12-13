@@ -83,9 +83,11 @@ ridge_map peak 0.136-0.361 K and power error 0.261-0.295 across d0-d7, so **PASS
 
 - Cost: energies about 5-6 min (the dry: 4 min for 16 programs), two case-set builds about 30 s each, scoring about
   20 s per arm (one fit, against the dry's 15-fit CV at 296 s). Peak RAM of the dry was not measured; G110's runner
-  peaked under 1.7 GB, and the run takes a 3 GB slot through `with_slot.sh`.
+  peaked under 1.7 GB, and the run takes a 3 GB memory slot.
 - Design checks: inputs pinned and hashed, one split source, paired cases across arms, bars pinned here and in
   `run.py`, cost above, append-only `runs/gated/`, refuses a second run; small `record/`, G109's
   builder and G110's scorer unchanged; the seeded rebuild is checked by sha, resumable per program; case sets
   rebuilt; result written atomically, every number in the README cites `runs/gated/result.json`, matched watts, scale and
   estimators fitted on train only; one sealed look.
+
+_Wording edited on 10 Dec 2026 to drop internal process notes; bars, rules, seeds and pins unchanged._
