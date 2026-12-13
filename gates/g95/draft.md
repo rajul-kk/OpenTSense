@@ -1,4 +1,4 @@
-# G95 draft (written 12 Nov 2026; NOT registered): the runaway boundary near ρ = 1 (goals.md U4)
+# G95 draft (written 12 Nov 2026; NOT registered): the runaway boundary near ρ = 1
 
 ### G95: Does the stability margin separate runaway from convergence at ρ ≈ 1, and what does it predict? (RQ1) · DRAFT
 

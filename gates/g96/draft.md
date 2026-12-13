@@ -46,7 +46,7 @@
   dynamic power is overstated by about 1320/900 = x1.47 (Ibex) and 720/200 = x3.6 (TPU) against what these layouts
   could run at TT. Leakage is unaffected. Downstream: thermal peaks and leakage-loop margins (G92e, G95) are computed
   at the higher dynamic power, so they are conservative (hotter, smaller margins); estimator results (RQ2) depend on
-  the power pattern more than on its level. To decide: state it and rescale, or re-close timing (see goals.md).
+  the power pattern more than on its level. To decide: state it and rescale, or re-close timing.
 
 - **Route (b) runs (14 Nov, old Ibex layout, kernel k0, 1.4 ns clock):**
 

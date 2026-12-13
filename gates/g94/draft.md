@@ -1,4 +1,4 @@
-# G94 draft (written 11 Nov 2026; NOT registered): transient agreement across 3D-ICE, PACT and HotSpot (goals.md U6)
+# G94 draft (written 11 Nov 2026; NOT registered): transient agreement across 3D-ICE, PACT and HotSpot
 
 ### G94: Do the three solvers agree in time, not only at steady state? (O1, RQ2/RQ3) · DRAFT
 
@@ -87,3 +87,18 @@ least partly time step. PACT's gap stands (its step was refined to 0.001 ms). On
 solver given the same rows (`solve.py`'s rule: one step per row), HotSpot's row-end peaks equal 3D-ICE's to 1e-4 K
 at two levels (seen before registration, a plumbing stack, not a G94 case). G94 therefore refines all three solvers
 by one rule (2^L rows per slot, one step per row), and the convergence dry run sets each solver's level.
+
+### Student decision (17 Nov 2026): bar (c) after the first 5 ms, floor 0.2 K, level 5
+
+Asked after the locate run (`dry/locate/README.md`: the level-to-level change sits in the first milliseconds after
+the power step and halves per level at fixed times), before any gated case: bar (c) is taken over t >= 5 ms; the
+level is the first at which every solver's change against the previous level, after 5 ms, is at most 0.2 K on every
+die and stack (3D-ICE and PACT on the 3d stack: 0.095 / 0.19 K at level 5); the floor is that change; bar (c)'s
+tolerance stays max(3 x floor, 0.5 K). The first 5 ms are reported, not gated. Still to measure before registration:
+the same after-5 ms change for HotSpot, and for all three solvers on the 2.5D and 3d-bottom stacks, at levels 4 and 5
+(the convergence dry run stopped before them); then bar (b)'s floor from the same runs.
+
+### HotSpot's after-5 ms floor (19 Nov 2026, Kaggle CPU sessions; `dry/floor_kaggle/`, rows in `dry/floor_after/floor.jsonl`)
+
+Parity first in both sessions, against this machine's g94b outputs: HotSpot (small stack at levels 2 and 5, 3d at level 0) and 3D-ICE (3d, level 4) all equal to 0.0. Change of the peak rise from level 4 to 5 after 5 ms, 3D-ICE / PACT / HotSpot: 3d bottom 0.185 / 0.186 / 0.185 K, top 0.095 / 0.094 / 0.095 K; 3d_bottom top 0.070 / 0.070 / 0.070 K, bottom 0.106 / 0.103 / 0.106 K; 25d_regions 0.073 / 0.072 / 0.073 K. Every solver, die and stack is at most 0.2 K at level 5, so level 5 for all three (the 17 Nov rule). Largest t63 change level 4 to 5: 4.6% (25d_regions).
+Before registration: `evaluate.py` still takes bar (c) over the whole run; the 17 Nov decision takes it over t >= 5 ms (first 5 ms reported).
