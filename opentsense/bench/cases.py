@@ -78,6 +78,7 @@ class CaseSet:
             sp = np.unique(a["split"][a["group"] == g])
             _check(len(sp) == 1, f"group {g} spans splits {list(sp)}")
         _check(a["dies"].shape == (D,) and a["buried"].shape == (D,), "dies and buried must be (D,)")
+        _check(len(set(a["dies"].tolist())) == D, "die names must be unique")
         if "P" in a:
             _check(a["P"].shape[:2] == (N, D), "P must be (N, D, nb)")
             if "R" in a:

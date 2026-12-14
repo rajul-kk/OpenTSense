@@ -141,3 +141,24 @@ def test_reference_readings_removes_a_fixed_sensor_error():
     assert abs(pow_err(shifted, "readings") - clean["readings"]) < 1e-9     # the offset cancels exactly
     with pytest.raises(ValueError):
         Tikhonov("gcv", reference="truth")
+
+
+def test_metrics_refuse_nonfinite_or_misshaped_predictions():
+    T = np.zeros((2, 1, 1, 2))
+    with pytest.raises(ValueError, match="non-finite"):
+        metrics.per_case(T, np.where(np.arange(2)[:, None, None, None] == 1, np.nan, T), cell_um=1.0)
+    with pytest.raises(ValueError, match="shape"):
+        metrics.per_case(T, np.zeros((2, 1, 1, 1)), cell_um=1.0)
+    with pytest.raises(ValueError, match="shape"):
+        metrics.per_case(T, T, 1.0, np.ones((2, 1, 3)), np.ones((2, 1, 1)))
+
+
+def test_bootstrap_needs_common_support():
+    with pytest.raises(ValueError, match="same cases"):
+        metrics.bootstrap_diff(np.array([0.0, np.nan]), np.array([0.0, 100.0]), np.array(["g", "g"]), 10)
+
+
+def test_die_names_must_be_unique():
+    a = dict(synthetic().a); a["dies"] = np.array(["top", "top"])
+    with pytest.raises(ValueError, match="unique"):
+        CaseSet(a)

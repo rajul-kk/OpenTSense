@@ -6,6 +6,9 @@ METRICS = ("peak_err_K", "rmse_K", "hotspot_um", "pow_rel", "total_rel")
 
 def per_case(T_true, T_hat, cell_um, P_true=None, P_hat=None):
     """Arrays (n, D) per metric. T: (n, D, ny, nx); P: (n, D, nb). Power metrics are NaN without both P."""
+    _check_pred(T_true, T_hat, "T")
+    if P_true is not None and P_hat is not None:
+        _check_pred(P_true, P_hat, "P")
     n, D, ny, nx = T_true.shape
     t, h = T_true.reshape(n, D, -1), T_hat.reshape(n, D, -1)
     out = {
@@ -20,6 +23,16 @@ def per_case(T_true, T_hat, cell_um, P_true=None, P_hat=None):
     else:
         out["pow_rel"] = out["total_rel"] = np.full((n, D), np.nan)
     return out
+
+
+def _check_pred(true, hat, name):
+    """Raises ValueError unless hat has true's exact shape and every entry finite (a failed case must not drop out)."""
+    hat = np.asarray(hat)
+    if hat.shape != true.shape:
+        raise ValueError(f"{name} prediction shape {hat.shape} != truth shape {true.shape}")
+    bad = int((~np.isfinite(hat.reshape(len(hat), -1))).any(1).sum())
+    if bad:
+        raise ValueError(f"{name} prediction is non-finite in {bad} of {len(hat)} cases")
 
 
 def group_stats(values, groups):
@@ -44,6 +57,8 @@ def summary(values, groups):
 
 def bootstrap_diff(a, b, groups, n_boot=10000, seed=0):
     """Group bootstrap of mean-over-groups(median a) - mean-over-groups(median b), paired by case."""
+    if not np.array_equal(np.isfinite(a), np.isfinite(b)):
+        raise ValueError("a and b must be finite on the same cases")
     ga, _ = group_stats(a, groups)
     gb, _ = group_stats(b, groups)
     keys = sorted(set(ga) & set(gb))
