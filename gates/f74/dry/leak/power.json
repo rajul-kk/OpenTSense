@@ -1,0 +1,2835 @@
+{
+ "n_fresh": 8,
+ "rows": [
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_lw",
+   "metric": "peak_err_K",
+   "se": 0.1791698967675973,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.6862620890934983
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_lw",
+   "metric": "pow_rel",
+   "se": 0.015253671196790363,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9822634361203201
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_power",
+   "metric": "peak_err_K",
+   "se": 0.18485841455366206,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.6627033357783575
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_power",
+   "metric": "pow_rel",
+   "se": 0.01394488350866248,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9929244633742711
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_ref",
+   "metric": "peak_err_K",
+   "se": 0.0497558364206169,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.999999998946486
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_ref",
+   "metric": "pow_rel",
+   "se": 0.01524343928577161,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9823727586178707
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "field_model",
+   "metric": "peak_err_K",
+   "se": 0.04740429638874019,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999999999026847
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp",
+   "metric": "peak_err_K",
+   "se": 0.05189976380038418,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999999931018905
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp",
+   "metric": "pow_rel",
+   "se": 0.01606336889657061,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9722276194920528
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp_s1",
+   "metric": "peak_err_K",
+   "se": 0.018998889232377195,
+   "margin": 0.4,
+   "p_pass_at_zero": 1.0
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp_s1",
+   "metric": "pow_rel",
+   "se": 0.017987069405985014,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9376042255465906
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp_s2",
+   "metric": "peak_err_K",
+   "se": 0.03480917013104593,
+   "margin": 0.4,
+   "p_pass_at_zero": 1.0
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp_s2",
+   "metric": "pow_rel",
+   "se": 0.016494336267957512,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9657626379660711
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp",
+   "metric": "peak_err_K",
+   "se": 0.14552974072604216,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8356028570663486
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp",
+   "metric": "pow_rel",
+   "se": 0.025169306162844095,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.735453861767206
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_ref",
+   "metric": "peak_err_K",
+   "se": 0.13043308114169574,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8995823769098653
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_ref",
+   "metric": "pow_rel",
+   "se": 0.024156237838140755,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7656425813495525
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.1548551782070829,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7936138576088851
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "pow_rel",
+   "se": 0.024233191693971097,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7633323970160912
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_s2",
+   "metric": "peak_err_K",
+   "se": 0.12483775779346241,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9207127858045487
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_s2",
+   "metric": "pow_rel",
+   "se": 0.028149222078459005,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6513868067864754
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_gcv",
+   "metric": "peak_err_K",
+   "se": 0.37138535737155415,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.26888070553544374
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_gcv",
+   "metric": "pow_rel",
+   "se": 0.021117578594100492,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8564950406456512
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_gcv_ref",
+   "metric": "peak_err_K",
+   "se": 0.18241277053512908,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.6727369670340513
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_gcv_ref",
+   "metric": "pow_rel",
+   "se": 0.02527570957300446,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7323175728511362
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_lc",
+   "metric": "peak_err_K",
+   "se": 0.16587785191954355,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7439686118214138
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_lc",
+   "metric": "pow_rel",
+   "se": 0.02212007987959922,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.826950498734296
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_lc_ref",
+   "metric": "peak_err_K",
+   "se": 0.3164279705734913,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.33078944919535835
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_lc_ref",
+   "metric": "pow_rel",
+   "se": 0.02894465689594921,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6305346460839801
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_map",
+   "metric": "peak_err_K",
+   "se": 0.016614303791682473,
+   "margin": 0.4,
+   "p_pass_at_zero": 1.0
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_map",
+   "metric": "pow_rel",
+   "se": 0.009587728229108233,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9999917000878824
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre",
+   "metric": "peak_err_K",
+   "se": 0.16117736638577834,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7650309434656432
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre",
+   "metric": "pow_rel",
+   "se": 0.023498927531781785,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7854426414976372
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_ref",
+   "metric": "peak_err_K",
+   "se": 0.15428441012544405,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7961987276824527
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_ref",
+   "metric": "pow_rel",
+   "se": 0.024521537965372677,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7546973386550819
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.16313990919582108,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7562085646748763
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "pow_rel",
+   "se": 0.023282199046198434,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7919857446692339
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_s2",
+   "metric": "peak_err_K",
+   "se": 0.15632459238641402,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7869591253395058
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_s2",
+   "metric": "pow_rel",
+   "se": 0.023940953705465833,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7721160198289481
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "bayes_lw",
+   "metric": "peak_err_K",
+   "se": 0.0928922286187704,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9929879148891356
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "bayes_lw",
+   "metric": "pow_rel",
+   "se": 0.013025212742473213,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9969436043478526
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "bayes_power",
+   "metric": "peak_err_K",
+   "se": 0.09256431564515721,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9932654964704898
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "bayes_power",
+   "metric": "pow_rel",
+   "se": 0.012953600506034748,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9971610633463127
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "bayes_ref",
+   "metric": "peak_err_K",
+   "se": 0.09077679073111691,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9946427574642627
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "bayes_ref",
+   "metric": "pow_rel",
+   "se": 0.030677136069120137,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5877415013850587
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "field_model",
+   "metric": "peak_err_K",
+   "se": 0.10892287217844498,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9681911190867287
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "mlp",
+   "metric": "peak_err_K",
+   "se": 0.05449474042591099,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.999999950712752
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "mlp",
+   "metric": "pow_rel",
+   "se": 0.019507551633793915,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9010850375040775
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "mlp_s1",
+   "metric": "peak_err_K",
+   "se": 0.07592061586767493,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9996235157373387
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "mlp_s1",
+   "metric": "pow_rel",
+   "se": 0.019237984105332288,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9080338407736949
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "mlp_s2",
+   "metric": "peak_err_K",
+   "se": 0.07086461424121826,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999025891120259
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "mlp_s2",
+   "metric": "pow_rel",
+   "se": 0.018004841282935592,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9372188670533853
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp",
+   "metric": "peak_err_K",
+   "se": 0.09408343722676021,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9919114809778504
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp",
+   "metric": "pow_rel",
+   "se": 0.026219942886247644,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7048624939285614
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_ref",
+   "metric": "peak_err_K",
+   "se": 0.6053076664746193,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.15540931267359856
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_ref",
+   "metric": "pow_rel",
+   "se": 0.02867551033029499,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6375072555363279
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.10096787816041079,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9834007282557314
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "pow_rel",
+   "se": 0.014371326503899835,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9901553791345898
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_s2",
+   "metric": "peak_err_K",
+   "se": 0.2298566226038734,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.5064793030579222
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_s2",
+   "metric": "pow_rel",
+   "se": 0.03287352418738408,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5387228583363863
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_gcv",
+   "metric": "peak_err_K",
+   "se": 0.2008915882471461,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.6007708829837196
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_gcv",
+   "metric": "pow_rel",
+   "se": 0.028295375408384785,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6475001773632292
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_gcv_ref",
+   "metric": "peak_err_K",
+   "se": 0.23837560754659284,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.4828355399315114
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_gcv_ref",
+   "metric": "pow_rel",
+   "se": 0.025603582015675266,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7227040337352696
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_lc",
+   "metric": "peak_err_K",
+   "se": 0.23370775498810242,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.49557541751575696
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_lc",
+   "metric": "pow_rel",
+   "se": 0.02686830594114473,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6864635099179077
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_lc_ref",
+   "metric": "peak_err_K",
+   "se": 0.38331393726265545,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.258432679040192
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_lc_ref",
+   "metric": "pow_rel",
+   "se": 0.02818243274041497,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6505014888826173
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_map",
+   "metric": "peak_err_K",
+   "se": 0.0763344345115083,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9995848063652684
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_map",
+   "metric": "pow_rel",
+   "se": 0.018267388448153364,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9314010032712252
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre",
+   "metric": "peak_err_K",
+   "se": 0.13093800150276722,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8975882966662344
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre",
+   "metric": "pow_rel",
+   "se": 0.03023276886071785,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5983695024340439
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_ref",
+   "metric": "peak_err_K",
+   "se": 0.38359892705026366,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.2581935152080707
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_ref",
+   "metric": "pow_rel",
+   "se": 0.027343233714168767,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6732518308678874
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.13471052406758358,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8822992911317493
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "pow_rel",
+   "se": 0.013634657890194003,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9945566146085102
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_s2",
+   "metric": "peak_err_K",
+   "se": 0.2998005310134338,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.35537076325017336
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_s2",
+   "metric": "pow_rel",
+   "se": 0.029369239496860933,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6197108645599325
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_lw",
+   "metric": "peak_err_K",
+   "se": 0.15879307708999468,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7757900717475944
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_lw",
+   "metric": "pow_rel",
+   "se": 0.012239296046187367,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9987452773523209
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_power",
+   "metric": "peak_err_K",
+   "se": 0.1661875456088323,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7425899610994641
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_power",
+   "metric": "pow_rel",
+   "se": 0.011522314916703302,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9995357919044788
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_ref",
+   "metric": "peak_err_K",
+   "se": 0.04675269002741608,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999999999530356
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_ref",
+   "metric": "pow_rel",
+   "se": 0.012214340266789475,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9987840846129921
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "field_model",
+   "metric": "peak_err_K",
+   "se": 0.01475935658518442,
+   "margin": 0.4,
+   "p_pass_at_zero": 1.0
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "mlp",
+   "metric": "peak_err_K",
+   "se": 0.04489655314228898,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999999999951144
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "mlp",
+   "metric": "pow_rel",
+   "se": 0.015468374688802472,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9798696321588536
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "mlp_s1",
+   "metric": "peak_err_K",
+   "se": 0.06919684890128781,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999420086061985
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "mlp_s1",
+   "metric": "pow_rel",
+   "se": 0.017950768066657824,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9383879715989439
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "mlp_s2",
+   "metric": "peak_err_K",
+   "se": 0.04792993475543769,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999999998287937
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "mlp_s2",
+   "metric": "pow_rel",
+   "se": 0.016150233089592125,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9709872373269778
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp",
+   "metric": "peak_err_K",
+   "se": 0.14692929179665615,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8293582976848519
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp",
+   "metric": "pow_rel",
+   "se": 0.025968009036382803,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7121164103074784
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_ref",
+   "metric": "peak_err_K",
+   "se": 0.14191622110626523,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8515571260846643
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_ref",
+   "metric": "pow_rel",
+   "se": 0.024758309198421074,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7476359670509202
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.14997066384958904,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8156986387125977
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "pow_rel",
+   "se": 0.024809371243912432,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7461170092740501
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_s2",
+   "metric": "peak_err_K",
+   "se": 0.1298238364467586,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9019706557576614
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_s2",
+   "metric": "pow_rel",
+   "se": 0.02795109407541204,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6566945372878217
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_gcv",
+   "metric": "peak_err_K",
+   "se": 0.21672624806464447,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.5464605258086797
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_gcv",
+   "metric": "pow_rel",
+   "se": 0.023065289958536375,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7985343222268105
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_gcv_ref",
+   "metric": "peak_err_K",
+   "se": 0.20666862338254485,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.5801638526268347
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_gcv_ref",
+   "metric": "pow_rel",
+   "se": 0.02527142205046388,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7324437998854659
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_lc",
+   "metric": "peak_err_K",
+   "se": 0.1541903536931522,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7966246502523465
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_lc",
+   "metric": "pow_rel",
+   "se": 0.02223734073431082,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8234444930249841
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_lc_ref",
+   "metric": "peak_err_K",
+   "se": 0.3457922944617448,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.29454950381066
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_lc_ref",
+   "metric": "pow_rel",
+   "se": 0.02892201616725343,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.631117875398406
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_map",
+   "metric": "peak_err_K",
+   "se": 0.02021064571288292,
+   "margin": 0.4,
+   "p_pass_at_zero": 1.0
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_map",
+   "metric": "pow_rel",
+   "se": 0.01306453440178393,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9968190044116905
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre",
+   "metric": "peak_err_K",
+   "se": 0.15283139135017967,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.802776351299879
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre",
+   "metric": "pow_rel",
+   "se": 0.024098152234307887,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7673877202256032
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_ref",
+   "metric": "peak_err_K",
+   "se": 0.16020338720751537,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.769421438857075
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_ref",
+   "metric": "pow_rel",
+   "se": 0.024868729948885386,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7443531007042521
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.15232795897894205,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8050537424176694
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "pow_rel",
+   "se": 0.023901347145466503,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7733084447464585
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_s2",
+   "metric": "peak_err_K",
+   "se": 0.15015334969299654,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8148750952131365
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_s2",
+   "metric": "pow_rel",
+   "se": 0.024703517122858773,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7492674746510758
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "bayes_lw",
+   "metric": "peak_err_K",
+   "se": 0.08326103410020752,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9983008234917127
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "bayes_lw",
+   "metric": "pow_rel",
+   "se": 0.03139296585452762,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5711272538629475
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "bayes_power",
+   "metric": "peak_err_K",
+   "se": 0.0831466480525696,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9983347751220238
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "bayes_power",
+   "metric": "pow_rel",
+   "se": 0.03137603219956,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5715130868000535
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "bayes_ref",
+   "metric": "peak_err_K",
+   "se": 0.08025732626219724,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.999031370630316
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "bayes_ref",
+   "metric": "pow_rel",
+   "se": 0.02861878338821535,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6389877605918017
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "field_model",
+   "metric": "peak_err_K",
+   "se": 0.08396899519704132,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9980786074316532
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "mlp",
+   "metric": "peak_err_K",
+   "se": 0.04937566757071572,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999999992655271
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "mlp",
+   "metric": "pow_rel",
+   "se": 0.016207082442661277,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9701582717875316
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "mlp_s1",
+   "metric": "peak_err_K",
+   "se": 0.04740128788449621,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999999999030044
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "mlp_s1",
+   "metric": "pow_rel",
+   "se": 0.015939340843079824,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9739435926451242
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "mlp_s2",
+   "metric": "peak_err_K",
+   "se": 0.04826604967081446,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9999999997568012
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "mlp_s2",
+   "metric": "pow_rel",
+   "se": 0.01577317609714233,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9761409023628395
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp",
+   "metric": "peak_err_K",
+   "se": 0.11268070339662875,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9589369627585593
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp",
+   "metric": "pow_rel",
+   "se": 0.02244316884449891,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8172735383672665
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_ref",
+   "metric": "peak_err_K",
+   "se": 0.18815834625762037,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.6494017812250212
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_ref",
+   "metric": "pow_rel",
+   "se": 0.02594004535765635,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7129249566136031
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.11510291141824769,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.9522913734224973
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "pow_rel",
+   "se": 0.023119883688304244,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7968863643215411
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_s2",
+   "metric": "peak_err_K",
+   "se": 0.57211811762421,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.16430890611775606
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_s2",
+   "metric": "pow_rel",
+   "se": 0.027807818163661114,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.66056042393762
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_gcv",
+   "metric": "peak_err_K",
+   "se": 0.3136740148619239,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.3346359383884896
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_gcv",
+   "metric": "pow_rel",
+   "se": 0.021595359762124396,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8425265923563543
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_gcv_ref",
+   "metric": "peak_err_K",
+   "se": 0.21236327589275117,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.5607448616594494
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_gcv_ref",
+   "metric": "pow_rel",
+   "se": 0.025368990085708736,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7295745313496684
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_lc",
+   "metric": "peak_err_K",
+   "se": 0.4610357351588896,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.20722665521550934
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_lc",
+   "metric": "pow_rel",
+   "se": 0.028015560879024556,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6549626215196864
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_lc_ref",
+   "metric": "peak_err_K",
+   "se": 0.33306179849687767,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.30925621765090866
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_lc_ref",
+   "metric": "pow_rel",
+   "se": 0.028763198720641616,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6352261523045108
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_map",
+   "metric": "peak_err_K",
+   "se": 0.02331201176610967,
+   "margin": 0.4,
+   "p_pass_at_zero": 1.0
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_map",
+   "metric": "pow_rel",
+   "se": 0.014953951075341362,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9852888538604184
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre",
+   "metric": "peak_err_K",
+   "se": 0.14924928487417016,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8189476842875674
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre",
+   "metric": "pow_rel",
+   "se": 0.02270698203553864,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8093392918620409
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_ref",
+   "metric": "peak_err_K",
+   "se": 0.14236516037511907,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.8495904744736925
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_ref",
+   "metric": "pow_rel",
+   "se": 0.024171005900188138,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7651990721183806
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.1561669533257487,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.7876729571549892
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "pow_rel",
+   "se": 0.021824943584130493,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8357368852015445
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_s2",
+   "metric": "peak_err_K",
+   "se": 0.4071437908198022,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.23994758299161012
+  },
+  {
+   "reference": "unseen-workload",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_s2",
+   "metric": "pow_rel",
+   "se": 0.02728832716597122,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6747671832306745
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_lw",
+   "metric": "peak_err_K",
+   "se": 0.7294510164434167,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13079971390110767
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_lw",
+   "metric": "pow_rel",
+   "se": 0.04766703357054388,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.3274713610699569
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_power",
+   "metric": "peak_err_K",
+   "se": 0.7085497664576423,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13409898659366684
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_power",
+   "metric": "pow_rel",
+   "se": 0.05800170934811934,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.2545812755617538
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_ref",
+   "metric": "peak_err_K",
+   "se": 0.764402053798955,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1257972454060753
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "bayes_ref",
+   "metric": "pow_rel",
+   "se": 0.056715247393651545,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.26179250324664627
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "field_model",
+   "metric": "peak_err_K",
+   "se": 0.39762138304704736,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.24597294866177935
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp",
+   "metric": "peak_err_K",
+   "se": 1.0239607350689526,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10155045692124197
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp",
+   "metric": "pow_rel",
+   "se": 0.03136867838421377,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5692123791083137
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp_s1",
+   "metric": "peak_err_K",
+   "se": 0.7142910299547052,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1331677847334194
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp_s1",
+   "metric": "pow_rel",
+   "se": 0.025274186469013367,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7297461910523635
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp_s2",
+   "metric": "peak_err_K",
+   "se": 0.8603831725333838,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.11467085490887872
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "mlp_s2",
+   "metric": "pow_rel",
+   "se": 0.034381478942781755,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5060722133112896
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp",
+   "metric": "peak_err_K",
+   "se": 0.5071483329177786,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18569382491827693
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp",
+   "metric": "pow_rel",
+   "se": 0.032485498498726624,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.544563493140052
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_ref",
+   "metric": "peak_err_K",
+   "se": 0.5076718373256282,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18548686352488614
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_ref",
+   "metric": "pow_rel",
+   "se": 0.03033251909222711,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5934371441015955
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.49520306280227294,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.190575861313725
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "pow_rel",
+   "se": 0.03208455479178321,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5532400299562232
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_s2",
+   "metric": "peak_err_K",
+   "se": 0.5263368248252204,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.17846383327754411
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_dp_s2",
+   "metric": "pow_rel",
+   "se": 0.033089544188579206,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5318509274179704
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_gcv",
+   "metric": "peak_err_K",
+   "se": 0.7109285116249372,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13371080106245592
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_gcv",
+   "metric": "pow_rel",
+   "se": 0.02755541316937403,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6647986417451628
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_gcv_ref",
+   "metric": "peak_err_K",
+   "se": 0.698717889023891,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13573993636014617
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_gcv_ref",
+   "metric": "pow_rel",
+   "se": 0.028236130835345027,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6464608858528562
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_lc",
+   "metric": "peak_err_K",
+   "se": 0.4951775864546191,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19058661053811576
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_lc",
+   "metric": "pow_rel",
+   "se": 0.032773008180785455,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5384591944387199
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_lc_ref",
+   "metric": "peak_err_K",
+   "se": 0.496180726155876,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19016446967544462
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_lc_ref",
+   "metric": "pow_rel",
+   "se": 0.030125432577011457,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.598436706017017
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_map",
+   "metric": "peak_err_K",
+   "se": 0.247156280230115,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.4581357742118324
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_map",
+   "metric": "pow_rel",
+   "se": 0.11071745322077846,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.12950238728266145
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre",
+   "metric": "peak_err_K",
+   "se": 0.4833282022307309,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19575122729489586
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre",
+   "metric": "pow_rel",
+   "se": 0.031871148379138785,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.557936692796188
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_ref",
+   "metric": "peak_err_K",
+   "se": 0.48837038825526496,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19351261802780745
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_ref",
+   "metric": "pow_rel",
+   "se": 0.02968229506515388,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6093119786949486
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.48169927540326984,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19648784309448583
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "pow_rel",
+   "se": 0.031884607956180325,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5576388540804638
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_s2",
+   "metric": "peak_err_K",
+   "se": 0.489800099078859,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19288904842546017
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "bjt_trimmed",
+   "estimator": "ridge_upre_s2",
+   "metric": "pow_rel",
+   "se": 0.03182489091919761,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5589619614111849
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "bayes_lw",
+   "metric": "peak_err_K",
+   "se": 0.9369946245357734,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10781245879886851
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "bayes_lw",
+   "metric": "pow_rel",
+   "se": 0.026075494947051664,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7063813296396309
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "bayes_power",
+   "metric": "peak_err_K",
+   "se": 0.9372841075976639,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10778919483502136
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "bayes_power",
+   "metric": "pow_rel",
+   "se": 0.026030329956401418,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7076839541473045
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "bayes_ref",
+   "metric": "peak_err_K",
+   "se": 0.9357700091871534,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10791107286247852
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "bayes_ref",
+   "metric": "pow_rel",
+   "se": 0.025535388041125415,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7220733542703668
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "field_model",
+   "metric": "peak_err_K",
+   "se": 0.9268109804634153,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10864245382023045
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "mlp",
+   "metric": "peak_err_K",
+   "se": 1.0387962036892373,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10061088315386602
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "mlp",
+   "metric": "pow_rel",
+   "se": 0.01840522837005492,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.9267076946958087
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "mlp_s1",
+   "metric": "peak_err_K",
+   "se": 0.8070522695787968,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.12043605297019583
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "mlp_s1",
+   "metric": "pow_rel",
+   "se": 0.02594940668500607,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7100224149792514
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "mlp_s2",
+   "metric": "peak_err_K",
+   "se": 0.8441751890890572,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.11632534166799108
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "mlp_s2",
+   "metric": "pow_rel",
+   "se": 0.026225544251064097,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7020669062745475
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp",
+   "metric": "peak_err_K",
+   "se": 0.6934806499563557,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13663877603900662
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp",
+   "metric": "pow_rel",
+   "se": 0.027373669624793182,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6697825562640388
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_ref",
+   "metric": "peak_err_K",
+   "se": 0.6787919949076954,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1392564694696344
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_ref",
+   "metric": "pow_rel",
+   "se": 0.030241883148231615,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5956188267023921
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.5765874780882548,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.16249442016878465
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "pow_rel",
+   "se": 0.027663161115049146,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6618611183977552
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_s2",
+   "metric": "peak_err_K",
+   "se": 0.6825801318332353,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13856732698580457
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_dp_s2",
+   "metric": "pow_rel",
+   "se": 0.031253038674609775,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5718508180232839
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_gcv",
+   "metric": "peak_err_K",
+   "se": 0.7158666928990903,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13291560190163615
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_gcv",
+   "metric": "pow_rel",
+   "se": 0.031218300666581236,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5726465871198875
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_gcv_ref",
+   "metric": "peak_err_K",
+   "se": 0.6891499561721101,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13739547310772543
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_gcv_ref",
+   "metric": "pow_rel",
+   "se": 0.02853065562451698,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.638692466089986
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_lc",
+   "metric": "peak_err_K",
+   "se": 0.6135411337046065,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.15291281101252904
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_lc",
+   "metric": "pow_rel",
+   "se": 0.024170493948305536,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7626509612731515
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_lc_ref",
+   "metric": "peak_err_K",
+   "se": 0.5260302230577851,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.17857385090764286
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_lc_ref",
+   "metric": "pow_rel",
+   "se": 0.029965222893173774,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6023406936087563
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_map",
+   "metric": "peak_err_K",
+   "se": 0.7910376815697512,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.12236244809063258
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_map",
+   "metric": "pow_rel",
+   "se": 0.03261208438869428,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5418638409254741
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre",
+   "metric": "peak_err_K",
+   "se": 0.5100462498306115,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18455527628959958
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre",
+   "metric": "pow_rel",
+   "se": 0.025567127771693662,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7211445496537983
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_ref",
+   "metric": "peak_err_K",
+   "se": 0.6975123181363285,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13594528863595823
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_ref",
+   "metric": "pow_rel",
+   "se": 0.031039486452213324,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5767661408917673
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.5293623293049702,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.17738728601645654
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "pow_rel",
+   "se": 0.02594425821844588,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.7101713857553393
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_s2",
+   "metric": "peak_err_K",
+   "se": 0.7309332209822071,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13057498734349088
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "dts_1c",
+   "estimator": "ridge_upre_s2",
+   "metric": "pow_rel",
+   "se": 0.027258750063495877,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6729525568468592
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_lw",
+   "metric": "peak_err_K",
+   "se": 0.7036543387825437,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13490859821413798
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_lw",
+   "metric": "pow_rel",
+   "se": 0.05539910572884812,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.2696309155578508
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_power",
+   "metric": "peak_err_K",
+   "se": 0.6757245568779734,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13982189101220735
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_power",
+   "metric": "pow_rel",
+   "se": 0.08391661682042913,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.1675157956756522
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_ref",
+   "metric": "peak_err_K",
+   "se": 0.6737952228114907,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.14018096801171634
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "bayes_ref",
+   "metric": "pow_rel",
+   "se": 0.06322965387739123,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.22919955428936908
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "field_model",
+   "metric": "peak_err_K",
+   "se": 0.4327099768256844,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.22219442904337805
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "mlp",
+   "metric": "peak_err_K",
+   "se": 0.919082377327121,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10928777362064356
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "mlp",
+   "metric": "pow_rel",
+   "se": 0.03551426261304703,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.48498609942467147
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "mlp_s1",
+   "metric": "peak_err_K",
+   "se": 0.818893554046098,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.11907323655983199
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "mlp_s1",
+   "metric": "pow_rel",
+   "se": 0.026532776736200987,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6932984557776768
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "mlp_s2",
+   "metric": "peak_err_K",
+   "se": 0.9233279928627245,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10893159847522499
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "mlp_s2",
+   "metric": "pow_rel",
+   "se": 0.03024083746993532,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5956440559589053
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp",
+   "metric": "peak_err_K",
+   "se": 0.5004963279113395,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18837409976730315
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp",
+   "metric": "pow_rel",
+   "se": 0.032639564713487904,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5412802811329704
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_ref",
+   "metric": "peak_err_K",
+   "se": 0.49950723143949916,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18878078882096055
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_ref",
+   "metric": "pow_rel",
+   "se": 0.029782021944059957,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6068435338079912
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.4935471376762705,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19127763051650062
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "pow_rel",
+   "se": 0.03244652233872701,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5453985468516558
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_s2",
+   "metric": "peak_err_K",
+   "se": 0.5100975294941126,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18453528460387914
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_dp_s2",
+   "metric": "pow_rel",
+   "se": 0.03316766342604191,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5302380150841939
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_gcv",
+   "metric": "peak_err_K",
+   "se": 0.7104077905469155,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13379548899983246
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_gcv",
+   "metric": "pow_rel",
+   "se": 0.027717993556056607,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6603711998684652
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_gcv_ref",
+   "metric": "peak_err_K",
+   "se": 0.6933943721843184,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13665373131828495
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_gcv_ref",
+   "metric": "pow_rel",
+   "se": 0.028278385996553128,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6453401150975651
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_lc",
+   "metric": "peak_err_K",
+   "se": 0.4995971401748179,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18874373197757593
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_lc",
+   "metric": "pow_rel",
+   "se": 0.03313423118506077,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5309274168503988
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_lc_ref",
+   "metric": "peak_err_K",
+   "se": 0.5002831329030877,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18846157812775235
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_lc_ref",
+   "metric": "pow_rel",
+   "se": 0.030141305464290113,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5980516319992818
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_map",
+   "metric": "peak_err_K",
+   "se": 0.43972886702434755,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.21803759520201246
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_map",
+   "metric": "pow_rel",
+   "se": 0.08229755903990567,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.17089256630622113
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre",
+   "metric": "peak_err_K",
+   "se": 0.48684412843003916,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19418370391429385
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre",
+   "metric": "pow_rel",
+   "se": 0.03222920897664756,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5500875488168668
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_ref",
+   "metric": "peak_err_K",
+   "se": 0.4914167275019682,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19218978848040857
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_ref",
+   "metric": "pow_rel",
+   "se": 0.029617439560033806,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6109238165710069
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.48608524406168996,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1945194777968799
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "pow_rel",
+   "se": 0.032236943400080646,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5499196957487138
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_s2",
+   "metric": "peak_err_K",
+   "se": 0.49013977075817583,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19274161457397657
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ideal_gauss",
+   "estimator": "ridge_upre_s2",
+   "metric": "pow_rel",
+   "se": 0.03220335336052164,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5506491883399207
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "bayes_lw",
+   "metric": "peak_err_K",
+   "se": 1.038191798024483,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10064851472108725
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "bayes_lw",
+   "metric": "pow_rel",
+   "se": 0.02238745068402674,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8165540129887614
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "bayes_power",
+   "metric": "peak_err_K",
+   "se": 1.0320609010559796,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10103331511862271
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "bayes_power",
+   "metric": "pow_rel",
+   "se": 0.022240576228909764,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8209752465936422
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "bayes_ref",
+   "metric": "peak_err_K",
+   "se": 1.0341294102823493,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1009028572100827
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "bayes_ref",
+   "metric": "pow_rel",
+   "se": 0.01984606883345575,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.8901902407732959
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "field_model",
+   "metric": "peak_err_K",
+   "se": 1.0111257156821623,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10239092296947078
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "mlp",
+   "metric": "peak_err_K",
+   "se": 0.9828458917387959,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.10433929326398148
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "mlp",
+   "metric": "pow_rel",
+   "se": 0.030879165361143494,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5804929107977895
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "mlp_s1",
+   "metric": "peak_err_K",
+   "se": 0.8356770076981747,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.11722546434580586
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "mlp_s1",
+   "metric": "pow_rel",
+   "se": 0.03819401792438858,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.4402888262696705
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "mlp_s2",
+   "metric": "peak_err_K",
+   "se": 0.8870760595013627,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.11211160985599194
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "mlp_s2",
+   "metric": "pow_rel",
+   "se": 0.031576932047528296,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5645019113174115
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp",
+   "metric": "peak_err_K",
+   "se": 0.5665498339551823,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.16538557948589985
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp",
+   "metric": "pow_rel",
+   "se": 0.03134162462398407,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5698281778793893
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_ref",
+   "metric": "peak_err_K",
+   "se": 0.5837336442438018,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.16051598268556122
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_ref",
+   "metric": "pow_rel",
+   "se": 0.03325415712013686,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.528460448142946
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.5348727686246457,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.17546809184473144
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_s0.5",
+   "metric": "pow_rel",
+   "se": 0.03166536961649751,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5625174812845677
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_s2",
+   "metric": "peak_err_K",
+   "se": 0.6783092478713372,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13934501246473013
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_dp_s2",
+   "metric": "pow_rel",
+   "se": 0.029950139733847966,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6027098628292005
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_gcv",
+   "metric": "peak_err_K",
+   "se": 0.7434322259382304,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1287257960038918
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_gcv",
+   "metric": "pow_rel",
+   "se": 0.0280644627515516,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6510355094237832
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_gcv_ref",
+   "metric": "peak_err_K",
+   "se": 0.6866813241516654,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.13783237828239672
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_gcv_ref",
+   "metric": "pow_rel",
+   "se": 0.028312943823346023,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6444250561640001
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_lc",
+   "metric": "peak_err_K",
+   "se": 0.4891472035552501,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.19317320512591707
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_lc",
+   "metric": "pow_rel",
+   "se": 0.032733122020548705,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5393002184336331
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_lc_ref",
+   "metric": "peak_err_K",
+   "se": 0.5011753767902869,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.18809613395564148
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_lc_ref",
+   "metric": "pow_rel",
+   "se": 0.030133621734302708,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5982379995599509
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_map",
+   "metric": "peak_err_K",
+   "se": 0.25956445044596627,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.4291154261556769
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_map",
+   "metric": "pow_rel",
+   "se": 0.0656423032326769,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.2192705632871921
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre",
+   "metric": "peak_err_K",
+   "se": 0.5349692659463959,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1754349518608763
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre",
+   "metric": "pow_rel",
+   "se": 0.029637641603413027,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.610421188588758
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_ref",
+   "metric": "peak_err_K",
+   "se": 0.48495057491267496,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1950241419057421
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_ref",
+   "metric": "pow_rel",
+   "se": 0.029814219347970974,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.606049183171298
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "peak_err_K",
+   "se": 0.5040563685471829,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.1869279169650461
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_s0.5",
+   "metric": "pow_rel",
+   "se": 0.029339349130046898,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.6178933459262481
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_s2",
+   "metric": "peak_err_K",
+   "se": 0.7403010383818756,
+   "margin": 0.4,
+   "p_pass_at_zero": 0.12918148693947726
+  },
+  {
+   "reference": "unseen-hotspot",
+   "profile": "ring_osc",
+   "estimator": "ridge_upre_s2",
+   "metric": "pow_rel",
+   "se": 0.031045019173132377,
+   "margin": 0.06,
+   "p_pass_at_zero": 0.5766380909247151
+  }
+ ],
+ "summary": {
+  "unseen-workload|peak_err_K": {
+   "cells": 80,
+   "median_p_pass": 0.8324805773756003,
+   "share_below_0.8": 0.425
+  },
+  "unseen-workload|pow_rel": {
+   "cells": 76,
+   "median_p_pass": 0.7727122322877034,
+   "share_below_0.8": 0.5657894736842105
+  },
+  "unseen-hotspot|peak_err_K": {
+   "cells": 80,
+   "median_p_pass": 0.13958345173846876,
+   "share_below_0.8": 1.0
+  },
+  "unseen-hotspot|pow_rel": {
+   "cells": 76,
+   "median_p_pass": 0.5869650274496925,
+   "share_below_0.8": 0.9473684210526315
+  }
+ }
+}

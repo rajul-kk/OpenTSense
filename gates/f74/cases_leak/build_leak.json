@@ -1,0 +1,66 @@
+{
+ "case_sets_sha256": {
+  "fresh-workload_ideal_gauss.npz": "c8212a4433ec2cc853de964269e50f1eecb508c0eb6154319f0d1ab4c40f3ce0",
+  "fresh-workload_bjt_trimmed.npz": "fb21653a72e6f5a6135e9451df0fcf98784f8df11a6c34d80db045e9c367272d",
+  "fresh-workload_ring_osc.npz": "7217e5bff43555853e2fe890f191bab1660b005d094c540f9231d8f7a921ccfa",
+  "fresh-workload_dts_1c.npz": "b95dc8c2ee8eef903583570a9ce99c2ad998db70ff2ef2c9cca5e562f1abd286",
+  "fresh-hotspot_ideal_gauss.npz": "f4494bbdcbe6e359bceaca242b1649fef84d17b354dce7dd2acaac9186f3eecb",
+  "fresh-hotspot_bjt_trimmed.npz": "bf095b4df98577e84d07cc02058767f99ca6775dbd153f276a8c2b0314ef238a",
+  "fresh-hotspot_ring_osc.npz": "507466e0820c4646e0dfc0126aaa2a882b28560eef25508902d3633579b5b5a8",
+  "fresh-hotspot_dts_1c.npz": "7cd9e9bfdc0bbe7afe437d0380ee3c14617f28b4d130cedb036d1ff9c902e1a1",
+  "fresh-stack_ideal_gauss.npz": "448a566005ddd48d859a1b5d523a37caec2fe4683b3b0fc3237b6a686d460a84",
+  "fresh-stack_bjt_trimmed.npz": "46da635e9509c1880580b7e7db392d521ae70285757876dbb4c7474989469600",
+  "fresh-stack_ring_osc.npz": "1dd43c15b5f73de6b5baf12c4061d40bea3d910e155e9878478d30989c80a597",
+  "fresh-stack_dts_1c.npz": "7224481b12fd8e5c4c16e254953a71c08ab7e5b2136a3a76ec512b35725fb48c",
+  "fresh-all_ideal_gauss.npz": "37c17d6f07aa391dc9fd6fbb7876acc3ca3791db0b582ef0d3fe4f3bad2a3db1",
+  "fresh-all_bjt_trimmed.npz": "77ae658a05d9f506efb73e0c4dd5ac9a4e5fc745dba06610e3b475fe873839a5",
+  "fresh-all_ring_osc.npz": "17848c743ab848851f751574f0579281d48c9310e6b879d497f7eba0a4d2f6fc",
+  "fresh-all_dts_1c.npz": "97d00939c03cc4266960c5c21813b047f235a8ce6e547102e7d958b95050c70d"
+ },
+ "linear_sha256": {
+  "fresh-workload_ideal_gauss.npz": "3854ae0cd3b3042117f14600c9d010c02f0dc1ad1a17f06033be14fee75b6141",
+  "fresh-workload_bjt_trimmed.npz": "1906c2bb97c3c99ee1b7dec7c88880ef5ef93fffe3df09083dc16b53cc1c67b9",
+  "fresh-workload_ring_osc.npz": "01c1fa4b9626f91efb698009abcea3bd20cbaa43659774ae99c7aa5a4d779683",
+  "fresh-workload_dts_1c.npz": "ece07ce9bf40c3e51f4fff63017ba98647177bf0d43c84a41f224c662caadb4e",
+  "fresh-hotspot_ideal_gauss.npz": "d13f0e501e7fc2e51c8ab20a22e37d0d67a3ec0cdb8bd2abb1ea2fc1dab8a2f7",
+  "fresh-hotspot_bjt_trimmed.npz": "2c5b717470ddde9cc5e1d09c7c82c87fedd589cc59b824a85bda21b7405fcfb5",
+  "fresh-hotspot_ring_osc.npz": "f659422880bd60da10c8e4d265108d32a556991cb228d122176232740db964f3",
+  "fresh-hotspot_dts_1c.npz": "a1ceb39e1a10b03d5a74bd2cd50b552362f1fcbb08c2cff9c33f87d381b23dfd",
+  "fresh-stack_ideal_gauss.npz": "f297bea67b28d38183b3913ac26b7709b808640eb19b25aaec00fc7de6cf288d",
+  "fresh-stack_bjt_trimmed.npz": "b6b3def90c583762423f80829d3202bae6dce47c3a93bc93ee8d27e59f81aa27",
+  "fresh-stack_ring_osc.npz": "b80f941b3b2a06ba43f662cfc574c01f46ec9a2a534e26078e16ade362516a93",
+  "fresh-stack_dts_1c.npz": "96f9c86c5131fc84c94d85af3fa4e498d26099978c2807f251485aed719c0eae",
+  "fresh-all_ideal_gauss.npz": "f31385eb8bfe9f6c2c835dcd6cec0052d6d247c7e1523c059e2d3c011a32bff1",
+  "fresh-all_bjt_trimmed.npz": "a2007730bdc35cb36c8e85c4c44e46f02292dc330f7c21982578cda9801c4a81",
+  "fresh-all_ring_osc.npz": "4906029e1051096d59426728e1a21a97ca879de42282042896ad77edb365894a",
+  "fresh-all_dts_1c.npz": "e529d76adf375a0b72aad70027445e309192b2f6a8e6dc59c65143810eb2ac03"
+ },
+ "train_rows": {
+  "fresh-workload": {
+   "runaway_scale_min": 7.161112042741896,
+   "runaway_scale_median": 8.5124330836099,
+   "leak_share_median": 0.054804012179374695
+  },
+  "fresh-hotspot": {
+   "runaway_scale_min": 7.161112042741896,
+   "runaway_scale_median": 8.5124330836099,
+   "leak_share_median": 0.054804012179374695
+  },
+  "fresh-stack": {
+   "runaway_scale_min": 7.118967203583084,
+   "runaway_scale_median": 8.465904760350963,
+   "leak_share_median": 0.05498427897691727
+  },
+  "fresh-all": {
+   "runaway_scale_min": 34.04901024982368,
+   "runaway_scale_median": 35.00978575897983,
+   "leak_share_median": 0.032921891659498215
+  }
+ },
+ "share": 0.02681938863823543,
+ "T_amb_K": 358.15,
+ "T_ref_C": 85.0,
+ "g95_sha256": "8b4d58d0d928892462e34b450e75fd35ede5536a631d41f5cb55ff741b803913",
+ "chip_seed": 7403,
+ "wall_s": 805.5
+}
