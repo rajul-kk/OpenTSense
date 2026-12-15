@@ -65,7 +65,8 @@
   are nearest matches, not twins (D10). A third of development-against-development cells fail (`aa.json`), so a FAIL
   on one estimator-tag is weak evidence of a real gap; the per-cell table is the result, not the pass count. Leakage
   is a uniform per-die share (D16), not a per-cell map. `fresh-all`'s native maps already hold OpenSTA's library-corner
-  leakage (median 0.06% of Ibex window power, `gates/f54/runs/main/windows.npz`; 0.5-1.3% of TPU power,
+  leakage (median 0.06% of Ibex window power on F54's windows, `gates/f54/runs/main/windows.npz`, the 8 new programs'
+  windows not measured; 0.8-1.3% of TPU power on W1-W3,
   `gates/g100/runs/tpu-800/result.json` `leak_share`), so on that tag the "dynamic" power the G95 leakage is scaled
   to and added on includes this small temperature-independent part (the G71 tags' TPU maps were not checked for it).
 - **Validity (INVALID, not FAIL).** Any of these makes the run INVALID:
@@ -92,7 +93,7 @@
   gates/f74/registration.md`, then `python gates/f74/evaluate.py gates/f74/runs/test` (fresh folder) through a
   medium slot. The verdict table is `result.json`'s. Estimated cost: about 16 x 12 min (coverage alone took 637-707 s a file in the dry run, `dry/leak/coverage.json` `wall_s`).
 - **Pins.** SHA-256 of the committed LF bytes (binaries raw). The case files are gitignored and checked through
-  `build_leak.json`.
+  `build_leak.json`. The stack configs below set the 85 °C ambient the reads used (D17).
 
 | File | sha256 |
 |---|---|
@@ -151,3 +152,6 @@
 | `opentsense/thermal/native.py` | 310a65988a2b824d82f9e8b87d1501a81f45c018e5eacc4ad3230b5a6afabb85 |
 | `opentsense/thermal/response.py` | b4c90d32765b2be51ab09c7a053351206c5b853aa6beb9f8129e621f87675f00 |
 | `opentsense/thermal/run.py` | 90d2dc4601d890451cbf7f6a38f2322fafee5f1ff979a11b7719090bd2cea0d2 |
+| `configs/stacks/f74_fresh.yaml` | e5136c4d43b955ab17b5c43247125fe4d9030dd1bd6f0883d42c369ba2db4d4f |
+| `configs/stacks/f74_fresh_hot.yaml` | 15ba90f1d6768d3f6dfd2a02780cd9c2f5d5a8519fd8ffdddc99f85836875d4a |
+| `configs/stacks/g71_3d_hot.yaml` | 8843ded8c38ac3b66313c627b204052fa147b2189944dff4bf80fe3cdb2f20c9 |
