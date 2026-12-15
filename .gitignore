@@ -48,3 +48,11 @@ gates/f46/capture/runs/
 gates/f46/cases/v1/*.npz
 gates/f46/sw_probe/src/
 gates/f46/sw_probe/out/
+# F74: the sealed case sets (hashes in gates/f74/cases_leak/build_leak.json and cases/build.json), runs, raw solves, logs
+# and the compiled BEEBS images (GPL-3.0, kept local)
+gates/f74/cases*/*.npz
+gates/f74/runs/
+gates/f74/dry/recheck/*.npz
+gates/f74/**/*.log
+gates/f74/capture/elig/
+gates/f74/*.bak-*
