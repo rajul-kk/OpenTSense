@@ -1,0 +1,78 @@
+{
+ "classical": [
+  "average",
+  "ridge_upre",
+  "ridge_dp",
+  "ridge_upre_ref",
+  "ridge_dp_ref",
+  "bayes_power",
+  "bayes_lw",
+  "bayes_ref"
+ ],
+ "best": {
+  "unseen-workload|ideal_gauss|peak_err_K": {
+   "estimator": "ridge_upre",
+   "mean_group_median": 0.28807891821682335
+  },
+  "unseen-workload|ideal_gauss|pow_rel": {
+   "estimator": "bayes_ref",
+   "mean_group_median": 0.09653115046397216
+  },
+  "unseen-workload|bjt_trimmed|peak_err_K": {
+   "estimator": "ridge_upre",
+   "mean_group_median": 0.37266162401470776
+  },
+  "unseen-workload|bjt_trimmed|pow_rel": {
+   "estimator": "bayes_ref",
+   "mean_group_median": 0.08412457772738158
+  },
+  "unseen-workload|ring_osc|peak_err_K": {
+   "estimator": "ridge_upre",
+   "mean_group_median": 1.6700474404065884
+  },
+  "unseen-workload|ring_osc|pow_rel": {
+   "estimator": "bayes_ref",
+   "mean_group_median": 0.12720422267390064
+  },
+  "unseen-workload|dts_1c|peak_err_K": {
+   "estimator": "ridge_upre",
+   "mean_group_median": 1.5023937622991204
+  },
+  "unseen-workload|dts_1c|pow_rel": {
+   "estimator": "bayes_ref",
+   "mean_group_median": 0.140254370490564
+  },
+  "unseen-hotspot|ideal_gauss|peak_err_K": {
+   "estimator": "bayes_power",
+   "mean_group_median": 5.217594235244139
+  },
+  "unseen-hotspot|ideal_gauss|pow_rel": {
+   "estimator": "average",
+   "mean_group_median": 0.8638625517487526
+  },
+  "unseen-hotspot|bjt_trimmed|peak_err_K": {
+   "estimator": "bayes_power",
+   "mean_group_median": 6.1158101169273476
+  },
+  "unseen-hotspot|bjt_trimmed|pow_rel": {
+   "estimator": "average",
+   "mean_group_median": 0.8638625517487526
+  },
+  "unseen-hotspot|ring_osc|peak_err_K": {
+   "estimator": "average",
+   "mean_group_median": 8.273313522338867
+  },
+  "unseen-hotspot|ring_osc|pow_rel": {
+   "estimator": "average",
+   "mean_group_median": 0.8638625517487526
+  },
+  "unseen-hotspot|dts_1c|peak_err_K": {
+   "estimator": "ridge_dp",
+   "mean_group_median": 8.016718108440948
+  },
+  "unseen-hotspot|dts_1c|pow_rel": {
+   "estimator": "bayes_ref",
+   "mean_group_median": 0.8569137289322408
+  }
+ }
+}
