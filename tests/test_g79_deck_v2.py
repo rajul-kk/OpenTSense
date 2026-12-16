@@ -1,6 +1,5 @@
 """Unit tests for G79 Amendment 2 freeze, pilot adoption, and full-deck scoring (`deck_v2.py`)."""
 
-import contextlib
 import functools
 import json
 import math
@@ -45,13 +44,9 @@ def _changed_source():
 @pytest.fixture(autouse=True, scope="module")
 def _recorded_blas_threads():
     # the frozen runs used 2 BLAS threads; deck_v2 sets OPENBLAS_NUM_THREADS at import, too late once pytest has NumPy
-    try:
-        from threadpoolctl import (
-            threadpool_limits,  # comes with scikit-learn (.[learned])
-        )
-    except ImportError:
-        threadpool_limits = None
-    with threadpool_limits(2, user_api="blas") if threadpool_limits else contextlib.nullcontext():
+    from threadpoolctl import threadpool_limits
+
+    with threadpool_limits(2, user_api="blas"):
         yield
 
 
@@ -105,7 +100,7 @@ def test_v1_freeze_reproduces_bit_identically_through_updated_freeze_plants():
     assert np.array_equal(frozen["reduced"].A, v1_red.A)
     assert np.array_equal(frozen["reduced"].B, v1_red.B)
     # C is a least-squares fit: bit-identical only on the frozen run's BLAS
-    same = np.array_equal if _changed_numerics() is None else (lambda a, b: np.abs(a - b).max() <= 1e-9 * np.abs(b).max())
+    same = np.array_equal if _changed_numerics() is None else (lambda a, b: a.shape == b.shape and np.abs(a - b).max() <= 1e-9 * np.abs(b).max())
     assert same(frozen["full"].C, v1_full.C)
     assert same(frozen["reduced"].C, v1_red.C)
 
@@ -126,6 +121,19 @@ def test_stimulus_traces_reach_readout_only_and_preserve_v1_invariants(tmp_path)
     assert manifest.file_sha256(out / deck_solve.LOADS_FILE) == manifest.file_sha256(v1_dir / deck_solve.LOADS_FILE)
     assert len(doc["loo"]["real_programs"]) == 12
     assert len(doc["loo"]["stimulus_units_reported"]) == 6
+
+
+@pytest.mark.usefixtures("frozen_source")
+def test_rebuilt_plan_and_loads_hash_equal_v1(tmp_path, monkeypatch):
+    """The freeze's default path rebuilds plan.json and loads.npz and accepts them only if they equal v1's."""
+    v1_dir = stim_solve.STEP_DECK_V1_DIR
+    calls = []
+    real_plan = deck.plan
+    monkeypatch.setattr(deck, "plan", lambda *a, **k: (calls.append(a), real_plan(*a, **k))[1])
+    _, plan_sha, loads_sha = deck_v2._verify_and_stage_v1_plan(tmp_path / "out", v1_dir)
+    assert len(calls) == 1
+    assert manifest.file_sha256(tmp_path / "out" / deck_solve.PLAN_FILE) == plan_sha
+    assert manifest.file_sha256(tmp_path / "out" / deck_solve.LOADS_FILE) == loads_sha
 
 
 def test_freeze_refuses_existing_out_dir(tmp_path):
