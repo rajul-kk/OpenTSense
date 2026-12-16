@@ -53,3 +53,19 @@ def test_batch_refuses_another_cell_size_or_power_bins():
     with pytest.raises(ValueError, match="differ"):
         no_R = {k: v for k, v in cs.a.items() if k != "R"}
         batch.batch(CaseSet(no_R), {"x": CaseSet({**no_R, "P": cs.P[:, :, :1]})}, ["average"])
+
+
+def test_batch_refuses_test_groups_seen_in_training_unless_asked():
+    cs = synthetic()
+    leak = CaseSet({**cs.a, "split": np.where(cs.split == "train", "test", "train")})
+    with pytest.raises(ValueError, match="x: .* training groups"):
+        batch.batch(cs, {"x": leak}, ["average"])
+    rows = batch.batch(cs, {"x": leak}, ["average"], seen_groups=True)
+    seen = len(set(cs.group[cs.idx("train")]))
+    assert rows and {r[-1] for r in rows} == {seen}
+    assert {r[-1] for r in batch.batch(cs, {"x": cs}, ["average"])} == {0}
+    train_groups = np.unique(cs.group[cs.idx("train")])[:2]
+    part = CaseSet({**cs.a, "split": np.where(np.isin(cs.group, train_groups), "test", cs.split)})
+    with pytest.raises(ValueError, match="x: 2 'test' groups are training groups"):
+        batch.batch(cs, {"x": part}, ["average"])
+    assert {r[-1] for r in batch.batch(cs, {"x": part}, ["average"], seen_groups=True)} == {2}

@@ -197,12 +197,12 @@ calls it, without them.
 
 ## `opentsense/bench/batch.py`
 
-    opentsense-batch TRAIN.npz CASES.npz [CASES.npz ...] --out DIR [--estimators a,b] [--split test]
+    opentsense-batch TRAIN.npz CASES.npz [CASES.npz ...] --out DIR [--estimators a,b] [--split test] [--seen-groups]
 
 Fits each estimator (default: every name in `learned.REGISTRY`, which needs `pip install .[learned]`) once on TRAIN's
 train split, then scores the split of every case file and writes one table, DIR/table.csv: file (the path as given),
-tag, die, estimator, metric (METRICS + EXTRA), mean_group_median, mean_group_p90, groups. A case file must share
-TRAIN's grid, sensors, dies, cell size, power bins and R (the fits read them) and hold the scored split, or it is refused; a path given
+tag, die, estimator, metric (METRICS + EXTRA), mean_group_median, mean_group_p90, groups, seen_groups. A case file must share
+TRAIN's grid, sensors, dies and cell size, its power bins when both have power, and its R when TRAIN has R (the fits read them), and hold the scored split, or it is refused; so is a file whose scored groups are TRAIN train groups (CaseSet checks disjointness only within one file), unless --seen-groups, and seen_groups counts them; a path given
 twice is refused. Built for the fresh tier's single Part 3 scoring (a7 E3; one tag per file, scored with itself as TRAIN, F74).
 
 ## `opentsense/bench/smoke.py`
