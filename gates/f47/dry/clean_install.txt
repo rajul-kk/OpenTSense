@@ -1,0 +1,72 @@
+# clean_install.sh 7316297, 17 Dec 2026, Python 3.10.0 (bundled pip 21.2.3)
+## as written (README quick start: pip install -e .[dev], pytest)
+export rc=0 s=1
+venv rc=0 s=15
+install rc=1 s=2
+rc=1
+install error:
+ERROR: File "setup.py" or "setup.cfg" not found. Directory cannot be installed in editable mode: <export dir>
+(A "pyproject.toml" file was found, but editable mode currently requires a setuptools-based build.)
+## with --upgrade-pip (deviation: pip 21.2.3 -> 26.3.1 before the install)
+export rc=0 s=2
+venv rc=0 s=10
+pip rc=0 s=14
+install rc=0 s=78
+pytest rc=3 s=1
+g102 rc=1 s=14
+rc=1
+pytest (9.2.0) error:
+INTERNALERROR> AttributeError: 'NodeId' object has no attribute '_str_cache'
+g102 error:
+FileNotFoundError: [Errno 2] No such file or directory: '<export>/gates\\g71\\runs/main/3d/operator/pact.A.npz'
+##
+# pytest comparison, one-test empty folder, clean venv (Python 3.10.0)
+pytest 9.2.0: INTERNALERROR> AttributeError: 'NodeId' object has no attribute '_str_cache'
+pytest 9.0.2: 1 passed in 0.02s
+## full suite in the same export with pytest 9.0.2 (python -m pytest -q -rfE --continue-on-collection-errors), 17 Dec
+15 failed, 502 passed, 34 skipped, 18 errors in 81.53s (0:01:21)
+collection errors and failures by cause:
+     18 ModuleNotFoundError: No module named 'psutil'
+      4 ModuleNotFoundError: No module named 'sklearn'
+      4 FileNotFoundError: No such file or directory: '<export>/gates\\f50\\dry\\gating-v2.jsonl'
+      2 ValueError: frozen plants required before solving: missing <export>/... (frozen plants)
+      1 FileNotFoundError: No such file or directory: '<export>/gates\\g81b\\runs\\g109-ibex-tt\\windows\\crc32.txt'
+      1 FileNotFoundError: No such file or directory: '<export>/gates\\g79\\runs\\step-deck-v1\\plan.json'
+      1 FileNotFoundError: No such file or directory: '<export>/gates\\g79\\dry\\traces\\aha-mont64.npz'
+      1 AssertionError: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and i
+      1 AssertionError: assert False
+failed tests:
+FAILED tests/test_f46_capture_scale.py::test_capture_check_passes_g109_crc32_and_flags_a_failed_verify
+FAILED tests/test_f50b_estimators.py::test_real_rows_pass_and_part_a_is_loaded_by_path
+FAILED tests/test_f50b_estimators.py::test_tampered_rows_exit[relabel]
+FAILED tests/test_f50b_estimators.py::test_tampered_rows_exit[duplicate]
+FAILED tests/test_f50b_estimators.py::test_tampered_rows_exit[value]
+FAILED tests/test_f59_variant.py::test_runner_refuses_missing_inputs_before_its_attempt_file
+FAILED tests/test_g109_cases.py::test_check_flags_each_wrong_input_or_population
+FAILED tests/test_g110_estimators.py::test_fit_reads_only_training_cases[bayes_lw]
+FAILED tests/test_g110_estimators.py::test_fit_reads_only_training_cases[mlp]
+FAILED tests/test_g110_estimators.py::test_learned_beat_average_and_the_control_does_not
+FAILED tests/test_g79_deck.py::test_plan_and_freeze_train_only_never_opens_cal_or_cases_archive
+FAILED tests/test_g79_deck_v2.py::test_v1_freeze_reproduces_bit_identically_through_updated_freeze_plants
+FAILED tests/test_g79_deck_v2.py::test_residual_diagnostics_bands_counts_and_unavailable
+FAILED tests/test_g79_stim_solve.py::test_real_pinned_preflight_matches_probe_v3_and_layout
+FAILED tests/test_leak_corners.py::test_every_corner_model_file_is_in_the_image
+collection errors:
+ERROR tests/test_estimate_workload.py
+ERROR tests/test_f44_run.py
+ERROR tests/test_f46_build_cases.py
+ERROR tests/test_f46_probe.py
+ERROR tests/test_f46_run.py
+ERROR tests/test_f49_run.py
+ERROR tests/test_f50b_run.py
+ERROR tests/test_f51_held_out_a.py
+ERROR tests/test_f51_movement.py
+ERROR tests/test_f68_run.py
+ERROR tests/test_f74_evaluate.py
+ERROR tests/test_f74_leak.py
+ERROR tests/test_g108_evaluate.py
+ERROR tests/test_g109_amend.py
+ERROR tests/test_g109_amend_tags.py
+ERROR tests/test_g109_variants.py
+ERROR tests/test_g110_run.py
+ERROR tests/test_g79p_meter.py
