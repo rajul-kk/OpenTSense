@@ -1,8 +1,9 @@
-# F63: does a governor on the estimated buried-die peak beat a nearest-sensor governor? (RQ3)
+# F63: does a governor on the estimated buried-die peak beat a hottest-sensor governor? (RQ3)
 
 **Verdict: dry-stage negative; no gated run.** F63's kill rule stopped it before any closed loop was built. On G71,
-once the nearest buried sensor is calibrated, an estimator governor has at most about 0.3 K of guard band to win
-back, the same size as the earlier nulls (G62a, G65, G81c). Step 2 (dynamic headroom) was not run. Design and every
+once the hottest buried sensor reading is calibrated, an estimator governor has at most about 0.3 K of guard band to win
+back, consistent with the earlier nulls (G62a, G65, G81c); transients, moving hotspots and other stacks are
+untested. Step 2 (dynamic headroom) was not run. Design and every
 amendment: `draft.md`, each written before its numbers were computed.
 
 Data: G109 g71 train and cal splits only (80 cal cases); no test row was read. Waste of a readout is
