@@ -1,0 +1,7 @@
+668f764b4ba2688e23db84927e3463876974b35defb6bebc5b978886b04ac087 *gates/f61/registration.md
+cd92d4614c22c6f236f1c9fb3879930afb66c56ef805ec5e52a93a46fee7f77b *gates/f61/run.py
+0c4e2f49cd644d213e0b531ef144ffa9929ce42cf8b18acb4e14c79b43f2b9d8 *gates/f61/evaluate.py
+483c821c61be88235d16dce4e95613b43fdff854890bf39a138f9b9011cac1a2 *gates/f61/derive_sh.py
+3e01f0c7d815152d52517320225b28b67b119ace401fee50ef873df1be448dbf *gates/f61/dry/derive/derive_calibrated.json
+fb4dac3816bdff9874169904f042e146573e4d1a732342ed053104b2c7b1d543 *gates/f61/dry/derive/derive_unmodelled.json
+2026-12-03T02:37:46+08:00
