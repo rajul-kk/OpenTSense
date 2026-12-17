@@ -184,6 +184,14 @@ def test_test_set_check_refuses(monkeypatch, train, change, msg):
         f46.check_test_set("g71_workload", FakeSet(**{k: v for k, v in change.items() if k != "sha"}), train)
 
 
+@pytest.fixture
+def live_pins(monkeypatch):
+    # cases.py gained refusals after the run without changing its results (README); the other pins still bind
+    p = "opentsense/bench/cases.py"
+    monkeypatch.setitem(f46.PINNED, p, f46.manifest.file_sha256(str(f46.ROOT / p)))
+
+
+@pytest.mark.usefixtures("live_pins")
 def test_pinned_check_refuses_a_changed_input(monkeypatch):
     f46.check_pinned()
     monkeypatch.setitem(f46.PINNED, "gates/f46/dry/probe.py", "0" * 64)
@@ -204,6 +212,7 @@ def test_refusal_is_recorded_as_fail(monkeypatch, tmp_path):
     assert rec["verdict"] == "FAIL" and rec["failed_control"].startswith("inputs differ")
 
 
+@pytest.mark.usefixtures("live_pins")
 def test_missing_case_set_is_recorded_as_fail(tmp_path):
     with pytest.raises(FileNotFoundError):
         f46.main(tmp_path / "no-cases", tmp_path / "out")
