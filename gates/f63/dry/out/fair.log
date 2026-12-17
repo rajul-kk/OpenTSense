@@ -1,0 +1,10 @@
+resim control ok: True
+asis        est waste 0.235  raw waste 0.255  headroom +0.021  raw gap mean 0.48 [-0.07, 0.86]  old-metric +0.444
+            affine raw waste 0.255 headroom +0.020 (a 0.999) | at limit (n 20) est 0.234 raw 0.207 headroom -0.027
+asis_resim  est waste 0.212  raw waste 0.221  headroom +0.009  raw gap mean 0.46 [-0.14, 0.79]  old-metric +0.487
+            affine raw waste 0.221 headroom +0.009 (a 0.997) | at limit (n 20) est 0.186 raw 0.190 headroom +0.004
+nocentre    est waste 0.492  raw waste 2.772  headroom +2.279  raw gap mean 20.94 [17.03, 24.79]  old-metric +23.190
+            affine raw waste 0.644 headroom +0.152 (a 1.799) | at limit (n 20) est 0.457 raw 0.983 headroom +0.526
+shifted     est waste 0.323  raw waste 2.109  headroom +1.786  raw gap mean 15.19 [12.49, 17.98]  old-metric +17.005
+            affine raw waste 0.621 headroom +0.298 (a 1.513) | at limit (n 20) est 0.371 raw 0.561 headroom +0.190
+rc=0

@@ -1,0 +1,51 @@
+{
+ "cases": "gates/g109/runs/gated/g71.npz",
+ "cases_sha256": "b4aae7dcfa19cd3fb75c6cbbd3ed3372600883855657366c4a2c493a7e26500d",
+ "buried_die": 1,
+ "buried_sensors": 8,
+ "n_cal": 80,
+ "level": 0.9,
+ "est_margin_K": 0.2892673860784925,
+ "raw_margin_K": 0.7335808332105984,
+ "headroom_K": 0.4443134471321059,
+ "est_abs_err_median_K": 0.1522904078285272,
+ "true_peak_rise_K": [
+  38.338504791259766,
+  48.785675048828125,
+  56.489315032958984
+ ],
+ "per_group": {
+  "depthconv": {
+   "est_margin_K": 0.023020984478849024,
+   "raw_margin_K": 0.19984119192113356,
+   "true_peak_rise_K": [
+    38.59920120239258,
+    54.590030670166016
+   ]
+  },
+  "slre": {
+   "est_margin_K": 0.21625980065273903,
+   "raw_margin_K": 0.7570601360989997,
+   "true_peak_rise_K": [
+    38.338504791259766,
+    55.16471862792969
+   ]
+  },
+  "wikisort": {
+   "est_margin_K": 0.33476732113762825,
+   "raw_margin_K": 0.6833797011492984,
+   "true_peak_rise_K": [
+    38.972450256347656,
+    56.489315032958984
+   ]
+  },
+  "xgboost": {
+   "est_margin_K": 0.2549494260791108,
+   "raw_margin_K": 0.7737779988375365,
+   "true_peak_rise_K": [
+    38.616188049316406,
+    56.45317459106445
+   ]
+  }
+ }
+}
