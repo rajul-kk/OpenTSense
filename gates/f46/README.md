@@ -117,3 +117,11 @@ The same fit and calibration, scored on G109's already-unsealed test split, repr
 | `run.py`, `tests/test_f46_run.py` | the sealed scorer and its tests |
 | `check_test_inputs.py`, `dry/` | pre-registration checks, dry floors and smoke runs |
 | `record/gated/` | the result, manifest and log of the single run |
+
+## Replay on later code (17 Dec 2026)
+
+`opentsense/bench/cases.py` changed after the run (15fa2eb, 14 Dec: refusals for misshapen or non-finite predictions and duplicate die names; no arithmetic changed). Rerun of `run.py` on that code into a scratch folder with a scratch record: `result.json` is identical to `record/gated/result.json`; the manifest differs only in the `cases.py` pin, the commit and the time. The registration keeps the pins at the run; the new hashes are recorded here:
+
+| File | sha256 at the run | sha256 now |
+|---|---|---|
+| `opentsense/bench/cases.py` | `ba4322c2c4859b2a1aad36aae7ae1e6af8b85da862f02316ad32b4d201b0ebbe` | `b973b17aa9aa51b5ae3664c1fbfd1f3ec0729bb0430cae64024aa9d744f9b8ae` |

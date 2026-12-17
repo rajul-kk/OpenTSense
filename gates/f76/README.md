@@ -55,3 +55,12 @@ logic are unchanged; only prose (in code, docstrings) changed. The pins and reco
 |---|---|---|
 | `gates/f76/registration.md` | `e7faeb8bfc65e8e68a728612493808fc0c63117140a1d414731f0bd7633cc5bf` | `94a28d2c72d7aeddd4b2138f890758d254be59345e0a8e125bc59943c3db9977` |
 | `gates/f76/evaluate.py` | `2753ed0b2ce34c5d8cb6f64fb56744e1843b94cfbd02518ee7a87bd0d001a136` | `f105fd25c7480e46d03617fe331a18b9c7ba7fdd24077976f53f6a7ba2b5759a` |
+
+## Replay on later code (17 Dec 2026)
+
+`opentsense/bench/cases.py` and `opentsense/bench/metrics.py` changed after the run (15fa2eb, 14 Dec: refusals for misshapen or non-finite predictions and duplicate die names; no arithmetic changed). Rerun of `score_arms.py` and `evaluate.py` on the recorded test cases with that code: `score_test.json` and `result.json` are identical to the record. The registration keeps the pins at the run; the new hashes are recorded here:
+
+| File | sha256 at the run | sha256 now |
+|---|---|---|
+| `opentsense/bench/cases.py` | `ba4322c2c4859b2a1aad36aae7ae1e6af8b85da862f02316ad32b4d201b0ebbe` | `b973b17aa9aa51b5ae3664c1fbfd1f3ec0729bb0430cae64024aa9d744f9b8ae` |
+| `opentsense/bench/metrics.py` | `018e71602d627488ab080f9ef4fbb7e5a8d6c969b13f29a1dc5a8b3e51f3230d` | `55668781b336985affab5b0ebba0f617180c88ff6dc33a245001b28bee157b6e` |
