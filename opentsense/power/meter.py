@@ -1,6 +1,5 @@
 """APOLLO-style linear power meter: shared signal selection, per-output refit, weight quantisation."""
 import numpy as np
-from sklearn.linear_model import lasso_path
 
 
 def distinct_columns(X):
@@ -17,6 +16,7 @@ def select_shared(X, Y, n, n_alphas=60, eps=1e-3):
         raise ValueError("constant column passed to select_shared; filter with distinct_columns first")
     Xs = (X - mu) / sd
     Ys = Y - Y.mean(axis=0)
+    from sklearn.linear_model import lasso_path
     _, coefs, _ = lasso_path(Xs, Ys, n_alphas=n_alphas, eps=eps)   # (n_outputs, n_features, n_alphas)
     chosen = []
     for k in range(coefs.shape[2]):

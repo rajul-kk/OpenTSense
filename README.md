@@ -29,6 +29,7 @@ A millimetre-sized "TPU die" in a stack gate is a grid of this tile's power maps
 has the tile's power texture, not an accelerator's floorplan.
 
 ## Quick start
+Requires `pip >= 21.3` for editable `pyproject.toml` installs (`python -m pip install -U pip` on older venvs).
 ```
 pip install -e .[dev]
 pytest
