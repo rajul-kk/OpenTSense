@@ -10,7 +10,7 @@ the gates' own cases (`gates/g95/sweep.py`'s load, unchanged) and solver setting
 - G101's perturbed tile sets (TT, hot): only s* = sqrt(a b) is recorded, so the probes are s* (1 + rtol) (at or above
   the recorded a, b: expected runaway) and s* (1 - rtol) (expected converged).
 Verdicts refer to R with round-off negatives set to 0 and to T_cap = 1000 K (`runaway` docstring). Statuses only:
-no 1/(1 - rho) is applied to a fixed-point endpoint (Sol RF-4). G101's Recorder is not used (it replaces `_rho`).
+no 1/(1 - rho) is applied to a fixed-point endpoint. G101's Recorder is not used (it replaces `_rho`).
 Never re-run to pass: this is a finding for the owner, not an amendment.
 A window whose instance tables are not monotone in T (`classify` refuses them) is probed through monotone lower and
 upper envelopes (`envelopes`); its status is then runaway, converged or undecided, and it is not re-bracketed.
