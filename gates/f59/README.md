@@ -9,10 +9,10 @@
   - The result is valid: every check holds (`result.json` `valid: true`).
 - **Registration:** [registration.md](registration.md) (queued `#498` before the single run; sha256 `415f6ae8…`,
   equal to the hash in the run's manifest).
-- **Record:** [record/gated/result.json](record/gated/result.json) (sha256 `a1ecb8f4…`),
-  [scores.json](record/gated/scores.json), [manifest.json](record/gated/manifest.json),
-  [g107_gated.json](record/gated/g107_gated.json) (every G107 run on the gated arm), [run.log](record/gated/run.log)
-  (`run.sh`, 3D-ICE, evaluation), [run_py.log](record/gated/run_py.log).
+- **Record:** [record/gated/result.json](record/gated/result.json.gz) (sha256 `a1ecb8f4…`),
+  [scores.json](record/gated/scores.json.gz), [manifest.json](record/gated/manifest.json),
+  [g107_gated.json](record/gated/g107_gated.json.gz) (every G107 run on the gated arm), [run.log](record/gated/run.log)
+  (`run.sh`, 3D-ICE, evaluation), [run_py.log](record/gated/run_py.log.gz).
 - **Run:** `bash gates/f59/run.sh gates/f59/runs/main` (heavy slot; PACT captures and 3D-ICE), then
   `python gates/f59/run.py gates/f59/runs/main` (medium slot, 05:18 to 06:03 by file times; the last arm reported 2,701 s
   cumulative), then `python gates/f59/evaluate.py gates/f59/runs/main`.

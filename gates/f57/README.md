@@ -6,7 +6,7 @@
   not (0.344 K, 2.4x its G110 value of 0.143 K). Every validity check holds (`result.json` `valid: true`).
 - **Registration:** [registration.md](registration.md) (queued `#505` before the single run; sha256 `2fc075b6…`,
   equal to the hash the run recorded).
-- **Record:** [record/gated/result.json](record/gated/result.json), [scores.json](record/gated/scores.json),
+- **Record:** [record/gated/result.json](record/gated/result.json), [scores.json](record/gated/scores.json.gz),
   [per_case.npz](record/gated/per_case.npz), [manifest.json](record/gated/manifest.json),
   [run.log](record/gated/run.log).
 - **Run:** `python gates/f57/run.py gates/f57/runs/main` (medium slot, `OMP_NUM_THREADS=4`, 253 s), then

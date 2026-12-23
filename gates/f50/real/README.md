@@ -6,7 +6,7 @@
 - **Registration:** [registration.md](registration.md), queued `#460` with the sealed scorer `run.py` and its test.
   `registration.md` and `run.py` on disk equal the queued blobs (`00c31aa2…`, `3e29e9a6…`), so the run used the
   registered code.
-- **Record:** [record/gated/result.json](record/gated/result.json) (sha256 `aa5be9d7…`),
+- **Record:** [record/gated/result.json](record/gated/result.json.gz) (sha256 `aa5be9d7…`),
   [record/gated/manifest.json](record/gated/manifest.json).
 - **Run:** `python gates/f50/real/run.py test gates/f50/real/runs/gated gates/f50/real/record/gated` under a
   medium slot (2.5 GB); `rc=0`, 609.7 s, 2.102 GB peak (`wall_s`, `peak_rss_GB`). Before it, the sealed capture

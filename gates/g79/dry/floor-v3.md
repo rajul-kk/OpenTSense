@@ -1,7 +1,7 @@
 # G79 noise floor v3 and v3b on the frozen modal plant (23 Nov 2026)
 
 Plant: the v2 freeze (`runs/step-deck-v2`, plants sha `32d273d5…`), which passed the full step deck
-([deck-full-v2.md](deck-full-v2.md)). Records: [record/floor-v3.json](record/floor-v3.json) (finite quasi-static
+([deck-full-v2.md](deck-full-v2.md)). Records: [record/floor-v3.json](record/floor-v3.json.gz) (finite quasi-static
 grid) and [record/floor-v3b.json](record/floor-v3b.json) (Amendment 4: closed rail-only endpoint; it also carries
 the v3 grid side by side in `grid_comparison`, identical to floor-v3.json).
 

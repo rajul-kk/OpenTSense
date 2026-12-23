@@ -6,7 +6,7 @@ chips lower it. The relative power error of `ridge_map` stays flat at FF and SS 
 
 - **Registration:** [registration.md](registration.md) (queued `#437` before the run; bars approved by the owner 27 Nov)
 - **Draft and dry run:** [draft.md](draft.md); `dry/summary-v2.json`, `dry/slack-v2/`
-- **Record:** [record/gated/result.json](record/gated/result.json), [record/gated/manifest.json](record/gated/manifest.json)
+- **Record:** [record/gated/result.json](record/gated/result.json.gz), [record/gated/manifest.json](record/gated/manifest.json)
 - **Command:** `python gates/f52/run.py gates/f52/runs/gated`, one run
 - **Cost:** 726 s wall (8 builds + 8 scoring units), 2.09 GB peak RSS (`result.json`)
 

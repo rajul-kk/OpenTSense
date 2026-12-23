@@ -7,7 +7,7 @@
 - **Registration:** [registration.md](registration.md) (queued `#485` before the single run; queue numbers and times here come from the commit queue's metadata and the run directory's timestamps). `run.py` sha256
   `8e8d673b…`.
 - **Record:** [record/gated/result.json](record/gated/result.json) (sha256 `1ae44159…`),
-  [record/gated/scores.json](record/gated/scores.json), [record/gated/manifest.json](record/gated/manifest.json),
+  [record/gated/scores.json](record/gated/scores.json.gz), [record/gated/manifest.json](record/gated/manifest.json),
   [record/gated/run.log](record/gated/run.log).
 - **Run:** `python gates/f53/run.py gates/f53/runs/main 31 40` under a light slot (1 GB); `rc=0`, 2 min 47 s (case build included);
   then `python gates/f53/evaluate.py gates/f53/runs/main`. The registration's "about 20 min" was scaled from the

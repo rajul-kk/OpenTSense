@@ -42,7 +42,7 @@ the top die and varies the buried budget and restrictions; neither prior compari
 Run 20 Nov 2026 (the logs carry no timestamp). The reported result is the full run, chips
 1-5 and both offset models ([dry/keepout.json](dry/keepout.json); `dry/keepout.log` ends rc=0): 48.2 s wall,
 2.06 GiB peak working set (2,208,784,384 B), 43.9 s of it setup including the fit and placement (91%). The earlier
-one-chip slice ([dry/slice.json](dry/slice.json)) is a cross-check only: its placement and chip-1 scores equal the
+one-chip slice ([dry/slice.json](dry/slice.json.gz)) is a cross-check only: its placement and chip-1 scores equal the
 full run's, and its launcher logged an empty rc (`dry/slice.20261120-170737-909.log`, the handle bug fixed since).
 Both runs came from the runner before its write-check and telemetry changes; the scoring path is unchanged.
 Buried-die RMSE differences, mean over chips +- SE:

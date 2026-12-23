@@ -12,7 +12,7 @@
   equal to the hash the run recorded).
 - **Record:** [record/gated/result.json](record/gated/result.json) (sha256 `cbbf31aa…`),
   [scores.json](record/gated/scores.json), [per_case.npz](record/gated/per_case.npz) (every scored unit's per-case
-  metrics), [manifest.json](record/gated/manifest.json), [run.log](record/gated/run.log).
+  metrics), [manifest.json](record/gated/manifest.json), [run.log](record/gated/run.log.gz).
 - **Run:** `python gates/f56/run.py gates/f56/runs/main` (medium slot, 07:10 to 07:32, 1,268 s; builds at the default
   thread count, scoring limited to 4 BLAS threads), then `python gates/f56/evaluate.py gates/f56/runs/main`.
 

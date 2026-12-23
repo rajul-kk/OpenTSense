@@ -4,7 +4,7 @@
 |---|---|---|
 | First launch | Chip 1, both offsets | Acquired a slot (its release exit code was not logged), but the launcher failed before Python scoring ([launch log](slice.launch-failed.log)); argument handling was corrected. |
 | Corrected launch | Chip 1, both offsets | Slot broker refused: 4.3 GiB free, below the 2.4 GiB request plus the 2.0 GiB margin ([refusal log](slice.log)). No scoring started. |
-| Slice (20 Nov, 17:07) | Chip 1, both offsets | Complete ([slice.json](slice.json)): 46.4 s, 2.06 GiB peak (2,208,481,280 B); log `slice.20261120-170737-909.log`. The launcher logged `rc=` empty (ExitCode read without a cached handle; fixed in `launch.ps1`). |
+| Slice (20 Nov, 17:07) | Chip 1, both offsets | Complete ([slice.json](slice.json.gz)): 46.4 s, 2.06 GiB peak (2,208,481,280 B); log `slice.20261120-170737-909.log`. The launcher logged `rc=` empty (ExitCode read without a cached handle; fixed in `launch.ps1`). |
 | Full dry (20 Nov, 17:10) | Chips 1-5, both offsets | Complete ([keepout.json](keepout.json)): 48.2 s, 2.06 GiB peak (2,208,784,384 B), rc=0 (`keepout.log`); chip 1 equals the slice. Results in [draft.md](../draft.md). |
 | A15 rerun (20 Nov) | Chips 1-5, both offsets, updated scorer (`keepout.py` sha256 `f7bbe5ed...`) | Complete ([a15/keepout.json](a15/keepout.json)): 74.4 s, 2,208,882,688 B peak, rc=0 ([a15/keepout.log](a15/keepout.log)). Placement, all ten unit scores and the summary equal [keepout.json](keepout.json). The gated runner pins this scorer version. |
 

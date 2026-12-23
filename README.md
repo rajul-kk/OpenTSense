@@ -28,6 +28,9 @@ Every tool, its inputs, outputs and status: `PIPELINE.md`.
 A millimetre-sized "TPU die" in a stack gate is a grid of this tile's power maps (G38: 10 x 10 tiles per mm), so it
 has the tile's power texture, not an accelerator's floorplan.
 
+## Large result files
+Most result files over 1,000 lines are stored compressed: where a page names a file that is not there, look for `<file>.gz`.
+
 ## Quick start
 Requires `pip >= 21.3` for editable `pyproject.toml` installs (`python -m pip install -U pip` on older venvs).
 ```
