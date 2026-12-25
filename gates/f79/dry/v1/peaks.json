@@ -1,0 +1,42 @@
+{
+ "nominal_k0": {
+  "dyn_only_peak_K": 394.2766367473003,
+  "status_at_1": "converged",
+  "peak_at_1_K": 397.27167747023816
+ },
+ "nominal_k1": {
+  "dyn_only_peak_K": 397.6056624913076,
+  "status_at_1": "converged",
+  "peak_at_1_K": 400.92790297976796
+ },
+ "nominal_k2": {
+  "dyn_only_peak_K": 396.67176142145627,
+  "status_at_1": "converged",
+  "peak_at_1_K": 399.9123569318791
+ },
+ "nominal_k3": {
+  "dyn_only_peak_K": 393.8469298261174,
+  "status_at_1": "converged",
+  "peak_at_1_K": 396.8916182148159
+ },
+ "worst_k0": {
+  "dyn_only_peak_K": 417.82412552983914,
+  "status_at_1": "converged",
+  "peak_at_1_K": 426.85810912637055
+ },
+ "worst_k1": {
+  "dyn_only_peak_K": 422.40153592806274,
+  "status_at_1": "converged",
+  "peak_at_1_K": 433.2850037724656
+ },
+ "worst_k2": {
+  "dyn_only_peak_K": 421.1174219569572,
+  "status_at_1": "converged",
+  "peak_at_1_K": 431.49294426504343
+ },
+ "worst_k3": {
+  "dyn_only_peak_K": 417.2332785131844,
+  "status_at_1": "converged",
+  "peak_at_1_K": 426.3878180459423
+ }
+}
