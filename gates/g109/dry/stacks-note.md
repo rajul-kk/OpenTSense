@@ -32,7 +32,7 @@ Tables first; all geometries from `gates/g93/stacks.py` (`build(name, 500)`, BEO
 
 ## 3. Linear operator `R` cost per stack
 
-G84 captures PACT's `A` once (`run_pact(..., capture=True)`), factors once with `sla.splu(A, **SUPERLU)`, then solves `D × 100` bin RHS + `400` case RHS in batches of 100 (`make_cases.py:92-111,180-187`). **Host solve check:** `PACT_SRC` is unset on host (PACT lives at `/opt/pact/src` in the OpenTSense image, `thermal/run.py:3,22`) and `gates/g93/runs/` stores no `pact.A.npz` for S2/S3/S4. Capturing `A` therefore needs one Docker/Kaggle run; per hard limits and ponytail we do not run Docker or duplicate PACT's solver (`stack_probe.py` omitted). Costs below combine G93's recorded PACT solves with a host SuperLU measurement on `g71_3d`'s captured `pact.A.npz`.
+G84 captures PACT's `A` once (`run_pact(..., capture=True)`), factors once with `sla.splu(A, **SUPERLU)`, then solves `D × 100` bin RHS + `400` case RHS in batches of 100 (`make_cases.py:92-111,180-187`). **Host solve check:** `PACT_SRC` is unset on host (PACT lives at `/opt/pact/src` in the OpenTSense image, `thermal/run.py:3,22`) and `gates/g93/runs/` stores no `pact.A.npz` for S2/S3/S4. Capturing `A` therefore needs one Docker/Kaggle run; per the hard limits we do not run Docker or duplicate PACT's solver (`stack_probe.py` omitted). Costs below combine G93's recorded PACT solves with a host SuperLU measurement on `g71_3d`'s captured `pact.A.npz`.
 
 | Stack | PACT `N` | 1× PACT solve (G93 record) | Host `splu` factor / peak RAM | Bin + case RHS (`10×10`/die) | Projected total build (`R` + 400 cases) & `R` size |
 | --- | --- | --- | --- | --- | --- |

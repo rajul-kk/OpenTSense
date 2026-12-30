@@ -42,8 +42,8 @@ Every set beats the average in 10 of 10 chips, on both dies, in both offset mode
   as much with correlated ones, though there within its spread (-0.09 +- 0.13 / -0.10 +- 0.08 K;
   `reported.outside_greedy_minus_outside_uniform`). Greedy on the whole die is the best set throughout.
 - **The dry run's warning did not hold.** On chips 1-5, `outside/greedy_a` was 0.32 +- 0.09 K worse than
-  `all/uniform` on the bottom die with correlated offsets; on chips 21-30 it is +0.00 +- 0.05 K. Five chips were too few
-  (code lint L57); the registration reported it rather than gating on it.
+  `all/uniform` on the bottom die with correlated offsets; on chips 21-30 it is +0.00 +- 0.05 K. Five chips were too few;
+  the registration reported it rather than gating on it.
 
 **Not claimed.** RMSE and peak error are over the whole die; the block's own error is not measured. One stack, steady
 state, 8 sensors per die, one sensor class; the 2-cell ring is assumed.

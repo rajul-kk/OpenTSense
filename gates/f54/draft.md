@@ -43,7 +43,7 @@ grid a core is 1.5 x 1.5 cells; on S2's 500 um grid the whole 1 mm block is 2 x 
 
 ## Unseen data
 
-New case set, so the test split is unseen; dry runs score cal only (L134).
+New case set, so the test split is unseen; dry runs score cal only.
 
 ## Candidate decisions
 

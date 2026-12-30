@@ -418,7 +418,7 @@ def test_pilot_receipt_blocks_flat_d4_bad_preamble_cost_and_flag_tampering(tmp_p
         "steady_path": steady_path,
     }
 
-    # Missing or empty pilot receipt blocks full deck (L29).
+    # Missing or empty pilot receipt blocks full deck.
     with pytest.raises(ValueError, match="pilot receipt required"):
         deck_solve.solve(out, **kw)
     (out / deck_solve.PILOT_RECEIPT_FILE).write_text("{}\n", encoding="utf-8")

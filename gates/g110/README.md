@@ -86,7 +86,7 @@ Negative `diff` favours the first estimator (`A - B`). `holds`: $|\text{diff}| \
 3. **On an unseen stack (`S4`),** fixed-dimension learners cannot run; the training-free `matern_l0.2` prior cuts peak error ~4.5× vs `nominal`, beats `bayes_carried` on power in both arms (`0.372` vs `0.462` ideal; `0.438` vs `0.545` ring), and beats `bayes_carried` on **both** peak and power under realistic `p_asap7_ring` sensors (`0.698 K` vs `0.847 K`).
 4. **D7 `g71_swapped`** is consistent with G73's power-variance identifiability hypothesis on benchmark estimators (one swapped stack; no contrast was registered for it).
 
-## Amendment, 24 Nov 2026 (devloop review, after the run)
+## Amendment, 24 Nov 2026 (review, after the run)
 
 One independent review (code-review, 24 Nov; the planned second review did not run) found two gaps in `run.py` that the run did not hit. The verdict is unchanged.
 

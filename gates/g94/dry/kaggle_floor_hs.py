@@ -15,7 +15,7 @@ no slot for it, the reason for this session).
 
 Parity and the stack processes all run with one BLAS thread (three stacks share four cores). The script exits 1 if
 parity misses or any stack ends with a nonzero code, so the Kaggle session shows the failure. At LIMIT_S the stacks
-still running are killed by process group (L69); a stack holds one unit per session, so a killed stack returns
+still running are killed by process group; a stack holds one unit per session, so a killed stack returns
 nothing. The floor rows are computed on this machine from the collected units.
 
 Usage (Kaggle, from the repo root): python gates/g94/dry/kaggle_floor_hs.py <working_dir> <level>

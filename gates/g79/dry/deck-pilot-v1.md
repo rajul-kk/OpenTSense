@@ -34,7 +34,7 @@ Training excitation per direction, as the train-input RMS of the prior-basis coe
 
 ## For the owner
 
-The deck did its job: independent validation caught a model the train-side checks passed. Any floor comparison that runs through this plant would partly measure plant error in the weak directions (L87). The options need the owner's choice before floor-v3:
+The deck did its job: independent validation caught a model the train-side checks passed. Any floor comparison that runs through this plant would partly measure plant error in the weak directions. The options need the owner's choice before floor-v3:
 
 1. Report direction 4 (and any other column below a train-excitation threshold) as unidentified, and score G79 on the identified subspace only.
 2. Add persistently exciting training programs or stimuli (new train truth, a new dated amendment).

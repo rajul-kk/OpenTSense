@@ -27,7 +27,7 @@ peak), by paired group bootstrap over the 5 kernels (k4 is the sleep kernel: rep
 
 ## Unseen data and dry run
 
-The harness is deterministic, so a dry run on `g71_ihp` would be the gated run (L134). The dry run therefore scores
+The harness is deterministic, so a dry run on `g71_ihp` would be the gated run. The dry run therefore scores
 only G110's `cva6` tag through the generalised scorer (it must reproduce G110's recorded cva6 numbers: parity), and
 measures cost; `g71_ihp` is scored once, in the gated run.
 

@@ -2,7 +2,7 @@
 
 Same programs, TPU draws, split, sensors and noise draws as `gates/g109/runs/gated/g71.npz`: G84's builder runs
 unchanged with `factor()` swapped for the tier's captured operator (`capture_bond.py`). The swap is done here, not
-by editing `gates/g84/make_cases.py`, because G109's records pin that file's sha256 (L91).
+by editing `gates/g84/make_cases.py`, because G109's records pin that file's sha256.
 Control: tier r13 (G71 as built) must reproduce G109's gated g71 CaseSet sha256 exactly.
 
     python gates/f44/build.py [tier ...]      ->  gates/f44/runs/cases/<tier>.npz + .json

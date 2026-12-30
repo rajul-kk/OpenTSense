@@ -1,4 +1,4 @@
-"""G110 estimators: fits read only the training cases (L23), and the learned maps beat the floor while the
+"""G110 estimators: fits read only the training cases, and the learned maps beat the floor while the
 over-smoothed control does not."""
 import numpy as np
 import pytest

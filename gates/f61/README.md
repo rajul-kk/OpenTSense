@@ -30,7 +30,7 @@ can-fail control (field RMSE 2.27 K regulated, 6 of 10 wins).
 | Bottom | +0.071 to +0.137 | -0.129 to -0.110 |
 
 SS chips improve because self-heating offsets SS's slow-corner error; the bar is per chip so this cannot hide the
-TT / FF loss (L130).
+TT / FF loss.
 
 ## Reported, not gated (mean field RMSE, K, top / bottom)
 

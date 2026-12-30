@@ -58,7 +58,7 @@ Rows come from `reported_only.amendment3_arm1_rail_noise_sweep`, `amendment3_arm
   - NIS (d = 18): mean 19.8, 91.7% of samples inside the 95% band.
   - NEES (d = 5): mean 10.6, only 67.1% inside the band.
   - So the Kalman state covariance is overconfident even though its innovations are consistent.
-- **Residual whiteness (L87):** 854 of 3,200 autocorrelation tests exceed the band. The largest is r = 0.99 at lag 1
+- **Residual whiteness:** 854 of 3,200 autocorrelation tests exceed the band. The largest is r = 0.99 at lag 1
   (matmult-int, site 6). The residuals are not white, so the model is wrong in time structure. This is reported, not
   gated.
 - The BPI-style baseline was not run (registration, 23 Nov).

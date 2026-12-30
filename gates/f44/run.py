@@ -89,7 +89,7 @@ def contrast(ua, ub, n, k, i, groups):
 
 def evaluate(units, nobur, groups, i, floors):
     """Every bar of registration.md section 4 from the test units; no I/O. Any non-finite per-case input on the
-    buried die (primary power errors, the control's peak errors) stops here with finite = False (L94)."""
+    buried die (primary power errors, the control's peak errors) stops here with finite = False."""
     inputs = [u[n]["pow_rel"][:, i] for u in units.values() for n in PRIMARY] + \
         [u["ridge_map"]["peak_err_K"][:, i] for u in (units[BASE], nobur)]
     if not (all(np.isfinite(v).all() for v in inputs) and np.isfinite(list(floors.values())).all()):
@@ -103,7 +103,7 @@ def evaluate(units, nobur, groups, i, floors):
         primary[n] = c
     r = [TIERS[t][0] for t in THICK]
     trend = {n: float(spearmanr(r, [score[t][n] for t in THICK])[0]) if np.ptp([score[t][n] for t in THICK]) > 0
-             else float("nan") for n in PRIMARY}   # constant series: no trend (L97), so the bar cannot hold
+             else float("nan") for n in PRIMARY}   # constant series: no trend, so the bar cannot hold
     with_k = float(group_vec(units[BASE], "ridge_map", "peak_err_K", i, groups).mean())
     nobur_k = float(group_vec(nobur, "ridge_map", "peak_err_K", i, groups).mean())
     thin = {}

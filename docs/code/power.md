@@ -258,9 +258,9 @@ Voltage, one row per terminal. G97's evaluate.py carries its own copy of this re
 
 ### Module
 
-Clock facts from a layout's own SDC (ORFS 6_final.sdc, ASAP7: times in ps), for the testbench (lint L6).
+Clock facts from a layout's own SDC (ORFS 6_final.sdc, ASAP7: times in ps), for the testbench.
 Only the command forms ORFS writes are read; any other option, a value list, or a period too short to be in ps is
-refused rather than guessed (L5).
+refused rather than guessed.
 
 ### `half_ps`
 

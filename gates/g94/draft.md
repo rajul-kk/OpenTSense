@@ -4,7 +4,7 @@
 
 - **Why.** Steady fields agree within 0.41 K across the three solvers (G93a). The only transient comparison is
   exploratory: a finite-volume plant against 3D-ICE disagreed by 11–14% (G28). G79 (Kalman with an identified
-  plant), G44-style recovery in time, the transient leakage loop and any governor study (`ambitions.md` 4, 5) all rest
+  plant), G44-style recovery in time, the transient leakage loop and any governor study all rest
   on transient truth. G94 runs before G79.
 - **Pipeline state, checked 11 Nov.** Steady only: `to_3dice` writes `solver: steady`, `to_pact` sets
   `transient = False`, `run_hotspot` reads the steady grid file. All three solvers have a transient mode:

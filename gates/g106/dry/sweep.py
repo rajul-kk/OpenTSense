@@ -3,9 +3,9 @@
 Ring oscillators (estimate.sensor_spice.ring) in ASAP7 and IHP at TEMPS, the three corners (power.leak.CORNERS,
 G103's models), and supplies nominal x SUPPLY; the IHP npn13G2 dVBE pair (estimate.sensor_spice.dvbe) at TEMPS and
 the three HBT corners. Each unit (kit, corner, supply) is one deck and is written as it finishes, so a rerun skips
-finished units (A17). The key hashes this file, sensor_spice.py, power/leak.py, the image's model versions
+finished units. The key hashes this file, sensor_spice.py, power/leak.py, the image's model versions
 (/opt/spice/VERSIONS) and its tag (OTS_IMAGE). A failed deck is printed with ngspice's last lines and not stored, so
-a rerun retries it (code lint L54); derive.py refuses a sweep with a missing unit.
+a rerun retries it; derive.py refuses a sweep with a missing unit.
 
 Usage (in the image, repo root): python gates/g106/dry/sweep.py <out.json>
 """

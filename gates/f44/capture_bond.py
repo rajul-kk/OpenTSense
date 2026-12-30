@@ -5,8 +5,7 @@ hybrid R'') that separates the lateral-spreading side effect of a high-k thick l
 Each tier writes `runs/op-<tier>/{pact.A.npz, ref.npz, meta.json}`; meta.json carries PACT's own steady maps vs
 the captured operator's solve at the same power (parity, max |dT| K). Run inside the OpenTSense image:
 
-  C:/Users/rajul/.looptools/with_slot.sh D:/Work/FYP-search/fyp/opentsense f44-op heavy 2 20 0 \
-    gates/f44/runs/capture.log MSYS_NO_PATHCONV=1 docker run --rm --memory 3g --cgroupns private \
+  MSYS_NO_PATHCONV=1 docker run --rm --memory 3g --cgroupns private \
     -v D:/Work/FYP-search/fyp/opentsense:/work -w /work -e PYTHONPATH=/work \
     sha256:bc6e5483861a03dca64c1d1d85888e91faa30f1d04acb9906a87be772a8642c8 \
     python -B gates/f44/capture_bond.py

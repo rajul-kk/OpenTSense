@@ -27,7 +27,7 @@ for G95's ASAP7 LVT ibex at the 358.15 K hot case, and how much of that proven r
 `leak_excess` needs leakage convex between the points it checks. Each instance is log-linear in T between table
 points and past 125 C (the last segment extrapolated), all instances of a tile share the tile's T, so a tile's
 leakage is convex on every segment, and checking the segment ends and the interval ends is enough, even though the
-tables are not convex across knots (L78).
+tables are not convex across knots.
 
 ## The range (sources first)
 
@@ -44,7 +44,7 @@ So 8 conductivity corners, not open3d's 16, and open3d's mold width does not app
 | TIM k | +-20% | Vendors 1-10 W/mK; HotSpot default 4.0 | `../stack_params.md` (HotSpot template.config, vendor note) | Grades differ far more than +-20%; +-20% is a within-grade spread, assumed |
 | Copper k | +-20% | Bulk Cu about 400 W/mK, a few % change 300-400 K | standard tables | +-20% is generous; kept for the port |
 
-**Leakage width cancels (L201).** The leakage width multiplies every instance's table, so the proven scale at width w is
+**Leakage width cancels.** The leakage width multiplies every instance's table, so the proven scale at width w is
 the proven scale at width 0 divided by (1 + w). The dry run proves at w = 0 and tabulates w = 0.20 (open3d) and
 w = 0.33 (the kit's FF corner). These are one solve, not two.
 

@@ -39,7 +39,7 @@ Do G110's estimator errors and its primary contrasts change when the maps includ
 
 ## Unseen data
 
-G110's harness is deterministic on its fixed test split (L134). Arm A changes the inputs, so its scores are new,
+G110's harness is deterministic on its fixed test split. Arm A changes the inputs, so its scores are new,
 but a dry run on the same split would reveal them. Dry runs use the cal split (or the train split's programs) only;
 the gated run scores the test split once.
 

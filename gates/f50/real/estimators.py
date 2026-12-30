@@ -25,7 +25,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "gates/f50/dry"))   # part (a) imports floor and make_cases from its own dir
 _spec = importlib.util.spec_from_file_location("f50_part_a_estimators", ROOT / "gates/f50/dry/estimators.py")
-part_a = importlib.util.module_from_spec(_spec)   # by path: this file has the same name (L101)
+part_a = importlib.util.module_from_spec(_spec)   # by path: this file has the same name
 _spec.loader.exec_module(part_a)
 
 from opentsense import manifest
