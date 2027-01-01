@@ -73,3 +73,9 @@ Written 1 Jan 2027, after the dry run and before the gated run.
 | `gates/g92e/runs/main/asap7_lvt/power/k3_125.txt` | b4ab7d4c908419324a0efe2ba9d70c245e10f261e2aa583a920a19be97ceaf74 |
 
 Amendments go below, dated, each with its reason. A valid FAIL is never re-run.
+
+- **A1, 1 Jan 2027, before the run started.** Run with one worker instead of two:
+  `python -B gates/f80/dry/periodic.py gates/f80/runs/gated/periodic.json k0,k2,k3 1`, medium, 2 GB (one worker peaked
+  at 1.44 GB in `dry/settle_check.json`'s run). Reason: the two-worker launch waited 12 h in the slot queue at 3.6 GB
+  without starting, and gave up. Each job is computed alone from the same inputs, so the worker count changes only the
+  wall time (about 17 h); rows, bars, validity and pins are unchanged.
